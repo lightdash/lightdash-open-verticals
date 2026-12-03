@@ -14,15 +14,13 @@ config:
 
               **The average home in Kensington and Chelsea costs almost ten times one in Inverclyde.**
 
-              Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK, from HM Land Registry, the ONS and the Bank of England, refreshed every week.
+              Sales, rents, pay and mortgage rates for every UK council, from public data refreshed every week. Average prices, September 2026:
 
               | Dearest councils | Cheapest councils |
               |---|---|
               | Kensington and Chelsea, £1,171,000 | Inverclyde, £120,000 |
               | Westminster, £861,000 | West Dunbartonshire, £132,000 |
               | Richmond upon Thames, £796,000 | Hull, £135,000 |
-
-              Average price in each council, September 2026, from the UK House Price Index.
         - id: headline-numbers
           type: metrics
           config:
