@@ -1,0 +1,181 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Valve's team rankings and the matches behind them, and professional CS:GO from 2021 and 2022
+  set against Counter-Strike 2 on the map, the buy and the weapon.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Teams and the older game
+slug: teams-and-the-older-game
+spaceSlug: esports
+tabs: []
+tiles:
+- h: 5
+  properties:
+    content: 'The rest of this project is anonymous Counter-Strike 2 matches: no teams, players or dates.
+      This page adds two sources that do name them.
+
+
+      - **Valve''s regional standings.** Valve ranks every professional roster about once a month to decide
+      who is invited to its Major tournaments, and publishes the rankings, the matches behind them and
+      each roster''s prize money. That shows how well the ranking predicts who wins.
+
+      - **ESTA**, 1,558 professional matches of the older game, CS:GO, from 2021 and 2022, with team names.
+      Joined to the Counter-Strike 2 data on the map, the buy and the weapon, it shows what changed between
+      the two games. CS:GO matches were first to 16 rounds, not 13.
+
+
+      Neither has a plain open licence: Valve states none, and ESTA is CC BY-SA 4.0, so charts built from
+      ESTA are shared under the same licence. Both are included at Lightdash''s discretion.
+
+
+      [How rounds are won](../how-rounds-are-won/view) · [Economy and buys](../economy-and-buys/view)
+      · [Weapons and utility](../weapons-and-utility/view) · [Teams and the older game](../teams-and-the-older-game/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Named teams, and the game before
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: How often the higher-ranked team wins
+    chartSlug: favourite-win-rate-headline
+    hideTitle: false
+    title: Won by the higher-ranked team
+  tabSlug: null
+  tileSlug: favourite-win-rate-headline
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 5
+- h: 5
+  properties:
+    chartName: How often a team 400 or more points ahead wins
+    chartSlug: big-gap-win-rate-headline
+    hideTitle: false
+    title: Won when 400+ points ahead
+  tabSlug: null
+  tileSlug: big-gap-win-rate-headline
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 5
+- h: 5
+  properties:
+    chartName: Matches between two ranked teams
+    chartSlug: ranked-matches-headline
+    hideTitle: false
+    title: Matches between ranked teams
+  tabSlug: null
+  tileSlug: ranked-matches-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 5
+- h: 1
+  properties:
+    showDivider: false
+    text: Does Valve's ranking predict who wins?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartName: How often the higher-ranked team wins, by the gap in points
+    chartSlug: favourite-win-rate-by-gap
+    hideTitle: false
+    title: How often the higher-ranked team wins, by the gap in points
+  tabSlug: null
+  tileSlug: favourite-win-rate-by-gap
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 11
+- h: 1
+  properties:
+    showDivider: false
+    text: Who is on top?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 20
+- h: 10
+  properties:
+    chartName: Ranking points of today's top ten teams since 2024
+    chartSlug: top-teams-points-over-time
+    hideTitle: false
+    title: Ranking points of today's top ten teams since 2024
+  tabSlug: null
+  tileSlug: top-teams-points-over-time
+  type: saved_chart
+  w: 20
+  x: 0
+  y: 21
+- h: 10
+  properties:
+    chartName: 'The top 20 teams: points, prize money and line-up changes'
+    chartSlug: top-20-teams
+    hideTitle: false
+    title: The top 20 teams
+  tabSlug: null
+  tileSlug: top-20-teams
+  type: saved_chart
+  w: 16
+  x: 20
+  y: 21
+- h: 1
+  properties:
+    showDivider: false
+    text: What changed between CS:GO and Counter-Strike 2?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 31
+- h: 9
+  properties:
+    chartName: Defenders' win rate by map, CS:GO then and Counter-Strike 2 now
+    chartSlug: defenders-win-rate-both-games
+    hideTitle: false
+    title: Defenders' win rate by map, then and now
+  tabSlug: null
+  tileSlug: defenders-win-rate-both-games
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 32
+- h: 9
+  properties:
+    chartName: Win rate by what a side bought, CS:GO then and Counter-Strike 2 now
+    chartSlug: win-rate-by-buy-both-games
+    hideTitle: false
+    title: Win rate by what a side bought, then and now
+  tabSlug: null
+  tileSlug: win-rate-by-buy-both-games
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 32
+- h: 9
+  properties:
+    chartName: Headshot rate by weapon, CS:GO then and Counter-Strike 2 now
+    chartSlug: headshot-rate-both-games
+    hideTitle: false
+    title: Headshot rate by weapon, then and now
+  tabSlug: null
+  tileSlug: headshot-rate-both-games
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 41
+verification: null
+version: 1

@@ -1,0 +1,29 @@
+# Metrics Catalog: categories for the Metrics page. Each mart model's
+# meta.spotlight.categories puts its metrics in one of these.
+spotlight:
+  default_visibility: show
+  categories:
+    rounds:
+      label: Rounds and maps
+      color: violet
+    economy:
+      label: Economy and buys
+      color: green
+    players:
+      label: Players
+      color: blue
+    fights:
+      label: Kills and weapons
+      color: red
+    utility:
+      label: Grenades and the bomb
+      color: orange
+    positions:
+      label: Positions
+      color: indigo
+    teams:
+      label: Teams and rankings
+      color: yellow
+    older_game:
+      label: CS:GO
+      color: gray

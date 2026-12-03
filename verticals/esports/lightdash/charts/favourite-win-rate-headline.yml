@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_team_matches_match_win_rate
+    optionValues:
+      label: Won by the higher-ranked team
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#2e8b57'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Share of matches between two ranked teams won by the one with more points in Valve''s standings
+  the month before. Covers matches from February 2024 to November 2026. Source: Counter-Strike regional
+  standings by Valve (github.com/ValveSoftware/counter-strike_regional_standings), event data provided
+  by HLTV.org. Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_team_matches
+  filters:
+    dimensions:
+      and:
+      - id: 42cd26cf-5279-509d-91d8-b6933bc213ed
+        operator: equals
+        target:
+          fieldId: fct_team_matches_is_favourite
+        values:
+        - true
+      id: cfbcd8e6-b621-5921-9448-e078a391c9d7
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_team_matches_match_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: How often the higher-ranked team wins
+slug: favourite-win-rate-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_team_matches_match_win_rate
+tableName: fct_team_matches
+verification: null
+version: 1

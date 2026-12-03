@@ -1,0 +1,99 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where the data comes from, its licence, what was left out and when it was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+slug: about-the-data
+spaceSlug: esports
+tabs: []
+tiles:
+- h: 7
+  properties:
+    content: 'Everything here comes from [CounterStrike-1K](https://arnieramesh.com/counterstrike/dataset/),
+      a research dataset of 318 professional Counter-Strike 2 matches built by Anirudhh Ramesh for training
+      AI models. This project uses its tables of game events and player positions, 64 readings a second.
+
+
+      **Source: CounterStrike-1K by Anirudhh Ramesh, https://arnieramesh.com/counterstrike/dataset/. Released
+      for non-commercial research under CC BY-NC 4.0.**
+
+
+      Weapon prices, kill rewards and handling come from Counter-Strike 2''s own weapon file (`weapons.vdata`),
+      read from SteamDatabase''s GameTracking-CS2 copy of the game files.
+
+
+      **Counter-Strike 2, its maps, models, and game assets remain Valve''s property.** Lightdash confirmed
+      on 3 December 2026 that the project may use these figures from Valve''s game files.
+
+
+      Team rankings, matches and prize money come from [Valve''s Counter-Strike regional standings](https://github.com/ValveSoftware/counter-strike_regional_standings);
+      Valve credits HLTV.org for the event data. The repository states no licence; it is included at Lightdash''s
+      discretion (3 December 2026).
+
+
+      Professional CS:GO matches from 2021 and 2022 come from [ESTA](https://github.com/pnxenopoulos/esta)
+      by Peter Xenopoulos and contributors, under CC BY-SA 4.0 (included at Lightdash''s discretion, 3
+      December 2026). ShareAlike: the tables and charts built from ESTA are shared under CC BY-SA 4.0.
+
+
+      [How rounds are won](../how-rounds-are-won/view) · [Economy and buys](../economy-and-buys/view)
+      · [Weapons and utility](../weapons-and-utility/view) · [Teams and the older game](../teams-and-the-older-game/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 7
+  properties:
+    content: '- **The matches are anonymous.** There are no team names, player names, dates or tournaments.
+      Players are numbered 1 to 10 within a match, and Player 3 in one match is not Player 3 in another.
+
+      - **Some rounds are missing.** The dataset keeps a round only when all ten players'' recordings
+      passed its checks, so a match can have gaps.
+
+      - **Round times start when players can move.** Seconds into a round are counted from the end of
+      buy time, the 20 seconds or so players get to buy weapons.
+
+      - **Left out:** the dataset''s video, audio, body poses and camera data, which make up nearly all
+      of its 19 TB.
+
+      - **Map images in the round replay** and its 3D view come from the game''s own overhead maps and
+      map geometry, which are Valve''s property.
+
+      - **Weapon prices are today''s.** The weapon file is read as the game is now, so a weapon whose
+      price or kill reward changed in an update after a match was played shows today''s figure.
+
+      - **Tables are joined in Lightdash.** Kills join the killer''s team''s buy that round and the weapon''s
+      price; player rounds join the team''s buy. Lightdash keeps totals right across the joins.
+
+      - **Buy types are ours.** The dataset does not label buys. A side''s buy is worked out from how
+      many of its players hold a rifle, sniper rifle, SMG, shotgun or machine gun as the round starts.'
+    hideFrame: false
+    title: What to know before reading the numbers
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 7
+- h: 7
+  properties:
+    chartName: Tables loaded and when
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Tables loaded and when
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 14
+verification: null
+version: 1

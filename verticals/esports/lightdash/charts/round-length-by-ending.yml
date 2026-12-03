@@ -1,0 +1,52 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_rounds_rounds
+      splitBy: fct_rounds_end_reason
+      x: fct_rounds_round_seconds_band
+    optionValues:
+      legendPosition: top
+      m1Name: Rounds
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Attackers eliminated=attackers=#4f8fd6; Bomb defused=bomb defused=#8fb8e8; Time
+        ran out=time=#c9d6e8; Defenders eliminated=defenders=#e0a030; Bomb exploded=bomb exploded=#f0cf8e
+      stack: normal
+      xAxisType: category
+      xName: Round length in seconds (ten-second bands)
+      yName: Rounds
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: 'Rounds grouped into ten-second bands by length (30 means 30 to 39 seconds), coloured by
+  how the round ended: blues are wins for the defenders, golds for the attackers. Bomb rounds run longer
+  because the bomb takes 40 seconds to go off.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_rounds_round_seconds_band
+  - fct_rounds_end_reason
+  exploreName: fct_rounds
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_rounds
+  sorts:
+  - descending: false
+    fieldId: fct_rounds_round_seconds_band
+  tableCalculations: []
+  timezone: project_timezone
+name: How long rounds last, by how they end
+slug: round-length-by-ending
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_round_seconds_band
+  - fct_rounds_end_reason
+  - fct_rounds_rounds
+tableName: fct_rounds
+verification: null
+version: 1

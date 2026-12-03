@@ -1,0 +1,68 @@
+models:
+  - name: fct_grenades
+    description: "One row per grenade thrown."
+    meta:
+      metrics:
+        grenades_thrown:
+          type: count
+          label: "Grenades thrown"
+          description: "Number of grenades thrown."
+        grenades_per_round:
+          type: number
+          label: "Grenades per round"
+          description: "Grenades thrown divided by the rounds in which at least one was thrown, for whatever is selected."
+    columns:
+      - name: map_name
+        label: "Map"
+        description: "The map the match was played on."
+        meta:
+          dimension:
+            type: string
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match. Matches have no names or dates."
+        meta:
+          dimension:
+            type: string
+      - name: thrower_x
+        label: "Thrower x"
+        description: "Where the thrower stood, east-west."
+        meta:
+          dimension:
+            type: number
+      - name: thrower_y
+        label: "Thrower y"
+        description: "Where the thrower stood, north-south."
+        meta:
+          dimension:
+            type: number
+      - name: side_label
+        label: "Side"
+        description: "Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time."
+        meta:
+          dimension:
+            type: string
+      - name: grenade_type
+        label: "Grenade type"
+        description: "Smoke (blocks sight), Flashbang (blinds), HE grenade (explodes), Fire (molotov or incendiary, burns an area) or Decoy."
+        meta:
+          dimension:
+            type: string
+      - name: player_number
+        label: "Thrower's player number"
+        description: "Player number of the thrower."
+        meta:
+          dimension:
+            type: number
+      - name: ten_second_band
+        label: "Seconds into the round (ten-second band)"
+        description: "Time into the round in ten-second bands: 20 means 20 to 29 seconds."
+        meta:
+          dimension:
+            type: number
+      - name: seconds_into_round
+        label: "Seconds into the round"
+        description: "Seconds after buy time ended."
+        meta:
+          dimension:
+            type: number

@@ -1,0 +1,65 @@
+weapon_id,weapon_code,weapon_name,weapon_type
+1,deagle,Desert Eagle,Pistol
+2,elite,Dual Berettas,Pistol
+3,fiveseven,Five-SeveN,Pistol
+4,glock,Glock-18,Pistol
+7,ak47,AK-47,Rifle
+8,aug,AUG,Rifle
+9,awp,AWP,Sniper rifle
+10,famas,FAMAS,Rifle
+11,g3sg1,G3SG1,Sniper rifle
+13,galilar,Galil AR,Rifle
+14,m249,M249,Machine gun
+16,m4a1,M4A4,Rifle
+17,mac10,MAC-10,SMG
+19,p90,P90,SMG
+23,mp5sd,MP5-SD,SMG
+24,ump45,UMP-45,SMG
+25,xm1014,XM1014,Shotgun
+26,bizon,PP-Bizon,SMG
+27,mag7,MAG-7,Shotgun
+28,negev,Negev,Machine gun
+29,sawedoff,Sawed-Off,Shotgun
+30,tec9,Tec-9,Pistol
+31,taser,Zeus x27,Equipment
+32,hkp2000,P2000,Pistol
+33,mp7,MP7,SMG
+34,mp9,MP9,SMG
+35,nova,Nova,Shotgun
+36,p250,P250,Pistol
+38,scar20,SCAR-20,Sniper rifle
+39,sg556,SG 553,Rifle
+40,ssg08,SSG 08,Sniper rifle
+42,knife,Knife,Knife
+43,flashbang,Flashbang,Grenade
+44,hegrenade,HE grenade,Grenade
+45,smokegrenade,Smoke grenade,Grenade
+46,molotov,Molotov,Grenade
+47,decoy,Decoy grenade,Grenade
+48,incgrenade,Incendiary grenade,Grenade
+49,c4,Bomb,Equipment
+59,knife_t,Knife,Knife
+60,m4a1_silencer,M4A1-S,Rifle
+61,usp_silencer,USP-S,Pistol
+63,cz75a,CZ75-Auto,Pistol
+64,revolver,R8 Revolver,Pistol
+500,knife,Knife,Knife
+503,knife,Knife,Knife
+505,knife,Knife,Knife
+506,knife,Knife,Knife
+507,knife,Knife,Knife
+508,knife,Knife,Knife
+509,knife,Knife,Knife
+512,knife,Knife,Knife
+514,knife,Knife,Knife
+515,knife,Knife,Knife
+516,knife,Knife,Knife
+517,knife,Knife,Knife
+518,knife,Knife,Knife
+519,knife,Knife,Knife
+520,knife,Knife,Knife
+521,knife,Knife,Knife
+522,knife,Knife,Knife
+523,knife,Knife,Knife
+525,knife,Knife,Knife
+526,knife,Knife,Knife

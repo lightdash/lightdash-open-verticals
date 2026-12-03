@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_csgo_kills_csgo_headshot_rate
+      m2: fct_kills_headshot_rate
+      x: dim_weapon_stats_weapon_name
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Color: '#e0a030'
+      m1Name: CS:GO (2021 to 2022)
+      m2Color: '#4f8fd6'
+      m2Name: Counter-Strike 2
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xName: ''
+      yName: Kills by headshot
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Share of kills that were headshots, for the most-used guns, in professional CS:GO in 2021
+  and 2022 (ESTA) and professional Counter-Strike 2 (CounterStrike-1K). Headshots are up with almost every
+  gun: the AK-47 from 53% to 59%, the Desert Eagle from 64% to 77% and the MP9 from 46% to 61%. The AWP
+  stays at about one in ten, as it kills with a body shot. Joined in the semantic layer on the weapon.
+  Source: ESTA (Esports Trajectories and Actions) by Peter Xenopoulos and contributors, CC BY-SA 4.0;
+  this chart is shared under the same licence. CS2 figures: CounterStrike-1K by Anirudhh Ramesh, CC BY-NC
+  4.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_weapon_stats_weapon_name
+  exploreName: dim_weapon_stats
+  filters: {}
+  limit: 8
+  metricOverrides: {}
+  metrics:
+  - fct_csgo_kills_csgo_headshot_rate
+  - fct_kills_headshot_rate
+  - fct_csgo_kills_csgo_kills
+  sorts:
+  - descending: true
+    fieldId: fct_csgo_kills_csgo_kills
+  tableCalculations: []
+  timezone: project_timezone
+name: Headshot rate by weapon, CS:GO then and Counter-Strike 2 now
+slug: headshot-rate-both-games
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - dim_weapon_stats_weapon_name
+  - fct_csgo_kills_csgo_headshot_rate
+  - fct_kills_headshot_rate
+  - fct_csgo_kills_csgo_kills
+tableName: dim_weapon_stats
+verification: null
+version: 1

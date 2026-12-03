@@ -1,0 +1,57 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_round_sides_win_rate
+    optionValues:
+      label: Saving side beats a full buy
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#d1495b'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: 'Share of rounds won by a side with almost no main weapons against a side that bought fully.
+  Players earn money each round and spend it on weapons before the round starts. A full buy means four
+  or five of the side''s players hold a main weapon (a rifle, sniper rifle or SMG). Saving means at most
+  one does: the side keeps its money for a later round. A pistol round is the first round of each half,
+  when nobody can afford more.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: d2bb95a2-d079-525a-b638-ee203ba3592c
+        operator: equals
+        target:
+          fieldId: fct_round_sides_buy_type
+        values:
+        - Saving (pistols only)
+      - id: 621b71e1-ddce-5ad1-8073-c93c58e4a77e
+        operator: equals
+        target:
+          fieldId: fct_round_sides_opponent_buy_type
+        values:
+        - Full buy
+      id: ac444735-03c2-50ba-9097-f2222cdbcf26
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: How often a saving side beats a full buy
+slug: saving-beats-full-buy-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_win_rate
+tableName: fct_round_sides
+verification: null
+version: 1

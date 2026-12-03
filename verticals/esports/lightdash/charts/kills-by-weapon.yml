@@ -1,0 +1,48 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_kills_kills
+      x: fct_kills_weapon_name
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#2b2d42'
+      m1Name: Kills
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Kills
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Kills by weapon, for the 15 most used. The AK-47 can only be bought by attackers and the
+  M4A4 and M4A1-S only by defenders. The AWP is the sniper rifle that kills with one body shot.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_kills_weapon_name
+  exploreName: fct_kills
+  filters: {}
+  limit: 15
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kills
+  sorts:
+  - descending: true
+    fieldId: fct_kills_kills
+  tableCalculations: []
+  timezone: project_timezone
+name: The weapons that get the kills
+slug: kills-by-weapon
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_weapon_name
+  - fct_kills_kills
+tableName: fct_kills
+verification: null
+version: 1

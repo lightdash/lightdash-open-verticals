@@ -1,0 +1,85 @@
+chartConfig:
+  config:
+    columns:
+      dim_weapon_stats_armour_penetration:
+        name: Gets through armour
+        visible: true
+      dim_weapon_stats_damage:
+        name: Damage per bullet
+        visible: true
+      dim_weapon_stats_kill_award_usd:
+        name: Kill reward
+        visible: true
+      dim_weapon_stats_price_usd:
+        name: Price
+        visible: true
+      fct_kills_headshot_rate:
+        name: Headshot rate
+        visible: true
+      fct_kills_kill_reward_money:
+        name: Money earned from kills
+        visible: true
+      fct_kills_kills:
+        name: Kills
+        visible: true
+      fct_kills_weapon_name:
+        name: Weapon
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: 'For the 20 weapons with the most kills: what each costs, what each kill with it pays, how
+  much one bullet does to an unarmoured body (a player has 100 health), the share of damage that gets
+  through armour, and its kills, headshot rate and the money its kills earned. Prices and kill rewards
+  come from Counter-Strike 2''s own weapon file and are today''s figures, joined to the kills in the semantic
+  layer on the weapon.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_kills_weapon_name
+  - dim_weapon_stats_price_usd
+  - dim_weapon_stats_kill_award_usd
+  - dim_weapon_stats_damage
+  - dim_weapon_stats_armour_penetration
+  exploreName: fct_kills
+  filters:
+    dimensions:
+      and:
+      - id: bb3e74b2-c94d-5f68-bbcd-7aa29b748565
+        operator: notEquals
+        target:
+          fieldId: fct_kills_weapon_name
+        values:
+        - Other (such as fire)
+      id: f07655ec-a7b7-58e0-914f-44e62e1244f5
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kills
+  - fct_kills_headshot_rate
+  - fct_kills_kill_reward_money
+  sorts:
+  - descending: true
+    fieldId: fct_kills_kills
+  tableCalculations: []
+  timezone: project_timezone
+name: Weapon prices, kill rewards and kills
+slug: weapon-prices-and-kills
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_weapon_name
+  - dim_weapon_stats_price_usd
+  - dim_weapon_stats_kill_award_usd
+  - dim_weapon_stats_damage
+  - dim_weapon_stats_armour_penetration
+  - fct_kills_kills
+  - fct_kills_headshot_rate
+  - fct_kills_kill_reward_money
+tableName: fct_kills
+verification: null
+version: 1

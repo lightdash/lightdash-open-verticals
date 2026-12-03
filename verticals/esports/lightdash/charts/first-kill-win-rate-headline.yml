@@ -1,0 +1,39 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_rounds_opening_kill_side_win_rate
+    optionValues:
+      label: Won by the side with the first kill
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#2e8b57'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: How often the side that kills first goes on to win the round. After the first kill it is
+  five players against four.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_rounds
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_opening_kill_side_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Win rate of the side that gets the first kill
+slug: first-kill-win-rate-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_opening_kill_side_win_rate
+tableName: fct_rounds
+verification: null
+version: 1

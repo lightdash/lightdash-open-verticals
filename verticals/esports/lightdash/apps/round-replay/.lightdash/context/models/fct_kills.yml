@@ -1,0 +1,152 @@
+models:
+  - name: fct_kills
+    description: "One row per kill: a death caused by a player on the other side. Deaths from the bomb, a fall or a team-mate are left out."
+    meta:
+      metrics:
+        kills:
+          type: count
+          label: "Kills"
+          description: "Number of kills."
+        headshot_rate:
+          type: average
+          label: "Headshot rate"
+          description: "Share of kills where the killing shot hit the head."
+        through_smoke_rate:
+          type: average
+          label: "Share of kills through smoke"
+          description: "Share of kills where the shot passed through smoke."
+        median_distance_metres:
+          type: median
+          label: "Typical kill distance (metres)"
+          description: "The middle kill distance: half of kills are closer, half further."
+        average_distance_metres:
+          type: average
+          label: "Average kill distance (metres)"
+          description: "Average distance between killer and victim."
+    columns:
+      - name: noscope
+        label: "Without the scope"
+        description: "True when a sniper rifle was fired without looking through its scope."
+        meta:
+          dimension:
+            type: boolean
+      - name: headshot
+        label: "Headshot"
+        description: "True when the killing shot hit the head."
+        meta:
+          dimension:
+            type: boolean
+      - name: map_name
+        label: "Map"
+        description: "The map the match was played on."
+        meta:
+          dimension:
+            type: string
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match. Matches have no names or dates."
+        meta:
+          dimension:
+            type: string
+      - name: victim_x
+        label: "Victim x"
+        description: "Where the victim stood, east-west."
+        meta:
+          dimension:
+            type: number
+      - name: victim_y
+        label: "Victim y"
+        description: "Where the victim stood, north-south."
+        meta:
+          dimension:
+            type: number
+      - name: attacker_x
+        label: "Killer x"
+        description: "Where the killer stood, east-west, in game units."
+        meta:
+          dimension:
+            type: number
+      - name: attacker_y
+        label: "Killer y"
+        description: "Where the killer stood, north-south."
+        meta:
+          dimension:
+            type: number
+      - name: victim_area
+        label: "Area where the victim died"
+        description: "The map's name for the place the victim died, such as Bombsite A."
+        meta:
+          dimension:
+            type: string
+      - name: victim_side
+        label: "Victim's side"
+        description: "Side of the player killed."
+        meta:
+          dimension:
+            type: string
+      - name: weapon_name
+        label: "Weapon"
+        description: "The weapon used."
+        meta:
+          dimension:
+            type: string
+      - name: weapon_type
+        label: "Weapon type"
+        description: "Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife, Equipment or Other."
+        meta:
+          dimension:
+            type: string
+      - name: through_wall
+        label: "Through a wall"
+        description: "True when the shot passed through a wall or object."
+        meta:
+          dimension:
+            type: boolean
+      - name: attacker_side
+        label: "Killer's side"
+        description: "Side of the killer: T (attackers) or CT (defenders)."
+        meta:
+          dimension:
+            type: string
+      - name: through_smoke
+        label: "Through smoke"
+        description: "True when the shot passed through a smoke grenade's cloud."
+        meta:
+          dimension:
+            type: boolean
+      - name: victim_number
+        label: "Victim's player number"
+        description: "Player number of the player killed."
+        meta:
+          dimension:
+            type: number
+      - name: attacker_blind
+        label: "Killer was blinded"
+        description: "True when the killer was blinded by a flashbang at the time."
+        meta:
+          dimension:
+            type: boolean
+      - name: attacker_number
+        label: "Killer's player number"
+        description: "Player number of the killer, 1 to 10 within the match."
+        meta:
+          dimension:
+            type: number
+      - name: distance_metres
+        label: "Distance (metres)"
+        description: "Distance between killer and victim in metres (a game unit is 1.905 cm)."
+        meta:
+          dimension:
+            type: number
+      - name: is_opening_kill
+        label: "Is the round's first kill"
+        description: "True for the first kill of the round."
+        meta:
+          dimension:
+            type: boolean
+      - name: seconds_into_round
+        label: "Seconds into the round"
+        description: "Seconds after buy time ended."
+        meta:
+          dimension:
+            type: number

@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_win_rate
+      splitBy: fct_round_sides_side_label
+      x: fct_round_sides_buy_type
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Name: Win rate
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      xAxisType: category
+      xCustomOrder: Saving (pistols only),Partial buy,Full buy
+      xName: This side's buy
+      yName: Share of rounds won against a full buy
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: 'Share of rounds a side wins when the other side has a full buy, by what it bought itself.
+  Two full buys meet on even terms; a saving side wins about one round in eight. Players earn money each
+  round and spend it on weapons before the round starts. A full buy means four or five of the side''s
+  players hold a main weapon (a rifle, sniper rifle or SMG). Saving means at most one does: the side keeps
+  its money for a later round. A pistol round is the first round of each half, when nobody can afford
+  more.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_buy_type
+  - fct_round_sides_side_label
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: e8a2fdba-5a67-596b-8dc3-da95eb12158a
+        operator: equals
+        target:
+          fieldId: fct_round_sides_opponent_buy_type
+        values:
+        - Full buy
+      - id: ea09f814-c16f-5577-b7a1-20a6f46f0c81
+        operator: notEquals
+        target:
+          fieldId: fct_round_sides_buy_type
+        values:
+        - Pistol round
+      id: 12067c58-6c45-5efd-8b15-2ff7339dcc1e
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Win rate against a side that bought fully
+slug: win-rate-against-a-full-buy
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_buy_type
+  - fct_round_sides_side_label
+  - fct_round_sides_win_rate
+tableName: fct_round_sides
+verification: null
+version: 1

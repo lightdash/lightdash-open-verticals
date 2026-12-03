@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_rounds_rounds
+      splitBy: fct_rounds_bomb_site
+      x: fct_rounds_map_name
+    optionValues:
+      legendPosition: top
+      m1Name: Plants
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: A=a=#6a4ce2; B=b=#2e8b57
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: category
+      xName: ''
+      yName: Share of bomb plants
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Each map has two places the bomb can be planted, A and B. The share of plants at each shows
+  which site attackers prefer.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_rounds_map_name
+  - fct_rounds_bomb_site
+  exploreName: fct_rounds
+  filters:
+    dimensions:
+      and:
+      - id: 41002e35-1596-5234-b0ef-59356fdb2a7f
+        operator: equals
+        target:
+          fieldId: fct_rounds_bomb_planted
+        values:
+        - true
+      id: 522918f4-3c45-5db8-a887-9e65af0c4997
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_rounds
+  sorts:
+  - descending: false
+    fieldId: fct_rounds_map_name
+  tableCalculations: []
+  timezone: project_timezone
+name: Which bomb site attackers choose, by map
+slug: bomb-site-choice
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_map_name
+  - fct_rounds_bomb_site
+  - fct_rounds_rounds
+tableName: fct_rounds
+verification: null
+version: 1

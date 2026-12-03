@@ -1,0 +1,208 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: How the money a Counter-Strike team has, and what it buys, changes its chance of winning
+  the round.
+filters:
+  dimensions:
+  - disabled: false
+    label: Map
+    operator: equals
+    target: &id001
+      fieldId: fct_round_sides_map_name
+      tableName: fct_round_sides
+    tileTargets:
+      buy-after-winning-or-losing:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      full-buy-share-headline: *id001
+      money-left-by-round:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      partial-beats-full-buy-headline:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      rounds-by-buy-type:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      saving-beats-full-buy-headline:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      win-rate-after-winning-or-losing:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      win-rate-against-a-full-buy:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      win-rate-by-buy-type:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+    values: []
+  metrics: []
+  tableCalculations: []
+name: Economy and buys
+slug: economy-and-buys
+spaceSlug: esports
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Counter-Strike is played five against five. In each round the attackers (T) try to plant
+      a bomb at one of two sites and the defenders (CT) try to stop them; a round is also won by wiping
+      out the other side. The first team to 13 rounds wins, and teams swap sides after 12. Players earn
+      money each round, more for winning than losing, and spend it on weapons and grenades before the
+      round starts. A team that cannot afford rifles often saves: it buys almost nothing, expects to lose
+      and keeps its money for a full buy later. This page shows how much that choice matters.
+
+
+      **Choose a map at the top** to see one map on its own.
+
+
+      [How rounds are won](../how-rounds-are-won/view) · [Economy and buys](../economy-and-buys/view)
+      · [Weapons and utility](../weapons-and-utility/view) · [Teams and the older game](../teams-and-the-older-game/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Money decides what a team can do
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Win rate on a full buy
+    chartSlug: full-buy-share-headline
+    hideTitle: false
+    title: Win rate on a full buy
+  tabSlug: null
+  tileSlug: full-buy-share-headline
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: How often a partial buy beats a full buy
+    chartSlug: partial-beats-full-buy-headline
+    hideTitle: false
+    title: A partial buy beats a full buy
+  tabSlug: null
+  tileSlug: partial-beats-full-buy-headline
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 4
+- h: 5
+  properties:
+    chartName: How often a saving side beats a full buy
+    chartSlug: saving-beats-full-buy-headline
+    hideTitle: false
+    title: A saving side beats a full buy
+  tabSlug: null
+  tileSlug: saving-beats-full-buy-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: Does buying more win more?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Win rate by what a side bought
+    chartSlug: win-rate-by-buy-type
+    hideTitle: false
+    title: Win rate by what a side bought
+  tabSlug: null
+  tileSlug: win-rate-by-buy-type
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartName: How often each side makes each kind of buy
+    chartSlug: rounds-by-buy-type
+    hideTitle: false
+    title: How often each side makes each kind of buy
+  tabSlug: null
+  tileSlug: rounds-by-buy-type
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 10
+- h: 9
+  properties:
+    chartName: Win rate against a side that bought fully
+    chartSlug: win-rate-against-a-full-buy
+    hideTitle: false
+    title: Win rate against a side that bought fully
+  tabSlug: null
+  tileSlug: win-rate-against-a-full-buy
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: How does money move through a match?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 28
+- h: 9
+  properties:
+    chartName: Money left after buying, by round
+    chartSlug: money-left-by-round
+    hideTitle: false
+    title: Money left after buying, by round
+  tabSlug: null
+  tileSlug: money-left-by-round
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 29
+- h: 1
+  properties:
+    showDivider: false
+    text: What does losing a round do to the next one?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 38
+- h: 9
+  properties:
+    chartName: What a team buys after winning or losing the round before
+    chartSlug: buy-after-winning-or-losing
+    hideTitle: false
+    title: What a team buys after winning or losing
+  tabSlug: null
+  tileSlug: buy-after-winning-or-losing
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 39
+- h: 9
+  properties:
+    chartName: Win rate after winning or losing the round before
+    chartSlug: win-rate-after-winning-or-losing
+    hideTitle: false
+    title: Win rate after winning or losing
+  tabSlug: null
+  tileSlug: win-rate-after-winning-or-losing
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 39
+verification: null
+version: 1

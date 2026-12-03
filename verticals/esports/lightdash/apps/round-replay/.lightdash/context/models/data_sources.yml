@@ -1,0 +1,64 @@
+models:
+  - name: data_sources
+    description: "One row per raw table: where it comes from, its licence and attribution, and when it was last loaded."
+    columns:
+      - name: url
+        label: "Link"
+        description: "Where it is published."
+        meta:
+          dimension:
+            type: string
+      - name: edition
+        label: "Edition"
+        description: "A short code for the version of the files that was loaded."
+        meta:
+          dimension:
+            type: string
+      - name: licence
+        label: "Licence"
+        description: "The licence it is released under."
+        meta:
+          dimension:
+            type: string
+      - name: publisher
+        label: "Publisher"
+        description: "Who publishes it."
+        meta:
+          dimension:
+            type: string
+      - name: row_count
+        label: "Rows"
+        description: "Rows loaded."
+        meta:
+          dimension:
+            type: number
+      - name: table_name
+        label: "Table"
+        description: "The raw table."
+        meta:
+          dimension:
+            type: string
+      - name: attribution
+        label: "Attribution"
+        description: "The credit lines the licence asks for."
+        meta:
+          dimension:
+            type: string
+      - name: source_name
+        label: "Source"
+        description: "The dataset's name."
+        meta:
+          dimension:
+            type: string
+      - name: last_loaded_at
+        label: "Last loaded"
+        description: "When it was last loaded."
+        meta:
+          dimension:
+            type: timestamp
+      - name: last_loaded_at_day
+        label: "Last loaded day"
+        description: "When it was last loaded."
+        meta:
+          dimension:
+            type: date

@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_rounds_ct_win_rate
+    optionValues:
+      label: Rounds won by defenders
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#4f8fd6'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: How often the defending side (CT) wins a round. Attackers (T) have to plant a bomb at one
+  of two sites; defenders (CT) have to stop them. Teams swap sides at half time. A figure above 50% means
+  the map favours defending.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_rounds
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_ct_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of rounds won by the defenders
+slug: defenders-win-rate-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_ct_win_rate
+tableName: fct_rounds
+verification: null
+version: 1

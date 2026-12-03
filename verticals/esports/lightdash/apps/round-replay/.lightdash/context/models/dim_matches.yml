@@ -1,0 +1,52 @@
+models:
+  - name: dim_matches
+    description: "One row per match. Matches are anonymous: no teams, players, dates or tournaments. Each gets a label such as \"Mirage match 3\"."
+    meta:
+      metrics:
+        matches:
+          type: count_distinct
+          label: "Matches"
+          description: "Number of matches."
+    columns:
+      - name: split
+        label: "Dataset split"
+        description: "The dataset author's train, val or test group for machine learning."
+        meta:
+          dimension:
+            type: string
+      - name: map_name
+        label: "Map"
+        description: "The map the match was played on."
+        meta:
+          dimension:
+            type: string
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match."
+        meta:
+          dimension:
+            type: string
+      - name: match_label
+        label: "Match"
+        description: "A readable name for the match: its map and a number. The number has no meaning beyond telling matches apart."
+        meta:
+          dimension:
+            type: string
+      - name: rounds_kept
+        label: "Rounds in the dataset"
+        description: "Rounds of the match that are in the dataset. Some matches have rounds missing."
+        meta:
+          dimension:
+            type: number
+      - name: t_rounds_won
+        label: "Rounds won by attackers"
+        description: "Kept rounds won by whichever team was attacking."
+        meta:
+          dimension:
+            type: number
+      - name: ct_rounds_won
+        label: "Rounds won by defenders"
+        description: "Kept rounds won by whichever team was defending."
+        meta:
+          dimension:
+            type: number

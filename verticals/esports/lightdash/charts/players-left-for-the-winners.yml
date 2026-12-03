@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_side_rounds
+      splitBy: fct_round_sides_side_label
+      x: fct_round_sides_players_alive_at_end
+    optionValues:
+      legendPosition: top
+      m1Name: Rounds
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      stack: normal
+      xAxisType: category
+      xName: Winners still alive
+      yName: Rounds
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: Rounds counted by how many of the winning side's five players were still alive when the round
+  was decided. Zero means the last attacker died but the planted bomb still went off.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_players_alive_at_end
+  - fct_round_sides_side_label
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: e530aa97-ad92-579b-8077-df8199f9a530
+        operator: equals
+        target:
+          fieldId: fct_round_sides_won_round
+        values:
+        - true
+      id: eb4fd1a1-89cc-51f8-ad0f-a45324da2f6b
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_side_rounds
+  sorts:
+  - descending: false
+    fieldId: fct_round_sides_players_alive_at_end
+  tableCalculations: []
+  timezone: project_timezone
+name: How many players the winning side has left
+slug: players-left-for-the-winners
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_players_alive_at_end
+  - fct_round_sides_side_label
+  - fct_round_sides_side_rounds
+tableName: fct_round_sides
+verification: null
+version: 1

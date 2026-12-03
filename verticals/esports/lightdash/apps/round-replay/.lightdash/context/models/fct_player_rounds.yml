@@ -1,0 +1,116 @@
+models:
+  - name: fct_player_rounds
+    description: "One row per player per round. Players are numbers 1 to 10 within a match and have no names: Player 3 in one match is not Player 3 in another, so never compare a player number across matches."
+    meta:
+      metrics:
+        total_kills:
+          type: sum
+          label: "Kills"
+          description: "Opponents killed."
+        total_deaths:
+          type: sum
+          label: "Deaths"
+          description: "Player deaths."
+        survival_rate:
+          type: average
+          label: "Survival rate"
+          description: "Share of player rounds in which the player was still alive at the end."
+        total_assists:
+          type: sum
+          label: "Assists"
+          description: "Assisted kills."
+        average_damage_per_round:
+          type: average
+          label: "Average damage per round"
+          description: "Average health a player takes off opponents in a round. A player has 100 health."
+    columns:
+      - name: team
+        label: "Team"
+        description: "Team A or Team B within the match."
+        meta:
+          dimension:
+            type: string
+      - name: kills
+        label: "Kills"
+        description: "Opponents the player killed in the round."
+        meta:
+          dimension:
+            type: number
+      - name: damage
+        label: "Damage"
+        description: "Health taken off opponents, counting at most 100 per opponent."
+        meta:
+          dimension:
+            type: number
+      - name: deaths
+        label: "Deaths"
+        description: "1 if the player died in the round."
+        meta:
+          dimension:
+            type: number
+      - name: assists
+        label: "Assists"
+        description: "Kills by a team-mate that the player helped with."
+        meta:
+          dimension:
+            type: number
+      - name: map_name
+        label: "Map"
+        description: "The map the match was played on."
+        meta:
+          dimension:
+            type: string
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match. Matches have no names or dates."
+        meta:
+          dimension:
+            type: string
+      - name: survived
+        label: "Survived the round"
+        description: "True when the player was alive as the round was decided."
+        meta:
+          dimension:
+            type: boolean
+      - name: won_round
+        label: "Won the round"
+        description: "True when the player's side won."
+        meta:
+          dimension:
+            type: boolean
+      - name: money_left
+        label: "Money left after buying"
+        description: "Money the player had left once buy time ended."
+        meta:
+          dimension:
+            type: number
+      - name: side_label
+        label: "Side"
+        description: "Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time."
+        meta:
+          dimension:
+            type: string
+      - name: round_number
+        label: "Round number"
+        description: "Round of the match, counted from 1."
+        meta:
+          dimension:
+            type: number
+      - name: player_number
+        label: "Player number"
+        description: "1 to 10 within the match. Not a real person's identity."
+        meta:
+          dimension:
+            type: number
+      - name: money_at_start
+        label: "Money before buying"
+        description: "Money the player had as the round began, before buying."
+        meta:
+          dimension:
+            type: number
+      - name: had_primary_weapon
+        label: "Had a main weapon"
+        description: "True when the player held a rifle, sniper rifle, SMG, shotgun or machine gun as buy time ended."
+        meta:
+          dimension:
+            type: boolean

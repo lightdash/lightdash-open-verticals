@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_team_standings_max_points
+      splitBy: dim_teams_team_name
+      x: fct_team_standings_snapshot_date
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      seriesType: line
+      showLegend: true
+      showSymbols: false
+      xAxisType: time
+      xName: ''
+      yName: Ranking points
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Valve''s ranking points for each team in the latest top ten, at every standings update since
+  August 2024 (each team''s best-ranked line-up). Points come from prize money, the strength of the teams
+  beaten and LAN wins, adjusted for head-to-head results. Source: Counter-Strike regional standings by
+  Valve (github.com/ValveSoftware/counter-strike_regional_standings), event data provided by HLTV.org.
+  Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_team_standings_snapshot_date
+  - dim_teams_team_name
+  exploreName: fct_team_standings
+  filters:
+    dimensions:
+      and:
+      - id: aff41d33-7a23-57ae-9ea1-26b18c463f6b
+        operator: equals
+        target:
+          fieldId: dim_teams_is_latest_top_10
+        values:
+        - true
+      - id: 1c9026ac-bde2-5a80-b122-eb6f15ede381
+        operator: equals
+        target:
+          fieldId: fct_team_standings_is_top_roster
+        values:
+        - true
+      id: 53e5d7a6-bee8-5320-a13a-7bb18cf3c3c9
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_team_standings_max_points
+  sorts:
+  - descending: false
+    fieldId: fct_team_standings_snapshot_date
+  tableCalculations: []
+  timezone: project_timezone
+name: Ranking points of today's top ten teams since 2024
+slug: top-teams-points-over-time
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_team_standings_snapshot_date
+  - dim_teams_team_name
+  - fct_team_standings_max_points
+tableName: fct_team_standings
+verification: null
+version: 1

@@ -1,0 +1,85 @@
+chartConfig:
+  config:
+    columns:
+      dim_teams_best_standing:
+        name: Best standing since 2024
+        visible: true
+      dim_teams_latest_points:
+        name: Points
+        visible: true
+      dim_teams_latest_region:
+        name: Region
+        visible: true
+      dim_teams_latest_standing:
+        name: Standing
+        visible: true
+      dim_teams_team_name:
+        name: Team
+        visible: true
+      fct_team_standings_roster_changes:
+        name: Line-up changes since 2024
+        visible: true
+      fct_team_winnings_total_prize_usd:
+        name: Prize money, last six months
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Valve''s latest global standings, with each team''s prize money from its ten best events
+  of the last six months (Valve lists only those, so it is a floor) and how many times its line-up changed
+  between monthly updates since August 2024. Source: Counter-Strike regional standings by Valve (github.com/ValveSoftware/counter-strike_regional_standings),
+  event data provided by HLTV.org. Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_teams_latest_standing
+  - dim_teams_team_name
+  - dim_teams_latest_region
+  - dim_teams_latest_points
+  - dim_teams_best_standing
+  exploreName: dim_teams
+  filters:
+    dimensions:
+      and:
+      - id: 875744f1-c50d-5e5b-90fa-6d1c589b6078
+        operator: lessThanOrEqual
+        target:
+          fieldId: dim_teams_latest_standing
+        values:
+        - 20
+      - id: a3898ffa-1e04-5b65-a7c8-85371fa63290
+        operator: equals
+        target:
+          fieldId: fct_team_winnings_is_latest_snapshot
+        values:
+        - true
+      id: 12059b8f-5fee-5cbb-82f0-1d37ac55fa1e
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_team_winnings_total_prize_usd
+  - fct_team_standings_roster_changes
+  sorts:
+  - descending: false
+    fieldId: dim_teams_latest_standing
+  tableCalculations: []
+  timezone: project_timezone
+name: 'The top 20 teams: points, prize money and line-up changes'
+slug: top-20-teams
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - dim_teams_latest_standing
+  - dim_teams_team_name
+  - dim_teams_latest_region
+  - dim_teams_latest_points
+  - dim_teams_best_standing
+  - fct_team_winnings_total_prize_usd
+  - fct_team_standings_roster_changes
+tableName: dim_teams
+verification: null
+version: 1

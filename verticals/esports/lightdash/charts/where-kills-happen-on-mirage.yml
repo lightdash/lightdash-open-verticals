@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_map_cells_y_position
+      splitBy: fct_map_cells_side_label
+      x: fct_map_cells_plot_x
+    optionValues:
+      legendPosition: top
+      m1Name: Position
+      seriesType: scatter
+      showLegend: true
+      showSplitLines: false
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      symbolSize: 5
+      xAxisType: value
+      xName: West to east
+      yName: South to north
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: 'Each dot is a square about 1.2 metres across a player stood in when making a kill, coloured
+  by the side that made it. Together the dots trace the map: its two bomb sites, the middle and the corridors
+  between. Mirage is shown as one example; this tile does not change with the map filter.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_map_cells_plot_x
+  - fct_map_cells_side_label
+  exploreName: fct_map_cells
+  filters:
+    dimensions:
+      and:
+      - id: 6792e9fe-f1e6-5f23-bc47-d1e6f6a77268
+        operator: equals
+        target:
+          fieldId: fct_map_cells_map_name
+        values:
+        - Mirage
+      - id: 729306d3-abab-54ee-a0e7-37098c22209c
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_map_cells_kills
+        values:
+        - 1
+      id: ff2e58ad-1247-5bcb-8a5c-7f524e3d794e
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_map_cells_y_position
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Where kills are made on Mirage, seen from above
+slug: where-kills-happen-on-mirage
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_map_cells_plot_x
+  - fct_map_cells_side_label
+  - fct_map_cells_y_position
+tableName: fct_map_cells
+verification: null
+version: 1

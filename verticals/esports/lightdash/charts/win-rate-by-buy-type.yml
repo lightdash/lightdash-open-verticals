@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_win_rate
+      splitBy: fct_round_sides_side_label
+      x: fct_round_sides_buy_type
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Name: Win rate
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      xAxisType: category
+      xCustomOrder: Pistol round,Saving (pistols only),Partial buy,Full buy
+      xName: ''
+      yName: Share of rounds won
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: 'Share of rounds won by each side for each kind of buy. Players earn money each round and
+  spend it on weapons before the round starts. A full buy means four or five of the side''s players hold
+  a main weapon (a rifle, sniper rifle or SMG). Saving means at most one does: the side keeps its money
+  for a later round. A pistol round is the first round of each half, when nobody can afford more.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_buy_type
+  - fct_round_sides_side_label
+  exploreName: fct_round_sides
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Win rate by what a side bought
+slug: win-rate-by-buy-type
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_buy_type
+  - fct_round_sides_side_label
+  - fct_round_sides_win_rate
+tableName: fct_round_sides
+verification: null
+version: 1

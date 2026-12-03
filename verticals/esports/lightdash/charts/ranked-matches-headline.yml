@@ -1,0 +1,49 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_team_matches_ranked_matches
+    optionValues:
+      label: Matches between ranked teams
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#2b2d42'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Matches since February 2024 where both teams were in Valve''s standings the month before,
+  each counted once. Source: Counter-Strike regional standings by Valve (github.com/ValveSoftware/counter-strike_regional_standings),
+  event data provided by HLTV.org. Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_team_matches
+  filters:
+    dimensions:
+      and:
+      - id: 03e34ab0-7784-5b92-b787-4a6e72f87553
+        operator: equals
+        target:
+          fieldId: fct_team_matches_is_favourite
+        values:
+        - true
+      id: c6f07a34-6d52-58c3-af6a-9e849e460bcf
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_team_matches_ranked_matches
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Matches between two ranked teams
+slug: ranked-matches-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_team_matches_ranked_matches
+tableName: fct_team_matches
+verification: null
+version: 1

@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_kills_headshot_rate
+      x: fct_kills_weapon_type
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#d1495b'
+      m1Name: Headshot rate
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Share of kills by headshot
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Share of kills that are headshots for each kind of weapon. Sniper rifles kill with a body
+  shot, so their users rarely need the head.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_kills_weapon_type
+  exploreName: fct_kills
+  filters:
+    dimensions:
+      and:
+      - id: 7316d61f-7eec-5e2e-9098-8ae79c25a05a
+        operator: equals
+        target:
+          fieldId: fct_kills_weapon_type
+        values:
+        - Pistol
+        - SMG
+        - Rifle
+        - Sniper rifle
+        - Shotgun
+      id: f6587551-02a0-50f7-8dbc-990291ee7236
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_kills_headshot_rate
+  sorts:
+  - descending: true
+    fieldId: fct_kills_headshot_rate
+  tableCalculations: []
+  timezone: project_timezone
+name: Headshot rate by kind of weapon
+slug: headshot-rate-by-weapon-type
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_weapon_type
+  - fct_kills_headshot_rate
+tableName: fct_kills
+verification: null
+version: 1

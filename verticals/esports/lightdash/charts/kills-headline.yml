@@ -1,0 +1,40 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_kills_kills
+    optionValues:
+      label: Kills
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      style: compact
+      valueColor: '#2b2d42'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Every time a player killed an opponent. Deaths from the bomb, falls and team-mates are not
+  counted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_kills
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kills
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Kills in the dataset
+slug: kills-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_kills
+tableName: fct_kills
+verification: null
+version: 1

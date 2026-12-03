@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_grenades_grenades_thrown
+      splitBy: fct_grenades_grenade_type
+      x: fct_grenades_ten_second_band
+    optionValues:
+      legendPosition: top
+      m1Name: Grenades
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Smoke=smoke=#9aa0a6; Flashbang=flash=#edae49; Fire=fire=#d1495b; HE grenade=he=#2e8b57;
+        Decoy=decoy=#6a4ce2
+      stack: normal
+      xAxisType: category
+      xName: Seconds into the round (ten-second bands)
+      yName: Grenades thrown
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Grenades thrown in each ten seconds of the round (20 means 20 to 29 seconds after players
+  can move). More than half are thrown in the first 20 seconds, as both sides fight for position, and
+  fewer in every ten seconds after that.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_grenades_ten_second_band
+  - fct_grenades_grenade_type
+  exploreName: fct_grenades
+  filters:
+    dimensions:
+      and:
+      - id: e7f43ac8-a133-5884-9be0-f1f3d8f6e08c
+        operator: lessThanOrEqual
+        target:
+          fieldId: fct_grenades_ten_second_band
+        values:
+        - 110
+      - id: 9d6279ba-6559-5c8c-8499-5f14a95ca544
+        operator: notEquals
+        target:
+          fieldId: fct_grenades_grenade_type
+        values:
+        - Decoy
+        - Other
+      id: daae0194-f9c8-5468-951c-fcf1a206257a
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_grenades_grenades_thrown
+  sorts:
+  - descending: false
+    fieldId: fct_grenades_ten_second_band
+  tableCalculations: []
+  timezone: project_timezone
+name: When in the round grenades are thrown
+slug: when-grenades-are-thrown
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_grenades_ten_second_band
+  - fct_grenades_grenade_type
+  - fct_grenades_grenades_thrown
+tableName: fct_grenades
+verification: null
+version: 1

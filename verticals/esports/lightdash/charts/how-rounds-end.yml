@@ -1,0 +1,48 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_rounds_rounds
+      x: fct_rounds_end_reason
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#2b2d42'
+      m1Name: Rounds
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Rounds
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: A round ends when one side is wiped out, the bomb explodes (attackers win), the bomb is defused
+  (defenders win) or time runs out before a plant (defenders win).
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_rounds_end_reason
+  exploreName: fct_rounds
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_rounds
+  sorts:
+  - descending: true
+    fieldId: fct_rounds_rounds
+  tableCalculations: []
+  timezone: project_timezone
+name: How rounds end
+slug: how-rounds-end
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_end_reason
+  - fct_rounds_rounds
+tableName: fct_rounds
+verification: null
+version: 1

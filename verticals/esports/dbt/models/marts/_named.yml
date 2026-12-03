@@ -1,0 +1,819 @@
+version: 2
+# Named teams and the older game: Valve's regional standings (team rankings, matches, prize money) and ESTA
+# (parsed CS:GO matches with team names), joined in the semantic layer to each other on team and to the
+# Counter-Strike 2 data on map, buy type and weapon. Neither source has a plain open licence: both are included at
+# Lightdash's discretion, 2026-12-03 (see sources.yml).
+models:
+- name: dim_teams
+  description: 'One row per team name in Valve''s standings or ESTA. The hub for rankings, matches, prize money and CS:GO rounds by team. Names are matched as written, so a team that renamed itself counts as two.'
+  config:
+    meta:
+      spotlight:
+        categories: [teams]
+      label: Teams
+      primary_key: team_key
+      joins:
+      - join: fct_team_standings
+        label: Valve standings
+        sql_on: ${dim_teams.team_key} = ${fct_team_standings.team_key}
+        relationship: one-to-many
+      - join: fct_team_winnings
+        label: Prize money
+        sql_on: ${dim_teams.team_key} = ${fct_team_winnings.team_key}
+        relationship: one-to-many
+      - join: fct_csgo_round_sides
+        label: CS:GO rounds (2021 to 2022)
+        sql_on: ${dim_teams.team_key} = ${fct_csgo_round_sides.team_key}
+        relationship: one-to-many
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [team_key]
+  columns:
+  - name: team_key
+    description: The team's name in lower case, used to match it across sources.
+    data_tests: [not_null]
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          teams:
+            type: count_distinct
+            label: Teams
+            description: Number of teams.
+  - name: team_name
+    description: The team's name as most recently written.
+    config:
+      meta:
+        dimension:
+          label: Team
+  - name: latest_standing
+    description: The team's place in Valve's latest global standings (its best-ranked roster). Empty if not ranked.
+    config:
+      meta:
+        dimension:
+          label: Latest Valve standing
+  - name: latest_points
+    description: The team's points in Valve's latest global standings.
+    config:
+      meta:
+        dimension:
+          label: Latest Valve points
+  - name: latest_region
+    description: The team's region in Valve's latest standings (Europe, Americas or Asia).
+    config:
+      meta:
+        dimension:
+          label: Region
+  - name: is_latest_top_10
+    description: True for the ten best-ranked teams in Valve's latest global standings.
+    config:
+      meta:
+        dimension:
+          label: In the latest top 10
+  - name: best_standing
+    description: The best place the team has held in Valve's global standings since August 2024.
+    config:
+      meta:
+        dimension:
+          label: Best Valve standing
+  - name: first_ranked_on
+    description: The first standings update, since August 2024, that ranked the team.
+    config:
+      meta:
+        dimension:
+          label: First ranked on
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: csgo_matches
+    description: Matches the team has in ESTA, the CS:GO dataset of 2021 and 2022.
+    config:
+      meta:
+        dimension:
+          label: CS:GO matches in ESTA
+  - name: is_in_both_games
+    description: True when the team appears both in ESTA (CS:GO, 2021 to 2022) and in Valve's Counter-Strike 2 standings.
+    config:
+      meta:
+        dimension:
+          label: In both games' data
+
+- name: fct_team_standings
+  description: 'One row per ranked roster in each of Valve''s global Counter-Strike standings, about monthly since August 2024. A team can have two rosters ranked at once; the top roster is the better-ranked one. Source: Valve''s regional standings, event data from HLTV.org.'
+  config:
+    meta:
+      spotlight:
+        categories: [teams]
+      label: Valve standings
+      primary_key: standing_id
+      joins:
+      - join: dim_teams
+        label: Team
+        sql_on: ${fct_team_standings.team_key} = ${dim_teams.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, is_latest_top_10, best_standing]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [standing_id]
+  columns:
+  - name: standing_id
+    description: The standings date and the roster's details file.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: snapshot_date
+    description: The date of the standings update.
+    data_tests: [not_null]
+    config:
+      meta:
+        dimension:
+          label: Standings date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: is_latest_snapshot
+    description: True for the newest standings update.
+    config:
+      meta:
+        dimension:
+          label: Latest standings
+  - name: team_key
+    description: The team name in lower case.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: team_name
+    description: The team name as Valve wrote it in this update.
+    config:
+      meta:
+        dimension:
+          label: Team (as ranked)
+  - name: standing
+    description: The roster's place in the global standings.
+    config:
+      meta:
+        dimension:
+          label: Standing
+        metrics:
+          best_standing:
+            type: min
+            label: Best standing
+            description: The best (lowest) place.
+  - name: points
+    description: Valve's ranking points. Every roster starts from its prize money, the strength of the teams it beat and its LAN wins, adjusted for head-to-head results.
+    config:
+      meta:
+        dimension:
+          label: Points
+        metrics:
+          average_points:
+            type: average
+            label: Average points
+            description: Average ranking points.
+            format: '#,##0'
+          max_points:
+            type: max
+            label: Points
+            description: Ranking points (the highest, when several rows are combined).
+            format: '#,##0'
+  - name: region
+    description: Europe, Americas or Asia, from Valve's regional standings.
+    config:
+      meta:
+        dimension:
+          label: Region
+  - name: roster
+    description: The five players of the roster, as Valve lists them.
+    config:
+      meta:
+        dimension:
+          label: Line-up
+  - name: is_top_roster
+    description: True for a team's better-ranked roster in this update, the one used to follow a team over time.
+    config:
+      meta:
+        dimension:
+          label: Team's top roster
+  - name: is_top_20
+    description: True for rosters ranked in the top 20.
+    config:
+      meta:
+        dimension:
+          label: In the top 20
+  - name: previous_standing
+    description: The team's place in the update before (top roster only).
+    config:
+      meta:
+        dimension:
+          label: Standing a month before
+  - name: places_gained
+    description: Places climbed since the update before; negative when the team fell (top roster only).
+    config:
+      meta:
+        dimension:
+          label: Places gained since last month
+  - name: roster_changed
+    description: True when the team's top line-up differs from the one ranked in the update before.
+    config:
+      meta:
+        dimension:
+          label: Changed line-up
+        metrics:
+          roster_changes:
+            type: count
+            label: Line-up changes
+            description: Number of updates where a team's top line-up changed from the month before.
+            filters:
+            - roster_changed: true
+  - name: line_up_since_last_month
+    description: New line-up or Same line-up as in the update before (top roster only).
+    config:
+      meta:
+        dimension:
+          label: Line-up since last month
+  - name: places_gained_by_next_month
+    description: Places the team climbed by the next update; negative when it fell (top roster only).
+    config:
+      meta:
+        dimension:
+          label: Places gained by next month
+        metrics:
+          average_places_gained_next_month:
+            type: average
+            label: Average places gained by next month
+            description: Average places climbed by the next standings update; negative means the team fell.
+            format: '0.0'
+
+- name: fct_team_matches
+  description: 'One row per match per ranked side, from Valve''s regional standings, each match taken from the first update that lists it. Points are each side''s at the standings update before the match. Filter on Favourite to count each match between two ranked teams once. Source: Valve''s regional standings, event data from HLTV.org.'
+  config:
+    meta:
+      spotlight:
+        categories: [teams]
+      label: Ranked matches
+      primary_key: match_row_id
+      joins:
+      - join: dim_teams
+        label: Team
+        sql_on: ${fct_team_matches.team_key} = ${dim_teams.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, latest_region, is_latest_top_10]
+      - join: dim_teams
+        alias: opponent_team
+        label: Opponent
+        sql_on: ${fct_team_matches.opponent_key} = ${opponent_team.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, latest_region]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [match_row_id]
+  columns:
+  - name: match_row_id
+    description: The standings update, the roster's details file and Valve's match number within it.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: match_date
+    description: The day the match was played.
+    data_tests: [not_null]
+    config:
+      meta:
+        dimension:
+          label: Match date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: listed_in_snapshot_date
+    description: The first standings update that lists the match.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: ranking_snapshot_date
+    description: The standings update in force when the match was played. Empty for matches played before the first update.
+    config:
+      meta:
+        dimension:
+          label: Ranking used
+  - name: team_key
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: team_name
+    description: The side this row is about.
+    config:
+      meta:
+        dimension:
+          label: Team (as listed)
+  - name: opponent_key
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: opponent_name
+    description: The other side.
+    config:
+      meta:
+        dimension:
+          label: Opponent (as listed)
+  - name: won
+    description: True when this side won.
+    config:
+      meta:
+        dimension:
+          label: Won
+        metrics:
+          ranked_matches:
+            type: count
+            label: Matches
+            description: Number of matches (one row per ranked side; filter on Favourite to count each match once).
+          match_win_rate:
+            type: average
+            label: Win rate
+            description: Share of matches won.
+            format: 0.0%
+            sql: if(${TABLE}.won, 1, 0)
+  - name: roster
+    config:
+      meta:
+        dimension:
+          label: Line-up
+  - name: team_points_before
+    description: This side's ranking points at the update before the match.
+    config:
+      meta:
+        dimension:
+          label: Points before the match
+  - name: team_standing_before
+    config:
+      meta:
+        dimension:
+          label: Standing before the match
+  - name: opponent_points_before
+    config:
+      meta:
+        dimension:
+          label: Opponent's points before the match
+  - name: opponent_standing_before
+    config:
+      meta:
+        dimension:
+          label: Opponent's standing before the match
+  - name: points_gap
+    description: This side's points minus the opponent's, both from the update before the match.
+    config:
+      meta:
+        dimension:
+          label: Points gap
+  - name: points_gap_band
+    description: How far apart the two sides were in Valve's points before the match.
+    config:
+      meta:
+        dimension:
+          label: Gap in ranking points
+  - name: points_gap_band_order
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: is_favourite
+    description: True when this side had more ranking points than its opponent before the match.
+    config:
+      meta:
+        dimension:
+          label: Favourite
+
+- name: fct_team_winnings
+  description: 'One row per prize in a roster''s ten best winnings in the six months before each standings update. Valve lists only the ten best, so totals are a floor. Source: Valve''s regional standings, event data from HLTV.org.'
+  config:
+    meta:
+      spotlight:
+        categories: [teams]
+      label: Prize money
+      primary_key: winning_id
+      joins:
+      - join: dim_teams
+        label: Team
+        sql_on: ${fct_team_winnings.team_key} = ${dim_teams.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, latest_region, is_latest_top_10]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [winning_id]
+  columns:
+  - name: winning_id
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: snapshot_date
+    config:
+      meta:
+        dimension:
+          label: Standings date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: is_latest_snapshot
+    description: True for the newest standings update (prizes from the last six months).
+    config:
+      meta:
+        dimension:
+          label: Latest standings
+  - name: team_key
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: team_name
+    config:
+      meta:
+        dimension:
+          label: Team (as listed)
+  - name: event_date
+    description: The day the event the prize came from finished.
+    config:
+      meta:
+        dimension:
+          label: Event date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: prize_usd
+    description: Prize money the roster won at the event, in US dollars.
+    config:
+      meta:
+        dimension:
+          label: Prize money
+          format: $#,##0
+        metrics:
+          total_prize_usd:
+            type: sum
+            label: Prize money
+            description: Prize money won, from each roster's ten best events in the six months before the update (a floor).
+            format: $#,##0
+
+- name: fct_csgo_round_sides
+  description: 'Two rows per round of ESTA, professional CS:GO matches from 2021 and 2022 with team names, one for each side. Buy type uses the same rule as the Counter-Strike 2 rounds. Source: ESTA by Peter Xenopoulos and contributors, CC BY-SA 4.0.'
+  config:
+    meta:
+      spotlight:
+        categories: [older_game]
+      label: CS:GO round sides (2021 to 2022)
+      primary_key: side_round_id
+      joins:
+      - join: dim_teams
+        label: Team
+        sql_on: ${fct_csgo_round_sides.team_key} = ${dim_teams.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, is_in_both_games]
+      - join: dim_maps
+        label: Map
+        sql_on: ${fct_csgo_round_sides.map} = ${dim_maps.map}
+        relationship: many-to-one
+        fields: [map_name, is_in_both_games]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [side_round_id]
+  columns:
+  - name: side_round_id
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: demo_id
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          csgo_matches:
+            type: count_distinct
+            label: CS:GO matches
+            description: Number of ESTA matches.
+  - name: round_num
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: map
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    config:
+      meta:
+        dimension:
+          label: Map (CS:GO)
+  - name: competition_name
+    description: The tournament, as ESTA names it.
+    config:
+      meta:
+        dimension:
+          label: Tournament
+  - name: match_date
+    config:
+      meta:
+        dimension:
+          label: Match date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: is_lan
+    description: True for matches played at a LAN event, false for online.
+    config:
+      meta:
+        dimension:
+          label: Played on LAN
+  - name: side
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side_label
+    config:
+      meta:
+        dimension:
+          label: Side (CS:GO)
+  - name: team_key
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: team_name
+    config:
+      meta:
+        dimension:
+          label: Team (as in ESTA)
+  - name: is_overtime
+    config:
+      meta:
+        dimension:
+          label: Overtime
+  - name: buy_type
+    description: 'What the side bought, by the same rule as the Counter-Strike 2 rounds: the first round of each half is a pistol round; otherwise 0 or 1 players with a main weapon is saving, 2 or 3 a partial buy, 4 or 5 a full buy.'
+    config:
+      meta:
+        dimension:
+          label: Buy type (CS:GO)
+  - name: buy_type_order
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: opponent_buy_type
+    config:
+      meta:
+        dimension:
+          label: Opponent's buy type (CS:GO)
+  - name: equipment_value
+    description: The value of everything the side's players carried as buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Equipment value
+          format: $#,##0
+  - name: won_round
+    config:
+      meta:
+        dimension:
+          label: Won the round (CS:GO)
+        metrics:
+          csgo_side_rounds:
+            type: count
+            label: CS:GO rounds played
+            description: Number of rounds played by a side in ESTA. Each round counts once for each side.
+          csgo_win_rate:
+            type: average
+            label: CS:GO win rate
+            description: Share of rounds won, in professional CS:GO 2021 to 2022 (ESTA).
+            format: 0.0%
+            sql: if(${TABLE}.won_round, 1, 0)
+          csgo_defenders_win_rate:
+            type: average
+            label: CS:GO defenders' win rate
+            description: Share of rounds won by the defending side (CT), in professional CS:GO 2021 to 2022 (ESTA).
+            format: 0.0%
+            sql: if(${TABLE}.side = 'CT', if(${TABLE}.won_round, 1, 0), null)
+  - name: end_reason
+    config:
+      meta:
+        dimension:
+          label: How the round ended (CS:GO)
+  - name: bomb_planted
+    config:
+      meta:
+        dimension:
+          label: Bomb planted
+
+- name: fct_csgo_kills
+  description: 'One row per kill in ESTA, professional CS:GO matches from 2021 and 2022. Weapon names match the Counter-Strike 2 kills. Source: ESTA by Peter Xenopoulos and contributors, CC BY-SA 4.0.'
+  config:
+    meta:
+      spotlight:
+        categories: [older_game]
+      label: CS:GO kills (2021 to 2022)
+      primary_key: kill_id
+      joins:
+      - join: dim_weapon_stats
+        label: Weapon price and handling
+        sql_on: ${fct_csgo_kills.weapon_name} = ${dim_weapon_stats.weapon_name}
+        relationship: many-to-one
+      - join: dim_maps
+        label: Map
+        sql_on: ${fct_csgo_kills.map} = ${dim_maps.map}
+        relationship: many-to-one
+        fields: [map_name, is_in_both_games]
+      - join: dim_teams
+        label: Killer's team
+        sql_on: ${fct_csgo_kills.attacker_team_key} = ${dim_teams.team_key}
+        relationship: many-to-one
+        fields: [team_name, latest_standing, is_in_both_games]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [kill_id]
+  columns:
+  - name: kill_id
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          csgo_kills:
+            type: count
+            label: CS:GO kills
+            description: Number of kills in ESTA (professional CS:GO, 2021 to 2022).
+  - name: demo_id
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: round_num
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    config:
+      meta:
+        dimension:
+          label: Map (CS:GO)
+  - name: match_date
+    config:
+      meta:
+        dimension:
+          label: Match date
+          time_intervals: [DAY, MONTH, YEAR]
+  - name: seconds
+    description: Seconds into the round.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+  - name: attacker_side
+    config:
+      meta:
+        dimension:
+          label: Killer's side
+  - name: attacker_team_name
+    config:
+      meta:
+        dimension:
+          label: Killer's team (as in ESTA)
+  - name: attacker_team_key
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: weapon_name
+    config:
+      meta:
+        dimension:
+          label: Weapon (CS:GO)
+  - name: is_headshot
+    config:
+      meta:
+        dimension:
+          label: Headshot
+        metrics:
+          csgo_headshot_rate:
+            type: average
+            label: CS:GO headshot rate
+            description: Share of CS:GO kills that were headshots.
+            format: 0.0%
+            sql: if(${TABLE}.is_headshot, 1, 0)
+  - name: is_first_kill
+    config:
+      meta:
+        dimension:
+          label: First kill of the round
+  - name: is_wallbang
+    config:
+      meta:
+        dimension:
+          label: Through a wall
+  - name: is_through_smoke
+    config:
+      meta:
+        dimension:
+          label: Through smoke
+  - name: is_trade
+    config:
+      meta:
+        dimension:
+          label: Traded a team-mate's death
+  - name: distance
+    description: Distance between killer and victim, in game units.
+    config:
+      meta:
+        dimension:
+          label: Kill distance
+
+- name: dim_maps
+  description: One row per map in either game's data. The hub that puts Counter-Strike 2 rounds (CounterStrike-1K) and CS:GO rounds (ESTA) side by side.
+  config:
+    meta:
+      spotlight:
+        categories: [rounds]
+      label: Maps, both games
+      primary_key: map
+      joins:
+      - join: fct_rounds
+        label: Counter-Strike 2 rounds
+        sql_on: ${dim_maps.map} = ${fct_rounds.map}
+        relationship: one-to-many
+        fields: [rounds, ct_win_rate, t_win_rate]
+      - join: fct_csgo_round_sides
+        label: CS:GO rounds (2021 to 2022)
+        sql_on: ${dim_maps.map} = ${fct_csgo_round_sides.map}
+        relationship: one-to-many
+        fields: [csgo_side_rounds, csgo_defenders_win_rate, csgo_win_rate, csgo_matches]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [map]
+  columns:
+  - name: map
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: cs2_matches
+    description: Counter-Strike 2 matches on the map in CounterStrike-1K.
+    config:
+      meta:
+        dimension:
+          label: Counter-Strike 2 matches
+  - name: csgo_matches
+    description: CS:GO matches on the map in ESTA.
+    config:
+      meta:
+        dimension:
+          label: CS:GO matches
+  - name: is_in_both_games
+    description: True for maps played in both datasets.
+    config:
+      meta:
+        dimension:
+          label: In both games' data
+
+- name: dim_buy_types
+  description: The four buy types. The hub that compares what a side bought in Counter-Strike 2 and in CS:GO.
+  config:
+    meta:
+      spotlight:
+        categories: [economy]
+      label: Buy types, both games
+      primary_key: buy_type
+      joins:
+      - join: fct_round_sides
+        label: Counter-Strike 2 round sides
+        sql_on: ${dim_buy_types.buy_type} = ${fct_round_sides.buy_type}
+        relationship: one-to-many
+        fields: [side_rounds, win_rate, opponent_buy_type]
+      - join: fct_csgo_round_sides
+        label: CS:GO round sides (2021 to 2022)
+        sql_on: ${dim_buy_types.buy_type} = ${fct_csgo_round_sides.buy_type}
+        relationship: one-to-many
+        fields: [csgo_side_rounds, csgo_win_rate, opponent_buy_type]
+  columns:
+  - name: buy_type
+    config:
+      meta:
+        dimension:
+          label: Buy type
+  - name: buy_type_order
+    config:
+      meta:
+        dimension:
+          hidden: true

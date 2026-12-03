@@ -1,0 +1,23 @@
+[project]
+name = "lightdash-demo-esports"
+version = "0.1.0"
+description = "Esports demo project for Lightdash: how Counter-Strike rounds are won. Loaders, dbt models and content"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-core>=1.11,<1.12",
+    "dbt-bigquery>=1.11,<1.12",
+    "google-cloud-bigquery>=3.25",
+    "pyyaml>=6",
+    "requests>=2.32",
+    "duckdb>=1.1",
+]
+
+[dependency-groups]
+dev = [
+    "numpy>=2.5.5",
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

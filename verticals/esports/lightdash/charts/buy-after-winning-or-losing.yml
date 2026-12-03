@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_side_rounds
+      splitBy: fct_round_sides_buy_type
+      x: fct_round_sides_previous_round_result
+    optionValues:
+      legendPosition: top
+      m1Name: Rounds
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Pistol round=pistol=#9aa0a6; Saving (pistols only)=saving=#d1495b; Partial buy=partial=#edae49;
+        Full buy=full=#2e8b57
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: category
+      xName: ''
+      yName: Share of rounds
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: The share of rounds in which a team makes each kind of buy, split by whether it won or lost
+  the round before. A team that has just won almost always has the weapons for a full buy; a team that
+  has just lost saves or part-buys about four times in ten. Pistol rounds are left out.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_previous_round_result
+  - fct_round_sides_buy_type
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: 0c15f564-9f0e-5b98-b0e0-34bf29ff3d03
+        operator: notNull
+        target:
+          fieldId: fct_round_sides_previous_round_result
+        values: []
+      - id: 4b463a5b-37a2-5a06-bd80-dfae6864f7c1
+        operator: notEquals
+        target:
+          fieldId: fct_round_sides_buy_type
+        values:
+        - Pistol round
+      id: e6b2d661-bd83-5eac-8f0b-06373afdf3c9
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_side_rounds
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: What a team buys after winning or losing the round before
+slug: buy-after-winning-or-losing
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_previous_round_result
+  - fct_round_sides_buy_type
+  - fct_round_sides_side_rounds
+tableName: fct_round_sides
+verification: null
+version: 1

@@ -1,0 +1,56 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_team_matches_match_win_rate
+    optionValues:
+      label: Won when 400+ points ahead
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#2e8b57'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Share of matches won by the higher-ranked team when it was at least 400 points ahead in
+  Valve''s standings, about the gap between a top-10 team and one ranked 60th. Source: Counter-Strike
+  regional standings by Valve (github.com/ValveSoftware/counter-strike_regional_standings), event data
+  provided by HLTV.org. Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_team_matches
+  filters:
+    dimensions:
+      and:
+      - id: 742a6b76-0b68-5300-af54-b79ac7ddc2a1
+        operator: equals
+        target:
+          fieldId: fct_team_matches_is_favourite
+        values:
+        - true
+      - id: 02494adc-23aa-5cde-bd01-2f68e64d8397
+        operator: equals
+        target:
+          fieldId: fct_team_matches_points_gap_band
+        values:
+        - 400 points or more
+      id: d2023d33-d068-5d67-8b43-9f483b87a9e3
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_team_matches_match_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: How often a team 400 or more points ahead wins
+slug: big-gap-win-rate-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_team_matches_match_win_rate
+tableName: fct_team_matches
+verification: null
+version: 1

@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_rounds_t_win_rate
+      splitBy: fct_rounds_bomb_site
+      x: fct_rounds_map_name
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Name: Win rate
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: A=a=#6a4ce2; B=b=#2e8b57
+      xAxisType: category
+      xName: ''
+      yName: Attackers' win rate after planting
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Share of rounds the attackers win after planting the bomb at each site. Once the bomb is
+  down the defenders have 40 seconds to retake the site and defuse it.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_rounds_map_name
+  - fct_rounds_bomb_site
+  exploreName: fct_rounds
+  filters:
+    dimensions:
+      and:
+      - id: af74d30a-6229-5653-af1d-cd087e63f940
+        operator: equals
+        target:
+          fieldId: fct_rounds_bomb_planted
+        values:
+        - true
+      id: 90b73c48-d420-5d8d-aa42-600b80dabff1
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_t_win_rate
+  sorts:
+  - descending: false
+    fieldId: fct_rounds_map_name
+  tableCalculations: []
+  timezone: project_timezone
+name: How often attackers win once the bomb is planted
+slug: win-rate-after-planting
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_map_name
+  - fct_rounds_bomb_site
+  - fct_rounds_t_win_rate
+tableName: fct_rounds
+verification: null
+version: 1
