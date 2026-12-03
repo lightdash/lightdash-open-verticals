@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_wholesale_prices_average_price_p_per_kwh
+      splitBy: fct_wholesale_prices_fuel
+      x: fct_wholesale_prices_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Wholesale price
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Electricity=electricity=#1d3c6e; Gas=gas=#f47230
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Pence per kWh
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: What suppliers pay for energy on the wholesale market, in pence per kilowatt hour so the
+  two fuels share one scale. Electricity follows gas because gas power stations usually set Britain's
+  electricity price. Both rose more than tenfold from 2020 to the peak in August 2022. Wholesale prices
+  are monthly averages of day-ahead contracts, from Ofgem's wholesale market indicators.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_wholesale_prices_month_start
+  - fct_wholesale_prices_fuel
+  exploreName: fct_wholesale_prices
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_wholesale_prices_average_price_p_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_wholesale_prices_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Wholesale gas and electricity prices, each month since 2010
+slug: wholesale-prices-by-month
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_wholesale_prices_month_start
+  - fct_wholesale_prices_fuel
+  - fct_wholesale_prices_average_price_p_per_kwh
+tableName: fct_wholesale_prices
+verification: null
+version: 1

@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_gb_grid_daily_gb_co2_g_per_kwh
+      x: fct_gb_grid_daily_day_wind_share
+    optionValues:
+      m1Color: '#0397d6'
+      m1Name: g CO2 per kWh
+      seriesType: scatter
+      showLegend: false
+      xAxisType: value
+      xName: Wind share of the day's electricity
+      yName: Grams of CO2 per kWh
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: 'Each dot is a day in 2026 on Britain''s grid: how much of its electricity came from wind
+  across, and its grams of CO2 per kWh up. The windier the day, the less gas is burned and the cleaner
+  the power. From NESO''s historic generation mix, which counts everything supplied to Britain''s grid,
+  imports included. Supported by National Energy SO Open Data.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_grid_daily_day_day
+  - fct_gb_grid_daily_day_wind_share
+  exploreName: fct_gb_grid_daily
+  filters:
+    dimensions:
+      and:
+      - id: 239640cc-eb1b-5883-a4bb-cc2316904231
+        operator: equals
+        target:
+          fieldId: fct_gb_grid_daily_is_complete_day
+        values:
+        - true
+      - id: d7c02a50-3a92-5200-8631-abdaaf37ffd2
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gb_grid_daily_day_year
+        values:
+        - '2026-01-01'
+      id: f84da383-4547-5863-a753-24bab2ced32d
+  limit: 400
+  metricOverrides: {}
+  metrics:
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_gb_grid_daily_day_wind_share
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Windy days are clean days: wind share against CO2, each day this year'
+slug: gb-wind-against-co2
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_grid_daily_day_day
+  - fct_gb_grid_daily_day_wind_share
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+tableName: fct_gb_grid_daily
+verification: null
+version: 1

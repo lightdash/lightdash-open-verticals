@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_europe_wholesale_prices_average_price_eur_per_mwh
+      splitBy: dim_countries_country
+      x: fct_europe_wholesale_prices_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      m1Name: Wholesale price
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Germany=germany=#1a1a1a; United Kingdom=united kingdom=#1d3c6e; France=france=#f050f8;
+        Spain=spain=#f2a600; Italy=italy=#00b894; Poland=poland=#ec4647; Norway=norway=#3f8cff; EU=eu=#9c9c9c
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Euros per MWh
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: 'The average day-ahead wholesale price in euros per megawatt hour, each complete month. Prices
+  mostly sat between €30 and €60 until 2021, then gas shortages after Russia invaded Ukraine sent them
+  to between €438 and €544 in August 2022 in the UK, Germany, France and Italy. Spain and Portugal capped
+  the gas price, and Norway''s hydro kept it lower. Prices are climbing again: Germany''s went from about
+  €100 in spring 2026 to €236 in November. The UK''s series starts in June 2016. From Ember''s European
+  wholesale electricity prices (sourced from ENTSO-E, EMR and SEMOpx), CC BY 4.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_europe_wholesale_prices_month_start
+  - dim_countries_country
+  exploreName: fct_europe_wholesale_prices
+  filters:
+    dimensions:
+      and:
+      - id: f811e153-3b9d-58e0-90c7-a3ccd060feec
+        operator: equals
+        target:
+          fieldId: dim_countries_country
+        values:
+        - Germany
+        - United Kingdom
+        - France
+        - Spain
+        - Italy
+        - Poland
+        - Norway
+      - id: 84f42cd9-9260-53e7-b284-aed2bb00d890
+        operator: equals
+        target:
+          fieldId: fct_europe_wholesale_prices_is_complete_month
+        values:
+        - true
+      id: c499ee66-0fb7-5116-ac8d-7156b4b4ae59
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_europe_wholesale_prices_average_price_eur_per_mwh
+  sorts:
+  - descending: false
+    fieldId: fct_europe_wholesale_prices_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Wholesale electricity prices across Europe, each month since 2015
+slug: europe-wholesale-prices-by-month
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_europe_wholesale_prices_month_start
+  - dim_countries_country
+  - fct_europe_wholesale_prices_average_price_eur_per_mwh
+tableName: fct_europe_wholesale_prices
+verification: null
+version: 1

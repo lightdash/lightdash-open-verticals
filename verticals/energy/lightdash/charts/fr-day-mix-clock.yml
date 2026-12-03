@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: day-mix-clock
+    fieldMapping:
+      centre: fct_fr_grid_avg_co2_g_per_kwh
+      time: fct_fr_grid_local_time
+      values:
+      - fct_fr_grid_avg_nuclear_mw
+      - fct_fr_grid_avg_hydro_mw
+      - fct_fr_grid_avg_wind_mw
+      - fct_fr_grid_avg_solar_mw
+      - fct_fr_grid_avg_bioenergy_mw
+      - fct_fr_grid_avg_gas_mw
+    optionValues:
+      centreCaption: g CO2 per kWh
+      centreSummary: average
+      holeSize: 42
+      seriesColours: '#8f7cf7, #3f8cff, #7fd6f5, #ffc24a, #6fd08c, #ff7a59'
+      showLegend: true
+  type: data_app_viz
+contentType: chart
+dashboardSlug: french-grid
+description: The newest complete day drawn as a 24-hour clock, midnight at the top. Each slice is a half
+  hour in French time, stacked outwards by source, so the width of the band shows how much power France
+  was making. The figure in the middle is the day's average CO2 per kWh. Hover a slice for that half hour.
+  From RTE's éCO2mix.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_fr_grid_local_time
+  exploreName: fct_fr_grid
+  filters:
+    dimensions:
+      and:
+      - id: 66e0729b-c46f-59ff-99bc-6eb53d9509c0
+        operator: equals
+        target:
+          fieldId: fct_fr_grid_is_latest_day
+        values:
+        - true
+      id: 8699fb0e-294a-54a0-8a57-79ec5cf2e2e0
+  limit: 60
+  metricOverrides: {}
+  metrics:
+  - fct_fr_grid_avg_nuclear_mw
+  - fct_fr_grid_avg_hydro_mw
+  - fct_fr_grid_avg_wind_mw
+  - fct_fr_grid_avg_solar_mw
+  - fct_fr_grid_avg_bioenergy_mw
+  - fct_fr_grid_avg_gas_mw
+  - fct_fr_grid_avg_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_fr_grid_local_time
+  tableCalculations: []
+  timezone: project_timezone
+name: 'The latest day as a clock: France''s power by source'
+slug: fr-day-mix-clock
+spaceSlug: french-grid
+tableConfig:
+  columnOrder:
+  - fct_fr_grid_local_time
+  - fct_fr_grid_avg_nuclear_mw
+  - fct_fr_grid_avg_hydro_mw
+  - fct_fr_grid_avg_wind_mw
+  - fct_fr_grid_avg_solar_mw
+  - fct_fr_grid_avg_bioenergy_mw
+  - fct_fr_grid_avg_gas_mw
+  - fct_fr_grid_avg_co2_g_per_kwh
+tableName: fct_fr_grid
+verification: null
+version: 1

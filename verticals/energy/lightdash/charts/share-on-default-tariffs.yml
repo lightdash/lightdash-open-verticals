@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_accounts_total_accounts
+      splitBy: fct_supplier_accounts_tariff_type
+      x: fct_supplier_accounts_supplier
+    optionValues:
+      legendPosition: top
+      m1Name: Accounts
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Default tariffs (3 years or more)=default tariffs (3=#1d3c6e; Default tariffs
+        (less than 3 years)=default tariffs (l=#0397d6; Fixed tariff - active choice=fixed=#00b894; Other
+        non-standard variable tariffs=other=#f2a600
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: category
+      xCustomOrder: Octopus Energy,British Gas,E.ON,OVO,EDF,Scottish Power,Utility Warehouse,So Energy,Utilita
+      xName: ''
+      yName: Share of the supplier's electricity accounts (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The same accounts as a share of each supplier's own total, so suppliers of different sizes
+  can be compared. The dark blue share is customers who have been on a default tariff for three years
+  or more. Prepayment customers are not counted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_accounts_supplier
+  - fct_supplier_accounts_tariff_type
+  exploreName: fct_supplier_accounts
+  filters:
+    dimensions:
+      and:
+      - id: 67e3ec3f-5d5b-5b7e-a743-ad72dd6d9abb
+        operator: equals
+        target:
+          fieldId: fct_supplier_accounts_fuel
+        values:
+        - Electricity
+      id: e0194f2a-a347-5c0f-8edf-7392c8459026
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_accounts_total_accounts
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_accounts_total_accounts
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of each supplier's customers on each tariff type, latest quarter
+slug: share-on-default-tariffs
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_accounts_supplier
+  - fct_supplier_accounts_tariff_type
+  - fct_supplier_accounts_total_accounts
+tableName: fct_supplier_accounts
+verification: null
+version: 1

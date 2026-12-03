@@ -1,0 +1,13 @@
+{
+  "api_keys": [],
+  "cron": "15 14 * * 1",
+  "dataset": "lightdash_demo_energy",
+  "demo": {
+    "project_uuid": "79cb7651-1607-46e4-b5ce-0a35b0ae13c3"
+  },
+  "lightdash_project_uuid": "f323954f-5f2a-4bc7-8c6a-f21d024e4f10",
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "energy",
+  "slug": "energy",
+  "title": "Energy"
+}

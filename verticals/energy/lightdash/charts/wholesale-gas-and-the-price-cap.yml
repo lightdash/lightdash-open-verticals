@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_tariff_prices_price_cap_level
+      m2: fct_wholesale_prices_gas_day_ahead_price
+      x: dim_months_month_start
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#6a4ce2'
+      m1Name: Price cap (£ a year)
+      m2Color: '#f47230'
+      m2Name: Wholesale gas (p/therm)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Pounds a year
+      yRightName: Pence per therm
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: 'Bars are the price cap for a typical household taking gas and electricity, in pounds a year
+  (Ofgem''s retail indicators). The line is the wholesale gas price in pence per therm. The cap follows
+  wholesale prices months later, because Ofgem sets it from prices over an earlier window: gas peaked
+  in August 2022, the cap in October 2022. Wholesale gas has more than doubled since the end of 2025,
+  while the cap stayed under £1,700 through September 2026. The chart ends at the latest month with both
+  figures. Wholesale prices are monthly averages of day-ahead contracts, from Ofgem''s wholesale market
+  indicators. The sources are joined on the month in the semantic layer, through the Energy by month table.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_months_month_start
+  exploreName: dim_months
+  filters:
+    dimensions:
+      and:
+      - id: faff25fe-eada-5218-86cc-e809e692760e
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_months_year
+        values:
+        - 2019
+      id: 09a7ee8f-e37b-5768-8ffb-17805f5f128b
+    metrics:
+      and:
+      - id: 377e3b30-baf2-50b1-b6a0-413b39fd96cd
+        operator: notNull
+        target:
+          fieldId: fct_tariff_prices_price_cap_level
+        values: []
+      - id: 518d95cf-a57a-551e-8c62-233e75889355
+        operator: notNull
+        target:
+          fieldId: fct_wholesale_prices_gas_day_ahead_price
+        values: []
+      id: 4100c200-5284-5678-9194-05971fc9d291
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_price_cap_level
+  - fct_wholesale_prices_gas_day_ahead_price
+  sorts:
+  - descending: false
+    fieldId: dim_months_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: The wholesale gas price against the price cap, each month since 2019
+slug: wholesale-gas-and-the-price-cap
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_months_month_start
+  - fct_tariff_prices_price_cap_level
+  - fct_wholesale_prices_gas_day_ahead_price
+tableName: dim_months
+verification: null
+version: 1

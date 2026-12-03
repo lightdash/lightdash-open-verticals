@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    label: The UK's place, cleanest first
+    selectedField: dim_countries_co2_place_in_europe
+    showBigNumberLabel: true
+    showComparison: false
+  type: big_number
+contentType: chart
+dashboardSlug: europes-power
+description: Where the UK comes among European countries by CO2 per kWh over the latest 12 months, cleanest
+  first, among countries with all 12 months. The latest 12 months are the 12 months to the newest month
+  Ember has for the UK. From Ember's monthly electricity data, CC BY 4.0. Ember counts greenhouse gases
+  over the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's, which count the
+  chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_co2_place_in_europe
+  exploreName: dim_countries
+  filters:
+    dimensions:
+      and:
+      - id: 5f0c94a8-6cff-5541-8666-df99c90e2679
+        operator: equals
+        target:
+          fieldId: dim_countries_is_uk
+        values:
+        - true
+      id: aaa72e27-9552-5e0a-a3cf-c8e95c8f8f8e
+  limit: 1
+  metricOverrides: {}
+  metrics: []
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: The UK's place among Europe's grids, cleanest first
+slug: uk-place-in-europe-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_co2_place_in_europe
+tableName: dim_countries
+verification: null
+version: 1

@@ -1,0 +1,66 @@
+/* Grid at night: a single dark mode, on purpose. Every token is a full colour, as the app template expects. */
+:root,
+.dark {
+  --background: #0b1020;
+  --foreground: #f1f4fb;
+  --card: #12182b;
+  --card-foreground: #f1f4fb;
+  --popover: #12182b;
+  --popover-foreground: #f1f4fb;
+  --primary: #f050f8;
+  --primary-foreground: #0b1020;
+  --secondary: #1f2740;
+  --secondary-foreground: #f1f4fb;
+  --muted: #1b2238;
+  --muted-foreground: #9ba6c2;
+  --accent: #f050f8;
+  --accent-foreground: #0b1020;
+  --destructive: #f2664b;
+  --destructive-foreground: #f1f4fb;
+  --border: #283150;
+  --input: #283150;
+  --ring: #f050f8;
+  --radius: 0.9rem;
+
+  /* One colour per electricity source, used everywhere. */
+  --source-nuclear: #8f7cf7;
+  --source-wind: #7fd6f5;
+  --source-solar: #ffc24a;
+  --source-hydro: #3f8cff;
+  --source-gas: #ff7a59;
+  --source-coal: #9a8f8a;
+  --source-oil: #c96b4a;
+  --source-thermal: #ff7a59;
+  --source-bioenergy: #6fd08c;
+  --co2-clean: #6ff2c2;
+  --co2-dirty: #ff7a59;
+
+  --chart-1: #8f7cf7;
+  --chart-2: #7fd6f5;
+  --chart-3: #ffc24a;
+  --chart-4: #3f8cff;
+  --chart-5: #ff7a59;
+  --chart-6: #6fd08c;
+
+  --font-display: "Avenir Next", "Segoe UI Variable Display", "Helvetica Neue", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-numeric: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgb(240 80 248 / 0.10), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgb(63 140 255 / 0.10), transparent 60%),
+    var(--background);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.numeric {
+  font-family: var(--font-numeric);
+  font-variant-numeric: tabular-nums;
+}

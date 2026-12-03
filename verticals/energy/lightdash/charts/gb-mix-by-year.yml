@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_gb_generation_by_source_total_gwh
+      splitBy: fct_gb_generation_by_source_source
+      x: fct_gb_generation_by_source_day_year
+    optionValues:
+      legendPosition: top
+      m1Name: Electricity supplied (GWh)
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Gas=gas=#f47230; Coal=coal=#4a4a4a; Nuclear=nuclear=#8f7cf7; Wind=wind=#7fd6f5;
+        Solar=solar=#ffc24a; Hydro=hydro=#3f8cff; Biomass=biomass=#6fd08c; Imports=imports=#c2185b; Storage=storage=#26c6da;
+        Other=other=#b0b0b0
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: time
+      xCustomOrder: Gas,Coal,Nuclear,Wind,Solar,Hydro,Biomass,Imports,Storage,Other
+      xName: ''
+      xTimeFormat: '{yyyy}'
+      yName: Share of supply (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: Each source's share of the electricity supplied to Britain's grid in the year, with 2026
+  so far. Coal went from 42% of supply in 2012 to nothing after September 2024. Wind went from about 1%
+  in 2009 to about 30%, and low carbon sources together from about a fifth to well over half. Hover a
+  bar for the figures. From NESO's historic generation mix, which counts everything supplied to Britain's
+  grid, imports included. Supported by National Energy SO Open Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_generation_by_source_day_year
+  - fct_gb_generation_by_source_source
+  - fct_gb_generation_by_source_source_order
+  exploreName: fct_gb_generation_by_source
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_gb_generation_by_source_total_gwh
+  sorts:
+  - descending: false
+    fieldId: fct_gb_generation_by_source_day_year
+  - descending: false
+    fieldId: fct_gb_generation_by_source_source_order
+  tableCalculations: []
+  timezone: project_timezone
+name: Where Britain's electricity came from, each year since 2009
+slug: gb-mix-by-year
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_generation_by_source_day_year
+  - fct_gb_generation_by_source_source
+  - fct_gb_generation_by_source_source_order
+  - fct_gb_generation_by_source_total_gwh
+tableName: fct_gb_generation_by_source
+verification: null
+version: 1

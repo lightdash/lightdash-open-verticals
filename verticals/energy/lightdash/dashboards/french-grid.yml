@@ -1,0 +1,101 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'France''s electricity through the newest complete day: how clean it is and where it comes
+  from.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: French grid
+ownerEmail: josh@lightdash.com
+slug: french-grid
+spaceSlug: french-grid
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'France''s electricity system from RTE''s éCO2mix: what the country is using, where the power
+      comes from and how clean it is, for the newest complete day. The data apps in this space let you
+      replay any day since 2023 and find the cleanest time to plug in.
+
+
+      Source: RTE éCO2mix, via ODRÉ. Licence Ouverte v2.0.'
+    hideFrame: false
+    title: France's grid, half hour by half hour
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 11
+  properties:
+    chartName: 'The latest day as a clock: France''s power by source'
+    chartSlug: fr-day-mix-clock
+    hideTitle: false
+    title: The latest day as a clock
+  tabSlug: null
+  tileSlug: fr-day-mix-clock
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 3
+- h: 11
+  properties:
+    chartName: CO2 per kWh through the latest day, France
+    chartSlug: fr-co2-by-half-hour
+    hideTitle: false
+    title: CO2 per kWh through the latest day
+  tabSlug: null
+  tileSlug: fr-co2-by-half-hour
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 3
+- h: 8
+  properties:
+    chartName: Where France's power came from through the latest day
+    chartSlug: fr-mix-by-half-hour
+    hideTitle: false
+    title: Where the power came from
+  tabSlug: null
+  tileSlug: fr-mix-by-half-hour
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 14
+- h: 9
+  properties:
+    chartName: 'Britain against France: CO2 per kWh, each week since 2023'
+    chartSlug: gb-against-france-co2
+    hideTitle: false
+    title: 'France against Britain: CO2 per kWh, each week since 2023'
+  tabSlug: null
+  tileSlug: gb-against-france-co2
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 22
+- h: 1
+  properties:
+    showDivider: false
+    text: 'Try it: when is the cleanest time to plug in?'
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 31
+- h: 22
+  properties:
+    appSlug: when-to-plug-in
+    hideTitle: false
+    title: When to plug in
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 32
+verification: null
+verified: true
+version: 1

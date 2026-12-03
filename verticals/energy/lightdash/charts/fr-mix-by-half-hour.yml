@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_fr_grid_avg_nuclear_mw
+      m2: fct_fr_grid_avg_hydro_mw
+      m3: fct_fr_grid_avg_wind_mw
+      m4: fct_fr_grid_avg_solar_mw
+      x: fct_fr_grid_local_time
+    optionValues:
+      areaOpacity: 85
+      legendPosition: top
+      lineWidth: 1
+      m1Color: '#8f7cf7'
+      m1Name: Nuclear
+      m2Color: '#3f8cff'
+      m2Name: Hydro
+      m3Color: '#7fd6f5'
+      m3Name: Wind
+      m4Color: '#ffc24a'
+      m4Name: Solar
+      seriesType: area
+      showLegend: true
+      stack: normal
+      xAxisType: category
+      xName: Time of day in France
+      yName: Megawatts
+  type: data_app_viz
+contentType: chart
+dashboardSlug: french-grid
+description: Average output from nuclear, hydro, wind and solar in France for each half hour of the newest
+  complete day, in megawatts and French time. From RTE's éCO2mix.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_fr_grid_local_time
+  exploreName: fct_fr_grid
+  filters:
+    dimensions:
+      and:
+      - id: bd253c1f-3f33-5416-b566-f1a0d1c96d59
+        operator: equals
+        target:
+          fieldId: fct_fr_grid_is_latest_day
+        values:
+        - true
+      id: 195dcd7b-482c-5dfd-a9d2-5698fbe51e38
+  limit: 60
+  metricOverrides: {}
+  metrics:
+  - fct_fr_grid_avg_nuclear_mw
+  - fct_fr_grid_avg_hydro_mw
+  - fct_fr_grid_avg_wind_mw
+  - fct_fr_grid_avg_solar_mw
+  sorts:
+  - descending: false
+    fieldId: fct_fr_grid_local_time
+  tableCalculations: []
+  timezone: project_timezone
+name: Where France's power came from through the latest day
+slug: fr-mix-by-half-hour
+spaceSlug: french-grid
+tableConfig:
+  columnOrder:
+  - fct_fr_grid_local_time
+  - fct_fr_grid_avg_nuclear_mw
+  - fct_fr_grid_avg_hydro_mw
+  - fct_fr_grid_avg_wind_mw
+  - fct_fr_grid_avg_solar_mw
+tableName: fct_fr_grid
+verification: null
+version: 1

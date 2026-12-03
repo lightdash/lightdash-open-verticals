@@ -1,0 +1,12 @@
+codeVersion: 1
+slug: grid-at-night
+name: Grid at night
+description: A night-sky look for apps about the electricity grid. Dark base, one hot pink accent, amber for sun and pale blue for wind.
+extraInstructions: |-
+  This theme is always dark. Do not add a light mode.
+  Build something to play with, never a dashboard: no KPI strip, no grid of charts, no tabs.
+  One idea per screen, with one large interactive centrepiece.
+  Talk about CO2, never money. Label any regional CO2 figure as an estimate.
+  Use sentence case for all text. Do not use em dashes.
+  Colour each electricity source the same way everywhere, using the --source-* colours.
+  End the page with this line in small muted text: "Source: RTE éCO2mix, via ODRÉ. Licence Ouverte v2.0."

@@ -1,0 +1,82 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_gb_grid_daily_gb_co2_g_per_kwh
+      m2: fct_fr_grid_daily_avg_co2_g_per_kwh
+      x: fct_gb_grid_daily_day_week
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#1d3c6e'
+      m1Name: Britain
+      m2Color: '#f050f8'
+      m2Name: France
+      seriesType: line
+      showLegend: true
+      smooth: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Grams of CO2 per kWh
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: 'Grams of CO2 for each kilowatt hour on Britain''s grid (NESO) and France''s (RTE''s éCO2mix),
+  a weekly average of daily figures. France''s nuclear and hydro make its power about seven times cleaner:
+  around 20 grams a kWh against 130 to 150 in Britain. Britain has not had a single day cleaner than France
+  since 2023. Britain''s days are in UK time and France''s in French time. The two countries are joined
+  on the day in the semantic layer. From NESO''s historic generation mix, which counts everything supplied
+  to Britain''s grid, imports included. Supported by National Energy SO Open Data.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_grid_daily_day_week
+  exploreName: fct_gb_grid_daily
+  filters:
+    dimensions:
+      and:
+      - id: d8ffb2e1-f4b4-5b37-b321-e8856a239970
+        operator: equals
+        target:
+          fieldId: fct_gb_grid_daily_is_complete_day
+        values:
+        - true
+      - id: 0cd8b7c8-c744-58f0-b92d-520d9f724fd5
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gb_grid_daily_day_year
+        values:
+        - '2023-01-01'
+      id: 17b4cc7e-e9e7-5071-a58e-b9ef702ccf2f
+    metrics:
+      and:
+      - id: e0dffbdc-1b09-5f73-94f5-1043aa837a2a
+        operator: notNull
+        target:
+          fieldId: fct_fr_grid_daily_avg_co2_g_per_kwh
+        values: []
+      id: bd789eba-adab-5c11-83cb-6a92f7ffbccd
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+  - fct_fr_grid_daily_avg_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_gb_grid_daily_day_week
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Britain against France: CO2 per kWh, each week since 2023'
+slug: gb-against-france-co2
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_grid_daily_day_week
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+  - fct_fr_grid_daily_avg_co2_g_per_kwh
+tableName: fct_gb_grid_daily
+verification: null
+version: 1

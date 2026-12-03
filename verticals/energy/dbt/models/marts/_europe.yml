@@ -1,0 +1,305 @@
+version: 2
+
+models:
+  - name: dim_countries
+    description: One row per country, plus Ember's regions such as the EU, the hub that joins Ember's generation and wholesale prices in the semantic layer. Flags pick out the UK and France, which have their own grid tables in this project.
+    config:
+      meta:
+        label: Countries
+        primary_key: country_code
+        joins:
+          - join: fct_power_by_country_month
+            label: Electricity by country
+            sql_on: ${dim_countries.country_code} = ${fct_power_by_country_month.country_code}
+            relationship: one-to-many
+          - join: fct_europe_wholesale_prices
+            label: European wholesale prices
+            sql_on: ${dim_countries.country_code} = ${fct_europe_wholesale_prices.country_code}
+            relationship: one-to-many
+    columns:
+      - name: country_code
+        description: The ISO 3166 three-letter code (GBR, FRA, DEU), or the region's name for Ember's regions (EU, Europe, World).
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Country code}}}
+      - name: country
+        description: The country's name as Ember writes it (United Kingdom, Türkiye, Czechia).
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Country}}}
+      - name: is_region
+        description: True for Ember's groups of countries (EU, Europe, G7, World and so on), which overlap the countries in them. Leave them out before adding countries up.
+        config: {meta: {dimension: {label: Is a group of countries}}}
+      - name: continent
+        description: The continent, from Ember.
+        config: {meta: {dimension: {label: Continent}}}
+      - name: is_in_europe
+        description: True for European countries (Ember's Europe region, which includes the UK, Türkiye and Ukraine), and for any country in the European price file. False for groups of countries.
+        config: {meta: {dimension: {label: Is in Europe}}}
+      - name: is_eu_member
+        description: True for the 27 EU member states.
+        config: {meta: {dimension: {label: Is in the EU}}}
+      - name: is_uk
+        description: True for the United Kingdom. Ember covers the whole UK, Northern Ireland included; the Britain's grid tables (NESO) cover Great Britain only.
+        config: {meta: {dimension: {label: Is the UK}}}
+      - name: is_france
+        description: True for France.
+        config: {meta: {dimension: {label: Is France}}}
+      - name: highlight
+        description: United Kingdom, France or Other countries, to colour the two countries this project follows closely.
+        config: {meta: {dimension: {label: Highlight}}}
+      - name: has_latest_12_months
+        description: True when Ember has the country's total generation for every month of the latest 12 (the 12 months to the UK's newest month), so its yearly figures compare fairly.
+        config: {meta: {dimension: {label: Has all of the latest 12 months}}}
+      - name: co2_g_per_kwh_latest_12_months
+        description: Grams of CO2 per kWh generated over the latest 12 months, for European countries with all 12 months. Ember counts the whole life of the fuel.
+        config: {meta: {dimension: {label: CO2 per kWh over the latest 12 months, format: '0'}}}
+      - name: co2_rank_in_europe
+        description: The country's place among European countries with all of the latest 12 months, by CO2 per kWh, cleanest first.
+        config: {meta: {dimension: {label: Place in Europe by CO2 per kWh, format: '0'}}}
+      - name: co2_place_in_europe
+        description: The same place written out, such as "17th of 35".
+        config: {meta: {dimension: {label: Place in Europe, cleanest first}}}
+      - name: is_cleanest_in_europe
+        description: True for the European country with the lowest CO2 per kWh over the latest 12 months.
+        config: {meta: {dimension: {label: Is Europe's cleanest grid}}}
+      - name: is_dirtiest_in_europe
+        description: True for the European country with the highest CO2 per kWh over the latest 12 months.
+        config: {meta: {dimension: {label: Is Europe's dirtiest grid}}}
+      - name: newest_generation_month
+        description: The newest month of Ember's generation figures for the country.
+        config: {meta: {dimension: {label: Newest generation month, type: date, time_intervals: [MONTH]}}}
+      - name: newest_price_month
+        description: The newest month of wholesale prices for the country, which can be the current month, still running.
+        config: {meta: {dimension: {label: Newest price month, type: date, time_intervals: [MONTH]}}}
+      - name: has_wholesale_prices
+        description: True when Ember publishes wholesale prices for the country.
+        config: {meta: {dimension: {label: Has wholesale prices}}}
+
+  - name: fct_power_by_country_month
+    description: Electricity generated and used, and the CO2 released, by country (or group of countries) and month, from Ember's monthly electricity data. 88 countries and regions; most European countries from 2015. Joined to countries, European wholesale prices, Britain's grid and France's grid in the semantic layer.
+    config:
+      meta:
+        spotlight:
+          categories: [europe]
+        label: Electricity by country
+        primary_key: [country_code, month_start]
+        joins:
+          - join: dim_countries
+            label: Country
+            sql_on: ${fct_power_by_country_month.country_code} = ${dim_countries.country_code}
+            relationship: many-to-one
+          - join: fct_europe_wholesale_prices
+            label: Wholesale price
+            sql_on: ${fct_power_by_country_month.country_code} = ${fct_europe_wholesale_prices.country_code} and ${fct_power_by_country_month.month_start} = ${fct_europe_wholesale_prices.month_start}
+            relationship: one-to-one
+            fields: [average_price_eur_per_mwh, is_complete_month]
+          - join: fct_gb_grid_daily
+            label: Britain's grid (NESO)
+            sql_on: ${fct_power_by_country_month.country_code} = 'GBR' and ${fct_power_by_country_month.month_start} = date_trunc(${fct_gb_grid_daily.day}, month)
+            relationship: one-to-many
+            fields: [gb_co2_g_per_kwh, low_carbon_share, wind_share, total_generation_gwh, is_complete_day]
+          - join: fct_fr_grid_daily
+            label: France's grid (RTE)
+            sql_on: ${fct_power_by_country_month.country_code} = 'FRA' and ${fct_fr_grid_daily.region_code} = 'FR' and ${fct_power_by_country_month.month_start} = date_trunc(${fct_fr_grid_daily.local_date}, month)
+            relationship: one-to-many
+            fields: [avg_co2_g_per_kwh, total_production_gwh, nuclear_share, wind_share]
+        metrics:
+          co2_g_per_kwh:
+            type: number
+            label: CO2 per kWh
+            description: Grams of CO2 (and other greenhouse gases as CO2) for each kilowatt hour generated, over the months and countries chosen. Total emissions over total generation, so it stays right for any group. Ember counts the whole life of the fuel, so it runs higher than figures counting the chimney only.
+            format: '0" g"'
+            sql: safe_divide(${total_emissions_mtco2e} * 1000, ${total_generation_twh})
+          wind_and_solar_share:
+            type: number
+            label: Wind and solar share
+            description: Share of the electricity generated that came from wind and solar.
+            format: '0.0%'
+            sql: safe_divide(${total_wind_and_solar_twh}, ${total_generation_twh})
+          clean_share:
+            type: number
+            label: Clean share
+            description: Share of the electricity generated that came from nuclear and renewables (Ember's "clean").
+            format: '0.0%'
+            sql: safe_divide(${total_clean_twh}, ${total_generation_twh})
+          fossil_share:
+            type: number
+            label: Fossil share
+            description: Share of the electricity generated that came from coal, gas and other fossil fuels.
+            format: '0.0%'
+            sql: safe_divide(${total_fossil_twh}, ${total_generation_twh})
+          coal_share:
+            type: number
+            label: Coal share
+            description: Share of the electricity generated that came from coal.
+            format: '0.0%'
+            sql: safe_divide(${total_coal_twh}, ${total_generation_twh})
+          gas_share:
+            type: number
+            label: Gas share
+            description: Share of the electricity generated that came from gas.
+            format: '0.0%'
+            sql: safe_divide(${total_gas_twh}, ${total_generation_twh})
+          nuclear_share:
+            type: number
+            label: Nuclear share
+            description: Share of the electricity generated that came from nuclear.
+            format: '0.0%'
+            sql: safe_divide(${total_nuclear_twh}, ${total_generation_twh})
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start]
+    columns:
+      - name: country_code
+        description: The country's three-letter code, or the region's name.
+        data_tests: [not_null, {relationships: {arguments: {to: ref('dim_countries'), field: country_code}}}]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: is_in_latest_12_months
+        description: True for the 12 months to the UK's newest month in Ember's file, the window every "latest 12 months" chart uses.
+        config: {meta: {dimension: {label: Is in the latest 12 months}}}
+      - name: is_latest_month
+        description: True for the UK's newest month in Ember's file.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: generation_twh
+        description: Electricity generated, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_generation_twh: {type: sum, label: Electricity generated (TWh), format: '#,##0.0'}}}}
+      - name: emissions_mtco2e
+        description: Greenhouse gases from generating it, in million tonnes of CO2 equivalent.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_emissions_mtco2e: {type: sum, label: Emissions (Mt CO2e), format: '#,##0.0'}}}}
+      - name: demand_twh
+        description: Electricity used, generation plus net imports, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_demand_twh: {type: sum, label: Electricity used (TWh), format: '#,##0.0'}}}}
+      - name: net_imports_twh
+        description: Imports less exports, in terawatt hours. Negative for a net exporter.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_net_imports_twh: {type: sum, label: Net imports (TWh), format: '#,##0.0'}}}}
+      - name: fossil_twh
+        description: Coal, gas and other fossil fuels, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_fossil_twh: {type: sum, label: Fossil (TWh), format: '#,##0.0'}}}}
+      - name: clean_twh
+        description: Nuclear and renewables, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_clean_twh: {type: sum, label: Clean (TWh), format: '#,##0.0'}}}}
+      - name: renewables_twh
+        description: Wind, solar, hydro, bioenergy and other renewables, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_renewables_twh: {type: sum, label: Renewables (TWh), format: '#,##0.0'}}}}
+      - name: wind_and_solar_twh
+        description: Wind and solar, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_wind_and_solar_twh: {type: sum, label: Wind and solar (TWh), format: '#,##0.0'}}}}
+      - name: wind_twh
+        description: Wind, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_wind_twh: {type: sum, label: Wind (TWh), format: '#,##0.0'}}}}
+      - name: solar_twh
+        description: Solar, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_solar_twh: {type: sum, label: Solar (TWh), format: '#,##0.0'}}}}
+      - name: coal_twh
+        description: Coal, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_coal_twh: {type: sum, label: Coal (TWh), format: '#,##0.0'}}}}
+      - name: gas_twh
+        description: Gas, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_gas_twh: {type: sum, label: Gas (TWh), format: '#,##0.0'}}}}
+      - name: nuclear_twh
+        description: Nuclear, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_nuclear_twh: {type: sum, label: Nuclear (TWh), format: '#,##0.0'}}}}
+      - name: hydro_twh
+        description: Hydro, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_hydro_twh: {type: sum, label: Hydro (TWh), format: '#,##0.0'}}}}
+
+  - name: fct_power_by_source
+    description: Electricity generated by country (or group of countries), month and source, in terawatt hours, from Ember. Only the fuels themselves, so the sources add up to total generation.
+    config:
+      meta:
+        spotlight:
+          categories: [europe]
+        label: Electricity by country and source
+        primary_key: [country_code, month_start, source]
+        joins:
+          - join: dim_countries
+            label: Country
+            sql_on: ${fct_power_by_source.country_code} = ${dim_countries.country_code}
+            relationship: many-to-one
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start, source]
+    columns:
+      - name: country_code
+        description: The country's three-letter code, or the region's name.
+        data_tests: [not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: source
+        description: Coal, Gas, Other fossil, Nuclear, Hydro, Wind, Solar, Bioenergy or Other renewables.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Source}}}
+      - name: source_order
+        description: Order of the sources, coal first. Sort by it to stack the sources in a fixed order.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Source order}}}
+      - name: source_group
+        description: Fossil or Clean.
+        config: {meta: {dimension: {label: Kind of source}}}
+      - name: is_in_latest_12_months
+        description: True for the 12 months to the UK's newest month in Ember's file.
+        config: {meta: {dimension: {label: Is in the latest 12 months}}}
+      - name: generation_twh
+        description: Electricity generated, in terawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_generation_twh: {type: sum, label: Electricity generated (TWh), format: '#,##0.0'}}}}
+      - name: emissions_mtco2e
+        description: Greenhouse gases from this source, in million tonnes of CO2 equivalent.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_emissions_mtco2e: {type: sum, label: Emissions (Mt CO2e), format: '#,##0.00'}}}}
+
+  - name: fct_europe_wholesale_prices
+    description: The average day-ahead wholesale electricity price by European country and month, in euros per megawatt hour, from Ember (who take it from ENTSO-E, EMR and SEMOpx). Most countries from January 2015, the UK from June 2016. The current month is included while it runs.
+    config:
+      meta:
+        spotlight:
+          categories: [wholesale, europe]
+        label: European wholesale prices
+        primary_key: [country_code, month_start]
+        joins:
+          - join: dim_countries
+            label: Country
+            sql_on: ${fct_europe_wholesale_prices.country_code} = ${dim_countries.country_code}
+            relationship: many-to-one
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start]
+    columns:
+      - name: country_code
+        description: The country's three-letter code.
+        data_tests: [not_null, {relationships: {arguments: {to: ref('dim_countries'), field: country_code}}}]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: is_complete_month
+        description: False for the current month, which is still running.
+        config: {meta: {dimension: {label: Is a complete month}}}
+      - name: is_in_latest_12_months
+        description: True for the 12 complete months to the newest complete month.
+        config: {meta: {dimension: {label: Is in the latest 12 complete months}}}
+      - name: is_latest_complete_month
+        description: True for the newest complete month.
+        config: {meta: {dimension: {label: Is the latest complete month}}}
+      - name: price_eur_per_mwh
+        description: Average day-ahead price, in euros per megawatt hour.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_price_eur_per_mwh:
+                type: average
+                label: Wholesale electricity price (€/MWh)
+                description: Average day-ahead wholesale electricity price in euros per megawatt hour, a simple average of the months chosen.
+                format: '"€"#,##0'

@@ -1,0 +1,876 @@
+version: 2
+models:
+- name: fct_fr_grid
+  description: 'France''s electricity system every half hour since 2023, from RTE''s éCO2mix: demand, generation by source, trade with neighbours and CO2 intensity. The last three months are real-time estimates.'
+  config:
+    meta:
+      spotlight:
+        categories: [france_grid]
+      label: French grid
+      metrics:
+        low_carbon_share:
+          type: number
+          label: Low-carbon share
+          format: 0.0%
+          description: Share of France's generation from nuclear, wind, solar, hydro and bioenergy.
+          sql: safe_divide(${sum_low_carbon_mw}, ${sum_production_mw})
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - half_hour_utc
+  columns:
+  - name: half_hour_utc
+    description: The start of the half hour, in UTC.
+    config:
+      meta:
+        dimension:
+          label: Half hour (UTC)
+          type: timestamp
+          time_intervals:
+          - RAW
+          - HOUR
+    data_tests:
+    - not_null
+  - name: local_date
+    description: The day in French time.
+    config:
+      meta:
+        dimension:
+          label: Day
+          type: date
+          time_intervals:
+          - DAY
+          - WEEK
+          - MONTH
+          - YEAR
+    data_tests:
+    - not_null
+  - name: local_time
+    description: The start of the half hour on the clock in France, such as 18:30.
+    config:
+      meta:
+        dimension:
+          label: Time of day
+  - name: local_hour
+    description: The time of day in France as a number of hours, so 18:30 is 18.5.
+    config:
+      meta:
+        dimension:
+          label: Hour of day
+  - name: slot
+    description: Half hours since midnight in France, from 0. Most days run 0 to 47. The day the clocks go forward stops at 45. A half hour RTE did not publish is missing, so do not assume every number is present.
+    config:
+      meta:
+        dimension:
+          label: Half hour of the day
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 49
+  - name: is_complete_day
+    description: True when the day has at least 46 half hours. False for today, which is still filling.
+    config:
+      meta:
+        dimension:
+          label: Is a complete day
+  - name: is_latest_day
+    description: True for the newest complete day.
+    config:
+      meta:
+        dimension:
+          label: Is the latest complete day
+  - name: is_consolidated
+    description: True when the figures are RTE's checked history. False for the last three months or so, which are RTE's real-time estimates.
+    config:
+      meta:
+        dimension:
+          label: Is checked history
+  - name: demand_mw
+    description: Electricity used in mainland France, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_demand_mw:
+            type: average
+            label: Demand
+            description: Average electricity demand, in megawatts.
+            format: '#,##0'
+          max_demand_mw:
+            type: max
+            label: Peak demand
+            format: '#,##0'
+            description: Highest demand in any half hour, in megawatts.
+    data_tests:
+    - not_null
+  - name: forecast_mw
+    description: RTE's forecast of demand made the day before, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_forecast_mw:
+            type: average
+            label: Demand forecast
+            description: Average of RTE's day-ahead demand forecast, in megawatts.
+            format: '#,##0'
+  - name: nuclear_mw
+    description: Power from nuclear plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_nuclear_mw:
+            type: average
+            label: Nuclear
+            description: Average output from nuclear plants, in megawatts.
+            format: '#,##0'
+  - name: wind_mw
+    description: Power from wind farms, on land and at sea, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_wind_mw:
+            type: average
+            label: Wind
+            description: Average output from wind farms, on land and at sea, in megawatts.
+            format: '#,##0'
+  - name: solar_mw
+    description: Power from solar panels, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_solar_mw:
+            type: average
+            label: Solar
+            description: Average output from solar panels, in megawatts.
+            format: '#,##0'
+  - name: hydro_mw
+    description: Power from hydro plants, including pumped storage when it is generating, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_hydro_mw:
+            type: average
+            label: Hydro
+            description: Average output from hydro plants, including pumped storage when it is generating, in megawatts.
+            format: '#,##0'
+  - name: gas_mw
+    description: Power from gas plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_gas_mw:
+            type: average
+            label: Gas
+            description: Average output from gas plants, in megawatts.
+            format: '#,##0'
+  - name: coal_mw
+    description: Power from coal plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_coal_mw:
+            type: average
+            label: Coal
+            description: Average output from coal plants, in megawatts.
+            format: '#,##0'
+  - name: oil_mw
+    description: Power from oil plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_oil_mw:
+            type: average
+            label: Oil
+            description: Average output from oil plants, in megawatts.
+            format: '#,##0'
+  - name: bioenergy_mw
+    description: 'Power from bioenergy: waste, biomass and biogas, in megawatts.'
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_bioenergy_mw:
+            type: average
+            label: Bioenergy
+            description: 'Average output from bioenergy: waste, biomass and biogas, in megawatts.'
+            format: '#,##0'
+  - name: pumping_mw
+    description: Power used to pump water uphill for storage, in megawatts. Zero or negative.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_pumping_mw:
+            type: average
+            label: Pumping
+            description: Average power used for pumped storage, in megawatts. Zero or negative.
+            format: '#,##0'
+  - name: net_import_mw
+    description: Power crossing France's borders, in megawatts. Positive is coming in, negative is going out.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_net_import_mw:
+            type: average
+            label: Net imports
+            description: Average net power crossing the borders, in megawatts. Negative means France is exporting.
+            format: '#,##0'
+  - name: co2_g_per_kwh
+    description: Grams of CO2 released per kilowatt hour generated in France, as published by RTE.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_co2_g_per_kwh:
+            type: average
+            label: CO2 intensity
+            description: Average grams of CO2 per kilowatt hour generated in France.
+            format: '0'
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 1200
+  - name: production_mw
+    description: Total generation in France from every source, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_production_mw:
+            type: average
+            label: Generation
+            description: Average total generation, in megawatts.
+            format: '#,##0'
+          sum_production_mw:
+            type: sum
+            hidden: true
+  - name: low_carbon_mw
+    description: Generation from nuclear, wind, solar, hydro and bioenergy, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          sum_low_carbon_mw:
+            type: sum
+            hidden: true
+- name: fct_fr_grid_regional
+  description: 'Each of the 12 mainland French regions every half hour since 2023, from RTE''s éCO2mix: demand, generation by source and the net flow of power in or out. CO2 intensity by region is our estimate, because RTE publishes it only for France as a whole.'
+  config:
+    meta:
+      spotlight:
+        categories: [france_grid]
+      label: French grid by region
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - half_hour_utc
+        - region_code
+  columns:
+  - name: half_hour_utc
+    description: The start of the half hour, in UTC.
+    config:
+      meta:
+        dimension:
+          label: Half hour (UTC)
+          type: timestamp
+          time_intervals:
+          - RAW
+          - HOUR
+    data_tests:
+    - not_null
+  - name: local_date
+    description: The day in French time.
+    config:
+      meta:
+        dimension:
+          label: Day
+          type: date
+          time_intervals:
+          - DAY
+          - WEEK
+          - MONTH
+          - YEAR
+    data_tests:
+    - not_null
+  - name: local_time
+    description: The start of the half hour on the clock in France, such as 18:30.
+    config:
+      meta:
+        dimension:
+          label: Time of day
+  - name: local_hour
+    description: The time of day in France as a number of hours, so 18:30 is 18.5.
+    config:
+      meta:
+        dimension:
+          label: Hour of day
+  - name: slot
+    description: Half hours since midnight in France, from 0. Most days run 0 to 47. The day the clocks go forward stops at 45. A half hour RTE did not publish is missing, so do not assume every number is present.
+    config:
+      meta:
+        dimension:
+          label: Half hour of the day
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 49
+  - name: is_complete_day
+    description: True when the day has at least 46 half hours. False for today, which is still filling.
+    config:
+      meta:
+        dimension:
+          label: Is a complete day
+  - name: is_latest_day
+    description: True for the newest complete day.
+    config:
+      meta:
+        dimension:
+          label: Is the latest complete day
+  - name: is_consolidated
+    description: True when the figures are RTE's checked history. False for the last three months or so, which are RTE's real-time estimates.
+    config:
+      meta:
+        dimension:
+          label: Is checked history
+  - name: region_code
+    description: The region's INSEE code, such as 76 for Occitanie.
+    config:
+      meta:
+        dimension:
+          label: Region code
+    data_tests:
+    - not_null
+  - name: region_name
+    description: The region's name.
+    config:
+      meta:
+        dimension:
+          label: Region
+    data_tests:
+    - not_null
+  - name: demand_mw
+    description: Electricity used in the region, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_demand_mw:
+            type: average
+            label: Demand
+            description: Average electricity demand, in megawatts.
+            format: '#,##0'
+    data_tests:
+    - not_null
+  - name: nuclear_mw
+    description: Power from nuclear plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_nuclear_mw:
+            type: average
+            label: Nuclear
+            description: Average output from nuclear plants, in megawatts.
+            format: '#,##0'
+  - name: wind_mw
+    description: Power from wind farms, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_wind_mw:
+            type: average
+            label: Wind
+            description: Average output from wind farms, in megawatts.
+            format: '#,##0'
+  - name: solar_mw
+    description: Power from solar panels, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_solar_mw:
+            type: average
+            label: Solar
+            description: Average output from solar panels, in megawatts.
+            format: '#,##0'
+  - name: hydro_mw
+    description: Power from hydro plants, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_hydro_mw:
+            type: average
+            label: Hydro
+            description: Average output from hydro plants, in megawatts.
+            format: '#,##0'
+  - name: thermal_mw
+    description: Power from gas, coal and oil plants together, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_thermal_mw:
+            type: average
+            label: Gas, coal and oil
+            description: Average output from gas, coal and oil plants together, in megawatts.
+            format: '#,##0'
+  - name: bioenergy_mw
+    description: 'Power from bioenergy: waste, biomass and biogas, in megawatts.'
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_bioenergy_mw:
+            type: average
+            label: Bioenergy
+            description: 'Average output from bioenergy: waste, biomass and biogas, in megawatts.'
+            format: '#,##0'
+  - name: pumping_mw
+    description: Power used to pump water uphill for storage, in megawatts. Zero or negative.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_pumping_mw:
+            type: average
+            label: Pumping
+            description: Average power used for pumped storage, in megawatts.
+            format: '#,##0'
+  - name: production_mw
+    description: Total generation in the region from every source, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_production_mw:
+            type: average
+            label: Generation
+            description: Average total generation, in megawatts.
+            format: '#,##0'
+  - name: net_inflow_mw
+    description: Power moving between the region and its neighbours, in megawatts. Positive is coming in, negative is going out.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_net_inflow_mw:
+            type: average
+            label: Net flow in
+            description: Average net power flowing into the region, in megawatts. Negative means the region is sending power out.
+            format: '#,##0'
+  - name: co2_g_per_kwh_estimate
+    description: An estimate of grams of CO2 per kilowatt hour generated in the region. France's emissions in the half hour are shared between regions by how much gas, coal, oil and bioenergy each is running, then divided by the region's generation. Empty when the region generates under 50 megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_co2_g_per_kwh_estimate:
+            type: average
+            label: CO2 intensity (estimate)
+            description: Average estimated grams of CO2 per kilowatt hour generated in the region.
+            format: '0'
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 1200
+- name: fct_fr_border_flows
+  description: 'Power traded across each of France''s borders every half hour since 2023, from RTE''s éCO2mix. These are commercial exchanges: what was bought and sold, which can differ from the power that physically crossed.'
+  config:
+    meta:
+      spotlight:
+        categories: [france_grid]
+      label: French border flows
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - half_hour_utc
+        - border
+  columns:
+  - name: half_hour_utc
+    description: The start of the half hour, in UTC.
+    config:
+      meta:
+        dimension:
+          label: Half hour (UTC)
+          type: timestamp
+          time_intervals:
+          - RAW
+          - HOUR
+    data_tests:
+    - not_null
+  - name: local_date
+    description: The day in French time.
+    config:
+      meta:
+        dimension:
+          label: Day
+          type: date
+          time_intervals:
+          - DAY
+          - WEEK
+          - MONTH
+          - YEAR
+    data_tests:
+    - not_null
+  - name: local_time
+    description: The start of the half hour on the clock in France, such as 18:30.
+    config:
+      meta:
+        dimension:
+          label: Time of day
+  - name: local_hour
+    description: The time of day in France as a number of hours, so 18:30 is 18.5.
+    config:
+      meta:
+        dimension:
+          label: Hour of day
+  - name: slot
+    description: Half hours since midnight in France, from 0. Most days run 0 to 47. The day the clocks go forward stops at 45. A half hour RTE did not publish is missing, so do not assume every number is present.
+    config:
+      meta:
+        dimension:
+          label: Half hour of the day
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 49
+  - name: is_complete_day
+    description: True when the day has at least 46 half hours. False for today, which is still filling.
+    config:
+      meta:
+        dimension:
+          label: Is a complete day
+  - name: is_latest_day
+    description: True for the newest complete day.
+    config:
+      meta:
+        dimension:
+          label: Is the latest complete day
+  - name: border
+    description: 'The neighbour on the other side: England, Spain, Italy, Switzerland, or Germany and Belgium together.'
+    config:
+      meta:
+        dimension:
+          label: Border
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - England
+          - Spain
+          - Italy
+          - Switzerland
+          - Germany and Belgium
+  - name: flow_mw
+    description: Power traded across the border, in megawatts. Positive is coming into France, negative is going out.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_flow_mw:
+            type: average
+            label: Flow into France
+            description: Average power traded across the border, in megawatts. Negative means France is sending power out.
+            format: '#,##0'
+    data_tests:
+    - not_null
+- name: fct_fr_grid_daily
+  description: 'One row per day for France as a whole and for each of the 12 mainland regions, from RTE''s éCO2mix: energy used and generated, the mix, the CO2 range through the day and the cleanest four hours to use power. France''s CO2 figures are RTE''s. Regional CO2 figures are our estimate.'
+  config:
+    meta:
+      spotlight:
+        categories: [france_grid]
+      label: French grid by day
+      primary_key: [local_date, region_code]
+      metrics:
+        wind_share:
+          type: number
+          label: Wind share
+          format: 0.0%
+          description: Share of generation that came from wind.
+          sql: safe_divide(${sum_wind_gwh}, ${total_production_gwh})
+        solar_share:
+          type: number
+          label: Solar share
+          format: 0.0%
+          description: Share of generation that came from solar.
+          sql: safe_divide(${sum_solar_gwh}, ${total_production_gwh})
+        nuclear_share:
+          type: number
+          label: Nuclear share
+          format: 0.0%
+          description: Share of generation that came from nuclear.
+          sql: safe_divide(${sum_nuclear_gwh}, ${total_production_gwh})
+        hydro_share:
+          type: number
+          label: Hydro share
+          format: 0.0%
+          description: Share of generation that came from hydro.
+          sql: safe_divide(${sum_hydro_gwh}, ${total_production_gwh})
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - local_date
+        - region_code
+  columns:
+  - name: local_date
+    description: The day in French time.
+    config:
+      meta:
+        dimension:
+          label: Day
+          type: date
+          time_intervals:
+          - DAY
+          - WEEK
+          - MONTH
+          - YEAR
+    data_tests:
+    - not_null
+  - name: region_code
+    description: FR for France as a whole, or the region's INSEE code.
+    config:
+      meta:
+        dimension:
+          label: Region code
+    data_tests:
+    - not_null
+  - name: region_name
+    description: France, or the region's name.
+    config:
+      meta:
+        dimension:
+          label: Region
+    data_tests:
+    - not_null
+  - name: is_complete_day
+    description: True when the day has all its half hours.
+    config:
+      meta:
+        dimension:
+          label: Is a complete day
+  - name: is_latest_day
+    description: True for the newest complete day.
+    config:
+      meta:
+        dimension:
+          label: Is the latest complete day
+  - name: demand_gwh
+    description: Electricity used in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_demand_gwh:
+            type: sum
+            label: Electricity used
+            description: Electricity used, in gigawatt hours.
+            format: '#,##0.0'
+  - name: production_gwh
+    description: Electricity generated in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_production_gwh:
+            type: sum
+            label: Electricity generated
+            description: Electricity generated, in gigawatt hours.
+            format: '#,##0.0'
+  - name: nuclear_gwh
+    description: Generated by nuclear plants in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          sum_nuclear_gwh:
+            type: sum
+            hidden: true
+  - name: wind_gwh
+    description: Generated by wind farms in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          sum_wind_gwh:
+            type: sum
+            hidden: true
+  - name: solar_gwh
+    description: Generated by solar panels in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          sum_solar_gwh:
+            type: sum
+            hidden: true
+  - name: hydro_gwh
+    description: Generated by hydro plants in the day, in gigawatt hours.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          sum_hydro_gwh:
+            type: sum
+            hidden: true
+  - name: sent_out_gwh
+    description: 'Power sent out in the day, in gigawatt hours: across the borders for France, to other regions and abroad for a region. Counts only the half hours with a net flow out.'
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_sent_out_gwh:
+            type: sum
+            label: Power sent out
+            description: Power sent out, in gigawatt hours.
+            format: '#,##0.0'
+  - name: brought_in_gwh
+    description: Power brought in during the day, in gigawatt hours. Counts only the half hours with a net flow in.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_brought_in_gwh:
+            type: sum
+            label: Power brought in
+            description: Power brought in, in gigawatt hours.
+            format: '#,##0.0'
+  - name: peak_demand_mw
+    description: The highest demand in any half hour of the day, in megawatts.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          max_peak_demand_mw:
+            type: max
+            label: Peak demand
+            format: '#,##0'
+            description: Highest demand in any half hour, in megawatts.
+  - name: co2_g_per_kwh
+    description: Average grams of CO2 per kilowatt hour generated over the day. An estimate for regions.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_co2_g_per_kwh:
+            type: average
+            label: CO2 intensity
+            description: Average grams of CO2 per kilowatt hour generated. An estimate for regions.
+            format: '0'
+  - name: co2_spread
+    description: The gap between the dirtiest and the cleanest half hour of the day, in grams of CO2 per kilowatt hour.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          max_co2_spread:
+            type: max
+            label: CO2 range within the day
+            format: '0'
+            description: The widest gap between a day's dirtiest and cleanest half hour, in grams of CO2 per kilowatt hour.
+  - name: co2_at_18h
+    description: Grams of CO2 per kilowatt hour at 18:00, when many people get home and plug in.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_co2_at_18h:
+            type: average
+            label: CO2 intensity at 18:00
+            description: Average grams of CO2 per kilowatt hour at 18:00.
+            format: '0'
+  - name: greenest_four_hours_co2
+    description: Average grams of CO2 per kilowatt hour over the cleanest four hours in a row within the day.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_greenest_four_hours_co2:
+            type: average
+            label: CO2 intensity in the cleanest four hours
+            description: Average grams of CO2 per kilowatt hour over each day's cleanest four hours in a row.
+            format: '0'
+  - name: greenest_four_hours_start
+    description: The time the day's cleanest four hours in a row began, such as 02:30.
+    config:
+      meta:
+        dimension:
+          label: Cleanest four hours start at
+  - name: greenest_four_hours_start_hour
+    description: The time the day's cleanest four hours in a row began, as a number of hours, so 02:30 is 2.5.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          avg_greenest_four_hours_start_hour:
+            type: average
+            label: Cleanest four hours start (hour of day)
+            format: '0.0'
+            description: The hour of day the cleanest four hours began. Meant for one day and one region at a time.
+    data_tests:
+    - dbt_utils.accepted_range:
+        arguments:
+          min_value: 0
+          max_value: 24
+

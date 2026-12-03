@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_tariff_prices_average_standard_variable_tariff
+      m2: fct_supplier_tariff_prices_average_cheapest_tariff
+      m3: fct_supplier_tariff_prices_average_market_cheapest_tariff
+      x: fct_supplier_tariff_prices_supplier
+    optionValues:
+      legendPosition: top
+      m1Color: '#1d3c6e'
+      m1Name: Standard variable tariff
+      m2Color: '#00b894'
+      m2Name: Supplier's cheapest tariff
+      m3Color: '#ec4647'
+      m3LineStyle: dashed
+      m3Name: Cheapest in the market
+      m3Type: line
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xName: ''
+      yName: Pounds a year
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: 'For each large supplier: the average yearly bill on its standard variable tariff and on
+  its cheapest tariff, with the cheapest tariff in the whole market as a line. A typical household taking
+  gas and electricity. Ofgem publishes this as a snapshot with no date, and it can be a few months older
+  than the monthly tiles above, so its figures can differ from them.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_tariff_prices_supplier
+  exploreName: fct_supplier_tariff_prices
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_tariff_prices_average_standard_variable_tariff
+  - fct_supplier_tariff_prices_average_cheapest_tariff
+  - fct_supplier_tariff_prices_average_market_cheapest_tariff
+  sorts:
+  - descending: true
+    fieldId: fct_supplier_tariff_prices_average_standard_variable_tariff
+  tableCalculations: []
+  timezone: project_timezone
+name: Each large supplier's standard tariff against its cheapest, Ofgem's latest snapshot
+slug: supplier-tariff-prices
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_tariff_prices_supplier
+  - fct_supplier_tariff_prices_average_standard_variable_tariff
+  - fct_supplier_tariff_prices_average_cheapest_tariff
+  - fct_supplier_tariff_prices_average_market_cheapest_tariff
+tableName: fct_supplier_tariff_prices
+verification: null
+version: 1

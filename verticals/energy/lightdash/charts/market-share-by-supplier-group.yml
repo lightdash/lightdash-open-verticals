@@ -1,0 +1,56 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_market_share_total_market_share
+      splitBy: fct_market_share_supplier_group
+      x: fct_market_share_quarter_start
+    optionValues:
+      areaOpacity: 85
+      legendPosition: top
+      lineWidth: 1
+      m1Name: Market share
+      seriesType: area
+      showLegend: true
+      splitColorGroups: Big six brands=big six=#1d3c6e; Newer suppliers=newer=#f050f8; Small suppliers=small=#b0b0b0
+      stack: normal
+      tooltipStackPercent: false
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{MMM} {yyyy}'
+      yMax: '100'
+      yName: Share of households (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: The same shares added up into three groups. The big six brands are British Gas, EDF, E.ON,
+  npower, Scottish Power and SSE. Newer suppliers are every other named supplier, such as Octopus, OVO,
+  Bulb and Utility Warehouse. Small suppliers are those below 1%. For the fuel chosen at the top.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_market_share_quarter_start
+  - fct_market_share_supplier_group
+  exploreName: fct_market_share
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: false
+    fieldId: fct_market_share_quarter_start
+  tableCalculations: []
+  timezone: project_timezone
+name: The big six brands against everyone else, since 2004
+slug: market-share-by-supplier-group
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_market_share_quarter_start
+  - fct_market_share_supplier_group
+  - fct_market_share_total_market_share
+tableName: fct_market_share
+verification: null
+version: 1

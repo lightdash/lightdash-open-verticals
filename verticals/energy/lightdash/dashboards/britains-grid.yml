@@ -1,0 +1,150 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where Britain's electricity comes from, how clean it is since 2009, and how it compares with
+  France.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Britain's grid
+ownerEmail: josh@lightdash.com
+slug: britains-grid
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Where Britain''s electricity comes from and how clean it is, every half hour since 2009,
+      from the National Energy System Operator, and how it compares with France next door. Figures are
+      for everything supplied to the national grid, imports included.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Britain's grid
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: CO2 per kWh on Britain's grid, latest day
+    chartSlug: gb-co2-headline
+    hideTitle: false
+    title: CO2 per kWh
+  tabSlug: null
+  tileSlug: gb-co2-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Low carbon share of Britain's electricity, latest day
+    chartSlug: gb-low-carbon-headline
+    hideTitle: false
+    title: Low carbon share
+  tabSlug: null
+  tileSlug: gb-low-carbon-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Wind share of Britain's electricity, latest day
+    chartSlug: gb-wind-headline
+    hideTitle: false
+    title: Wind share
+  tabSlug: null
+  tileSlug: gb-wind-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: Gas share of Britain's electricity, latest day
+    chartSlug: gb-gas-headline
+    hideTitle: false
+    title: Gas and coal share
+  tabSlug: null
+  tileSlug: gb-gas-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: How has Britain's electricity changed?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: Where Britain's electricity came from, each year since 2009
+    chartSlug: gb-mix-by-year
+    hideTitle: false
+    title: Where Britain's electricity came from, each year since 2009
+  tabSlug: null
+  tileSlug: gb-mix-by-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartName: CO2 per kWh on Britain's grid, each month since 2009
+    chartSlug: gb-co2-by-month
+    hideTitle: false
+    title: CO2 per kWh, each month since 2009
+  tabSlug: null
+  tileSlug: gb-co2-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 20
+- h: 9
+  properties:
+    chartName: 'Windy days are clean days: wind share against CO2, each day this year'
+    chartSlug: gb-wind-against-co2
+    hideTitle: false
+    title: Windy days are clean days
+  tabSlug: null
+  tileSlug: gb-wind-against-co2
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 20
+- h: 1
+  properties:
+    showDivider: false
+    text: How does Britain compare with France?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 9
+  properties:
+    chartName: 'Britain against France: CO2 per kWh, each week since 2023'
+    chartSlug: gb-against-france-co2
+    hideTitle: false
+    title: 'Britain against France: CO2 per kWh, each week since 2023'
+  tabSlug: null
+  tileSlug: gb-against-france-co2
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+verification: null
+verified: true
+version: 1

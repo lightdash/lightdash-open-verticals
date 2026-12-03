@@ -1,0 +1,150 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Wholesale gas and electricity prices, how they reach the price cap, what they did to switching,
+  and household energy prices against prices in general.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Wholesale prices and bills
+ownerEmail: josh@lightdash.com
+slug: wholesale-prices-and-bills
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'What suppliers pay for gas and electricity on the wholesale market, how that reaches the
+      price cap months later, what it did to switching, and how household energy prices have moved against
+      prices in general. Wholesale prices are Ofgem''s, household price indices the ONS''s.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: From the wholesale market to the bill
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Wholesale gas price, latest month
+    chartSlug: wholesale-gas-headline
+    hideTitle: false
+    title: Wholesale gas price
+  tabSlug: null
+  tileSlug: wholesale-gas-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Wholesale electricity price, latest month
+    chartSlug: wholesale-electricity-headline
+    hideTitle: false
+    title: Wholesale electricity price
+  tabSlug: null
+  tileSlug: wholesale-electricity-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Household electricity prices against 2015, latest month
+    chartSlug: household-electricity-prices-headline
+    hideTitle: false
+    title: Household electricity prices
+  tabSlug: null
+  tileSlug: household-electricity-prices-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: Household gas prices against 2015, latest month
+    chartSlug: household-gas-prices-headline
+    hideTitle: false
+    title: Household gas prices
+  tabSlug: null
+  tileSlug: household-gas-prices-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: What does energy cost on the wholesale market?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Wholesale gas and electricity prices, each month since 2010
+    chartSlug: wholesale-prices-by-month
+    hideTitle: false
+    title: Wholesale gas and electricity prices, each month since 2010
+  tabSlug: null
+  tileSlug: wholesale-prices-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: How do wholesale prices reach households?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 19
+- h: 10
+  properties:
+    chartName: The wholesale gas price against the price cap, each month since 2019
+    chartSlug: wholesale-gas-and-the-price-cap
+    hideTitle: false
+    title: The wholesale gas price against the price cap
+  tabSlug: null
+  tileSlug: wholesale-gas-and-the-price-cap
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 20
+- h: 9
+  properties:
+    chartName: Customers switching supplier against the wholesale gas price, each month since 2015
+    chartSlug: switching-and-wholesale-gas
+    hideTitle: false
+    title: Switching against the wholesale gas price
+  tabSlug: null
+  tileSlug: switching-and-wholesale-gas
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 30
+- h: 9
+  properties:
+    chartName: Household energy prices against all prices, each month since 2015
+    chartSlug: household-energy-against-all-prices
+    hideTitle: false
+    title: Household energy prices against all prices
+  tabSlug: null
+  tileSlug: household-energy-against-all-prices
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 30
+verification: null
+verified: true
+version: 1

@@ -1,0 +1,206 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: The energy price cap, what it is made of, how it compares with the tariffs on sale, and who
+  is still on a default tariff.
+filters:
+  dimensions:
+  - label: Payment method
+    operator: equals
+    required: true
+    singleValue: true
+    target:
+      fieldId: fct_price_cap_costs_payment_method
+      tableName: fct_price_cap_costs
+    tileTargets:
+      accounts-by-tariff-type: false
+      cheapest-tariff-headline: false
+      fixed-tariff-headline: false
+      prepayment-prices-by-month: false
+      share-on-default-tariffs: false
+      standard-variable-tariff-headline: false
+      supplier-tariff-prices: false
+      tariff-prices-by-month: false
+    values:
+    - Direct Debit
+  metrics: []
+  tableCalculations: []
+name: Prices and the price cap
+ownerEmail: josh@lightdash.com
+slug: prices-and-the-price-cap
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'The price cap limits what a supplier can charge a household on a default tariff. This page
+      shows the cap, what it is made of, how it compares with the deals on sale, and which suppliers''
+      customers are still on default tariffs. Bills are for a typical household taking gas and electricity,
+      in pounds a year.
+
+
+      **Choose a payment method at the top** to change the price cap tiles. The tariff price tiles are
+      not split by payment method.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: What households pay
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Price cap level, newest period
+    chartSlug: price-cap-headline
+    hideTitle: false
+    title: Price cap level
+  tabSlug: null
+  tileSlug: price-cap-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Average standard variable tariff, latest month
+    chartSlug: standard-variable-tariff-headline
+    hideTitle: false
+    title: Average standard variable tariff
+  tabSlug: null
+  tileSlug: standard-variable-tariff-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Average fixed tariff, latest month
+    chartSlug: fixed-tariff-headline
+    hideTitle: false
+    title: Average fixed tariff
+  tabSlug: null
+  tileSlug: fixed-tariff-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: Cheapest tariff on the market, latest month
+    chartSlug: cheapest-tariff-headline
+    hideTitle: false
+    title: Cheapest tariff on the market
+  tabSlug: null
+  tileSlug: cheapest-tariff-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: What is the price cap made of?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 11
+  properties:
+    chartName: What the price cap is made of, each cap period
+    chartSlug: price-cap-costs-by-period
+    hideTitle: false
+    title: What the price cap is made of, each cap period
+  tabSlug: null
+  tileSlug: price-cap-costs-by-period
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: How do the deals on sale compare?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 21
+- h: 10
+  properties:
+    chartName: Tariff prices against the price cap, each month since 2012
+    chartSlug: tariff-prices-by-month
+    hideTitle: false
+    title: Tariff prices against the price cap, each month since 2012
+  tabSlug: null
+  tileSlug: tariff-prices-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 22
+- h: 8
+  properties:
+    chartName: Each large supplier's standard tariff against its cheapest, Ofgem's latest snapshot
+    chartSlug: supplier-tariff-prices
+    hideTitle: false
+    title: Each large supplier's standard tariff against its cheapest
+  tabSlug: null
+  tileSlug: supplier-tariff-prices
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 32
+- h: 8
+  properties:
+    chartName: Prepayment prices against the prepayment cap, each month since 2016
+    chartSlug: prepayment-prices-by-month
+    hideTitle: false
+    title: Prepayment prices against the prepayment cap
+  tabSlug: null
+  tileSlug: prepayment-prices-by-month
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 32
+- h: 1
+  properties:
+    showDivider: false
+    text: Who is still on a default tariff?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 40
+- h: 9
+  properties:
+    chartName: Electricity accounts by supplier and tariff type, latest quarter
+    chartSlug: accounts-by-tariff-type
+    hideTitle: false
+    title: Electricity accounts by supplier and tariff type
+  tabSlug: null
+  tileSlug: accounts-by-tariff-type
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 41
+- h: 9
+  properties:
+    chartName: Share of each supplier's customers on each tariff type, latest quarter
+    chartSlug: share-on-default-tariffs
+    hideTitle: false
+    title: Share of each supplier's customers on each tariff type
+  tabSlug: null
+  tileSlug: share-on-default-tariffs
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 41
+verification: null
+verified: true
+version: 1

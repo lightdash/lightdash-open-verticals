@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_active_suppliers_month_start_month
+      value: fct_active_suppliers_active_suppliers
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 0
+      comparisonFormat: raw
+      comparisonLabel: on the count before
+      comparisonSource: previousPeriod
+      label: Active suppliers, {fct_active_suppliers_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#00b894'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: How many companies supply gas or electricity to households in Great Britain. The count peaked
+  at 70 in 2018, before the 2021 gas price rise put dozens out of business. Counted once a year to 2015
+  and each quarter since. The comparison is with the count before.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_active_suppliers_month_start_month
+  exploreName: fct_active_suppliers
+  filters:
+    dimensions:
+      and:
+      - id: b67a7141-4a93-5a84-b151-42604eb8ef30
+        operator: equals
+        target:
+          fieldId: fct_active_suppliers_supplies
+        values:
+        - Total
+      id: 74eced37-88ba-5b0b-a30a-1a35b0ea3f13
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_active_suppliers_active_suppliers
+  sorts:
+  - descending: true
+    fieldId: fct_active_suppliers_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Active household suppliers, latest count
+slug: active-suppliers-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_active_suppliers_month_start_month
+  - fct_active_suppliers_active_suppliers
+tableName: fct_active_suppliers
+verification: null
+version: 1

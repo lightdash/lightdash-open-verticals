@@ -1,0 +1,2181 @@
+{
+  "fieldMapping": {
+    "time": "g_time",
+    "values": [
+      "g_nuclear",
+      "g_hydro",
+      "g_wind",
+      "g_solar",
+      "g_gas"
+    ],
+    "centre": "g_co2"
+  },
+  "fields": {
+    "g_time": {
+      "label": "Time of day",
+      "tableLabel": "French grid"
+    },
+    "g_nuclear": {
+      "label": "Nuclear",
+      "tableLabel": "French grid"
+    },
+    "g_hydro": {
+      "label": "Hydro",
+      "tableLabel": "French grid"
+    },
+    "g_wind": {
+      "label": "Wind",
+      "tableLabel": "French grid"
+    },
+    "g_solar": {
+      "label": "Solar",
+      "tableLabel": "French grid"
+    },
+    "g_gas": {
+      "label": "Gas",
+      "tableLabel": "French grid"
+    },
+    "g_co2": {
+      "label": "CO2 intensity",
+      "tableLabel": "French grid"
+    }
+  },
+  "rows": [
+    {
+      "g_time": {
+        "value": {
+          "raw": "00:00",
+          "formatted": "00:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41000,
+          "formatted": "41,000"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "00:30",
+          "formatted": "00:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41261,
+          "formatted": "41,261"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6985,
+          "formatted": "6,985"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "01:00",
+          "formatted": "01:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41517,
+          "formatted": "41,517"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6939,
+          "formatted": "6,939"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "01:30",
+          "formatted": "01:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41765,
+          "formatted": "41,765"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6863,
+          "formatted": "6,863"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "02:00",
+          "formatted": "02:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42000,
+          "formatted": "42,000"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6759,
+          "formatted": "6,759"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "02:30",
+          "formatted": "02:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42217,
+          "formatted": "42,217"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6628,
+          "formatted": "6,628"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "03:00",
+          "formatted": "03:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42414,
+          "formatted": "42,414"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6473,
+          "formatted": "6,473"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "03:30",
+          "formatted": "03:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42586,
+          "formatted": "42,586"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6296,
+          "formatted": "6,296"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "04:00",
+          "formatted": "04:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42732,
+          "formatted": "42,732"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6101,
+          "formatted": "6,101"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "04:30",
+          "formatted": "04:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42847,
+          "formatted": "42,847"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5890,
+          "formatted": "5,890"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "05:00",
+          "formatted": "05:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42932,
+          "formatted": "42,932"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5667,
+          "formatted": "5,667"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "05:30",
+          "formatted": "05:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42983,
+          "formatted": "42,983"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5436,
+          "formatted": "5,436"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "06:00",
+          "formatted": "06:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 43000,
+          "formatted": "43,000"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5201,
+          "formatted": "5,201"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "06:30",
+          "formatted": "06:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42983,
+          "formatted": "42,983"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7392,
+          "formatted": "7,392"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4967,
+          "formatted": "4,967"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "07:00",
+          "formatted": "07:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42932,
+          "formatted": "42,932"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7778,
+          "formatted": "7,778"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4736,
+          "formatted": "4,736"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "07:30",
+          "formatted": "07:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42849,
+          "formatted": "42,849"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8155,
+          "formatted": "8,155"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4513,
+          "formatted": "4,513"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 1281,
+          "formatted": "1,281"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 32,
+          "formatted": "32"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "08:00",
+          "formatted": "08:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42733,
+          "formatted": "42,733"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8518,
+          "formatted": "8,518"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4302,
+          "formatted": "4,302"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 2536,
+          "formatted": "2,536"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 31,
+          "formatted": "31"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "08:30",
+          "formatted": "08:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42588,
+          "formatted": "42,588"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8861,
+          "formatted": "8,861"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4106,
+          "formatted": "4,106"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 3739,
+          "formatted": "3,739"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 30,
+          "formatted": "30"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "09:00",
+          "formatted": "09:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42416,
+          "formatted": "42,416"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9181,
+          "formatted": "9,181"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3929,
+          "formatted": "3,929"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 4866,
+          "formatted": "4,866"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 30,
+          "formatted": "30"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "09:30",
+          "formatted": "09:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42220,
+          "formatted": "42,220"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9474,
+          "formatted": "9,474"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3773,
+          "formatted": "3,773"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 5894,
+          "formatted": "5,894"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 29,
+          "formatted": "29"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "10:00",
+          "formatted": "10:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 42002,
+          "formatted": "42,002"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9735,
+          "formatted": "9,735"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3642,
+          "formatted": "3,642"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 6802,
+          "formatted": "6,802"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 28,
+          "formatted": "28"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "10:30",
+          "formatted": "10:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41768,
+          "formatted": "41,768"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9963,
+          "formatted": "9,963"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3538,
+          "formatted": "3,538"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 7571,
+          "formatted": "7,571"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 28,
+          "formatted": "28"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "11:00",
+          "formatted": "11:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41520,
+          "formatted": "41,520"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10153,
+          "formatted": "10,153"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3462,
+          "formatted": "3,462"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8187,
+          "formatted": "8,187"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "11:30",
+          "formatted": "11:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41264,
+          "formatted": "41,264"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10303,
+          "formatted": "10,303"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3416,
+          "formatted": "3,416"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8635,
+          "formatted": "8,635"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "12:00",
+          "formatted": "12:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 41003,
+          "formatted": "41,003"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10412,
+          "formatted": "10,412"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3400,
+          "formatted": "3,400"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8908,
+          "formatted": "8,908"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "12:30",
+          "formatted": "12:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40742,
+          "formatted": "40,742"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10478,
+          "formatted": "10,478"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3415,
+          "formatted": "3,415"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 9000,
+          "formatted": "9,000"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "13:00",
+          "formatted": "13:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40486,
+          "formatted": "40,486"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10500,
+          "formatted": "10,500"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3461,
+          "formatted": "3,461"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8908,
+          "formatted": "8,908"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "13:30",
+          "formatted": "13:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40238,
+          "formatted": "40,238"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10478,
+          "formatted": "10,478"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3536,
+          "formatted": "3,536"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8635,
+          "formatted": "8,635"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "14:00",
+          "formatted": "14:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40003,
+          "formatted": "40,003"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10413,
+          "formatted": "10,413"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3639,
+          "formatted": "3,639"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 8187,
+          "formatted": "8,187"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 27,
+          "formatted": "27"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "14:30",
+          "formatted": "14:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39786,
+          "formatted": "39,786"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10305,
+          "formatted": "10,305"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3770,
+          "formatted": "3,770"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 7571,
+          "formatted": "7,571"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 28,
+          "formatted": "28"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "15:00",
+          "formatted": "15:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39589,
+          "formatted": "39,589"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 10155,
+          "formatted": "10,155"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 3925,
+          "formatted": "3,925"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 6802,
+          "formatted": "6,802"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 28,
+          "formatted": "28"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "15:30",
+          "formatted": "15:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39416,
+          "formatted": "39,416"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9966,
+          "formatted": "9,966"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4101,
+          "formatted": "4,101"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 5894,
+          "formatted": "5,894"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 29,
+          "formatted": "29"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "16:00",
+          "formatted": "16:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39270,
+          "formatted": "39,270"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9739,
+          "formatted": "9,739"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4297,
+          "formatted": "4,297"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 4866,
+          "formatted": "4,866"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 30,
+          "formatted": "30"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "16:30",
+          "formatted": "16:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39154,
+          "formatted": "39,154"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9478,
+          "formatted": "9,478"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4508,
+          "formatted": "4,508"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 3739,
+          "formatted": "3,739"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 30,
+          "formatted": "30"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "17:00",
+          "formatted": "17:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39069,
+          "formatted": "39,069"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 9186,
+          "formatted": "9,186"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4730,
+          "formatted": "4,730"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 2536,
+          "formatted": "2,536"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 38,
+          "formatted": "38"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "17:30",
+          "formatted": "17:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39018,
+          "formatted": "39,018"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8866,
+          "formatted": "8,866"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 4961,
+          "formatted": "4,961"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 1281,
+          "formatted": "1,281"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 39,
+          "formatted": "39"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "18:00",
+          "formatted": "18:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39000,
+          "formatted": "39,000"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8523,
+          "formatted": "8,523"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5196,
+          "formatted": "5,196"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "18:30",
+          "formatted": "18:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39016,
+          "formatted": "39,016"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 8161,
+          "formatted": "8,161"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5431,
+          "formatted": "5,431"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "19:00",
+          "formatted": "19:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39067,
+          "formatted": "39,067"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7784,
+          "formatted": "7,784"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5661,
+          "formatted": "5,661"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "19:30",
+          "formatted": "19:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39150,
+          "formatted": "39,150"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7397,
+          "formatted": "7,397"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 5885,
+          "formatted": "5,885"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "20:00",
+          "formatted": "20:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39265,
+          "formatted": "39,265"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7006,
+          "formatted": "7,006"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6096,
+          "formatted": "6,096"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "20:30",
+          "formatted": "20:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39410,
+          "formatted": "39,410"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6292,
+          "formatted": "6,292"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "21:00",
+          "formatted": "21:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39582,
+          "formatted": "39,582"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6469,
+          "formatted": "6,469"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 5000,
+          "formatted": "5,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 40,
+          "formatted": "40"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "21:30",
+          "formatted": "21:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39778,
+          "formatted": "39,778"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6625,
+          "formatted": "6,625"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "22:00",
+          "formatted": "22:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 39995,
+          "formatted": "39,995"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6756,
+          "formatted": "6,756"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "22:30",
+          "formatted": "22:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40229,
+          "formatted": "40,229"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6861,
+          "formatted": "6,861"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "23:00",
+          "formatted": "23:00"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40476,
+          "formatted": "40,476"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6937,
+          "formatted": "6,937"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    },
+    {
+      "g_time": {
+        "value": {
+          "raw": "23:30",
+          "formatted": "23:30"
+        }
+      },
+      "g_nuclear": {
+        "value": {
+          "raw": 40733,
+          "formatted": "40,733"
+        }
+      },
+      "g_hydro": {
+        "value": {
+          "raw": 7000,
+          "formatted": "7,000"
+        }
+      },
+      "g_wind": {
+        "value": {
+          "raw": 6984,
+          "formatted": "6,984"
+        }
+      },
+      "g_solar": {
+        "value": {
+          "raw": 0,
+          "formatted": "0"
+        }
+      },
+      "g_gas": {
+        "value": {
+          "raw": 3000,
+          "formatted": "3,000"
+        }
+      },
+      "g_co2": {
+        "value": {
+          "raw": 33,
+          "formatted": "33"
+        }
+      }
+    }
+  ],
+  "options": {
+    "showLegend": true,
+    "centreSummary": "average",
+    "centreCaption": "g CO2 per kWh",
+    "holeSize": 42,
+    "seriesColours": ""
+  },
+  "colorPalette": [
+    "#8f7cf7",
+    "#3f8cff",
+    "#7fd6f5",
+    "#ffc24a",
+    "#ff7a59",
+    "#6fd08c"
+  ],
+  "pivotDetails": null,
+  "seriesColors": {},
+  "valueColors": {},
+  "underlyingData": {
+    "enabled": false
+  },
+  "drillDown": {
+    "enabled": false
+  }
+}

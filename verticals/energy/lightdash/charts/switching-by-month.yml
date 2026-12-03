@@ -1,0 +1,55 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_switching_total_switches
+      m2: fct_switching_total_switches_to_other_suppliers
+      x: fct_switching_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      m1Color: '#f47230'
+      m1Name: All switches
+      m2Color: '#1d3c6e'
+      m2Name: To newer and smaller suppliers
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Switches a month
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: Households that moved supplier each month, for the fuel chosen at the top. The second line
+  is switches to suppliers outside the large established group, which Ofgem publishes from 2010 and which
+  shows as zero before then. Switching all but stopped in late 2021 and 2022, when no tariff was cheaper
+  than the price cap.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_switching_month_start
+  exploreName: fct_switching
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_switching_total_switches
+  - fct_switching_total_switches_to_other_suppliers
+  sorts:
+  - descending: false
+    fieldId: fct_switching_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Customers switching supplier, each month since 2003
+slug: switching-by-month
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_switching_month_start
+  - fct_switching_total_switches
+  - fct_switching_total_switches_to_other_suppliers
+tableName: fct_switching
+verification: null
+version: 1

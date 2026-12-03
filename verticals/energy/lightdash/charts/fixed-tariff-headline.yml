@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_tariff_prices_month_start_month
+      value: fct_tariff_prices_average_annual_bill
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Average fixed tariff, {fct_tariff_prices_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#f47230'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The average yearly bill on fixed tariffs on sale, for a typical household taking gas and
+  electricity. Not changed by the payment method filter.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_tariff_prices_month_start_month
+  exploreName: fct_tariff_prices
+  filters:
+    dimensions:
+      and:
+      - id: 4ca65917-982b-571d-b442-69c8ea780ef0
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_price_group
+        values:
+        - All payment methods
+      - id: 9618a981-f15e-5b04-bb35-e06df55fce04
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_tariff
+        values:
+        - Average fixed tariff
+      id: c43e995e-2c15-5c4c-9314-96273d7f2e0a
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_average_annual_bill
+  sorts:
+  - descending: true
+    fieldId: fct_tariff_prices_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average fixed tariff, latest month
+slug: fixed-tariff-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_tariff_prices_month_start_month
+  - fct_tariff_prices_average_annual_bill
+tableName: fct_tariff_prices
+verification: null
+version: 1

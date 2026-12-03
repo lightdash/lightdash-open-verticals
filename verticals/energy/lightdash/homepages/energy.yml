@@ -1,0 +1,135 @@
+contentType: homepage
+version: 1
+name: energy
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # Why did Britain's energy bills double, and where is power going next?
+
+              **The price cap on a typical home's gas and electricity is £1,723 a year, 65% more than the £1,042 it was in January 2021.**
+
+              Twenty years of Britain's supplier market, price cap, wholesale prices and grid, set against France and the rest of Europe, all public data from Ofgem, NESO, RTE, Ember and the ONS.
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: explore
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: numbers
+      blocks:
+        - id: headline-numbers
+          type: metrics
+          config:
+            title: The numbers right now
+            items:
+              - tableName: fct_tariff_prices
+                metricName: price_cap_level
+                label: Price cap level
+                flipColors: true
+              - tableName: fct_wholesale_prices
+                metricName: electricity_day_ahead_price
+                label: Wholesale electricity price
+                flipColors: true
+              - tableName: fct_gb_grid_daily
+                metricName: gb_co2_g_per_kwh
+                label: CO2 intensity, Britain
+                flipColors: true
+              - tableName: fct_gb_grid_daily
+                metricName: avg_daily_wind_gwh
+                label: Wind power a day
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Start with the story
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: the-supplier-market
+              - contentType: dashboard
+                slug: prices-and-the-price-cap
+              - contentType: dashboard
+                slug: wholesale-prices-and-bills
+              - contentType: dashboard
+                slug: britains-grid
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: Ofgem retail market
+                description: Suppliers, switching and the price cap.
+                url: https://www.ofgem.gov.uk/retail-market-indicators
+              - kind: link
+                title: NESO generation mix
+                description: Britain's grid, every half hour.
+                url: https://www.neso.energy/data-portal/historic-generation-mix
+              - kind: link
+                title: RTE éCO2mix
+                description: France's grid, every 15 minutes.
+                url: https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
+              - kind: link
+                title: Ember electricity data
+                description: Europe's power, country by country.
+                url: https://ember-energy.org/data/monthly-electricity-data
+    - id: play
+      blocks:
+        - id: apps
+          type: resources
+          config:
+            title: Play with France's grid
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: france-grid-replay
+                title: France grid replay
+                description: Press play on a day of France's grid and watch each region's mix change.
+                url: lightdash://apps/france-grid-replay/view
+              - kind: data-app
+                appSlug: when-to-plug-in
+                title: When to plug in
+                description: Find the cleanest hour to charge on France's grid.
+                url: lightdash://apps/when-to-plug-in/view
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: dark
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []

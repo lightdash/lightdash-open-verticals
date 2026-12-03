@@ -1,0 +1,51 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_supplier_ratings_quarter_start_quarter
+      value: fct_supplier_ratings_average_call_wait_minutes
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: on the quarter before
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Call wait in minutes, {fct_supplier_ratings_quarter_start_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#f47230'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'How long a customer waited for their supplier to answer the phone, in minutes, averaged
+  across the suppliers Citizens Advice rated. The comparison is with the quarter before. The line runs
+  from Q4 2017 and peaks in the 2022 energy crisis. Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_quarter_start_quarter
+  exploreName: fct_supplier_ratings
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_ratings_average_call_wait_minutes
+  sorts:
+  - descending: true
+    fieldId: fct_supplier_ratings_quarter_start_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Average call wait, latest quarter
+slug: call-wait-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_quarter_start_quarter
+  - fct_supplier_ratings_average_call_wait_minutes
+tableName: fct_supplier_ratings
+verification: null
+version: 1
