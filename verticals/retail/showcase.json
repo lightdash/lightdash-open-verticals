@@ -2,6 +2,9 @@
   "api_keys": [],
   "cron": "15 15 * * 1",
   "dataset": "lightdash_demo_retail",
+  "demo": {
+    "project_uuid": "c12ae6e1-e77b-4cd4-9c20-db09f69d8d74"
+  },
   "lightdash_project_uuid": "379b9052-a427-4319-84ba-482ef45886b2",
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "retail",

@@ -4,6 +4,9 @@
   ],
   "cron": "30 14 * * 1",
   "dataset": "lightdash_demo_startups",
+  "demo": {
+    "project_uuid": "bfc8e6ee-e780-4c50-a621-440742479bbd"
+  },
   "lightdash_project_uuid": "7df85142-225f-45ad-8f2e-650714e4dcdf",
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "startups",
