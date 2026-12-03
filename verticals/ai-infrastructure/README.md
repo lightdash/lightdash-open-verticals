@@ -1,6 +1,8 @@
-# AI infrastructure demo
+# AI infrastructure
 
-A Lightdash demo project built on public data about the build-out of AI: the money, buildings, hardware and computing power behind it. Six sources, joined on the calendar quarter and the company:
+A [Lightdash](https://www.lightdash.com) showcase built on public data about the build-out of AI: the money, buildings, hardware and computing power behind it. It is kept entirely as code: loaders, a dbt project, and the charts, dashboards and custom chart types that sit on top. It is one of the [Lightdash open verticals](../../README.md).
+
+The sources are joined on the calendar quarter, the company and the US state:
 
 - what AI hardware the United States imports and where it comes from (Census trade figures, monthly from 2013)
 - what is being built: data centres, power plants and chip factories (Census construction spending, monthly from 1993)
@@ -12,40 +14,73 @@ A Lightdash demo project built on public data about the build-out of AI: the mon
 - TSMC's and Taiwan's AI server makers' revenue every month (Taiwan Stock Exchange)
 - what the world's fastest public supercomputers run on (TOP500)
 
-"AI Infrastructure" on analytics.lightdash.cloud, project `4ef72532-ae7c-43c7-84a4-7ca79461d185`: https://analytics.lightdash.cloud/projects/4ef72532-ae7c-43c7-84a4-7ca79461d185/home. It connects to BigQuery as the service account `lightdash-demo-ai-infra@lightdash-analytics.iam.gserviceaccount.com`.
+## Data sources
 
-Each loader pulls one source and replaces a raw table in BigQuery. dbt builds the models. Charts and dashboards are kept as code in `lightdash/`. A weekly GitHub Action reloads, rebuilds and redeploys. The layout follows `lightdash-demo-retail`, `lightdash-demo-energy` and `lightdash-demo-housing`.
+This folder contains code, not data: the loaders download each source from its publisher. `sources.yml` lists every source with its licence and the attribution lines that the "About the data" dashboard shows. The licence of each is in the [Sources](#sources) table below. If you publish charts or screenshots made from this project, keep these attribution lines with them:
 
-## Setup
+- Source: US Census Bureau, USA Trade Online and the International Trade API. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.
+- Source: US Census Bureau, Construction Spending (value of private construction put in place).
+- Source: company 10-Q and 10-K filings, from the SEC's EDGAR company facts API.
+- Source: Epoch AI, GPU clusters dataset (https://epoch.ai/data/gpu-clusters), licensed CC BY 4.0.
+- Source: Epoch AI, Data on AI chip sales (https://epoch.ai/data/ai-chip-sales) and Data on AI chip owners (https://epoch.ai/data/ai-chip-owners), licensed CC BY 4.0.
+- Source: Epoch AI, AI data centers (https://epoch.ai/data/ai-data-centers), licensed CC BY 4.0.
+- Source: Epoch AI, Data on AI companies (https://epoch.ai/data/ai-companies), licensed CC BY 4.0. Most figures are from press reports, with Epoch's confidence level.
+- Source: US Energy Information Administration, Form EIA-861M (Monthly Electric Power Industry Report), sales and revenue by state.
+- Source: Taiwan Stock Exchange, monthly revenue summary of listed companies (上市公司每月營業收入彙總表), from its open data API and Market Observation Post System, under Taiwan's Open Government Data License, version 1.0.
+- Source: Board of Governors of the Federal Reserve System, H.10 foreign exchange rates (Taiwan).
+- Source: TOP500.org, the TOP500 lists of the world's fastest supercomputers (https://top500.org), June 2012 onwards.
 
-You need `uv`, Node 24, the Google Cloud CLI, access to the `lightdash-analytics` BigQuery project and a free Census API key (https://api.census.gov/data/key_signup.html), either in `CENSUS_API_KEY` or in `~/.census_api_key`.
+## Run it on your own Lightdash
+
+You need:
+
+- A Lightdash instance, Lightdash Cloud or [self-hosted](https://docs.lightdash.com/self-host/self-host-lightdash), and a personal access token for it
+- A Google Cloud project with BigQuery, and the [Google Cloud CLI](https://cloud.google.com/sdk/docs/install)
+- [`uv`](https://docs.astral.sh/uv/) and Node 24
+- A free [Census API key](https://api.census.gov/data/key_signup.html), in `CENSUS_API_KEY` or in `~/.census_api_key`
+
+Point the project at your own Google Cloud project, create the raw dataset the loaders write to, then install:
 
 ```bash
-make install
-make auth
+export GCP_PROJECT=<your-gcp-project>
+bq mk --location=US "$GCP_PROJECT:lightdash_demo_ai_infrastructure_raw"
+make install   # Python deps, dbt packages and the Lightdash CLI
+make auth      # sign in to Google Cloud
 ```
 
-## Commands
-
-Run `make` to list everything. The common ones:
+Load the data and build the models. `make build` uses the `dev` target in `profiles/profiles.yml`, which signs in with your own Google account and writes to `lightdash_demo_ai_infrastructure_dev`.
 
 ```bash
-make test                 # unit tests for the loader and the generated content
-make load                 # reload every month (about five minutes)
-make build                # dbt seed, run and test
-make deploy               # deploy the semantic layer (set DBT_TARGET=ci, or it points at the dev datasets)
-make upload               # upload charts and dashboards
+make test      # unit tests for the loaders and the generated content
+make load      # download every source into BigQuery (about five minutes)
+make build     # dbt seed, run and test
 ```
 
-## Where the data goes
+Create a Lightdash project from the dbt project, then upload the content. The Makefile reads your Lightdash URL and token from the environment:
+
+```bash
+export LIGHTDASH_URL=<your-lightdash-url>
+export LIGHTDASH_API_KEY=<your personal access token>
+cd dbt && lightdash deploy --create "AI infrastructure" --profiles-dir ../profiles --select tag:lightdash && cd ..
+export LIGHTDASH_PROJECT=<uuid of the project you just created>
+make upload-chart-types   # the custom chart types, then a wait for each build
+make upload               # charts, dashboards and the AI agent
+make upload-homepages     # the project homepage
+```
+
+Before `make upload`, change the email in `lightdash/spaces/*.space.yml` to your own Lightdash user, or remove the `users` entry. After that, `make deploy` and `make upload` redeploy your changes. Every target that talks to Lightdash stops with a message if `LIGHTDASH_PROJECT` is not set. Run `make` to list every command.
+
+`DBT_TARGET=ci` switches to the `ci` target, which uses application default credentials (a service account key named by `GOOGLE_APPLICATION_CREDENTIALS`, or Workload Identity Federation) and the `lightdash_demo_ai_infrastructure` dataset. That is what the weekly refresh uses.
+
+## How it fits together
+
+Each loader pulls one source and replaces a raw table in BigQuery, only if the new table is not much smaller than the old one, so a truncated download never wipes good data. dbt builds the models. Charts and dashboards are kept as code in `lightdash/`.
 
 | Dataset | Contents |
 |---|---|
-| `lightdash-analytics.lightdash_demo_ai_infrastructure_raw` | `census_imports`, `census_construction`, `sec_financials`, `epoch_gpu_clusters`, `epoch_chip_sales`, `epoch_chip_owners`, `epoch_data_centers`, `epoch_data_center_timelines`, `eia_electricity_sales`, `epoch_ai_companies`, `epoch_ai_company_revenue`, `epoch_ai_company_funding`, `twse_monthly_revenue`, `fed_twd_rate`, `top500_systems`, plus `_load_log` |
-| `lightdash-analytics.lightdash_demo_ai_infrastructure`, `_stg` | Models Lightdash reads and the staging views under them (the `ci` target) |
-| `lightdash-analytics.lightdash_demo_ai_infrastructure_dev`, `_dev_stg` | The same from a local `make build` |
-
-`sources.yml` lists each source with its publisher, licence and attribution.
+| `lightdash_demo_ai_infrastructure_raw` | `census_imports`, `census_construction`, `sec_financials`, `epoch_gpu_clusters`, `epoch_chip_sales`, `epoch_chip_owners`, `epoch_data_centers`, `epoch_data_center_timelines`, `eia_electricity_sales`, `epoch_ai_companies`, `epoch_ai_company_revenue`, `epoch_ai_company_funding`, `twse_monthly_revenue`, `fed_twd_rate`, `top500_systems`, plus `_load_log` |
+| `lightdash_demo_ai_infrastructure`, `_stg` | Models Lightdash reads and the staging views under them (the `ci` target) |
+| `lightdash_demo_ai_infrastructure_dev`, `_dev_stg` | The same from a local `make build` |
 
 ## Sources
 
@@ -61,7 +96,7 @@ make upload               # upload charts and dashboards
 | `epoch_ai_companies` | Epoch AI's [Data on AI companies](https://epoch.ai/data/ai-companies): the labs (`epoch_ai_companies`), every revenue figure reported for them (`epoch_ai_company_revenue`) and their funding rounds (`epoch_ai_company_funding`). Most revenue figures are annualised run rates from press reports, each with Epoch's confidence (Confident, Likely, Uncertain) and source type | CC BY 4.0, cite Epoch AI |
 | `twse_monthly_revenue` | Monthly revenue from January 2015 of TSMC, Foxconn (Hon Hai), Quanta, Wistron, Wiwynn and ASE, from the Taiwan Stock Exchange's monthly revenue summary of listed companies ([open data API](https://openapi.twse.com.tw/) for the newest month, the MOPS archive pages for earlier ones). This is the open route to TSMC's figures; TSMC's own site states no licence and its SEC 6-K filings are not machine readable | [Open Government Data License, version 1.0](https://data.gov.tw/license) (Taiwan), compatible with CC BY 4.0 |
 | `fed_twd_rate` | New Taiwan dollars per US dollar each working day from 2000, from the Federal Reserve's [H.10 release](https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm), to put Taiwanese revenue in US dollars | US government work, public domain |
-| `top500` | Every [TOP500](https://top500.org/) list from June 2012: the 500 fastest public supercomputers with country, maker, accelerator, LINPACK speed and power | No open licence stated ([Copyright TOP500.org](https://top500.org/imprint/)). No open source covers the same systems, so it is included at Josh's decision, 2026-12-03. Cite TOP500.org |
+| `top500` | Every [TOP500](https://top500.org/) list from June 2012: the 500 fastest public supercomputers with country, maker, accelerator, LINPACK speed and power | No open licence stated ([Copyright TOP500.org](https://top500.org/imprint/)). No open source covers the same systems. Cite TOP500.org |
 
 ## Things to know before reading a chart
 
@@ -134,4 +169,8 @@ See `docs/data-roadmap.md` for the open datasets that could be joined in next.
 
 ## Refresh
 
-`.github/workflows/refresh.yml` runs on Mondays at 09:00 UTC and on every push to main. It needs these repo secrets: `GCP_SERVICE_ACCOUNT_KEY` (the service account's JSON key), `CENSUS_API_KEY`, `LIGHTDASH_API_KEY`, `LIGHTDASH_URL` and `LIGHTDASH_PROJECT_UUID`.
+The monorepo's `Refresh` workflow (`.github/workflows/refresh.yml` at the repo root) reloads, rebuilds and redeploys this vertical on Mondays at 13:00 UTC, the `cron` in `showcase.json`, and on every push to main that changes this folder. It runs with `DBT_TARGET=ci` in the `ai-infrastructure` GitHub environment, which holds `CENSUS_API_KEY` and the Lightdash and Google Cloud credentials. The `Admin` workflow then uploads the chart types and publishes the homepage.
+
+## Licence
+
+The code in this folder is released under the [MIT licence](../../LICENSE). The data belongs to its publishers and is used under the licences listed above.
