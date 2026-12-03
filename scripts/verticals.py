@@ -31,6 +31,9 @@ PUBLIC_KEYS = {"slug", "title", "name", "cron", "api_keys", "workflows", "datase
                "lightdash_project_uuid", "about_space", "demo"}
 PUBLIC_DEMO_KEYS = {"project_uuid"}
 LOCAL_ONLY = re.compile(r"/Users/[A-Za-z]|onrender\.com")
+# Top-level fields the Lightdash upload API requires in every lightdash-app.yml (DataAppManifest in
+# @lightdash/common); a missing one passes lint and only fails at upload with HTTP 422.
+APP_MANIFEST_FIELDS = ("codeVersion", "version", "name", "description", "template", "downloadedAt")
 
 
 def public_state(full: dict) -> dict:
@@ -42,7 +45,8 @@ def public_state(full: dict) -> dict:
 
 
 def private_findings(root: Path) -> list[str]:
-    """Machine-local state in showcase.json files, and local paths or private hosts in any committable text file."""
+    """Machine-local state in showcase.json files, local paths or private hosts in any committable text file, and app
+    manifests missing a field the upload needs."""
     found = []
     for name in verticals(root):
         full = state(root, name)
@@ -51,6 +55,11 @@ def private_findings(root: Path) -> list[str]:
         for key in sorted(set(full.get("demo") or {}) - PUBLIC_DEMO_KEYS):
             found.append(f"verticals/{name}/showcase.json: demo.{key} is machine-local, leave it out")
     for path in candidate_files(root):
+        if path.name == "lightdash-app.yml" and path.is_file():
+            present = set(re.findall(r"^([A-Za-z]+):", path.read_text(), re.M))
+            for field in APP_MANIFEST_FIELDS:
+                if field not in present:
+                    found.append(f"{path.relative_to(root)}: {field} is missing; the upload needs it")
         if not path.is_file() or path.stat().st_size > 5_000_000:
             continue
         try:

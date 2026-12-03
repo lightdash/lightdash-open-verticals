@@ -208,3 +208,17 @@ def test_admin_covers_a_vertical_with_only_announcements(root, capsys):
     news.mkdir()
     (news / "announcements.yml").write_text("- title: x\n")
     assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin") == ["news"]
+
+
+def test_check_refuses_an_app_manifest_missing_a_field_the_upload_needs(root, capsys):
+    app = vertical(root, "a") / "lightdash" / "apps" / "x"
+    app.mkdir(parents=True)
+    manifest = "codeVersion: 1\nslug: x\nversion: 1\nname: X\ndescription: d\ntemplate: null\n"
+    (app / "lightdash-app.yml").write_text(manifest)
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "downloadedAt" in capsys.readouterr().out
+    (app / "lightdash-app.yml").write_text(manifest + "downloadedAt: '2026-12-03T00:00:00.000Z'\n")
+    assert v.main(["--root", str(root), "check"]) == 0
