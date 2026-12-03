@@ -1,6 +1,6 @@
 # Showcase homepage pattern
 
-Each showcase's project homepage is a homepage as code in `lightdash/homepages/<name>.yml`, with `name:` at the top level and `publication: {isDefault: true, groups: [], roles: []}` so every visitor gets it. `lightdash/homepages/housing.yml` is the reference.
+Each showcase's project homepage is a homepage as code in `lightdash/homepages/<name>.yml`, with `name:` at the top level and `publication: {isDefault: true, groups: [], roles: []}` so every visitor gets it. `verticals/housing/lightdash/homepages/housing.yml` is the reference.
 
 ## Block order
 
@@ -22,8 +22,12 @@ Each showcase's project homepage is a homepage as code in `lightdash/homepages/<
 
 - **KPI labels:** the `label` on a KPI item is ignored; the card shows the metric's own label, so set the label in the semantic layer.
 - **KPI time dimension:** each KPI metric's table needs a `default_time_dimension` with a monthly default, and `DAY` in that dimension's `time_intervals`, or the card fails ("unknown dimension ..._day"). The card shows the latest month with data in the last 13 months against the month before, so the metric needs recent data. A table with future rows and empty values gives an empty card.
-- **KPI colours:** use the default colours (up green, down red) unless good and bad is obvious to every visitor. Housing leaves all four unflipped. CLI 3.240.5 strips `flipColors`; use 3.507.1 or later if a showcase needs it.
-- **Dashboard thumbnails:** collections can't show them; only data apps get live thumbnails.
+- **KPI colours:** use the default colours (up green, down red) unless good and bad is obvious to every visitor. Set `flipColors: true` on the item where a rise is plainly bad (a price cap, a wholesale price, CO2 per kWh); Housing leaves house price and rent unflipped. The Admin workflow's CLI keeps `flipColors`; CLI versions before 3.507.1 strip it.
+- **KPI units:** put the unit in the metric's format (for example a `g/kWh` suffix) or its label, so the card makes sense on its own.
+- **Whole months:** the card picks the newest month with data, so a daily metric compares a few days of the current month with all of the last one and swings wildly. Give such metrics a time dimension that is empty for days in the incomplete month, so the newest month with data is the last complete one. Avoid a percentage change of a percentage (a share); show a level instead, such as average GWh a day.
+- **No monthly data:** if the data is yearly, skip the metrics block and put one striking fact in bold in the headline paragraph instead. Remember to update it when the next year's figures are published.
+- **Dashboard thumbnails:** collections can't show them. Card layout also truncates long titles and shows view counts, so the list layout usually reads better.
+- **Data-app thumbnails:** Lightdash no longer captures them. Commit `lightdash/apps/<app>/thumbnail.png` (PNG, under 10 MB, cropped to the homepage card's 4:1 shape, showing the app mid-use); the Admin workflow uploads it to each app on both instances.
 - **CTA theme:** the `brand` theme makes the button text unreadable; use `dark`.
 - **Spacing:** the ask block keeps product spacing above and below it (32px and 56px in compact), and the headline markdown is always a bordered card. Neither can be configured.
-- **Admin upload:** homepages need project Admin. The weekly refresh uploads with `--skip-homepages`; the "Chart types and homepages" workflow uploads and publishes them with the Admin service accounts on analytics and the demo, after every Refresh. To test locally: `lightdash upload --homepages <name> --publish --project <uuid> -p ./lightdash`.
+- **Admin upload:** homepages need project Admin. The Refresh uploads with `--skip-homepages`; the Admin workflow uploads and publishes them with the Admin service accounts on analytics and the demo, after every Refresh. To test locally: `lightdash upload --homepages <name> --publish --project <uuid> -p ./lightdash`.

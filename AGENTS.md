@@ -9,6 +9,10 @@ Open-data industry showcases for Lightdash, one per folder under `verticals/<nam
 3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs your own credentials: Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT` where the README lists it) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
 4. Before committing, run `python3 scripts/verticals.py check` from the repository root. It fails on any file you could commit under `verticals/` that holds a local path or private host, and on `showcase.json` fields that are not public.
 
+## Add data and content
+
+[docs/content-workflow.md](docs/content-workflow.md) covers growing a vertical: choosing open sources and recording their licence, loader conventions, joining in the semantic layer, content as code (dashboards, verification, metrics catalog, agents, pins, data-app thumbnails) and checking the result as a visitor. [docs/homepage-pattern.md](docs/homepage-pattern.md) is the layout every showcase homepage follows.
+
 ## Ship a change
 
 - Open a pull request; never push to main. The required check is `all-checks`, which fails if any vertical the change touches fails its tests. Merge only when every check is green.
