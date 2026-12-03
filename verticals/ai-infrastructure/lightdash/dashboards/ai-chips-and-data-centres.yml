@@ -1,0 +1,250 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'How much AI computing power is sold each quarter, by whom and to whom, the world''s largest
+  AI data centres with their plans to 2030, and the electricity sold to businesses in the states where
+  they are: Epoch AI, joined to company SEC filings on the quarter and the company and to EIA electricity
+  sales on the state.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: AI chips and data centres
+ownerEmail: josh@lightdash.com
+slug: ai-chips-and-data-centres
+spaceSlug: ai-build-out
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'How much AI computing power is being made, who buys it and where it goes. Epoch AI estimates
+      the AI chips sold each quarter by designer and who bought them, and tracks the world''s largest
+      AI data centres from satellite images, permits and company statements, with their plans to 2030.
+      This page joins those estimates to the companies'' SEC filings in the semantic layer, on the quarter
+      and the company, and to the electricity sold in each US state (EIA), on the state.
+
+
+      **Computing power is in H100 equivalents**, the number of Nvidia H100 chips that would match it,
+      so chips of different kinds and ages can be added up. **These are estimates**: Epoch gives a range
+      for each, and the newest quarter is still being counted.
+
+
+      [The AI build-out](../the-ai-build-out/view) · [AI chips and data centres](../ai-chips-and-data-centres/view)
+      · [Who earns from the AI build-out](../who-earns-from-the-ai-build-out/view) · [AI hardware coming
+      into the US](../ai-hardware-coming-into-the-us/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: AI chips and data centres
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: AI computing power sold, latest quarter
+    chartSlug: computing-power-sold-headline
+    hideTitle: false
+    title: AI computing power sold
+  tabSlug: null
+  tileSlug: computing-power-sold-headline
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Power of the largest AI data centres, this quarter
+    chartSlug: data-centre-power-headline
+    hideTitle: false
+    title: Power of the largest AI data centres
+  tabSlug: null
+  tileSlug: data-centre-power-headline
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: How much AI computing power is being made?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: AI computing power sold each quarter, by kind of chip, since 2022
+    chartSlug: ai-computing-power-sold-by-kind
+    hideTitle: false
+    title: AI computing power sold each quarter, by kind of chip
+  tabSlug: null
+  tileSlug: ai-computing-power-sold-by-kind
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: Nvidia revenue for each H100 equivalent of computing power it sold, since 2023
+    chartSlug: nvidia-revenue-per-unit-of-computing-power
+    hideTitle: false
+    title: Nvidia revenue per H100 equivalent sold
+  tabSlug: null
+  tileSlug: nvidia-revenue-per-unit-of-computing-power
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 9
+- h: 1
+  properties:
+    showDivider: false
+    text: Who is buying it?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 19
+- h: 10
+  properties:
+    chartName: AI computing power bought each quarter, by owner, since 2022
+    chartSlug: ai-computing-power-bought-by-owner
+    hideTitle: false
+    title: AI computing power bought each quarter, by owner
+  tabSlug: null
+  tileSlug: ai-computing-power-bought-by-owner
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 20
+- h: 10
+  properties:
+    chartName: Capital spending for each H100 equivalent of AI chips bought, 2022 to 2025
+    chartSlug: capital-spending-per-unit-of-computing-power
+    hideTitle: false
+    title: Capital spending per H100 equivalent bought
+  tabSlug: null
+  tileSlug: capital-spending-per-unit-of-computing-power
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 20
+- h: 1
+  properties:
+    showDivider: false
+    text: Where does it go?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 30
+- h: 10
+  properties:
+    chartName: Power of the largest AI data centres, built and planned, 2023 to 2028
+    chartSlug: data-centre-power-built-and-planned
+    hideTitle: false
+    title: Power of the largest AI data centres, built and planned
+  tabSlug: null
+  tileSlug: data-centre-power-built-and-planned
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 31
+- h: 10
+  properties:
+    chartName: Power of the largest AI data centres in the US, by state, this quarter
+    chartSlug: data-centre-power-by-us-state
+    hideTitle: false
+    title: By US state, this quarter
+  tabSlug: null
+  tileSlug: data-centre-power-by-us-state
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 41
+- h: 10
+  properties:
+    chartName: The 20 largest AI data centres this quarter
+    chartSlug: largest-ai-data-centres
+    hideTitle: false
+    title: The 20 largest AI data centres
+  tabSlug: null
+  tileSlug: largest-ai-data-centres
+  type: saved_chart
+  w: 24
+  x: 12
+  y: 41
+- h: 1
+  properties:
+    showDivider: false
+    text: Are they using more electricity?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 51
+- h: 5
+  properties:
+    chartName: Electricity sold to Virginia's businesses, latest whole year
+    chartSlug: virginia-business-electricity-headline
+    hideTitle: false
+    title: Electricity sold to Virginia's businesses
+  tabSlug: null
+  tileSlug: virginia-business-electricity-headline
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 52
+- h: 5
+  properties:
+    chartName: Electricity sold to US businesses, latest whole year
+    chartSlug: us-business-electricity-headline
+    hideTitle: false
+    title: Electricity sold to US businesses
+  tabSlug: null
+  tileSlug: us-business-electricity-headline
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 52
+- h: 10
+  properties:
+    chartName: Electricity sold to businesses in the data centre states against the rest of the US, since
+      2015 (2019 = 100)
+    chartSlug: business-electricity-data-centre-states-indexed
+    hideTitle: false
+    title: Business electricity in the data centre states, 2019 = 100
+  tabSlug: null
+  tileSlug: business-electricity-data-centre-states-indexed
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 57
+- h: 10
+  properties:
+    chartName: Where business electricity grew most, 2019 to the latest whole year
+    chartSlug: business-electricity-added-by-state
+    hideTitle: false
+    title: Where business electricity grew most since 2019
+  tabSlug: null
+  tileSlug: business-electricity-added-by-state
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 57
+- h: 9
+  properties:
+    chartName: Largest AI data centres and the growth in business electricity, by state
+    chartSlug: ai-data-centres-and-business-electricity-by-state
+    hideTitle: false
+    title: Largest AI data centres and business electricity, by state
+  tabSlug: null
+  tileSlug: ai-data-centres-and-business-electricity-by-state
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 67
+verification: null
+verified: true
+version: 1

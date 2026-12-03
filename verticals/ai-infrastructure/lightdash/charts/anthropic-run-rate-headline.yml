@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_ai_lab_revenue_observed_on_day
+      value: fct_ai_lab_revenue_highest_run_rate
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the report before
+      comparisonSource: previousPeriod
+      label: Anthropic, annualised revenue at {fct_ai_lab_revenue_observed_on_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d97757'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: Anthropic's latest annualised revenue (a month's revenue times twelve) that Epoch AI has
+  recorded, against the report before it. The line shows every report since 2023. From Epoch AI's Data
+  on AI companies (CC BY 4.0). Most figures are annualised run rates (a month's revenue times twelve)
+  reported by the press, not audited accounts; Epoch gives each a confidence level (Confident, Likely
+  or Uncertain), shown in the table.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_ai_lab_revenue_observed_on_day
+  exploreName: fct_ai_lab_revenue
+  filters:
+    dimensions:
+      and:
+      - id: 561f11ba-71db-5a2b-9901-3320b508005e
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_revenue_is_whole_company_run_rate
+        values:
+        - true
+      - id: be089a3c-54ad-5883-93ef-7a50cba16754
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_revenue_company
+        values:
+        - Anthropic
+      - id: 10b1d81b-80ed-5955-a712-b0953b9906b9
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_ai_lab_revenue_year
+        values:
+        - 2023
+      id: dcb87b0d-2bae-52b1-9671-9251a215dbd9
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_ai_lab_revenue_highest_run_rate
+  sorts:
+  - descending: false
+    fieldId: fct_ai_lab_revenue_observed_on_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Anthropic's annualised revenue, latest report
+slug: anthropic-run-rate-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_ai_lab_revenue_observed_on_day
+  - fct_ai_lab_revenue_highest_run_rate
+tableName: fct_ai_lab_revenue
+verification: null
+version: 1

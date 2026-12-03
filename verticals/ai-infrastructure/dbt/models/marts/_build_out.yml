@@ -1,0 +1,470 @@
+version: 2
+
+models:
+  - name: fct_construction
+    description: US private construction spending, one row per month and kind of building, from January 1993 (data centres from January 2014). In US dollars of the day. Kinds overlap (data centres are part of offices, which are part of all buildings), so filter to one kind or compare kinds side by side, never add them together. From the US Census Bureau.
+    config:
+      meta:
+        spotlight:
+          categories: [data_centres]
+        label: US construction spending
+        default_time_dimension:
+          field: month
+          interval: MONTH
+        primary_key: construction_id
+    columns:
+      - name: construction_id
+        description: Month and Census category, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month
+        description: The month the money was spent.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter the month falls in.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: is_in_whole_quarter
+        description: True when Census has published all three months of the month's quarter. Filter on true before adding months up to quarters.
+        config: {meta: {dimension: {label: Is in a whole quarter}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: is_latest_month
+        description: True for the newest month Census has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: is_latest_twelve_months
+        description: True for the newest twelve months Census has published.
+        config: {meta: {dimension: {label: Is in the latest 12 months}}}
+      - name: category
+        description: The kind of building as Census names it.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Census category}}}
+      - name: building
+        description: A plain name for the kind of building, such as Data centres or Power plants and grid. Kinds Census names in a way that reads well keep the Census name.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Kind of building}}}
+      - name: is_ai_related
+        description: True for the three kinds that grow with AI data centres. Data centres, power plants and the grid, and factories for chips and electronics.
+        config: {meta: {dimension: {label: Is AI related}}}
+      - name: building_order
+        description: Order of the kinds of building, with the AI related ones first.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: value_usd
+        description: Money spent on construction in the month, not seasonally adjusted.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_construction_spending:
+                type: sum
+                label: Construction spending
+                description: Money spent on construction, in US dollars of the day, not seasonally adjusted. Add months together for a quarter or year.
+                format: '[$$]#,##0.0,,,"B"'
+              data_centre_construction:
+                type: sum
+                label: Data centre construction
+                description: Money spent building data centres in the US, in US dollars of the day, not seasonally adjusted. Counted on its own from January 2014.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - category: Data center
+              power_construction:
+                type: sum
+                label: Power plant and grid construction
+                description: Money spent building electric power plants and the grid in the US, not seasonally adjusted.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - category: Electric
+              chip_factory_construction:
+                type: sum
+                label: Chip and electronics factory construction
+                description: Money spent building factories for computers, chips, electronics and electrical equipment in the US, not seasonally adjusted.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - category: Computer/electronic/electrical
+      - name: annual_rate_usd
+        description: The month's spending, seasonally adjusted and multiplied up to a year.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              construction_spending_annual_rate:
+                type: sum
+                label: Construction spending, annual rate
+                description: The month's construction spending, seasonally adjusted and multiplied up to a year, so months can be compared directly. Chart it by month only; adding months together has no meaning.
+                format: '[$$]#,##0.0,,,"B"'
+              data_centre_construction_annual_rate:
+                type: sum
+                label: Data centre construction, annual rate
+                description: Money being spent building data centres in the US in the month, seasonally adjusted and multiplied up to a year, so one month can be compared with the next. Chart it by month only; adding months together has no meaning. From the US Census Bureau.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - category: Data center
+      - name: release_status
+        description: '"preliminary" for the newest month, "revised" for months Census has just revised, empty otherwise.'
+        config: {meta: {dimension: {label: Release status}}}
+
+  - name: fct_company_quarters
+    description: Capital spending and revenue of the cloud companies building AI data centres and the chip makers supplying them, one row per company and calendar quarter, from 2013. From company 10-Q and 10-K filings with the SEC. Each fiscal quarter is placed in the calendar quarter holding its midpoint.
+    config:
+      meta:
+        spotlight:
+          categories: [capital_spending]
+        label: Company spending and revenue
+        primary_key: company_quarter_id
+        joins:
+          - join: dim_companies
+            sql_on: ${fct_company_quarters.ticker} = ${dim_companies.ticker}
+            relationship: many-to-one
+            fields: [kind, company_order]
+        metrics:
+          capital_spending_share_of_revenue:
+            type: number
+            label: Capital spending as a share of revenue
+            description: Capital spending divided by revenue for the same companies and quarters.
+            sql: ${total_capital_spending} / nullif(${total_revenue}, 0)
+            format: '0%'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, quarter]
+    columns:
+      - name: company_quarter_id
+        description: Ticker and quarter, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: ticker
+        description: Stock market ticker.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Ticker}}}
+      - name: company
+        description: Company name.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Company}}}
+      - name: kind
+        description: '"Cloud companies" for Microsoft, Amazon, Alphabet, Meta, Oracle and CoreWeave, which build and rent out data centres. "Chip makers" for Nvidia, Broadcom and AMD, which sell them AI chips.'
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Kind of company}}}
+      - name: company_order
+        description: Order of the companies, cloud companies first.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: quarter
+        description: Calendar quarter. A fiscal quarter is placed in the calendar quarter holding its midpoint.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year of the quarter.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: quarter_label
+        description: The quarter written as, for example, 2026 Q3.
+        config: {meta: {dimension: {label: Quarter label}}}
+      - name: is_future
+        description: True for quarters that start after today. Only data centre plans have figures for them.
+        config: {meta: {dimension: {label: Is in the future}}}
+      - name: is_latest_quarter
+        description: True for the newest quarter the company has filed.
+        config: {meta: {dimension: {label: Is the company's latest quarter}}}
+      - name: all_big_five_reported
+        description: True once Microsoft, Amazon, Alphabet, Meta and Oracle have all filed the quarter. Filter on true before adding the cloud companies together, so the newest quarter is not part counted.
+        config: {meta: {dimension: {label: All five largest cloud companies have reported}}}
+      - name: period_start
+        description: First day of the company's own fiscal quarter.
+        config: {meta: {dimension: {label: Fiscal quarter start, type: date, time_intervals: [DAY]}}}
+      - name: period_end
+        description: Last day of the company's own fiscal quarter.
+        config: {meta: {dimension: {label: Fiscal quarter end, type: date, time_intervals: [DAY]}}}
+      - name: capital_spending_usd
+        description: Cash paid for property and equipment in the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_capital_spending:
+                type: sum
+                label: Capital spending
+                description: Cash paid for property and equipment (buildings, servers, chips, power), in US dollars of the day. Equipment taken on finance leases, which Microsoft and others report separately, is not included.
+                format: '[$$]#,##0.0,,,"B"'
+              cloud_capital_spending:
+                type: sum
+                label: Cloud company capital spending
+                description: Capital spending of Microsoft, Amazon, Alphabet, Meta, Oracle and CoreWeave together. Filter on all five largest having reported, so the newest quarter is not part counted.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - kind: Cloud companies
+      - name: revenue_usd
+        description: Revenue in the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Revenue, in US dollars of the day.
+                format: '[$$]#,##0.0,,,"B"'
+              nvidia_revenue:
+                type: sum
+                label: Nvidia revenue
+                description: Nvidia's revenue, for the fiscal quarter centred on the calendar quarter. Most of it is data centre chips and systems.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - ticker: NVDA
+
+  - name: fct_gpu_clusters
+    description: The world's large AI computing clusters, one row per cluster or phase of a cluster, from Epoch AI. Computing power is in H100 equivalents, the number of Nvidia H100 chips that would match it. A phase's figures are the whole cluster at that point, so add up the "added" measures to count what came online, and use the others to compare clusters. Clusters in China are anonymised and rounded. Epoch AI, CC BY 4.0.
+    config:
+      meta:
+        spotlight:
+          categories: [chips_and_compute]
+        label: AI computing clusters
+        primary_key: cluster
+        joins:
+          - join: dim_companies
+            sql_on: ${fct_gpu_clusters.ticker} = ${dim_companies.ticker}
+            relationship: many-to-one
+          - join: fct_company_quarters
+            label: Owner's spending that quarter
+            sql_on: ${fct_gpu_clusters.ticker} = ${fct_company_quarters.ticker} and ${fct_gpu_clusters.first_operational_quarter} = ${fct_company_quarters.quarter}
+            relationship: many-to-one
+            fields: [quarter_label, total_capital_spending, total_revenue]
+    columns:
+      - name: cluster
+        description: Epoch AI's name for the cluster or phase. Clusters in China are numbered, because Epoch does not name them.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Cluster}}}
+      - name: status
+        description: Whether the cluster is running.
+        config: {meta: {dimension: {label: Status}}}
+      - name: certainty
+        description: '"Confirmed" when the details are reported by the owner or a reliable source, "Likely" when they are estimated.'
+        config: {meta: {dimension: {label: Certainty}}}
+      - name: country
+        description: Country the cluster is in.
+        config: {meta: {dimension: {label: Country}}}
+      - name: country_group
+        description: United States, China (including Hong Kong), Rest of the world or Not known.
+        config: {meta: {dimension: {label: Country group}}}
+      - name: owner
+        description: The owners as Epoch lists them, separated by commas.
+        config: {meta: {dimension: {label: Owners as listed}}}
+      - name: owner_company
+        description: The first owner, named as on the company pages (Meta rather than Meta AI). Clusters with no known owner show Not known.
+        config: {meta: {dimension: {label: Owner}}}
+      - name: ticker
+        description: Stock market ticker when the owner is one of the companies whose filings are loaded. Join to company spending on this.
+        config: {meta: {dimension: {label: Owner's ticker}}}
+      - name: users
+        description: Who uses the cluster, as Epoch lists them.
+        config: {meta: {dimension: {label: Users}}}
+      - name: sector
+        description: Private, public or academic.
+        config: {meta: {dimension: {label: Sector}}}
+      - name: first_operational_date
+        description: When the cluster or phase started running.
+        config: {meta: {dimension: {label: First running, type: date, time_intervals: [DAY, QUARTER, YEAR]}}}
+      - name: first_operational_quarter
+        description: Calendar quarter the cluster or phase started running. Join to the quarterly tables on this.
+        config: {meta: {dimension: {label: Quarter first running, type: date, time_intervals: [QUARTER]}}}
+      - name: first_operational_year
+        description: Year the cluster or phase started running.
+        config: {meta: {dimension: {label: Year first running, format: '0'}}}
+      - name: primary_chip
+        description: The main kind of AI chip in the cluster.
+        config: {meta: {dimension: {label: Main chip}}}
+      - name: chip_supplier
+        description: Who made the main chip.
+        config: {meta: {dimension: {label: Chip maker}}}
+      - name: builds_upon
+        description: The phase before this one, for a cluster built in phases.
+        config: {meta: {dimension: {label: Earlier phase}}}
+      - name: superseded_by
+        description: The next phase, for a cluster built in phases.
+        config: {meta: {dimension: {label: Later phase}}}
+      - name: is_latest_phase
+        description: True unless a later phase of the same cluster is listed. Filter on true to compare whole clusters as they stand.
+        config: {meta: {dimension: {label: Is the latest phase}}}
+      - name: total_chips
+        description: Number of AI chips.
+        config:
+          meta:
+            dimension: {label: AI chips, format: '#,##0'}
+            metrics:
+              total_ai_chips:
+                type: sum
+                label: AI chips
+                description: Number of AI chips in the clusters. Filter on the latest phase so a cluster built in phases is counted once.
+                format: '#,##0'
+      - name: h100_equivalents
+        description: Computing power in H100 equivalents.
+        config:
+          meta:
+            dimension: {label: H100 equivalents, format: '#,##0'}
+            metrics:
+              total_h100_equivalents:
+                type: sum
+                label: Computing power (H100 equivalents)
+                description: Computing power of the clusters, as the number of Nvidia H100 chips that would match it. Filter on the latest phase so a cluster built in phases is counted once.
+                format: '#,##0'
+      - name: power_capacity_mw
+        description: Power the cluster draws, in megawatts, including cooling.
+        config:
+          meta:
+            dimension: {label: Power (MW), format: '#,##0'}
+            metrics:
+              total_power_capacity_mw:
+                type: sum
+                label: Power (MW)
+                description: Power the clusters draw, in megawatts, including cooling. Filter on the latest phase so a cluster built in phases is counted once.
+                format: '#,##0'
+      - name: hardware_cost_usd
+        description: Epoch's estimate of what the cluster's hardware cost.
+        config:
+          meta:
+            dimension: {label: Hardware cost, format: '[$$]#,##0.0,,,"B"'}
+            metrics:
+              total_hardware_cost:
+                type: sum
+                label: Hardware cost
+                description: Epoch's estimate of what the clusters' hardware cost, in US dollars. Filter on the latest phase so a cluster built in phases is counted once.
+                format: '[$$]#,##0.0,,,"B"'
+      - name: added_h100_equivalents
+        description: Computing power this cluster or phase added, in H100 equivalents.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_added_h100_equivalents:
+                type: sum
+                label: Computing power added (H100 equivalents)
+                description: Computing power that came online, as the number of Nvidia H100 chips that would match it. A phase counts only what it added to the phase before.
+                format: '#,##0'
+      - name: added_power_capacity_mw
+        description: Power this cluster or phase added, in megawatts.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_added_power_capacity_mw:
+                type: sum
+                label: Power added (MW)
+                description: Power draw that came online, in megawatts. A phase counts only what it added to the phase before.
+                format: '#,##0'
+      - name: added_hardware_cost_usd
+        description: Hardware cost this cluster or phase added.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: latitude
+        description: Latitude of the site.
+        config: {meta: {dimension: {label: Latitude}}}
+      - name: longitude
+        description: Longitude of the site.
+        config: {meta: {dimension: {label: Longitude}}}
+
+
+  - name: dim_quarters
+    description: One row per calendar quarter, the hub that joins every source on the quarter in the semantic layer. Pick the quarter here, then metrics from company spending (SEC), construction (Census), imports (Census), AI clusters, chips and data centres (Epoch AI), electricity sales (EIA), Taiwan's AI suppliers (Taiwan Stock Exchange), AI lab revenue and funding (Epoch AI) and the TOP500 supercomputers. Lightdash keeps each source's totals correct across the joins. Filter each source on its own "whole quarter" or "reported" flag so the newest quarter is not part counted.
+    config:
+      meta:
+        label: AI build-out by quarter
+        primary_key: quarter
+        joins:
+          - join: fct_company_quarters
+            label: Company spending and revenue
+            sql_on: ${dim_quarters.quarter} = ${fct_company_quarters.quarter}
+            relationship: one-to-many
+          - join: fct_construction
+            label: US construction spending
+            sql_on: ${dim_quarters.quarter} = ${fct_construction.quarter}
+            relationship: one-to-many
+          - join: fct_imports
+            label: US imports of AI hardware
+            sql_on: ${dim_quarters.quarter} = ${fct_imports.quarter}
+            relationship: one-to-many
+          - join: fct_gpu_clusters
+            label: AI computing clusters
+            sql_on: ${dim_quarters.quarter} = ${fct_gpu_clusters.first_operational_quarter}
+            relationship: one-to-many
+          - join: fct_chip_sales
+            label: AI chips sold
+            sql_on: ${dim_quarters.quarter} = ${fct_chip_sales.quarter}
+            relationship: one-to-many
+          - join: fct_chip_purchases
+            label: AI chips bought
+            sql_on: ${dim_quarters.quarter} = ${fct_chip_purchases.quarter}
+            relationship: one-to-many
+          - join: fct_data_centre_quarters
+            label: Largest AI data centres
+            sql_on: ${dim_quarters.quarter} = ${fct_data_centre_quarters.quarter}
+            relationship: one-to-many
+          - join: fct_electricity_sales
+            label: US electricity sales
+            sql_on: ${dim_quarters.quarter} = ${fct_electricity_sales.quarter}
+            relationship: one-to-many
+          - join: fct_taiwan_monthly_revenue
+            label: Taiwan's AI suppliers
+            sql_on: ${dim_quarters.quarter} = ${fct_taiwan_monthly_revenue.quarter}
+            relationship: one-to-many
+          - join: fct_ai_lab_revenue
+            label: AI lab revenue reports
+            sql_on: ${dim_quarters.quarter} = ${fct_ai_lab_revenue.quarter}
+            relationship: one-to-many
+          - join: fct_ai_lab_funding
+            label: AI lab funding rounds
+            sql_on: ${dim_quarters.quarter} = ${fct_ai_lab_funding.quarter}
+            relationship: one-to-many
+          - join: fct_top500_systems
+            label: TOP500 supercomputers
+            sql_on: ${dim_quarters.quarter} = ${fct_top500_systems.quarter}
+            relationship: one-to-many
+    columns:
+      - name: quarter
+        description: Calendar quarter.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year of the quarter.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: quarter_label
+        description: The quarter written as, for example, 2026 Q3.
+        config: {meta: {dimension: {label: Quarter label}}}
+
+  - name: dim_companies
+    description: One row per company whose SEC filings are loaded, joined to its quarterly spending and revenue and to the AI clusters it owns. Lightdash keeps each side's totals correct across the joins.
+    config:
+      meta:
+        label: Companies
+        primary_key: ticker
+        joins:
+          - join: fct_company_quarters
+            label: Company spending and revenue
+            sql_on: ${dim_companies.ticker} = ${fct_company_quarters.ticker}
+            relationship: one-to-many
+          - join: fct_gpu_clusters
+            label: AI clusters owned
+            sql_on: ${dim_companies.ticker} = ${fct_gpu_clusters.ticker}
+            relationship: one-to-many
+          - join: fct_chip_purchases
+            label: AI chips bought
+            sql_on: ${dim_companies.ticker} = ${fct_chip_purchases.ticker}
+            relationship: one-to-many
+          - join: fct_data_centre_quarters
+            label: Largest AI data centres owned
+            sql_on: ${dim_companies.ticker} = ${fct_data_centre_quarters.ticker}
+            relationship: one-to-many
+    columns:
+      - name: ticker
+        description: Stock market ticker.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Ticker}}}
+      - name: company
+        description: Company name.
+        config: {meta: {dimension: {label: Company}}}
+      - name: kind
+        description: '"Cloud companies" for Microsoft, Amazon, Alphabet, Meta, Oracle and CoreWeave. "Chip makers" for Nvidia, Broadcom and AMD.'
+        config: {meta: {dimension: {label: Kind of company}}}
+      - name: company_order
+        description: Order of the companies, cloud companies first.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: epoch_owner
+        description: The name Epoch AI uses for the company as a cluster owner.
+        config: {meta: {dimension: {label: Name in Epoch AI}}}
+      - name: epoch_short_name
+        description: The name Epoch AI uses for the company as a chip designer, chip owner and data centre owner.
+        config: {meta: {dimension: {hidden: true}}}

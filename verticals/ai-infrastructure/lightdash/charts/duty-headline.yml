@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_imports_twelve_months_to_month
+      value: fct_imports_total_duty
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the 12 months before
+      comparisonSource: previousPeriod
+      label: Duty owed, 12 months to {fct_imports_twelve_months_to_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: Census's estimate of the import duty owed on the AI hardware that cleared customs for use
+  in the US. Until 2024 all of it was owed on goods from China; in the latest twelve months China accounts
+  for about half. The figure is the twelve months to the newest month Census has published, compared with
+  the twelve months before. The line shows each twelve months back to 2014. US imports for the products
+  that make up AI hardware, by country of origin, in US dollars of the day as declared at the border.
+  From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_twelve_months_to_month
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 24151565-0a8f-5ce3-9b43-8ea991137f28
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_twelve_months
+        values:
+        - true
+      id: 55cd8cfa-18c7-5102-8ee1-8ba33d357dcc
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_duty
+  sorts:
+  - descending: true
+    fieldId: fct_imports_twelve_months_to_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Import duty owed on AI hardware, latest 12 months
+slug: duty-headline
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_total_duty
+tableName: fct_imports
+verification: null
+version: 1

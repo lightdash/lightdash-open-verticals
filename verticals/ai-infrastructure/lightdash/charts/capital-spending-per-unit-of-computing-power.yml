@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: capital_spending_per_h100e
+      x: fct_chip_purchases_owner
+    optionValues:
+      m1Color: '#3b6fb6'
+      m1Name: Capital spending per H100 equivalent bought
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: US dollars per H100 equivalent
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: 'Each cloud company''s capital spending from 2022 to 2025 (SEC filings) divided by the computing
+  power of the AI chips it bought in the same years (Epoch AI). Alphabet got about one H100 equivalent
+  for every $41,000 it spent, partly because it designs its own TPUs. Amazon''s figure, about $136,000,
+  is highest because its capital spending also pays for warehouses and delivery. CoreWeave''s is lowest
+  because it leases much of its equipment, which does not count as capital spending. The two sources are
+  joined in the semantic layer: each quarter''s chip purchases join the owner''s spending that quarter.
+  Capital spending is cash paid for property and equipment, from each company''s 10-Q and 10-K filings
+  with the SEC; equipment taken on finance leases is not included. Fiscal quarters are placed in the calendar
+  quarter holding their midpoint. From Epoch AI''s AI chip sales and AI chip owners datasets (CC BY 4.0),
+  estimated from company reports and analyst estimates. Computing power is in H100 equivalents, the number
+  of Nvidia H100 chips that would match it, so newer chips count for more than one. The newest quarter,
+  which Epoch is still counting, is left out.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_chip_purchases_owner
+  exploreName: fct_chip_purchases
+  filters:
+    dimensions:
+      and:
+      - id: 1cb4cbbb-5b30-5aab-9e5f-015d0b547add
+        operator: equals
+        target:
+          fieldId: fct_chip_purchases_is_cloud_company
+        values:
+        - true
+      - id: b8154f96-dbc8-5875-8614-3a4e48b28b8e
+        operator: inBetween
+        target:
+          fieldId: fct_chip_purchases_year
+        values:
+        - 2022
+        - 2025
+      id: b370cdb3-c7a6-57bb-9b13-2ed02b1f80dd
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_total_capital_spending
+  - fct_chip_purchases_computing_power_bought
+  sorts:
+  - descending: false
+    fieldId: capital_spending_per_h100e
+  tableCalculations:
+  - displayName: Capital spending per H100 equivalent bought
+    format:
+      currency: USD
+      round: 0
+      type: currency
+    name: capital_spending_per_h100e
+    sql: round(${fct_company_quarters.total_capital_spending} / nullif(${fct_chip_purchases.computing_power_bought},
+      0))
+  timezone: project_timezone
+name: Capital spending for each H100 equivalent of AI chips bought, 2022 to 2025
+slug: capital-spending-per-unit-of-computing-power
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_chip_purchases_owner
+  - fct_company_quarters_total_capital_spending
+  - fct_chip_purchases_computing_power_bought
+  - capital_spending_per_h100e
+tableName: fct_chip_purchases
+verification: null
+version: 1

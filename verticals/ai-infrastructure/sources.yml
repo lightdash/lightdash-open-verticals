@@ -1,0 +1,124 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: census_imports
+    name: US imports of AI hardware by product and country
+    publisher: US Census Bureau
+    url: https://www.census.gov/data/developers/data-sets/international-trade.html
+    cadence: monthly
+    licence: US government work, public domain
+    attribution:
+      - "Source: US Census Bureau, USA Trade Online and the International Trade API. This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau."
+    tables: [census_imports]
+    module: loaders.sources.census_imports
+    stage: 1
+  - id: census_construction
+    name: US private construction spending by kind of building
+    publisher: US Census Bureau
+    url: https://www.census.gov/construction/c30/c30index.html
+    cadence: monthly
+    licence: US government work, public domain
+    attribution:
+      - "Source: US Census Bureau, Construction Spending (value of private construction put in place)."
+    tables: [census_construction]
+    module: loaders.sources.census_construction
+    stage: 1
+  - id: sec_financials
+    name: Capital spending and revenue of AI cloud and chip companies
+    publisher: US Securities and Exchange Commission
+    url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    cadence: quarterly
+    licence: Public records, free to reuse
+    attribution:
+      - "Source: company 10-Q and 10-K filings, from the SEC's EDGAR company facts API."
+    tables: [sec_financials]
+    module: loaders.sources.sec_financials
+    stage: 1
+  - id: epoch_gpu_clusters
+    name: The world's large AI computing clusters
+    publisher: Epoch AI
+    url: https://epoch.ai/data/gpu-clusters
+    cadence: daily
+    licence: CC BY 4.0
+    attribution:
+      - "Source: Epoch AI, GPU clusters dataset (https://epoch.ai/data/gpu-clusters), licensed CC BY 4.0."
+    tables: [epoch_gpu_clusters]
+    module: loaders.sources.epoch_gpu_clusters
+    stage: 1
+  - id: epoch_ai_chips
+    name: AI chips sold each quarter and who owns them
+    publisher: Epoch AI
+    url: https://epoch.ai/data/ai-chip-sales
+    cadence: as Epoch updates it
+    licence: CC BY 4.0
+    attribution:
+      - "Source: Epoch AI, Data on AI chip sales (https://epoch.ai/data/ai-chip-sales) and Data on AI chip owners (https://epoch.ai/data/ai-chip-owners), licensed CC BY 4.0."
+    tables: [epoch_chip_sales, epoch_chip_owners]
+    module: loaders.sources.epoch_ai_chips
+    stage: 1
+  - id: epoch_data_centers
+    name: The world's largest AI data centres and their plans
+    publisher: Epoch AI
+    url: https://epoch.ai/data/ai-data-centers
+    cadence: as Epoch updates it
+    licence: CC BY 4.0
+    attribution:
+      - "Source: Epoch AI, AI data centers (https://epoch.ai/data/ai-data-centers), licensed CC BY 4.0."
+    tables: [epoch_data_centers, epoch_data_center_timelines]
+    module: loaders.sources.epoch_data_centers
+    stage: 1
+  - id: eia_electricity
+    name: Electricity sold in each US state by sector
+    publisher: US Energy Information Administration
+    url: https://www.eia.gov/electricity/data/eia861m/
+    cadence: monthly
+    licence: US government work, public domain
+    attribution:
+      - "Source: US Energy Information Administration, Form EIA-861M (Monthly Electric Power Industry Report), sales and revenue by state."
+    tables: [eia_electricity_sales]
+    module: loaders.sources.eia_electricity
+    stage: 1
+  - id: top500
+    name: The 500 fastest public supercomputers, twice a year
+    publisher: TOP500.org
+    url: https://top500.org/lists/top500/
+    cadence: twice a year (June and November)
+    licence: No open licence stated (Copyright TOP500.org, https://top500.org/imprint/); included at Josh's decision, 2026-12-03
+    attribution:
+      - "Source: TOP500.org, the TOP500 lists of the world's fastest supercomputers (https://top500.org), June 2012 onwards."
+    tables: [top500_systems]
+    module: loaders.sources.top500
+    stage: 1
+  - id: twse_monthly_revenue
+    name: Monthly revenue of TSMC and Taiwan's AI server makers
+    publisher: Taiwan Stock Exchange
+    url: https://openapi.twse.com.tw/v1/opendata/t187ap05_L
+    cadence: monthly
+    licence: Open Government Data License, version 1.0 (Taiwan), compatible with CC BY 4.0
+    attribution:
+      - "Source: Taiwan Stock Exchange, monthly revenue summary of listed companies (上市公司每月營業收入彙總表), from its open data API and Market Observation Post System, under Taiwan's Open Government Data License, version 1.0."
+    tables: [twse_monthly_revenue]
+    module: loaders.sources.twse_monthly_revenue
+    stage: 1
+  - id: fed_twd_rate
+    name: New Taiwan dollars to the US dollar, daily
+    publisher: Board of Governors of the Federal Reserve System
+    url: https://www.federalreserve.gov/releases/h10/hist/dat00_ta.htm
+    cadence: weekly
+    licence: US government work, public domain
+    attribution:
+      - "Source: Board of Governors of the Federal Reserve System, H.10 foreign exchange rates (Taiwan)."
+    tables: [fed_twd_rate]
+    module: loaders.sources.fed_twd_rate
+    stage: 1
+  - id: epoch_ai_companies
+    name: Revenue and funding of the leading AI labs
+    publisher: Epoch AI
+    url: https://epoch.ai/data/ai-companies
+    cadence: as Epoch updates it
+    licence: CC BY 4.0
+    attribution:
+      - "Source: Epoch AI, Data on AI companies (https://epoch.ai/data/ai-companies), licensed CC BY 4.0. Most figures are from press reports, with Epoch's confidence level."
+    tables: [epoch_ai_companies, epoch_ai_company_revenue, epoch_ai_company_funding]
+    module: loaders.sources.epoch_ai_companies
+    stage: 1

@@ -1,0 +1,23 @@
+[project]
+name = "lightdash-demo-ai-infrastructure"
+version = "0.1.0"
+description = "AI infrastructure demo project for Lightdash: loaders, dbt models and content"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-core>=1.11,<1.12",
+    "dbt-bigquery>=1.11,<1.12",
+    "google-cloud-bigquery>=3.25",
+    "pyyaml>=6",
+    "requests>=2.32",
+    "openpyxl>=3.1",
+    "xlrd>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

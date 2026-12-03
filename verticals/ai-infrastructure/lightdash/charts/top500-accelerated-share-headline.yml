@@ -1,0 +1,54 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_top500_systems_list_date_month
+      value: fct_top500_systems_accelerated_share_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the list before
+      comparisonSource: previousPeriod
+      label: Share with accelerators, {fct_top500_systems_list_date_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#76b900'
+      valueAggregation: latest
+      valueSuffix: '%'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: The computing power of the supercomputers that have GPUs or other accelerators, as a share
+  of the whole TOP500 list, against the list before. The line goes back to June 2012. From the TOP500
+  lists of the world's fastest public supercomputers (TOP500.org, no open licence stated, included at
+  Josh's decision), June and November since 2012. Computing power is the LINPACK benchmark speed in petaflops.
+  Accelerators are the GPUs or other co-processors next to the CPUs. The big AI companies' clusters are
+  mostly not on the list.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_top500_systems_list_date_month
+  exploreName: fct_top500_systems
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_top500_systems_accelerated_share_points
+  sorts:
+  - descending: false
+    fieldId: fct_top500_systems_list_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of TOP500 computing power with accelerators, latest list
+slug: top500-accelerated-share-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_top500_systems_list_date_month
+  - fct_top500_systems_accelerated_share_points
+tableName: fct_top500_systems
+verification: null
+version: 1

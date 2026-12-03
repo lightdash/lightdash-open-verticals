@@ -1,0 +1,20 @@
+code_prefix,product,category,sort_order
+8542310040,Graphics chips (GPUs),Chips,10
+8542310045,Central processors (CPUs),Chips,11
+8542310001,Processors (all kinds before July 2024),Chips,12
+854231,Other processors and controllers,Chips,13
+854232,Memory chips,Chips,14
+8542,Other chips,Chips,15
+847150,Servers and desktop units,Servers and computers,20
+847130,Laptops and tablets,Servers and computers,21
+847141,Other complete computers,Servers and computers,22
+847149,Other complete computers,Servers and computers,22
+8473301180,Circuit boards (including graphics cards),Boards and parts,30
+8473301140,Memory modules,Boards and parts,31
+8471804000,Units built into computers,Boards and parts,32
+847330,Other computer parts,Boards and parts,33
+847170,Disk drives and storage units,Storage,40
+852351,Solid state storage,Storage,41
+8517620020,Switches and routers,Networking,50
+851762,Other data communication equipment,Networking,51
+8486,Chip-making machines,Chip-making machines,60

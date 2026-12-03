@@ -1,0 +1,29 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64
+  - name: product_groups
+    description: A plain name and a category for each product, by the leading digits of its ten digit code. The longest matching prefix wins. Codes that match nothing (typewriter parts, keyboards, scanners) are left out of the models.
+    config:
+      column_types:
+        code_prefix: string
+        sort_order: int64
+  - name: country_names
+    description: Plain names for the few countries whose Census name does not read well once put in title case.
+  - name: companies
+    description: The companies whose SEC filings are loaded, with the name Epoch AI uses for each as a cluster owner (epoch_owner) and as a chip designer, chip owner and data centre owner (epoch_short_name). The six cloud companies' capital spending is added together as big tech capital spending.
+    config:
+      column_types:
+        sort_order: int64
+  - name: construction_kinds
+    description: Plain names for the kinds of building the charts use. Every other kind keeps the Census heading. Kinds overlap (data centres are part of offices, which are part of all buildings), so never add them together.
+    config:
+      column_types:
+        is_ai_related: boolean
+        sort_order: int64
+  - name: us_states
+    description: The two letter code and name of each US state and the District of Columbia, to read the state from a data centre's address.

@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_import_value
+      splitBy: fct_imports_period
+      x: fct_imports_product
+    optionValues:
+      legendPosition: top
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Latest 12 months=latest=#76b900; The 12 months before=the 12=#9aa5b1
+      xName: ''
+      yName: Import value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of each kind of AI hardware that arrived in the US in the twelve months to the
+  newest month published, beside the twelve months before. Servers more than doubled, and memory modules
+  and solid state storage grew fastest of all. US imports for the products that make up AI hardware, by
+  country of origin, in US dollars of the day as declared at the border. From the US Census Bureau, updated
+  monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_product
+  - fct_imports_period
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 66a9b169-ce2b-5972-a439-4a208b28f620
+        operator: notNull
+        target:
+          fieldId: fct_imports_period
+        values: []
+      id: fd052b9c-ad71-5448-af1e-d0e27c148b16
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: true
+    fieldId: fct_imports_total_import_value
+  tableCalculations: []
+  timezone: project_timezone
+name: AI hardware imported by product, latest 12 months against the 12 before
+slug: imports-by-product-latest-against-before
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_product
+  - fct_imports_period
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

@@ -1,0 +1,10 @@
+ticker,company,kind,epoch_owner,sort_order,epoch_short_name
+MSFT,Microsoft,Cloud companies,Microsoft,1,Microsoft
+AMZN,Amazon,Cloud companies,Amazon,2,Amazon
+GOOGL,Alphabet,Cloud companies,Google,3,Google
+META,Meta,Cloud companies,Meta AI,4,Meta
+ORCL,Oracle,Cloud companies,Oracle,5,Oracle
+CRWV,CoreWeave,Cloud companies,CoreWeave,6,CoreWeave
+NVDA,Nvidia,Chip makers,Nvidia,7,Nvidia
+AVGO,Broadcom,Chip makers,Broadcom,8,Broadcom
+AMD,AMD,Chip makers,AMD,9,AMD

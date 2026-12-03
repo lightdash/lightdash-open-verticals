@@ -1,0 +1,57 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_duty
+      splitBy: fct_imports_country_group
+      x: fct_imports_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Taiwan=taiwan=#76b900; Mexico=mexico=#1a9e8f; Vietnam=vietnam=#3b6fb6; Thailand=thailand=#7b4fa8;
+        South Korea=south korea=#d4a017; Malaysia=malaysia=#e07b39; China=china=#c0392b; Philippines=philippines=#8fb8de;
+        Other countries=other countries=#c8cdd3
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Duty owed
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: Census's estimate of the import duty owed each month on AI hardware that cleared customs
+  for use in the US, for the eight countries that sent the most AI hardware in the latest twelve months
+  and every other country together. Duty was close to nothing before the 2018 tariffs on Chinese goods.
+  Until 2024 all of it was owed on goods from China; in the latest twelve months China accounts for about
+  half. US imports for the products that make up AI hardware, by country of origin, in US dollars of the
+  day as declared at the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_month_month
+  - fct_imports_country_group
+  exploreName: fct_imports
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_duty
+  sorts:
+  - descending: false
+    fieldId: fct_imports_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Import duty owed on AI hardware each month, by country, since 2013
+slug: duty-by-month
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_month_month
+  - fct_imports_country_group
+  - fct_imports_total_duty
+tableName: fct_imports
+verification: null
+version: 1

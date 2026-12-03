@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_import_value
+      splitBy: fct_imports_product
+      x: fct_imports_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Graphics chips (GPUs)=graphics=#76b900; Central processors (CPUs)=central=#3b6fb6
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Import value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of bare graphics chips (GPUs) and central processors (CPUs) arriving in the US
+  each month. The US product codes only separated them in July 2024, so there is nothing earlier. Bare
+  chips are small next to servers, because most AI chips arrive already fitted to boards and inside servers.
+  US imports for the products that make up AI hardware, by country of origin, in US dollars of the day
+  as declared at the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_month_month
+  - fct_imports_product
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 82bd9b8d-4527-5bd5-91c7-54d1d3d8e8f3
+        operator: equals
+        target:
+          fieldId: fct_imports_product
+        values:
+        - Graphics chips (GPUs)
+        - Central processors (CPUs)
+      id: c127f3ac-dda8-5a7d-97da-998e27e3ee02
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: false
+    fieldId: fct_imports_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Graphics chips and central processors imported each month, since July 2024
+slug: gpus-and-cpus-by-month
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_month_month
+  - fct_imports_product
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

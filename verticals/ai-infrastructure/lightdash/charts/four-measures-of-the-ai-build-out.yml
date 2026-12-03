@@ -1,0 +1,103 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_quarters_cloud_capital_spending
+      m2: fct_company_quarters_nvidia_revenue
+      m3: fct_imports_server_imports
+      m4: fct_construction_data_centre_construction
+      x: dim_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#3b6fb6'
+      m1Name: Cloud company capital spending
+      m2Color: '#d4a017'
+      m2Name: Nvidia revenue
+      m3Color: '#1a9e8f'
+      m3Name: Servers imported into the US
+      m4Color: '#76b900'
+      m4Name: US data centre construction
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: US dollars a quarter
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: Four sources joined on the calendar quarter. What the six cloud companies paid for property
+  and equipment (SEC filings), Nvidia's revenue (SEC filings), the value of servers arriving in the US
+  (Census trade figures) and the money spent building US data centres (Census construction spending).
+  All four climbed together from 2023. Cloud company capital spending passed $200bn a quarter in 2026.
+  The chart ends at the latest quarter all four sources have published. The sources are joined on the
+  quarter in the semantic layer, through the AI build-out by quarter table, and Lightdash keeps each source's
+  totals right across the joins.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_quarters_quarter_quarter
+  exploreName: dim_quarters
+  filters:
+    dimensions:
+      and:
+      - id: fb25c9ec-15af-521e-857c-6687a21f6517
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_quarters_year
+        values:
+        - 2015
+      - id: ed8a379e-d5c0-5db3-877f-991ef070c85b
+        operator: equals
+        target:
+          fieldId: fct_company_quarters_all_big_five_reported
+        values:
+        - true
+      - id: e4d17fbb-2904-55a7-894b-0a492ca5b2c3
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_quarter
+        values:
+        - true
+      - id: 3ce7f28a-aaeb-59c4-bf22-e88b55c928b6
+        operator: equals
+        target:
+          fieldId: fct_construction_is_in_whole_quarter
+        values:
+        - true
+      id: 32416003-e31e-57b4-a04f-c6acfeefab38
+    metrics:
+      and:
+      - id: 2d24fdb2-68a1-59bf-85b8-0343102202c3
+        operator: notNull
+        target:
+          fieldId: fct_company_quarters_nvidia_revenue
+        values: []
+      id: 0becd6a6-fe64-5c57-996c-83c5b6f5b6b6
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_cloud_capital_spending
+  - fct_company_quarters_nvidia_revenue
+  - fct_imports_server_imports
+  - fct_construction_data_centre_construction
+  sorts:
+  - descending: false
+    fieldId: dim_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Money, buildings and hardware for AI, each quarter since 2015
+slug: four-measures-of-the-ai-build-out
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - dim_quarters_quarter_quarter
+  - fct_company_quarters_cloud_capital_spending
+  - fct_company_quarters_nvidia_revenue
+  - fct_imports_server_imports
+  - fct_construction_data_centre_construction
+tableName: dim_quarters
+verification: null
+version: 1

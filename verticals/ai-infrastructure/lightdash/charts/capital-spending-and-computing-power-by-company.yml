@@ -1,0 +1,84 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_quarters_total_capital_spending
+      m2: fct_gpu_clusters_total_added_h100_equivalents
+      x: dim_companies_company
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#3b6fb6'
+      m1Name: Capital spending, 2023 to 2025
+      m2Color: '#d4a017'
+      m2Name: H100 equivalents brought online, 2023 to 2025
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xName: ''
+      yName: Capital spending
+      yRightName: H100 equivalents
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: For each cloud company, what it paid for property and equipment from 2023 to 2025 (SEC filings,
+  bars) against the computing power of the large AI clusters it owns that came online in the same years
+  (Epoch AI, line). The two sources are joined on the company in the semantic layer, through the Companies
+  table. Meta, Microsoft and Oracle brought the most computing power online, Oracle on less than a third
+  of Microsoft's spending. Amazon and Alphabet spent the most but run much of their AI on their own chips
+  and in clusters Epoch's public list does not cover, so their computing power is undercounted. From Epoch
+  AI's GPU clusters dataset (CC BY 4.0). Computing power is in H100 equivalents, the number of Nvidia
+  H100 chips that would match it. Epoch's public list thins out after early 2025, so the latest year is
+  undercounted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_companies_company
+  exploreName: dim_companies
+  filters:
+    dimensions:
+      and:
+      - id: 5c4bdbc6-833a-55dd-911d-d7aff3935b16
+        operator: equals
+        target:
+          fieldId: dim_companies_kind
+        values:
+        - Cloud companies
+      - id: 0da7dcd3-800d-58a3-a90c-b1bf3b1f2a3b
+        operator: inBetween
+        target:
+          fieldId: fct_company_quarters_year
+        values:
+        - 2023
+        - 2025
+      - id: 76038017-7a83-5500-89fc-abec96233301
+        operator: inBetween
+        target:
+          fieldId: fct_gpu_clusters_first_operational_year
+        values:
+        - 2023
+        - 2025
+      id: 1e220366-8b3d-5f2b-ad7a-682f1d5131ad
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_total_capital_spending
+  - fct_gpu_clusters_total_added_h100_equivalents
+  sorts:
+  - descending: true
+    fieldId: fct_company_quarters_total_capital_spending
+  tableCalculations: []
+  timezone: project_timezone
+name: Capital spending and AI computing power brought online, 2023 to 2025
+slug: capital-spending-and-computing-power-by-company
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - dim_companies_company
+  - fct_company_quarters_total_capital_spending
+  - fct_gpu_clusters_total_added_h100_equivalents
+tableName: dim_companies
+verification: null
+version: 1

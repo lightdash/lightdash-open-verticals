@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue: fct_electricity_sales_electricity_sold_2019_baseline
+      time: fct_electricity_sales_month_year
+      value: fct_electricity_sales_total_electricity_sold
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 0
+      comparisonFormat: percentage
+      comparisonLabel: on 2019
+      comparisonSource: field
+      label: Electricity sold to Virginia's businesses, {fct_electricity_sales_month_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#76b900'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: Electricity sold to businesses in Virginia in the latest whole year, against 2019. Northern
+  Virginia has the largest cluster of data centres in the world, and business electricity there grew about
+  six times as fast as in the US as a whole. The line goes back to 2010. From the US Energy Information
+  Administration's monthly survey of electricity sales (form EIA-861M), public domain. Data centres buy
+  electricity as businesses (EIA's commercial sector), together with offices and shops, so growth there
+  well beyond the rest of the US is mostly data centres. Some large data centres buy as industrial customers
+  or straight from a power plant and do not show here. Whole calendar years only; the newest months are
+  preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_electricity_sales_month_year
+  exploreName: fct_electricity_sales
+  filters:
+    dimensions:
+      and:
+      - id: c65e4fe1-cf43-5c48-9f0c-55e171116da5
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_sector
+        values:
+        - commercial
+      - id: 6ad0bbe9-6315-518c-8c8d-277d9b62ccaf
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_is_in_whole_year
+        values:
+        - true
+      - id: 6ee9ae0e-ec25-52d5-8142-175a31aa2555
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_us_state
+        values:
+        - Virginia
+      id: 22c61822-e6b4-5d75-8cd9-8932470338de
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_electricity_sales_total_electricity_sold
+  - fct_electricity_sales_electricity_sold_2019_baseline
+  sorts:
+  - descending: false
+    fieldId: fct_electricity_sales_month_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Electricity sold to Virginia's businesses, latest whole year
+slug: virginia-business-electricity-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_electricity_sales_month_year
+  - fct_electricity_sales_total_electricity_sold
+  - fct_electricity_sales_electricity_sold_2019_baseline
+tableName: fct_electricity_sales
+verification: null
+version: 1

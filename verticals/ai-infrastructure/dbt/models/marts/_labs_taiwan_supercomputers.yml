@@ -1,0 +1,470 @@
+version: 2
+
+models:
+  - name: fct_top500_systems
+    description: The 500 fastest public supercomputers on each TOP500 list, June and November from June 2012, one row per list and rank. Computing power is the LINPACK benchmark speed (Rmax). Accelerators are the GPUs or other co-processors next to a system's CPUs, which is how AI chips show up in supercomputers. TOP500.org, no open licence stated; included at Josh's decision, 2026-12-03.
+    config:
+      meta:
+        spotlight:
+          categories: [chips_and_compute]
+        label: TOP500 supercomputers
+        primary_key: system_list_id
+        joins:
+          - join: dim_quarters
+            label: Quarter of the list
+            sql_on: ${fct_top500_systems.quarter} = ${dim_quarters.quarter}
+            relationship: many-to-one
+            fields: [quarter, year, quarter_label]
+    columns:
+      - name: system_list_id
+        description: List month and rank, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: list_date
+        description: The list's month, June or November.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: List, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter of the list.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: year
+        description: Year of the list.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: list_label
+        description: The list written as, for example, November 2026.
+        config: {meta: {dimension: {label: List name}}}
+      - name: is_latest_list
+        description: True for systems on the newest list.
+        config: {meta: {dimension: {label: Is on the latest list}}}
+      - name: rank
+        description: Position on the list, 1 being the fastest.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Rank, format: '0'}}}
+      - name: is_top_ten
+        description: True for the ten fastest systems on each list.
+        config: {meta: {dimension: {label: Is in the top ten}}}
+      - name: system_id
+        description: TOP500's id for the system, given from November 2017.
+        config: {meta: {dimension: {label: System id}}}
+      - name: name
+        description: The system's name, for example El Capitan. Some systems have none.
+        config: {meta: {dimension: {label: System}}}
+      - name: computer
+        description: The machine, its processors, interconnect and accelerator as TOP500 describes it.
+        config: {meta: {dimension: {label: Computer}}}
+      - name: site
+        description: Where the system is, for example a national laboratory or a company.
+        config: {meta: {dimension: {label: Site}}}
+      - name: manufacturer
+        description: The company that built the system.
+        config: {meta: {dimension: {label: Manufacturer}}}
+      - name: country
+        description: Country of the site.
+        config: {meta: {dimension: {label: Country}}}
+      - name: country_group
+        description: The United States, China, Japan, Germany, Italy and France on their own, and every other country as "Rest of the world".
+        config: {meta: {dimension: {label: Country (largest six)}}}
+      - name: continent
+        description: Continent of the site.
+        config: {meta: {dimension: {label: Continent}}}
+      - name: installed_year
+        description: Year the system was installed or last upgraded.
+        config: {meta: {dimension: {label: Year installed, format: '0'}}}
+      - name: segment
+        description: Research, Academic, Industry, Government, Vendor or Others.
+        config: {meta: {dimension: {label: Segment}}}
+      - name: processor
+        description: The system's CPU.
+        config: {meta: {dimension: {label: Processor}}}
+      - name: accelerator
+        description: The system's accelerator (GPU or other co-processor), blank for systems with none.
+        config: {meta: {dimension: {label: Accelerator}}}
+      - name: accelerator_maker
+        description: Nvidia, AMD, Intel, other accelerators, or no accelerator.
+        config: {meta: {dimension: {label: Accelerator maker}}}
+      - name: has_accelerator
+        description: True for systems with an accelerator.
+        config: {meta: {dimension: {label: Has an accelerator}}}
+      - name: total_cores
+        description: CPU and accelerator cores together.
+        config: {meta: {dimension: {label: Cores, format: '#,##0'}}}
+      - name: accelerator_cores
+        description: Accelerator cores, where given.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: rmax_tflops
+        description: Speed on the LINPACK benchmark, in teraflops (trillions of calculations a second).
+        config:
+          meta:
+            dimension: {label: LINPACK speed (teraflops), format: '#,##0'}
+            metrics:
+              total_computing_power:
+                type: sum
+                label: Computing power (petaflops)
+                description: Total speed on the LINPACK benchmark, in petaflops (a thousand teraflops, or a million billion calculations a second).
+                sql: ${TABLE}.rmax_tflops / 1000
+                format: '#,##0'
+              accelerated_computing_power:
+                type: sum
+                label: Computing power with accelerators (petaflops)
+                description: LINPACK speed of the systems that have an accelerator (GPUs or other co-processors), in petaflops.
+                sql: ${TABLE}.rmax_tflops / 1000
+                format: '#,##0'
+                filters:
+                  - has_accelerator: true
+              nvidia_computing_power:
+                type: sum
+                label: Computing power on Nvidia accelerators (petaflops)
+                description: LINPACK speed of the systems with Nvidia GPUs, in petaflops.
+                sql: ${TABLE}.rmax_tflops / 1000
+                format: '#,##0'
+                filters:
+                  - accelerator_maker: Nvidia
+              accelerated_share:
+                type: number
+                label: Share of computing power with accelerators
+                description: Computing power of the systems with accelerators as a share of the whole list.
+                sql: ${accelerated_computing_power} / nullif(${total_computing_power}, 0)
+                format: '0.0%'
+              accelerated_share_points:
+                type: number
+                label: Share with accelerators (percentage points)
+                description: The same share as a number from 0 to 100, so a change between lists reads in percentage points.
+                sql: 100 * ${accelerated_computing_power} / nullif(${total_computing_power}, 0)
+                format: '0.0'
+      - name: rpeak_tflops
+        description: Theoretical peak speed, in teraflops.
+        config: {meta: {dimension: {label: Peak speed (teraflops), format: '#,##0'}}}
+      - name: power_kw
+        description: Power drawn running the benchmark, in kilowatts, where reported.
+        config:
+          meta:
+            dimension: {label: Power (kW), format: '#,##0'}
+            metrics:
+              total_power_mw:
+                type: sum
+                label: Power (MW)
+                description: Power drawn running the benchmark, in megawatts, for the systems that report it.
+                sql: ${TABLE}.power_kw / 1000
+                format: '#,##0'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [list_date, rank]
+
+  - name: fct_taiwan_monthly_revenue
+    description: Monthly revenue of TSMC, the AI server makers (Foxconn, Quanta, Wistron and Wiwynn) and the chip packager ASE, from January 2015, one row per month and company, from the Taiwan Stock Exchange (Open Government Data License, version 1.0). US dollars use the month's average Federal Reserve H.10 rate. Filter on whole quarters before adding months into quarters.
+    config:
+      meta:
+        spotlight:
+          categories: [chips_and_compute]
+        label: Taiwan's AI suppliers by month
+        default_time_dimension:
+          field: month
+          interval: MONTH
+        primary_key: company_month_id
+        joins:
+          - join: dim_quarters
+            label: Quarter
+            sql_on: ${fct_taiwan_monthly_revenue.quarter} = ${dim_quarters.quarter}
+            relationship: many-to-one
+            fields: [quarter, year, quarter_label]
+    columns:
+      - name: company_month_id
+        description: Month and company, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month
+        description: Calendar month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter of the month.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: company_code
+        description: Taiwan Stock Exchange code, for example 2330 for TSMC.
+        config: {meta: {dimension: {label: Stock code}}}
+      - name: company
+        description: TSMC, Foxconn (Hon Hai), Quanta, Wistron, Wiwynn or ASE.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Company}}}
+      - name: kind
+        description: TSMC, AI server makers (Foxconn, Quanta, Wistron, Wiwynn) or chip packaging (ASE).
+        config: {meta: {dimension: {label: Kind of company}}}
+      - name: is_latest_month
+        description: True for the newest month reported.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: is_in_whole_quarter
+        description: True for months in quarters whose three months are all reported. Filter on true before adding months into quarters.
+        config: {meta: {dimension: {label: Is in a whole quarter}}}
+      - name: twd_per_usd
+        description: The month's average New Taiwan dollars per US dollar (Federal Reserve H.10).
+        config: {meta: {dimension: {label: New Taiwan dollars per US dollar, format: '0.00'}}}
+      - name: revenue_twd
+        description: Revenue in the month, in New Taiwan dollars.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_twd:
+                type: sum
+                label: Revenue (New Taiwan dollars)
+                description: Revenue in New Taiwan dollars, as reported.
+                format: '#,##0.0,,,"B"'
+      - name: revenue_usd
+        description: Revenue in the month, in US dollars at the month's average rate.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_usd:
+                type: sum
+                label: Revenue (US dollars)
+                description: Revenue in US dollars at each month's average Federal Reserve rate.
+                format: '[$$]#,##0.0,,,"B"'
+              tsmc_revenue_usd:
+                type: sum
+                label: TSMC revenue
+                description: TSMC's revenue in US dollars at each month's average Federal Reserve rate.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - company: TSMC
+              server_makers_revenue_usd:
+                type: sum
+                label: AI server makers' revenue
+                description: Revenue of Foxconn (Hon Hai), Quanta, Wistron and Wiwynn together, in US dollars. They also make phones, laptops and other electronics.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - kind: AI server makers
+      - name: revenue_twd_year_before
+        description: Revenue in the same month a year before, in New Taiwan dollars.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_twd_year_before:
+                type: sum
+                label: Revenue a year before (New Taiwan dollars)
+                description: Revenue in the same month a year before, in New Taiwan dollars. Compare with revenue in New Taiwan dollars to leave out the exchange rate.
+                format: '#,##0.0,,,"B"'
+      - name: revenue_usd_year_before
+        description: Revenue in the same month a year before, in US dollars.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_usd_year_before:
+                type: sum
+                label: Revenue a year before (US dollars)
+                description: Revenue in the same month a year before, in US dollars at that month's rate.
+                format: '[$$]#,##0.0,,,"B"'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, company_code]
+
+  - name: dim_ai_labs
+    description: One row per AI lab Epoch AI tracks (OpenAI, Anthropic, xAI, Mistral AI, DeepSeek and others), joined to its reported revenue and funding rounds. Epoch AI, CC BY 4.0.
+    config:
+      meta:
+        label: AI labs
+        primary_key: company
+        joins:
+          - join: fct_ai_lab_revenue
+            label: Reported revenue
+            sql_on: ${dim_ai_labs.company} = ${fct_ai_lab_revenue.company}
+            relationship: one-to-many
+          - join: fct_ai_lab_funding
+            label: Funding rounds
+            sql_on: ${dim_ai_labs.company} = ${fct_ai_lab_funding.company}
+            relationship: one-to-many
+    columns:
+      - name: company
+        description: The lab.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: AI lab}}}
+      - name: company_type
+        description: Epoch AI's kind of company, for example Foundation.
+        config: {meta: {dimension: {label: Kind of lab}}}
+      - name: product_domains
+        description: What the lab's models do, for example Language or Video.
+        config: {meta: {dimension: {label: Products}}}
+      - name: founded_on
+        description: When the lab was founded.
+        config: {meta: {dimension: {label: Founded, type: date, time_intervals: [YEAR]}}}
+      - name: total_equity_funding_usd
+        description: All the equity funding Epoch AI has recorded for the lab, in US dollars.
+        config: {meta: {dimension: {label: Equity funding to date, format: '[$$]#,##0.0,,,"B"'}}}
+      - name: is_largest_lab
+        description: True for OpenAI and Anthropic.
+        config: {meta: {dimension: {label: Is OpenAI or Anthropic}}}
+
+  - name: fct_ai_lab_revenue
+    description: Revenue figures reported for the AI labs, one row per report, as Epoch AI records them. Most are annualised run rates (a month's revenue times twelve) from press reports rather than audited accounts, so each carries Epoch's confidence level (Confident, Likely or Uncertain) and the kind of source. Epoch AI, CC BY 4.0.
+    config:
+      meta:
+        spotlight:
+          categories: [ai_labs]
+        label: AI lab revenue reports
+        primary_key: report_id
+        joins:
+          - join: dim_ai_labs
+            label: AI lab
+            sql_on: ${fct_ai_lab_revenue.company} = ${dim_ai_labs.company}
+            relationship: many-to-one
+            fields: [company_type, founded_on, is_largest_lab]
+          - join: dim_quarters
+            label: Quarter
+            sql_on: ${fct_ai_lab_revenue.quarter} = ${dim_quarters.quarter}
+            relationship: many-to-one
+            fields: [quarter, year, quarter_label]
+    columns:
+      - name: report_id
+        description: Epoch AI's name for the report, the table's key.
+        config: {meta: {dimension: {label: Report}}}
+      - name: company
+        description: The lab.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: AI lab}}}
+      - name: observed_on
+        description: The date the figure describes.
+        config: {meta: {dimension: {label: Date of the figure, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter the figure describes.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: year
+        description: Calendar year the figure describes.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: revenue_kind
+        description: Annualised run rate, annual recurring revenue, interpolated, or revenue for a year, half year or quarter.
+        config: {meta: {dimension: {label: Kind of figure}}}
+      - name: scope
+        description: Full company, or one product or division.
+        config: {meta: {dimension: {label: Scope}}}
+      - name: confidence
+        description: Epoch AI's confidence in the figure. Confident, Likely or Uncertain.
+        config: {meta: {dimension: {label: Epoch's confidence}}}
+      - name: source_type
+        description: Media report, company disclosure, or both.
+        config: {meta: {dimension: {label: Source}}}
+      - name: is_company_disclosure
+        description: True where the company itself disclosed the figure, rather than only the press.
+        config: {meta: {dimension: {label: Is disclosed by the company}}}
+      - name: is_whole_company_run_rate
+        description: True for annualised figures covering the whole company, the ones to compare over time.
+        config: {meta: {dimension: {label: Is a whole company run rate}}}
+      - name: is_latest_run_rate
+        description: True for each lab's newest whole company run rate.
+        config: {meta: {dimension: {label: Is the lab's latest run rate}}}
+      - name: reported_on
+        description: When the figure was reported.
+        config: {meta: {dimension: {label: Reported, type: date, time_intervals: [DAY]}}}
+      - name: source_url
+        description: Where the figure was reported.
+        config: {meta: {dimension: {label: Source link}}}
+      - name: period_type
+        description: For revenue over a period, Year, Half-year or Quarter.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: period_revenue_usd
+        description: Revenue over the period, where the figure is for a period.
+        config: {meta: {dimension: {label: Revenue for the period, format: '[$$]#,##0.0,,,"B"'}}}
+      - name: annualised_revenue_usd
+        description: Annualised revenue, in US dollars.
+        config:
+          meta:
+            dimension: {label: Annualised revenue, format: '[$$]#,##0.0,,,"B"'}
+            metrics:
+              highest_run_rate:
+                type: max
+                label: Annualised revenue (highest reported)
+                description: The highest annualised revenue reported for the period, in US dollars. Most are press-reported run rates; check Epoch's confidence.
+                format: '[$$]#,##0.0,,,"B"'
+              report_count:
+                type: count
+                label: Revenue reports
+                description: Number of annualised revenue figures reported.
+                format: '0'
+
+  - name: fct_ai_lab_funding
+    description: Funding rounds of the AI labs, one row per round, as Epoch AI records them, with Epoch's confidence level. Rounds still in discussion have no close date. Epoch AI, CC BY 4.0.
+    config:
+      meta:
+        spotlight:
+          categories: [ai_labs]
+        label: AI lab funding rounds
+        primary_key: round_id
+        joins:
+          - join: dim_ai_labs
+            label: AI lab
+            sql_on: ${fct_ai_lab_funding.company} = ${dim_ai_labs.company}
+            relationship: many-to-one
+            fields: [company_type, founded_on, is_largest_lab]
+          - join: dim_quarters
+            label: Quarter
+            sql_on: ${fct_ai_lab_funding.quarter} = ${dim_quarters.quarter}
+            relationship: many-to-one
+            fields: [quarter, year, quarter_label]
+    columns:
+      - name: round_id
+        description: Epoch AI's name for the round, the table's key.
+        config: {meta: {dimension: {label: Round}}}
+      - name: company
+        description: The lab.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: AI lab}}}
+      - name: closed_on
+        description: When the round closed.
+        config: {meta: {dimension: {label: Closed, type: date, time_intervals: [DAY, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter the round closed.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: year
+        description: Calendar year the round closed.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: status
+        description: Closed, Late discussions or Cancelled.
+        config: {meta: {dimension: {label: Status}}}
+      - name: is_closed
+        description: True for rounds that closed.
+        config: {meta: {dimension: {label: Has closed}}}
+      - name: round_type
+        description: Primary (new shares), Secondary (existing shares sold), Debt or Other.
+        config: {meta: {dimension: {label: Kind of round}}}
+      - name: confidence
+        description: Epoch AI's confidence in the figures. Confident, Likely or Uncertain.
+        config: {meta: {dimension: {label: Epoch's confidence}}}
+      - name: reported_on
+        description: When the round was reported.
+        config: {meta: {dimension: {label: Reported, type: date, time_intervals: [DAY]}}}
+      - name: source_url
+        description: Where the round was reported.
+        config: {meta: {dimension: {label: Source link}}}
+      - name: debt_usd
+        description: Debt raised in the round, in US dollars.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: equity_usd
+        description: Equity raised in the round, in US dollars.
+        config:
+          meta:
+            dimension: {label: Equity raised, format: '[$$]#,##0.0,,,"B"'}
+            metrics:
+              total_equity_raised:
+                type: sum
+                label: Equity raised
+                description: Equity raised in closed rounds, in US dollars.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - is_closed: true
+      - name: valuation_post_money_usd
+        description: The lab's value after the round, in US dollars.
+        config:
+          meta:
+            dimension: {label: Valuation after the round, format: '[$$]#,##0,,,"B"'}
+            metrics:
+              highest_valuation:
+                type: max
+                label: Valuation (highest)
+                description: The highest valuation after a closed round, in US dollars.
+                format: '[$$]#,##0,,,"B"'
+                filters:
+                  - is_closed: true

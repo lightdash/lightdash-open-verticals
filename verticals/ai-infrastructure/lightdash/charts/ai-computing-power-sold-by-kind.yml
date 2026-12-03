@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_chip_sales_computing_power_sold
+      splitBy: fct_chip_sales_designer_group
+      x: fct_chip_sales_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Nvidia=nvidia=#76b900; Cloud companies' own chips=cloud=#3b6fb6; AMD=amd=#c0392b;
+        Chinese chips=chinese=#d4a017
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: H100 equivalents sold
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The computing power of the AI chips sold each quarter, stacked by who designed them. It rose
+  from under 100,000 H100 equivalents a quarter in 2022 to over 6 million in the second quarter of 2026.
+  Nvidia's share fell from about 85% in 2023 to about two thirds since 2024, as Google's TPUs and Amazon's
+  Trainium chips took a growing part. From Epoch AI's AI chip sales and AI chip owners datasets (CC BY
+  4.0), estimated from company reports and analyst estimates. Computing power is in H100 equivalents,
+  the number of Nvidia H100 chips that would match it, so newer chips count for more than one. The newest
+  quarter, which Epoch is still counting, is left out.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_chip_sales_quarter_quarter
+  - fct_chip_sales_designer_group
+  exploreName: fct_chip_sales
+  filters:
+    dimensions:
+      and:
+      - id: 763f25e1-6f4e-59c9-92f6-95b2dbc0a8a8
+        operator: equals
+        target:
+          fieldId: fct_chip_sales_is_reported_quarter
+        values:
+        - true
+      id: 13f1c391-7466-5408-b7e6-d301c65039b2
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_chip_sales_computing_power_sold
+  sorts:
+  - descending: false
+    fieldId: fct_chip_sales_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: AI computing power sold each quarter, by kind of chip, since 2022
+slug: ai-computing-power-sold-by-kind
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_chip_sales_quarter_quarter
+  - fct_chip_sales_designer_group
+  - fct_chip_sales_computing_power_sold
+tableName: fct_chip_sales
+verification: null
+version: 1

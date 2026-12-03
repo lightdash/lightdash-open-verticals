@@ -1,0 +1,92 @@
+chartConfig:
+  config:
+    columns:
+      fct_data_centre_quarters_construction_status:
+        name: Latest building work
+        visible: true
+      fct_data_centre_quarters_country:
+        name: Country
+        visible: true
+      fct_data_centre_quarters_data_centre:
+        name: Data centre
+        visible: true
+      fct_data_centre_quarters_data_centre_capital_cost:
+        name: Capital cost so far
+        visible: true
+      fct_data_centre_quarters_data_centre_computing_power:
+        name: H100 equivalents
+        visible: true
+      fct_data_centre_quarters_owner:
+        name: Owner
+        visible: true
+      fct_data_centre_quarters_total_data_centre_power_mw:
+        name: Power (MW)
+        visible: true
+      fct_data_centre_quarters_us_state:
+        name: US state
+        visible: true
+      fct_data_centre_quarters_users:
+        name: Used by
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The largest AI data centres by the power they draw at the end of this quarter, with owner,
+  the companies using them, where they are, Epoch AI's latest note on building work, computing power and
+  Epoch's estimate of what each has cost so far in 2025 dollars. xAI's Colossus 2 in Memphis is the largest.
+  From Epoch AI's AI data centers dataset (CC BY 4.0), which tracks about a hundred of the world's largest
+  AI data centres from satellite images, permits and company statements. Figures after today are announced
+  or expected plans. Power includes cooling.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_data_centre_quarters_data_centre
+  - fct_data_centre_quarters_owner
+  - fct_data_centre_quarters_users
+  - fct_data_centre_quarters_us_state
+  - fct_data_centre_quarters_country
+  - fct_data_centre_quarters_construction_status
+  exploreName: fct_data_centre_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 8eecb333-8de8-5bd4-8c2d-ff8a7e1fa186
+        operator: equals
+        target:
+          fieldId: fct_data_centre_quarters_is_current_quarter
+        values:
+        - true
+      id: 18f1c6d5-d21c-5ee0-8150-908f6da47097
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  - fct_data_centre_quarters_data_centre_computing_power
+  - fct_data_centre_quarters_data_centre_capital_cost
+  sorts:
+  - descending: true
+    fieldId: fct_data_centre_quarters_total_data_centre_power_mw
+  tableCalculations: []
+  timezone: project_timezone
+name: The 20 largest AI data centres this quarter
+slug: largest-ai-data-centres
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_data_centre_quarters_data_centre
+  - fct_data_centre_quarters_owner
+  - fct_data_centre_quarters_users
+  - fct_data_centre_quarters_us_state
+  - fct_data_centre_quarters_country
+  - fct_data_centre_quarters_construction_status
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  - fct_data_centre_quarters_data_centre_computing_power
+  - fct_data_centre_quarters_data_centre_capital_cost
+tableName: fct_data_centre_quarters
+verification: null
+version: 1

@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_ai_lab_funding_total_equity_raised
+      splitBy: fct_ai_lab_funding_company
+      x: fct_ai_lab_funding_closed_on_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: OpenAI=openai=#2c3e50; Anthropic=anthropic=#d97757; xAI=xai=#9aa5b1; Mistral AI=mistral=#d4a017;
+        Moonshot AI=moonshot=#7b4fa8; Z.ai (Zhipu)=z.ai=#3b6fb6; DeepSeek=deepseek=#1a9e8f; Cohere=cohere=#76b900;
+        MiniMax=minimax=#c0392b
+      splitSort: total
+      stack: normal
+      xAxisType: category
+      xName: Year
+      yName: Equity raised (US dollars)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: 'The equity raised in closed funding rounds each year, stacked by lab. The labs raised more
+  in 2026 than in every earlier year together: about $200bn for Anthropic, including about $92bn when
+  it listed its shares in November, and $137bn for OpenAI. From Epoch AI''s Data on AI companies (CC BY
+  4.0), from company announcements and press reports, each with Epoch''s confidence level.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_ai_lab_funding_closed_on_year
+  - fct_ai_lab_funding_company
+  exploreName: fct_ai_lab_funding
+  filters:
+    dimensions:
+      and:
+      - id: 57300f2a-034c-5057-af5e-e15093af162b
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_funding_is_closed
+        values:
+        - true
+      - id: def7fa46-5f19-513b-9bf5-b8d43007a37f
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_ai_lab_funding_year
+        values:
+        - 2019
+      id: 6bcdd02e-c8e3-58b5-8648-1248d0559132
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_ai_lab_funding_total_equity_raised
+  sorts:
+  - descending: false
+    fieldId: fct_ai_lab_funding_closed_on_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Equity the AI labs raised each year, since 2019
+slug: ai-lab-equity-raised-by-year
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_ai_lab_funding_closed_on_year
+  - fct_ai_lab_funding_company
+  - fct_ai_lab_funding_total_equity_raised
+tableName: fct_ai_lab_funding
+verification: null
+version: 1

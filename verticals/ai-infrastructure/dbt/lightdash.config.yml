@@ -1,0 +1,21 @@
+# Project-wide Lightdash settings. The categories group the metrics in the Metrics Catalog; each model's YAML
+# picks its categories under config.meta.spotlight. The load log and helper baselines are hidden from the
+# catalog but stay in Explore.
+spotlight:
+  default_visibility: show
+  categories:
+    capital_spending:
+      label: Capital spending
+      color: blue
+    chips_and_compute:
+      label: Chips and computing power
+      color: violet
+    data_centres:
+      label: Data centres and power
+      color: orange
+    trade:
+      label: Trade
+      color: green
+    ai_labs:
+      label: AI labs
+      color: pink

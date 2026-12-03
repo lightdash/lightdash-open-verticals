@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_imports_quarter_quarter
+      value: fct_imports_server_imports
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the quarter before
+      comparisonSource: previousPeriod
+      label: Servers imported, {fct_imports_quarter_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1a9e8f'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: The value of servers and desktop computer units that arrived in the US in the latest whole
+  quarter Census has published, against the quarter before. Most AI chips arrive inside these servers.
+  US imports for the products that make up AI hardware, by country of origin, in US dollars of the day
+  as declared at the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_quarter_quarter
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 2186f173-c736-5161-bd78-e0e8029d4298
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_quarter
+        values:
+        - true
+      id: eee9698b-81bb-5e62-be68-68cbcec457a0
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_server_imports
+  sorts:
+  - descending: true
+    fieldId: fct_imports_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Servers imported into the US, latest quarter
+slug: server-imports-quarter-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_imports_quarter_quarter
+  - fct_imports_server_imports
+tableName: fct_imports
+verification: null
+version: 1

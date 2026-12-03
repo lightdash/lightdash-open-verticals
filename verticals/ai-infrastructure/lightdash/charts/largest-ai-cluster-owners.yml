@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_gpu_clusters_total_h100_equivalents
+      x: fct_gpu_clusters_owner_company
+    optionValues:
+      m1Color: '#3b6fb6'
+      m1Name: H100 equivalents
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: H100 equivalents
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: The computing power of the large AI clusters each owner runs, counting each cluster once
+  at its latest phase. xAI's Colossus in Memphis is the largest single cluster. Meta, Microsoft and Oracle
+  follow. Clusters with no known owner, most of them in China, are left out. From Epoch AI's GPU clusters
+  dataset (CC BY 4.0). Computing power is in H100 equivalents, the number of Nvidia H100 chips that would
+  match it. Epoch's public list thins out after early 2025, so the latest year is undercounted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gpu_clusters_owner_company
+  exploreName: fct_gpu_clusters
+  filters:
+    dimensions:
+      and:
+      - id: 595d4878-0c5b-5ca0-b47f-f6b5d8f5b872
+        operator: equals
+        target:
+          fieldId: fct_gpu_clusters_is_latest_phase
+        values:
+        - true
+      - id: 2452309a-aa40-5d50-b59a-48ca909404e1
+        operator: notEquals
+        target:
+          fieldId: fct_gpu_clusters_owner_company
+        values:
+        - Not known
+      id: 6d20989f-893e-5e5b-b488-84b4eb5402af
+  limit: 15
+  metricOverrides: {}
+  metrics:
+  - fct_gpu_clusters_total_h100_equivalents
+  sorts:
+  - descending: true
+    fieldId: fct_gpu_clusters_total_h100_equivalents
+  tableCalculations: []
+  timezone: project_timezone
+name: Who owns the most AI computing power, in large clusters
+slug: largest-ai-cluster-owners
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_gpu_clusters_owner_company
+  - fct_gpu_clusters_total_h100_equivalents
+tableName: fct_gpu_clusters
+verification: null
+version: 1

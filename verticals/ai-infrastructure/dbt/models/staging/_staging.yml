@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_census_imports
+    description: US imports by month, country of origin and ten digit product code, as Census publishes them.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, country_code, product_code]
+  - name: stg_census_construction
+    description: US private construction spending by month and kind of building, in dollars.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, category]
+  - name: stg_eia_electricity_sales
+    description: Electricity sold in each US state, one row per month, state and sector, as the EIA publishes it.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, state_code, sector]
+  - name: stg_sec_financials
+    description: Capital spending and revenue figures as filed with the SEC, one row per figure and filing.
+  - name: stg_epoch_gpu_clusters
+    description: Large AI computing clusters, one row per cluster or phase, as Epoch AI lists them.
+    columns:
+      - name: cluster
+        data_tests: [unique, not_null]
+  - name: stg_epoch_chip_sales
+    description: AI chips sold, one row per chip and calendar quarter, as Epoch AI estimates them.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [designer, chip_type, quarter]
+  - name: stg_epoch_chip_owners
+    description: AI chips bought, one row per owner, chip and calendar quarter, as Epoch AI estimates them.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [owner, chip_type, quarter]
+  - name: stg_epoch_data_centers
+    description: The largest AI data centres, one row per data centre, with confidence tags split off owners.
+    columns:
+      - name: data_centre
+        data_tests: [unique, not_null]
+  - name: stg_epoch_data_center_timelines
+    description: Dated observations and plans for each data centre.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [data_centre, observed_on]
+  - name: stg_load_log
+    description: One row per load attempt.
+  - name: stg_top500_systems
+    description: The 500 fastest public supercomputers on each TOP500 list, one row per list and rank, speeds in teraflops.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [list_date, rank]
+  - name: stg_twse_monthly_revenue
+    description: Monthly revenue of TSMC and Taiwan's AI server makers, one row per month and company, in New Taiwan dollars.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, company_code]
+  - name: stg_fed_twd_rate
+    description: New Taiwan dollars per US dollar, one row per working day with a rate.
+    columns:
+      - name: rate_date
+        data_tests: [unique, not_null]
+  - name: stg_epoch_ai_companies
+    description: The AI labs Epoch AI tracks, one row per company.
+    columns:
+      - name: company
+        data_tests: [unique, not_null]
+  - name: stg_epoch_ai_company_revenue
+    description: Reported revenue figures for the AI labs, one row per report.
+    columns:
+      - name: report_id
+        data_tests: [unique, not_null]
+  - name: stg_epoch_ai_company_funding
+    description: Funding rounds of the AI labs, one row per round.
+    columns:
+      - name: round_id
+        data_tests: [unique, not_null]

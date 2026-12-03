@@ -1,0 +1,167 @@
+version: 2
+
+models:
+  - name: fct_electricity_sales
+    description: Electricity sold in each US state, one row per month, state and sector, from January 2010, from the US Energy Information Administration (form EIA-861M). Data centres buy electricity as businesses, so the businesses (commercial) sector is where they show. Sectors overlap with "All sectors", so filter to one sector or compare sectors side by side; never add "All sectors" to the others. The newest months are preliminary and EIA revises them.
+    config:
+      meta:
+        spotlight:
+          categories: [data_centres]
+        label: US electricity sales
+        primary_key: electricity_sales_id
+        metrics:
+          electricity_index_2019:
+            type: number
+            label: Electricity sold (2019 = 100)
+            description: Electricity sold as an index, where the same states and sector in the same months of 2019 are 100. Use whole years, or months compared with the same months, so the seasons do not show as growth.
+            sql: 100 * ${total_electricity_sold} / nullif(${electricity_sold_2019_baseline}, 0)
+            format: '0'
+          electricity_growth_since_2019:
+            type: number
+            label: Growth in electricity sold since 2019
+            description: Electricity sold against the same states and sector in the same months of 2019, as a percentage change.
+            sql: ${total_electricity_sold} / nullif(${electricity_sold_2019_baseline}, 0) - 1
+            format: '0%'
+          electricity_added_since_2019:
+            type: number
+            label: Electricity added since 2019
+            description: Electricity sold minus the same states and sector in the same months of 2019, in megawatt hours (shown in terawatt hours).
+            sql: ${total_electricity_sold} - ${electricity_sold_2019_baseline}
+            format: '#,##0.0,," TWh"'
+          average_price_cents_per_kwh:
+            type: number
+            label: Average price (cents per kWh)
+            description: Revenue divided by electricity sold, in US cents per kilowatt hour, weighted by what was sold.
+            sql: ${total_electricity_revenue} * 100 / nullif(${total_electricity_sold} * 1000, 0)
+            format: '0.00'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, state_code, sector]
+    columns:
+      - name: electricity_sales_id
+        description: Month, state and sector, the table's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month
+        description: The month the electricity was sold.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter the month falls in.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: is_in_whole_quarter
+        description: True when EIA has published all three months of the month's quarter. Filter on true before adding months up to quarters.
+        config: {meta: {dimension: {label: Is in a whole quarter}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: is_in_whole_year
+        description: True when EIA has published all twelve months of the month's year. Filter on true before comparing years.
+        config: {meta: {dimension: {label: Is in a whole year}}}
+      - name: is_in_latest_whole_year
+        description: True for the months of the newest calendar year EIA has published in full.
+        config: {meta: {dimension: {label: Is in the latest whole year}}}
+      - name: is_latest_month
+        description: True for the newest month EIA has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: is_latest_twelve_months
+        description: True for the newest twelve months EIA has published.
+        config: {meta: {dimension: {label: Is in the latest 12 months}}}
+      - name: state_code
+        description: Two letter code of the state (or DC).
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: State code}}}
+      - name: us_state
+        description: The state's name.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: US state}}}
+      - name: state_group
+        description: Virginia, Oregon, Texas and Ohio, where business electricity grew fastest with data centres, on their own; every other state and DC together as "Rest of the US".
+        config: {meta: {dimension: {label: State (largest data centre growth)}}}
+      - name: sector
+        description: The sector as EIA names it, in lower case.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [residential, commercial, industrial, transportation, total]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: sector_label
+        description: Who bought the electricity. Businesses includes data centres, offices and shops; All sectors is the total of the four and overlaps them.
+        config: {meta: {dimension: {label: Sector}}}
+      - name: data_status
+        description: final, or preliminary for the newest months, which EIA revises.
+        config: {meta: {dimension: {label: Data status}}}
+      - name: revenue_usd
+        description: What customers paid for the electricity, in US dollars of the day.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_electricity_revenue:
+                type: sum
+                label: Electricity revenue
+                description: What customers paid for electricity, in US dollars of the day.
+                format: '[$$]#,##0.0,,,"B"'
+      - name: sales_mwh
+        description: Electricity sold in the month, in megawatt hours.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_electricity_sold:
+                type: sum
+                label: Electricity sold
+                description: Electricity sold, in megawatt hours (shown in terawatt hours, a million MWh). Add months together for a quarter or year.
+                format: '#,##0.0,," TWh"'
+              business_electricity_sold:
+                type: sum
+                label: Electricity sold to businesses
+                description: Electricity sold to the commercial sector, which includes data centres, offices and shops.
+                format: '#,##0.0,," TWh"'
+                filters:
+                  - sector: commercial
+      - name: customers
+        description: Customers in the month. Add states together within one month, never months together.
+        config: {meta: {dimension: {label: Customers, format: '#,##0'}}}
+      - name: price_cents_per_kwh
+        description: The average price EIA publishes for the state, sector and month, in US cents per kilowatt hour. Use the average price metric to combine states or months.
+        config: {meta: {dimension: {label: Price as published (cents per kWh), format: '0.00'}}}
+      - name: sales_mwh_2019_average_month
+        description: The state and sector's 2019 electricity sales divided by twelve. Summed over whole months it is the 2019 baseline for the same states and months.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              electricity_sold_2019_baseline:
+                spotlight: {visibility: hide}
+                type: sum
+                label: Electricity sold, same months of 2019
+                description: The 2019 electricity sales for the same states and sector, one twelfth for each month counted.
+                format: '#,##0.0,," TWh"'
+
+  - name: dim_us_states
+    description: One row per US state and the District of Columbia, the hub that joins electricity sales (EIA) and the largest AI data centres (Epoch AI) on the state in the semantic layer. Pick the state here, then metrics from both. Lightdash keeps each source's totals correct across the joins. Filter electricity on a sector and whole years, and data centres on one quarter.
+    config:
+      meta:
+        label: US states
+        primary_key: state_code
+        joins:
+          - join: fct_electricity_sales
+            label: US electricity sales
+            sql_on: ${dim_us_states.state_code} = ${fct_electricity_sales.state_code}
+            relationship: one-to-many
+          - join: fct_data_centre_quarters
+            label: Largest AI data centres
+            sql_on: ${dim_us_states.us_state} = ${fct_data_centre_quarters.us_state}
+            relationship: one-to-many
+    columns:
+      - name: state_code
+        description: Two letter code of the state (or DC).
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: State code}}}
+      - name: us_state
+        description: The state's name.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: US state}}}

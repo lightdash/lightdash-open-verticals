@@ -1,0 +1,190 @@
+version: 2
+
+models:
+  - name: fct_imports
+    description: US imports of AI hardware, one row per month, country of origin and ten digit product code, from January 2013. Values are in US dollars of the day, as declared at the border. From the US Census Bureau.
+    config:
+      meta:
+        spotlight:
+          categories: [trade]
+        label: US imports of AI hardware
+        default_time_dimension:
+          field: month
+          interval: MONTH
+        primary_key: import_id
+        metrics:
+          price_per_unit:
+            type: number
+            label: Price per unit
+            description: Average declared value of one item, in US dollars. Only products counted in items are included.
+            sql: ${total_import_value_with_units} / nullif(${total_units}, 0)
+            format: '[$$]#,##0'
+          effective_duty_rate:
+            type: number
+            label: Effective duty rate
+            description: Duty as a share of the value cleared for use in the US.
+            sql: ${total_duty} / nullif(${total_dutiable_value}, 0)
+            format: '0.0%'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, country_code, product_code]
+    columns:
+      - name: import_id
+        description: Month, country and product code, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month
+        description: The month the goods arrived.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: quarter
+        description: Calendar quarter the goods arrived. Joins imports to the other sources.
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER]}}}
+      - name: is_in_whole_quarter
+        description: True when Census has published all three months of the quarter. Filter on true before adding months up to quarters.
+        config: {meta: {dimension: {label: Is in a whole quarter}}}
+      - name: year
+        description: Calendar year the goods arrived.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: months_ago
+        description: How many months before the newest month published. 0 is the newest month.
+        config: {meta: {dimension: {label: Months before the latest, format: '0'}}}
+      - name: period
+        description: '"Latest 12 months" for the newest twelve months published, "The 12 months before" for the twelve before those, empty otherwise. Use it to compare the latest year with the one before.'
+        config: {meta: {dimension: {label: Period}}}
+      - name: is_latest_month
+        description: True for the newest month Census has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: twelve_months_to
+        description: The last month of the twelve month block this month falls in, counting back in whole years from the newest month published. Lets you compare the latest twelve months with each twelve months before, instead of calendar years, the newest of which is never complete.
+        config: {meta: {dimension: {label: Twelve months to, type: date, time_intervals: [MONTH]}}}
+      - name: is_in_whole_twelve_months
+        description: False for the oldest few months, which do not make up a whole twelve month block. Filter on true when comparing twelve month blocks.
+        config: {meta: {dimension: {label: Is in a whole twelve months}}}
+      - name: country_code
+        description: Census country code.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: country
+        description: Country the goods came from (country of origin, not the country they were shipped from).
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Country of origin}}}
+      - name: country_group
+        description: The country of origin for the eight countries that sent the most AI hardware to the US in the latest twelve months, and "Other countries" for the rest. Use it to chart countries month by month without hundreds of small ones.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Country (largest eight)}}}
+      - name: region
+        description: Part of the world the country of origin is in.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Region}}}
+      - name: product_code
+        description: Ten digit US product code (HTS).
+        config: {meta: {dimension: {label: Product code}}}
+      - name: product_description
+        description: The product code's full description, as Census publishes it.
+        config: {meta: {dimension: {label: Product code description}}}
+      - name: product
+        description: A plain name for the kind of product, such as Graphics chips (GPUs) or Servers and desktop units.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Product}}}
+      - name: category
+        description: "Broad kind of hardware: Chips, Servers and computers, Boards and parts, Storage, Networking or Chip-making machines."
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Category}}}
+      - name: product_order
+        description: Order that keeps each product beside its category.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: import_value_usd
+        description: Value of everything that arrived in the US, in dollars (general imports).
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_import_value:
+                type: sum
+                label: Import value
+                description: Value of the goods that arrived in the US, in US dollars of the day.
+                format: '[$$]#,##0.0,,,"B"'
+              server_imports:
+                type: sum
+                label: Server imports
+                description: Value of servers and desktop computer units that arrived in the US, in US dollars of the day.
+                format: '[$$]#,##0.0,,,"B"'
+                filters:
+                  - product: Servers and desktop units
+              total_import_value_millions:
+                type: sum
+                label: Import value ($m)
+                description: Value of the goods that arrived in the US, in millions of US dollars of the day.
+                format: '[$$]#,##0,,"M"'
+      - name: dutiable_value_usd
+        description: Value of the goods that cleared customs for use in the US (imports for consumption), which is what duty is charged on.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_dutiable_value:
+                type: sum
+                label: Value cleared for use in the US
+                description: Value of the goods that cleared customs for use in the US, which is what duty is charged on. Goods held in bonded warehouses or free trade zones are left out until they clear.
+                format: '[$$]#,##0.0,,,"B"'
+      - name: duty_usd
+        description: Census's estimate of the duty owed on the goods.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_duty:
+                type: sum
+                label: Duty
+                description: Census's estimate of the import duty owed, in US dollars. Tariffs on goods from China make up most of it.
+                format: '[$$]#,##0,,"M"'
+      - name: units
+        description: Number of items, where the product is counted in items. Empty for products counted by weight.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_units:
+                type: sum
+                label: Units
+                description: Number of items that arrived. Products counted by weight are left out.
+                format: '#,##0.0,,"M"'
+      - name: import_value_with_units_usd
+        description: Import value of the rows that have a count of items, so price per unit compares like with like.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_import_value_with_units:
+                type: sum
+                hidden: true
+                label: Import value of counted items
+
+  - name: dim_products
+    description: One row per ten digit product code that counts as AI hardware, with a plain name and a category, and the first and last month it appears.
+    config:
+      meta:
+        label: Products
+    columns:
+      - name: product_code
+        description: Ten digit US product code (HTS).
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Product code}}}
+      - name: product_description
+        description: The code's full description, as Census publishes it.
+        config: {meta: {dimension: {label: Product code description}}}
+      - name: product
+        description: A plain name for the kind of product.
+        config: {meta: {dimension: {label: Product}}}
+      - name: category
+        description: Broad kind of hardware.
+        config: {meta: {dimension: {label: Category}}}
+      - name: product_order
+        description: Order that keeps each product beside its category.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: first_month
+        description: First month the code has any imports since January 2013.
+        config: {meta: {dimension: {label: First month, type: date, time_intervals: [MONTH]}}}
+      - name: last_month
+        description: Last month the code has any imports. Codes that stop before the newest month were split or retired.
+        config: {meta: {dimension: {label: Last month, type: date, time_intervals: [MONTH]}}}

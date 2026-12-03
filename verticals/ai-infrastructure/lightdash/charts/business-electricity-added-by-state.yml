@@ -1,0 +1,75 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: twh_added
+      x: fct_electricity_sales_us_state
+    optionValues:
+      m1Color: '#76b900'
+      m1Name: Terawatt hours added since 2019
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Terawatt hours added since 2019
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: Electricity sold to businesses in the latest whole year minus 2019, by state, for the 12
+  states that added the most. Texas and Virginia each added about 33 terawatt hours, together almost half
+  of the growth in the whole country, and a terawatt hour is about what 90,000 US homes use in a year.
+  Oregon, Ohio, Georgia, Arizona and Oklahoma follow, all states where large data centres have opened.
+  From the US Energy Information Administration's monthly survey of electricity sales (form EIA-861M),
+  public domain. Data centres buy electricity as businesses (EIA's commercial sector), together with offices
+  and shops, so growth there well beyond the rest of the US is mostly data centres. Some large data centres
+  buy as industrial customers or straight from a power plant and do not show here. Whole calendar years
+  only; the newest months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_electricity_sales_us_state
+  exploreName: fct_electricity_sales
+  filters:
+    dimensions:
+      and:
+      - id: 3cf701e6-0db1-5a77-8c81-6149a9a90522
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_sector
+        values:
+        - commercial
+      - id: bb672a9b-261a-5dfe-9c97-25b9aa1b397d
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_is_in_latest_whole_year
+        values:
+        - true
+      id: d48b28e0-533d-5812-81e5-d3225b5c33ab
+  limit: 12
+  metricOverrides: {}
+  metrics:
+  - fct_electricity_sales_electricity_added_since_2019
+  sorts:
+  - descending: true
+    fieldId: fct_electricity_sales_electricity_added_since_2019
+  tableCalculations:
+  - displayName: Terawatt hours added since 2019
+    format:
+      round: 1
+      type: number
+    name: twh_added
+    sql: round(${fct_electricity_sales.electricity_added_since_2019} / 1000000, 1)
+  timezone: project_timezone
+name: Where business electricity grew most, 2019 to the latest whole year
+slug: business-electricity-added-by-state
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_electricity_sales_us_state
+  - fct_electricity_sales_electricity_added_since_2019
+  - twh_added
+tableName: fct_electricity_sales
+verification: null
+version: 1

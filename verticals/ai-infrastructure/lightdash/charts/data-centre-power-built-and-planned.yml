@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_data_centre_quarters_total_data_centre_power_mw
+      splitBy: fct_data_centre_quarters_owner_group
+      x: fct_data_centre_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Microsoft=microsoft=#3b6fb6; Amazon=amazon=#e07b39; Alphabet=alphabet=#76b900;
+        Meta=meta=#7b4fa8; Oracle=oracle=#c0392b; CoreWeave=coreweave=#1a9e8f; xAI=xai=#2c3e50; SpaceXAI=spacexai=#2c3e50;
+        Owners in China=china=#d4a017; Everyone else=everyone=#c8cdd3; Not known=not known=#c8cdd3
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: Power (MW)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The power drawn by the largest AI data centres at the end of each quarter, stacked by owner,
+  with the plans Epoch AI has found to the end of 2028. It rose from under 1 GW at the start of 2024 to
+  about 23 GW now, and the plans add up to about 50 GW by the end of 2028, led by Oracle (which builds
+  OpenAI's Stargate sites), Meta and Alphabet. The seven owners with the most power are shown on their
+  own and the rest are grouped as "Everyone else". From Epoch AI's AI data centers dataset (CC BY 4.0),
+  which tracks about a hundred of the world's largest AI data centres from satellite images, permits and
+  company statements. Figures after today are announced or expected plans. Power includes cooling.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_data_centre_quarters_quarter_quarter
+  - fct_data_centre_quarters_owner_group
+  exploreName: fct_data_centre_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 064412df-f7f0-511d-9495-0992b1dece34
+        operator: inBetween
+        target:
+          fieldId: fct_data_centre_quarters_year
+        values:
+        - 2023
+        - 2028
+      id: befd06f7-b775-52b2-8772-f0bc7f2d2049
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  sorts:
+  - descending: false
+    fieldId: fct_data_centre_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Power of the largest AI data centres, built and planned, 2023 to 2028
+slug: data-centre-power-built-and-planned
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_data_centre_quarters_quarter_quarter
+  - fct_data_centre_quarters_owner_group
+  - fct_data_centre_quarters_total_data_centre_power_mw
+tableName: fct_data_centre_quarters
+verification: null
+version: 1

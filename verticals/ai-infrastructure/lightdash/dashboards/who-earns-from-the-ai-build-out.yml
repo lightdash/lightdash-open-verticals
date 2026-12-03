@@ -1,0 +1,218 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Where the AI money goes: the AI labs'' reported revenue and funding (Epoch AI), TSMC and
+  Taiwan''s AI server makers month by month (Taiwan Stock Exchange) joined to Nvidia and the cloud companies
+  on the quarter, and what the TOP500 supercomputers run on.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Who earns from the AI build-out
+ownerEmail: josh@lightdash.com
+slug: who-earns-from-the-ai-build-out
+spaceSlug: ai-build-out
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'The cloud companies are spending hundreds of billions of dollars a year on AI data centres.
+      This page follows the money: to the AI labs that rent the computing power and sell AI to everyone
+      else, to TSMC, which makes almost every AI chip, and to the Taiwanese companies that put the chips
+      into servers. It ends with the world''s fastest public supercomputers, where AI chips have taken
+      over.
+
+
+      **The AI labs'' figures are mostly press reports.** Most of the labs are private, so their revenue
+      comes from Epoch AI''s record of what the companies and the press have said, each with Epoch''s
+      confidence level. **Taiwan''s figures are hard numbers**: every listed company reports its revenue
+      each month. TSMC and the cloud companies are joined to Nvidia on the calendar quarter in the semantic
+      layer.
+
+
+      [The AI build-out](../the-ai-build-out/view) · [AI chips and data centres](../ai-chips-and-data-centres/view)
+      · [Who earns from the AI build-out](../who-earns-from-the-ai-build-out/view) · [AI hardware coming
+      into the US](../ai-hardware-coming-into-the-us/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Who earns from the AI build-out?
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Anthropic's annualised revenue, latest report
+    chartSlug: anthropic-run-rate-headline
+    hideTitle: false
+    title: Anthropic, annualised revenue
+  tabSlug: null
+  tileSlug: anthropic-run-rate-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: OpenAI's annualised revenue, latest report
+    chartSlug: openai-run-rate-headline
+    hideTitle: false
+    title: OpenAI, annualised revenue
+  tabSlug: null
+  tileSlug: openai-run-rate-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: TSMC's revenue, latest month
+    chartSlug: tsmc-revenue-headline
+    hideTitle: false
+    title: TSMC revenue, latest month
+  tabSlug: null
+  tileSlug: tsmc-revenue-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: Share of TOP500 computing power with accelerators, latest list
+    chartSlug: top500-accelerated-share-headline
+    hideTitle: false
+    title: Supercomputer power with accelerators
+  tabSlug: null
+  tileSlug: top500-accelerated-share-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: Are the AI labs earning it back?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: Annualised revenue of the AI labs, as reported, since 2023
+    chartSlug: ai-lab-run-rates
+    hideTitle: false
+    title: Annualised revenue of the AI labs, as reported
+  tabSlug: null
+  tileSlug: ai-lab-run-rates
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: The latest reported revenue of each AI lab, with Epoch AI's confidence
+    chartSlug: ai-lab-latest-revenue
+    hideTitle: false
+    title: Latest reported revenue, with Epoch's confidence
+  tabSlug: null
+  tileSlug: ai-lab-latest-revenue
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 9
+- h: 9
+  properties:
+    chartName: Equity the AI labs raised each year, since 2019
+    chartSlug: ai-lab-equity-raised-by-year
+    hideTitle: false
+    title: Equity the AI labs raised each year
+  tabSlug: null
+  tileSlug: ai-lab-equity-raised-by-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: Is TSMC keeping up?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 28
+- h: 10
+  properties:
+    chartName: TSMC's revenue against Nvidia's revenue and the cloud companies' capital spending, each
+      quarter since 2019
+    chartSlug: tsmc-against-nvidia-and-cloud-spending
+    hideTitle: false
+    title: TSMC against Nvidia and cloud company spending, each quarter
+  tabSlug: null
+  tileSlug: tsmc-against-nvidia-and-cloud-spending
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 29
+- h: 10
+  properties:
+    chartName: Monthly revenue of TSMC and Taiwan's AI server makers, since 2019
+    chartSlug: taiwan-ai-suppliers-by-month
+    hideTitle: false
+    title: TSMC and Taiwan's AI server makers, each month
+  tabSlug: null
+  tileSlug: taiwan-ai-suppliers-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 39
+- h: 1
+  properties:
+    showDivider: false
+    text: What do supercomputers run on?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 49
+- h: 10
+  properties:
+    chartName: TOP500 computing power by accelerator maker, each list since 2012
+    chartSlug: top500-computing-power-by-accelerator
+    hideTitle: false
+    title: TOP500 computing power by accelerator maker
+  tabSlug: null
+  tileSlug: top500-computing-power-by-accelerator
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 50
+- h: 10
+  properties:
+    chartName: TOP500 computing power by country, each list since 2012
+    chartSlug: top500-computing-power-by-country
+    hideTitle: false
+    title: TOP500 computing power by country
+  tabSlug: null
+  tileSlug: top500-computing-power-by-country
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 50
+- h: 8
+  properties:
+    chartName: The ten fastest public supercomputers, latest list
+    chartSlug: top500-top-ten
+    hideTitle: false
+    title: The ten fastest public supercomputers
+  tabSlug: null
+  tileSlug: top500-top-ten
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 60
+verification: null
+verified: true
+version: 1

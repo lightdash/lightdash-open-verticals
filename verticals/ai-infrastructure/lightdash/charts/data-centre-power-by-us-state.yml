@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_data_centre_quarters_total_data_centre_power_mw
+      x: fct_data_centre_quarters_us_state
+    optionValues:
+      m1Color: '#d4a017'
+      m1Name: Power (MW)
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Power (MW)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The power drawn by the largest AI data centres in each US state at the end of this quarter.
+  Texas leads, with OpenAI's Stargate site in Abilene among others. Tennessee is second because of xAI's
+  two Colossus data centres in Memphis. A few addresses do not give a state. From Epoch AI's AI data centers
+  dataset (CC BY 4.0), which tracks about a hundred of the world's largest AI data centres from satellite
+  images, permits and company statements. Figures after today are announced or expected plans. Power includes
+  cooling.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_data_centre_quarters_us_state
+  exploreName: fct_data_centre_quarters
+  filters:
+    dimensions:
+      and:
+      - id: d7af982f-abf2-5f25-ad41-1af511185f6c
+        operator: equals
+        target:
+          fieldId: fct_data_centre_quarters_is_current_quarter
+        values:
+        - true
+      - id: 0e937bc4-a365-574a-b22c-33eed25e8808
+        operator: equals
+        target:
+          fieldId: fct_data_centre_quarters_country
+        values:
+        - United States
+      id: e2ba026a-7ded-51ed-82c6-9224f377c07b
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  sorts:
+  - descending: true
+    fieldId: fct_data_centre_quarters_total_data_centre_power_mw
+  tableCalculations: []
+  timezone: project_timezone
+name: Power of the largest AI data centres in the US, by state, this quarter
+slug: data-centre-power-by-us-state
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_data_centre_quarters_us_state
+  - fct_data_centre_quarters_total_data_centre_power_mw
+tableName: fct_data_centre_quarters
+verification: null
+version: 1
