@@ -57,7 +57,7 @@ config:
                 primary: true
               - type: dashboard
                 dashboardSlug: economy-and-buys
-                label: Follow the money
+                label: Buy or save?
               - type: browse-dashboards
               - type: dashboard
                 dashboardSlug: about-the-data
@@ -111,7 +111,7 @@ config:
               type: link
               url: https://www.lightdash.com/start
             theme: custom
-            customColor: "#9A3412"
+            customColor: "#831843"
             background: theme
 publication:
   isDefault: true
