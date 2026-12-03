@@ -1,0 +1,119 @@
+contentType: homepage
+version: 1
+name: esports
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # What wins a round of Counter-Strike?
+
+              **The side that makes the first kill wins 71% of rounds.**
+
+              Every shot, kill, grenade and bomb plant in 6,508 rounds of professional Counter-Strike 2, with the official team rankings and two seasons of the older game beside them.
+
+              | The playbook, in numbers | |
+              |---|---|
+              | First kill of the round | wins 71% of rounds |
+              | Bomb planted | attackers then win 75% |
+              | Saving against a full buy | wins 13%, about 1 in 8 |
+              | Defenders on the best map for them | win 59% |
+
+              6,508 rounds from 318 professional matches across 8 maps.
+        - id: watch
+          type: resources
+          config:
+            title: Watch a round
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: round-replay
+                title: Round replay
+                description: Pick a map, a match and a round, press play and watch all ten players from above, with every kill, grenade and bomb plant.
+                url: lightdash://apps/round-replay/view
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: next-steps
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: dashboard
+                dashboardSlug: economy-and-buys
+                label: Follow the money
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Study the game
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: how-rounds-are-won
+              - contentType: dashboard
+                slug: economy-and-buys
+              - contentType: dashboard
+                slug: weapons-and-utility
+              - contentType: dashboard
+                slug: teams-and-the-older-game
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: CounterStrike-1K
+                description: 318 professional Counter-Strike 2 matches, by Anirudhh Ramesh. CC BY-NC 4.0, non-commercial research.
+                url: https://arnieramesh.com/counterstrike/dataset/
+              - kind: link
+                title: Counter-Strike regional standings
+                description: The official team rankings, matches and prize money, published by Valve, with event data from HLTV.org.
+                url: https://github.com/ValveSoftware/counter-strike_regional_standings
+              - kind: link
+                title: ESTA
+                description: 1,558 professional CS:GO matches from 2021 and 2022, by Peter Xenopoulos and contributors. CC BY-SA 4.0.
+                url: https://github.com/pnxenopoulos/esta
+              - kind: link
+                title: Counter-Strike 2 weapon file
+                description: Each weapon's price and kill reward, read from the game's files as tracked by SteamDatabase.
+                url: https://github.com/SteamDatabase/GameTracking-CS2
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: custom
+            customColor: "#9A3412"
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []
