@@ -1,0 +1,103 @@
+name: Validate
+
+# Runs with no secrets, on every pull request and every push to main: the repository checks (scripts tests, generated
+# workflow blocks up to date, workflow lint, a secret scan of the new commits), then each vertical the change touches
+# (unit tests, dbt parse, Lightdash lint). The full check of a vertical against its warehouse and project is its
+# Refresh, which a push to main starts.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: "8.30.1"
+  GITLEAKS_SHA256: "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb"
+  ACTIONLINT_VERSION: "1.7.12"
+  ACTIONLINT_SHA256: "8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    outputs:
+      verticals: ${{ steps.plan.outputs.verticals }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+
+      - name: Install gitleaks and actionlint
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -sSfL -o gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tgz" | sha256sum -c -
+          curl -sSfL -o actionlint.tgz "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz"
+          echo "${ACTIONLINT_SHA256}  actionlint.tgz" | sha256sum -c -
+          tar -xzf gitleaks.tgz gitleaks && tar -xzf actionlint.tgz actionlint
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - name: Scripts tests
+        run: uvx pytest scripts -q
+
+      - name: Generated blocks in refresh.yml are up to date
+        run: python3 scripts/verticals.py check
+
+      - name: Lint workflows
+        run: actionlint
+
+      - name: Scan the new commits for secrets
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE" 2>/dev/null; then
+            gitleaks git --redact --exit-code 1 .
+          else
+            gitleaks git --redact --exit-code 1 --log-opts="$BASE..$HEAD" .
+          fi
+
+      - name: Choose the verticals
+        id: plan
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [[ "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE" 2>/dev/null; then
+            changed="$(git ls-files verticals)"
+          else
+            changed="$(git diff --name-only "$BASE...$HEAD")"
+          fi
+          args=(matrix --event push --kind validate)
+          while IFS= read -r f; do [ -n "$f" ] && args+=(--changed-file "$f"); done <<< "$changed"
+          echo "verticals=$(python3 scripts/verticals.py "${args[@]}")" >> "$GITHUB_OUTPUT"
+
+  vertical:
+    needs: validate
+    if: needs.validate.outputs.verticals != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        vertical: ${{ fromJSON(needs.validate.outputs.verticals) }}
+    defaults:
+      run:
+        working-directory: verticals/${{ matrix.vertical }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+      - name: Install
+        run: make install
+      - name: Unit tests
+        run: make test
+      - name: Validate
+        run: make validate
