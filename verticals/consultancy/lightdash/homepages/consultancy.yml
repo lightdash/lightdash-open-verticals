@@ -1,0 +1,129 @@
+contentType: homepage
+version: 1
+name: consultancy
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # What happens to consulting when its biggest client cuts back?
+
+              **Washington cut its management consulting contracts by a fifth, from $24.3 billion in fiscal 2024 to $19.1 billion in fiscal 2025. The industry's revenue still grew 3%, to $476 billion in 2025.**
+
+              US consulting's revenue, jobs, pay and prices, what federal agencies spend on it, and how ten listed consultancies are doing, all from public data published by the Census Bureau, the Bureau of Labor Statistics, USAspending.gov and the SEC, refreshed every week.
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: next-steps
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: dashboard
+                dashboardSlug: consulting-for-the-us-government
+                label: See who wins federal work
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: the-bill
+      blocks:
+        - id: invoice
+          type: markdown
+          config:
+            content: |-
+              ### Washington's consulting bill
+
+              Federal contract spending under each consulting industry's code, by federal year (October to September).
+
+              | Industry | Fiscal 2024 | Fiscal 2025 | Change |
+              |---|---:|---:|---:|
+              | IT consulting | $73.9bn | $71.5bn | −3% |
+              | Engineering | $56.5bn | $55.3bn | −2% |
+              | Management consulting | $24.3bn | $19.1bn | **−21%** |
+              | Accounting | $2.3bn | $1.9bn | −17% |
+              | **Total** | **$156.9bn** | **$147.8bn** | **−6%** |
+
+              Contracts are counted by the industry code the contracting officer chose, so this is consulting bought under these four codes, not every dollar paid to consulting firms.
+        - id: start-here
+          type: collection
+          config:
+            title: Start with the story
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: consulting-for-the-us-government
+              - contentType: dashboard
+                slug: the-consulting-market
+              - contentType: dashboard
+                slug: the-listed-consultancies
+    - id: numbers
+      blocks:
+        - id: headline-numbers
+          type: metrics
+          config:
+            title: The industry right now
+            items:
+              - tableName: fct_industry_months
+                metricName: management_consulting_jobs
+                label: Management consulting jobs
+              - tableName: fct_industry_months
+                metricName: it_consulting_jobs
+                label: IT consulting jobs
+              - tableName: fct_industry_months
+                metricName: management_consulting_hourly_pay
+                label: Management consulting hourly pay
+    - id: close
+      blocks:
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: Census Bureau, Quarterly Services Survey
+                description: Revenue and who pays, every quarter.
+                url: https://www.census.gov/services/index.html
+              - kind: link
+                title: Bureau of Labor Statistics
+                description: Jobs, hourly pay and prices, every month.
+                url: https://www.bls.gov/ces/
+              - kind: link
+                title: USAspending.gov
+                description: Every federal contract, by agency and firm.
+                url: https://www.usaspending.gov/
+              - kind: link
+                title: SEC company filings
+                description: Revenue and margins of listed consultancies.
+                url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: custom
+            customColor: "#4C1D95"
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []

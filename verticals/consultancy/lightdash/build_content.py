@@ -200,7 +200,7 @@ d.heading("People, pay and prices")
 d.row(10, ("jobs-by-industry-by-month", "People employed, by industry", 18), ("revenue-per-employee-by-industry", "Revenue per employee", 18))
 d.row(10, ("hourly-pay-by-industry-by-month", "Average hourly pay, by industry", 18), ("pay-and-prices-in-management-consulting", "Pay growth and price growth, management consulting, since 2022", 18))
 d.save(D_MARKET, "The consulting market",
-       "Revenue, who pays, jobs, pay and prices for US management, IT, engineering and accounting consulting, from the Census Bureau and the Bureau of Labor Statistics.", SPACE)
+       "Revenue, who pays, jobs, pay and prices for US management, IT, engineering and accounting consulting, from the Census Bureau and the Bureau of Labor Statistics.", SPACE, verified=True)
 
 d = Dash()
 d.md("Consulting for the US government",
@@ -213,7 +213,7 @@ d.heading("Who wins the work?")
 d.row(10, ("federal-consulting-by-firm-by-year", "The largest firms each federal year", 18), ("big-four-and-strategy-firms-federal-consulting", "The Big Four and strategy firms", 18))
 d.row(12, ("largest-federal-consulting-contractors", "The 25 largest contractors, last full federal year", 36))
 d.save(D_GOV, "Consulting for the US government",
-       "What federal agencies commit to consulting contracts, by industry, month, agency and firm, from USAspending.gov.", SPACE)
+       "What federal agencies commit to consulting contracts, by industry, month, agency and firm, from USAspending.gov.", SPACE, verified=True)
 
 d = Dash()
 d.md("The listed consultancies",
@@ -223,7 +223,7 @@ d.row(10, ("government-consultancies-revenue-by-quarter", "Government consultanc
 d.row(10, ("listed-consultancies-growth-latest-quarter", "Revenue growth, latest quarter", 18), ("listed-consultancies-operating-margin", "Operating margin, last four quarters", 18))
 d.row(10, ("accenture-revenue-by-quarter", "Accenture revenue each quarter", 18), ("federal-share-of-revenue-by-firm", "Federal consulting contracts as a share of revenue", 18))
 d.save(D_FIRMS, "The listed consultancies",
-       "Revenue, growth, margins and federal contract share of ten US-listed consultancies, from SEC filings and USAspending.gov.", SPACE)
+       "Revenue, growth, margins and federal contract share of ten US-listed consultancies, from SEC filings and USAspending.gov.", SPACE, verified=True)
 
 about_dashboard(SPACE,
                 "**How the sources join.** The four industries (NAICS 5412, 5413, 5415, 5416) are the spine: Census revenue, BLS jobs, pay and prices, and USAspending contract spending all carry the industry code and the period, so they meet in one row per industry and quarter. "
