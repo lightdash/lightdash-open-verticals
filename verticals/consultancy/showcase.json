@@ -3,6 +3,9 @@
   "api_keys": [],
   "cron": "45 17 * * 1",
   "dataset": "lightdash_demo_consultancy",
+  "demo": {
+    "project_uuid": "ec48e1e3-83f2-44a0-b11d-56c40a3cb633"
+  },
   "lightdash_project_uuid": "15d47cff-3f24-491a-b012-33223c62a359",
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "consultancy",
