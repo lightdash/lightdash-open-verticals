@@ -12,20 +12,22 @@ config:
             content: |-
               # What is happening to Britain's housing market?
 
-              **The average home in Kensington and Chelsea costs £1,170,938. In Inverclyde it costs £119,681.**
+              **The average home in Kensington and Chelsea costs almost ten times one in Inverclyde.**
 
-              Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK. All public data from HM Land Registry, the ONS and the Bank of England, refreshed every week.
+              Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK, from HM Land Registry, the ONS and the Bank of England, refreshed every week.
 
-              **Reading the map:** the average price in every council in September 2026.
+              | Dearest councils | Average price | Cheapest councils | Average price |
+              |---|---:|---|---:|
+              | Kensington and Chelsea | £1,170,938 | Inverclyde | £119,681 |
+              | Westminster | £861,130 | West Dunbartonshire | £131,716 |
+              | Richmond upon Thames | £796,378 | Hull | £135,016 |
 
-              - The darker the council, the dearer its homes.
-              - London and the South East are the darkest.
-              - The cheapest councils are in Scotland and the north of England.
+              The map shows the average price in every council in September 2026. The darker the council, the dearer its homes.
         - id: map
           type: markdown
           config:
             content: |-
-              ![Average house price in every UK council, September 2026. Darker councils cost more, with the darkest around London.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/housing/assets/homepage-uk-price-map.png)
+              ![Average house price in every UK council, September 2026. Darker councils cost more, with the darkest around London.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/housing/assets/homepage-uk-price-map-v2.png)
     - id: hero
       blocks:
         - id: ask
@@ -62,12 +64,14 @@ config:
               - tableName: fct_rents
                 metricName: uk_average_rent
                 label: UK average monthly rent
+                flipColors: true
               - tableName: fct_interest_rates
                 metricName: bank_rate_average
                 label: Bank of England Bank Rate (%)
               - tableName: fct_house_price_index
                 metricName: council_price_gap_times
                 label: Dearest council against the cheapest
+                flipColors: true
     - id: story
       blocks:
         - id: start-here
