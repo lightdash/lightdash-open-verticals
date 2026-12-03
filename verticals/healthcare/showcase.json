@@ -1,0 +1,14 @@
+{
+  "api_keys": [],
+  "cron": "0 7 * * 1",
+  "dataset": "lightdash_demo_hospitals",
+  "demo": {
+    "project_uuid": "df02ec50-79b8-45d7-99e0-02ec8b543865"
+  },
+  "lightdash_project_uuid": "adfffac7-5cb1-48fe-bda1-3520df5a581c",
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "healthcare",
+  "slug": "healthcare",
+  "title": "US Hospitals",
+  "workflows": "own"
+}

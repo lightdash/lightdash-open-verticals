@@ -1,0 +1,138 @@
+name: Healthcare refresh
+
+# Healthcare's own refresh (its showcase.json says "workflows": "own", so the shared Refresh leaves it out). Reloads any
+# source with a new edition, rebuilds the readmissions models and redeploys to the "US Hospitals" project, then the
+# same deploy and upload to its copy on demo.lightdash.com. One failing source does not stop the rest: its table keeps
+# the last good data and the run is marked failed at the end. Runs in the `healthcare` GitHub Environment, which only
+# main can use, with healthcare's own Google service account key and Lightdash service account token. Pull requests
+# get no secrets: they run the shared Validate workflow (unit tests, dbt parse, Lightdash lint).
+
+on:
+  schedule:
+    - cron: "0 7 * * 1" # Mondays 07:00 UTC, the cron in verticals/healthcare/showcase.json
+  push:
+    branches: [main]
+    paths:
+      - "verticals/healthcare/**"
+      - ".github/workflows/healthcare-readmissions-refresh.yml"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Load only this source id (blank for all)"
+        required: false
+        default: ""
+      force:
+        description: "Reload even if the edition is unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: refresh-healthcare
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # Read the code, and mint a short-lived Google token when Workload Identity Federation is set up.
+    permissions:
+      contents: read
+      id-token: write
+    environment: healthcare
+    defaults:
+      run:
+        working-directory: verticals/healthcare
+    # Secrets are passed only to the steps that use them, never to the install step (npm and uv run third-party code).
+    env:
+      DBT_TARGET: ci
+      LIGHTDASH_URL: ${{ secrets.LIGHTDASH_URL }}
+      LIGHTDASH_PROJECT: ${{ secrets.LIGHTDASH_PROJECT_UUID }}
+      CI: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: "24"
+
+      # Before any credential exists in the job. npm install scripts are off (the Lightdash CLI runs without them).
+      - name: Install
+        env:
+          npm_config_ignore_scripts: "true"
+        run: make install
+
+      # Set when healthcare also runs on demo.lightdash.com; the demo steps are skipped without it.
+      - name: Is healthcare on the demo
+        id: demo
+        env:
+          DEMO_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+        run: if [ -n "$DEMO_KEY" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; fi
+
+      # dbt reads profiles/profiles.yml (target ci, method oauth), which uses these application default credentials.
+      # Keyless once the environment has the Workload Identity Federation variables; the key secret is the fallback.
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        if: vars.GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Authenticate to Google Cloud (service account key)
+        if: vars.GCP_WORKLOAD_IDENTITY_PROVIDER == ''
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          credentials_json: ${{ secrets.GCP_SERVICE_ACCOUNT_KEY }}
+
+      - name: Load sources
+        id: load
+        continue-on-error: true
+        env:
+          SOURCE_INPUT: ${{ inputs.source }}
+          FORCE_INPUT: ${{ inputs.force && '1' || '' }}
+        run: |
+          if [[ ! "$SOURCE_INPUT" =~ ^[a-z0-9_-]*$ ]]; then echo "invalid source id" >&2; exit 1; fi
+          make load SOURCE="$SOURCE_INPUT" FORCE="$FORCE_INPUT"
+
+      - name: Build models
+        run: make build
+
+      - name: Deploy semantic layer
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
+        run: make deploy
+
+      - name: Upload charts and dashboards
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
+        run: make upload
+
+      # The same deploy and upload to healthcare's copy on demo.lightdash.com, through the demo's admin copy.
+      # A demo-side failure must not fail the analytics refresh; demo-thyme's checks catch demo breakage.
+      - name: Deploy semantic layer to the public demo
+        if: steps.demo.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+          LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
+          LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
+        run: make deploy
+
+      - name: Upload charts and dashboards to the public demo
+        if: steps.demo.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+          LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
+          LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
+        run: make upload
+
+      - name: Fail the run if a source failed to load
+        if: always() && steps.load.outcome == 'failure'
+        run: |
+          echo "One or more sources failed to load. See the Source loads table in the run summary." >&2
+          exit 1

@@ -1,0 +1,231 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: cms_readmission_penalties
+    name: Hospital Readmissions Reduction Program supplemental data files
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://www.cms.gov/medicare/payment/prospective-payment-systems/acute-inpatient-pps/hospital-readmissions-reduction-program-hrrp
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Hospital Readmissions Reduction Program supplemental data files, fiscal years 2019 to 2027."
+    tables: [hrrp_hospital_years, hrrp_condition_years]
+    module: loaders.sources.cms_readmission_penalties
+    stage: 1
+
+  - id: cms_hospitals
+    name: Hospital General Information
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/xubh-q36u
+    cadence: quarterly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Hospital General Information."
+    tables: [hospital_general_information]
+    module: loaders.sources.cms_hospitals
+    stage: 1
+
+  - id: cms_readmissions_program
+    name: Hospital Readmissions Reduction Program
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/9n3s-kdb3
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Hospital Readmissions Reduction Program."
+    tables: [hrrp_measures]
+    module: loaders.sources.cms_readmissions_program
+    stage: 1
+
+  - id: cms_unplanned_visits
+    name: Unplanned Hospital Visits
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/632h-zaca
+    cadence: quarterly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Unplanned Hospital Visits."
+    tables: [unplanned_hospital_visits]
+    module: loaders.sources.cms_unplanned_visits
+    stage: 1
+
+  - id: cms_complications_deaths
+    name: Complications and Deaths
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/ynj2-r877
+    cadence: quarterly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Complications and Deaths."
+    tables: [complications_and_deaths]
+    module: loaders.sources.cms_complications_deaths
+    stage: 1
+
+  - id: cms_timely_care
+    name: Timely and Effective Care
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/yv7e-xc69
+    cadence: quarterly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Timely and Effective Care."
+    tables: [timely_and_effective_care]
+    module: loaders.sources.cms_timely_care
+    stage: 1
+
+  - id: cms_patient_survey
+    name: Patient survey (HCAHPS)
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/dgck-syfz
+    cadence: quarterly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Patient survey (HCAHPS)."
+    tables: [patient_survey]
+    module: loaders.sources.cms_patient_survey
+    stage: 1
+
+  - id: cms_spending_per_patient
+    name: Medicare Spending Per Beneficiary
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/rrqw-56er
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Medicare Spending Per Beneficiary."
+    tables: [medicare_spending_per_patient]
+    module: loaders.sources.cms_spending_per_patient
+    stage: 1
+
+  - id: cms_hac_program
+    name: Hospital-Acquired Condition Reduction Program
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/yq43-i98g
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Hospital-Acquired Condition (HAC) Reduction Program."
+    tables: [hac_reduction_program]
+    module: loaders.sources.cms_hac_program
+    stage: 1
+
+  - id: cms_value_based_purchasing
+    name: Hospital Value-Based Purchasing Program, Total Performance Score
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/ypbt-wvdk
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Hospital Value-Based Purchasing (HVBP) Total Performance Score."
+    tables: [value_based_purchasing]
+    module: loaders.sources.cms_value_based_purchasing
+    stage: 1
+
+  # ---- County health context: where each hospital's patients live ----
+  - id: census_counties
+    name: County list, ZIP code to county and Connecticut town relationship files
+    publisher: U.S. Census Bureau
+    url: https://www.census.gov/geographies/reference-files.html
+    cadence: rarely
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: U.S. Census Bureau, 2020 national county list, 2020 ZCTA to county relationship file and 2024 Gazetteer files."
+    tables: [census_counties, census_zcta_counties, census_ct_towns]
+    module: loaders.sources.census_counties
+    stage: 1
+
+  - id: cdc_places
+    name: "PLACES: Local Data for Better Health, county data"
+    publisher: Centers for Disease Control and Prevention (CDC)
+    url: https://www.cdc.gov/places/
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Disease Control and Prevention, PLACES: Local Data for Better Health, county data."
+    tables: [cdc_places]
+    module: loaders.sources.cdc_places
+    stage: 1
+
+  - id: census_saipe
+    name: Small Area Income and Poverty Estimates (SAIPE)
+    publisher: U.S. Census Bureau
+    url: https://www.census.gov/programs-surveys/saipe.html
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: U.S. Census Bureau, Small Area Income and Poverty Estimates, 2014 onwards."
+    tables: [census_saipe]
+    module: loaders.sources.census_saipe
+    stage: 1
+
+  - id: census_sahie
+    name: Small Area Health Insurance Estimates (SAHIE)
+    publisher: U.S. Census Bureau
+    url: https://www.census.gov/programs-surveys/sahie.html
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: U.S. Census Bureau, Small Area Health Insurance Estimates, 2014 onwards."
+    tables: [census_sahie]
+    module: loaders.sources.census_sahie
+    stage: 1
+
+  - id: usda_ers_county
+    name: County-level data sets (unemployment, income, education, rural-urban codes)
+    publisher: USDA Economic Research Service, from the Bureau of Labor Statistics and the Census Bureau
+    url: https://www.ers.usda.gov/data-products/county-level-data-sets
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: USDA Economic Research Service, County-level Data Sets, from Bureau of Labor Statistics Local Area Unemployment Statistics and the Census Bureau's American Community Survey."
+    tables: [ers_unemployment, ers_education]
+    module: loaders.sources.usda_ers_county
+    stage: 1
+
+  - id: cms_geographic_variation
+    name: Medicare Geographic Variation, by national, state and county
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Medicare Geographic Variation Public Use File (Original Medicare)."
+    tables: [cms_geographic_variation]
+    module: loaders.sources.cms_geographic_variation
+    stage: 1
+
+  - id: cms_clinicians
+    name: Doctors and Clinicians National Downloadable File
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-data/dataset/mj5m-pzi6
+    cadence: monthly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Provider Data Catalog, Doctors and Clinicians National Downloadable File, counted by ZIP code and specialty."
+    tables: [cms_clinicians]
+    module: loaders.sources.cms_clinicians
+    stage: 1
+
+  - id: chr_rankings
+    name: County Health Rankings & Roadmaps analytic data (measures not covered by the federal sources)
+    publisher: University of Wisconsin Population Health Institute
+    url: https://www.countyhealthrankings.org/health-data/methodology-and-sources/rankings-data-documentation
+    cadence: yearly
+    licence: "Not an open licence: personal or non-profit use only without written consent (https://www.countyhealthrankings.org/terms-use). Included by Josh Elston-Green's decision of 2026-12-03."
+    attribution:
+      - "University of Wisconsin Population Health Institute. County Health Rankings & Roadmaps. www.countyhealthrankings.org."
+    tables: [chr_rankings]
+    module: loaders.sources.chr_rankings
+    stage: 1
+
+  - id: cms_medicare_inpatient
+    name: Medicare Inpatient Hospitals, by Provider and Service and by Provider
+    publisher: Centers for Medicare & Medicaid Services (CMS)
+    url: https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider-and-service
+    cadence: yearly
+    licence: Public domain (work of the US federal government)
+    attribution:
+      - "Source: Centers for Medicare & Medicaid Services, Medicare Inpatient Hospitals by Provider and Service, and by Provider (Original Medicare Part A, IPPS hospitals, calendar years)."
+    tables: [cms_inpatient_by_provider_service, cms_inpatient_by_provider]
+    module: loaders.sources.cms_medicare_inpatient
+    stage: 1

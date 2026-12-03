@@ -1,0 +1,305 @@
+version: 2
+
+models:
+  - name: stg_hospitals
+    description: One row per hospital on Care Compare, with the star rating cast to a number.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+        data_tests: [unique, not_null]
+  - name: stg_hrrp_hospital_years
+    description: Each hospital's readmission payment adjustment factor, one row per hospital and fiscal year.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [fiscal_year, facility_id]
+    columns:
+      - name: payment_adjustment_factor
+        description: 1 is no penalty, 0.97 the largest allowed.
+        data_tests: [not_null]
+  - name: stg_hrrp_condition_years
+    description: The excess readmission ratio behind each penalty, one row per hospital, fiscal year and condition.
+    columns:
+      - name: fiscal_year
+        description: Federal fiscal year the penalty applies to.
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: condition_code
+        description: The condition's short code, such as AMI or HF.
+      - name: eligible_discharges
+        description: Discharges counted for the condition.
+      - name: excess_readmission_ratio
+        description: Predicted readmissions divided by expected. Above 1 is worse than expected.
+      - name: peer_group_median_ratio
+        description: The middle ratio among similar hospitals. A hospital is penalised only above it.
+      - name: is_penalised
+        description: Whether the condition counted towards the penalty.
+      - name: drg_payment_ratio
+        description: The condition's share of the hospital's Medicare inpatient payments.
+  - name: stg_hrrp_measures
+    description: Predicted and expected readmission rates for the programme year on Care Compare.
+    columns:
+      - name: condition_code
+        description: AMI, HF, PN, COPD, CABG or HIP-KNEE.
+        data_tests: [not_null]
+      - name: fiscal_year
+        description: The payment year the measurement window sets.
+        data_tests: [not_null]
+  - name: stg_unplanned_hospital_visits
+    description: Readmission and return-visit measures with scores cast to numbers.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: measure_id
+        description: The measure's id as CMS publishes it.
+      - name: published_measure_name
+        description: The measure's name as CMS publishes it.
+      - name: compared_to_national
+        description: CMS's verdict against the national figure, where it gives one.
+      - name: denominator
+        description: The number of cases the score is based on.
+      - name: score
+        description: The hospital's result on the measure.
+      - name: lower_estimate
+        description: Lower end of the range CMS gives around the score.
+      - name: higher_estimate
+        description: Upper end of the range CMS gives around the score.
+      - name: period_start
+        description: First day of the measurement period.
+      - name: period_end
+        description: Last day of the measurement period.
+  - name: stg_complications_and_deaths
+    description: Death rates and patient safety indicators with scores cast to numbers.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: measure_id
+        description: The measure's id as CMS publishes it.
+      - name: published_measure_name
+        description: The measure's name as CMS publishes it.
+      - name: compared_to_national
+        description: CMS's verdict against the national figure, where it gives one.
+      - name: denominator
+        description: The number of cases the score is based on.
+      - name: score
+        description: The hospital's result on the measure.
+      - name: lower_estimate
+        description: Lower end of the range CMS gives around the score.
+      - name: higher_estimate
+        description: Upper end of the range CMS gives around the score.
+      - name: period_start
+        description: First day of the measurement period.
+      - name: period_end
+        description: Last day of the measurement period.
+  - name: stg_timely_and_effective_care
+    description: Emergency department and process measures with scores cast to numbers.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: measure_id
+        description: The measure's id as CMS publishes it.
+      - name: published_measure_name
+        description: The measure's name as CMS publishes it.
+      - name: score
+        description: The hospital's result on the measure.
+      - name: denominator
+        description: The number of cases the score is based on.
+      - name: period_start
+        description: First day of the measurement period.
+      - name: period_end
+        description: Last day of the measurement period.
+  - name: stg_patient_survey
+    description: Patient survey answers, with whichever number the row carries as its score.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: measure_id
+        description: The measure's id as CMS publishes it.
+      - name: published_measure_name
+        description: The measure's name as CMS publishes it.
+      - name: score
+        description: The hospital's result on the measure.
+      - name: denominator
+        description: The number of cases the score is based on.
+      - name: survey_response_rate
+        description: Share of surveyed patients who answered, as a percentage.
+      - name: period_start
+        description: First day of the measurement period.
+      - name: period_end
+        description: Last day of the measurement period.
+  - name: stg_medicare_spending_per_patient
+    description: Medicare spending per patient against the national median.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+      - name: measure_id
+        description: The measure's id as CMS publishes it.
+      - name: published_measure_name
+        description: The measure's name as CMS publishes it.
+      - name: score
+        description: The hospital's result on the measure.
+      - name: period_start
+        description: First day of the measurement period.
+      - name: period_end
+        description: Last day of the measurement period.
+  - name: stg_load_log
+    description: One row per load attempt.
+    columns:
+      - name: source_id
+        description: Short identifier of the source.
+      - name: table_name
+        description: The raw table that was loaded.
+      - name: edition
+        description: The publisher's release that was loaded.
+      - name: status
+        description: Whether the load succeeded.
+      - name: row_count
+        description: Rows loaded.
+      - name: message
+        description: The error, if the load failed.
+      - name: loaded_at
+        description: When the load ran.
+
+  - name: stg_hac_reduction_program
+    description: Hospital-Acquired Condition Reduction Program scores, with numbers cast and the payment cut as true or false.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+        data_tests: [not_null]
+      - name: fiscal_year
+        description: Federal fiscal year the cut applies to.
+      - name: psi_90
+        description: Patient Safety and Adverse Events Composite. Lower is better.
+      - name: clabsi_sir
+        description: Central line bloodstream infection ratio.
+      - name: cauti_sir
+        description: Catheter urinary tract infection ratio.
+      - name: ssi_sir
+        description: Surgical site infection ratio.
+      - name: cdi_sir
+        description: C. difficile infection ratio.
+      - name: mrsa_sir
+        description: MRSA bloodstream infection ratio.
+      - name: total_hac_score
+        description: Combined score; higher is worse.
+      - name: is_penalised
+        description: True when payments are cut by 1%; null when CMS could not score the hospital.
+
+  - name: stg_value_based_purchasing
+    description: Hospital Value-Based Purchasing Total Performance Scores, with numbers cast.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+        data_tests: [not_null]
+      - name: fiscal_year
+        description: Federal fiscal year the adjustment applies to.
+      - name: clinical_outcomes_score
+        description: Weighted clinical outcomes domain score, out of 25.
+      - name: patient_experience_score
+        description: Weighted person and community engagement domain score, out of 25.
+      - name: safety_score
+        description: Weighted safety domain score, out of 25.
+      - name: efficiency_score
+        description: Weighted efficiency and cost reduction domain score, out of 25.
+      - name: total_performance_score
+        description: Total Performance Score, out of 100.
+  - name: stg_counties
+    description: Every county and county equivalent (2020 list, plus Connecticut's planning regions), with a name key for matching CMS's county names.
+    columns:
+      - name: fips
+        description: Five-digit county FIPS code.
+        data_tests: [unique, not_null]
+  - name: stg_zcta_counties
+    description: Each ZIP code area and the county holding most of its land.
+    columns:
+      - name: zcta
+        description: Five-digit ZIP code tabulation area.
+        data_tests: [unique, not_null]
+  - name: stg_ct_towns
+    description: Connecticut's 169 towns and the planning region each lies in.
+    columns:
+      - name: town_key
+        description: Town name in capitals.
+        data_tests: [unique, not_null]
+  - name: stg_hospital_counties
+    description: The county each Care Compare hospital is in, by CMS's county name, or its ZIP code where the name does not match.
+    columns:
+      - name: facility_id
+        description: The hospital's CMS Certification Number.
+        data_tests: [unique, not_null]
+      - name: county_match_method
+        description: County name, ZIP code, ZIP code (independent city) or Not placed.
+        data_tests:
+          - accepted_values:
+              values: ['County name', 'ZIP code', 'ZIP code (independent city)', 'Not placed']
+  - name: stg_places
+    description: CDC PLACES, one row per county and measure, from the newest release that has them.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [fips, measure_id]
+    columns:
+      - name: fips
+        description: Five-digit county FIPS code.
+      - name: measure_id
+        description: CDC's short code for the measure.
+      - name: age_adjusted_pct
+        description: Age-adjusted share of adults, in percent.
+  - name: stg_saipe
+    description: Census SAIPE poverty and income, one row per county and year.
+    columns:
+      - name: county_year_id
+        description: County FIPS code and year.
+        data_tests: [unique, not_null]
+  - name: stg_sahie
+    description: Census SAHIE health insurance for people under 65, one row per county and year.
+    columns:
+      - name: county_year_id
+        description: County FIPS code and year.
+        data_tests: [unique, not_null]
+  - name: stg_ers_unemployment
+    description: BLS unemployment through USDA ERS, one row per county and year.
+    columns:
+      - name: county_year_id
+        description: County FIPS code and year.
+        data_tests: [unique, not_null]
+  - name: stg_ers_county_profile
+    description: USDA ERS rural-urban code and adult education, one row per county.
+    columns:
+      - name: fips
+        description: Five-digit county FIPS code.
+        data_tests: [unique, not_null]
+  - name: stg_geographic_variation
+    description: CMS Medicare Geographic Variation for Original Medicare, one row per county and year.
+    columns:
+      - name: county_year_id
+        description: County FIPS code and year.
+        data_tests: [unique, not_null]
+  - name: stg_clinicians
+    description: Medicare-enrolled clinicians per ZIP code and specialty, with the specialty's group.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          combination_of_columns: [zip5, state, primary_specialty]
+    columns:
+      - name: zip5
+        description: Five-digit ZIP code of the practice address.
+      - name: specialty_group
+        description: The group the primary specialty falls in.
+      - name: clinicians
+        description: Distinct clinicians with a practice address in the ZIP code.
+  - name: stg_county_rankings
+    description: County Health Rankings & Roadmaps, one row per county and measure.
+    columns:
+      - name: county_measure_id
+        description: County FIPS code and measure code.
+        data_tests: [unique, not_null]
+  - name: stg_inpatient_drgs
+    description: CMS Medicare inpatient discharges and payments, one row per calendar year, hospital and DRG.
+    columns:
+      - name: hospital_year_drg_id
+        description: Hospital number, year and DRG code.
+        data_tests: [unique, not_null]
+  - name: stg_inpatient_hospital_years
+    description: CMS Medicare inpatient totals, one row per calendar year and hospital.
+    columns:
+      - name: hospital_year_id
+        description: Hospital number and year.
+        data_tests: [unique, not_null]
