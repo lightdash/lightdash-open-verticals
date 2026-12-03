@@ -57,7 +57,7 @@ config:
                 primary: true
               - type: dashboard
                 dashboardSlug: economy-and-buys
-                label: Buy or save?
+                label: Economy and buys
               - type: browse-dashboards
               - type: dashboard
                 dashboardSlug: about-the-data
