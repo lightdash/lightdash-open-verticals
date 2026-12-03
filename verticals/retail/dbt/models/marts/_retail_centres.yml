@@ -1,0 +1,250 @@
+version: 2
+
+models:
+  - name: dim_retail_centres
+    description: >-
+      Every retail centre in the UK, from the Consumer Data Research Centre (CDRC): 6,423 clusters of shops, from a
+      parade of a dozen shops to a city centre, with their 2021 boundaries' size and number of retail units. The 1,245
+      centres with at least 50 retail units also carry CDRC's 2022 typology and open indicators: the clone town score,
+      supply vulnerability, online exposure, the e-resilience index and the deprivation of their catchments. A fixed
+      snapshot. Join to the weekly shop visits through Footfall places, by kind of place or by region.
+    config:
+      meta:
+        spotlight:
+          categories: [high_streets]
+        label: Retail centres
+        primary_key: rc_id
+        joins:
+          - join: bridge_retail_centre_output_areas
+            label: Census output areas
+            sql_on: ${dim_retail_centres.rc_id} = ${bridge_retail_centre_output_areas.rc_id}
+            relationship: one-to-many
+    columns:
+      - name: rc_id
+        description: CDRC's id for the retail centre.
+        data_tests: [not_null, unique]
+        config:
+          meta:
+            dimension: {label: Centre id}
+            metrics:
+              retail_centres:
+                type: count_distinct
+                label: Retail centres
+                description: How many retail centres.
+                format: '#,##0'
+              centres_with_indicators:
+                type: count_distinct
+                label: Retail centres with indicators
+                description: Retail centres with at least 50 retail units, the ones CDRC publishes indicators for.
+                format: '#,##0'
+                filters:
+                  - has_indicators: true
+      - name: rc_name
+        description: CDRC's name for the centre, ending with its region and nation in brackets.
+        config: {meta: {dimension: {label: Name as published}}}
+      - name: centre_name
+        description: The centre's name without its bracketed region, such as Hessle Road, Dairycoates, City of Kingston upon Hull.
+        config: {meta: {dimension: {label: Retail centre}}}
+      - name: local_area
+        description: The place the centre's name ends with, usually its local authority area.
+        config: {meta: {dimension: {label: Local area}}}
+      - name: classification
+        description: CDRC's kind of centre, from Regional Centre (the largest in a region) down to Small Local Centre (under 100 retail units), plus retail parks and out of town shopping centres.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: source('raw', 'cdrc_classification_hierarchy')
+                field: classification
+        config: {meta: {dimension: {label: Kind of centre}}}
+      - name: hierarchy_order
+        description: The kind of centre's place in CDRC's hierarchy, 1 for Regional Centre.
+        config: {meta: {dimension: {label: Kind of centre (order), format: '0'}}}
+      - name: classification_summary
+        description: CDRC's description of the kind of centre.
+        config: {meta: {dimension: {label: Kind of centre (description)}}}
+      - name: classification_colour
+        config: {meta: {dimension: {hidden: true}}}
+      - name: footfall_kind_of_place
+        description: The kind of place in the ONS footfall figures this centre belongs to, which is town and city centres (regional, major town, town and market town centres), local centres (district, local and small local centres) or retail parks. Empty for out of town shopping centres, which the footfall figures do not split out.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Town and city centres, Local centres, Retail parks]
+        config: {meta: {dimension: {label: Footfall kind of place}}}
+      - name: country
+        description: England, Wales, Scotland or Northern Ireland.
+        config: {meta: {dimension: {label: Nation}}}
+      - name: region
+        description: The English region, or the nation outside England, named as in the ONS footfall figures.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Region}}}
+      - name: footfall_region
+        config: {meta: {dimension: {hidden: true}}}
+      - name: h3_cells
+        description: How many small hexagons (H3 cells) the centre's boundary covers, a measure of its spread.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: retail_units
+        description: The number of retail units (shops, cafés, services) CDRC counted in the centre.
+        config:
+          meta:
+            dimension: {label: Retail units, format: '#,##0'}
+            metrics:
+              total_retail_units:
+                type: sum
+                label: Retail units
+                format: '#,##0'
+      - name: area_km2
+        description: The area inside the centre's boundary, in square kilometres.
+        config: {meta: {dimension: {label: Area (km²), format: '0.000'}}}
+      - name: latitude
+        description: Latitude of a point inside the centre's boundary.
+        config: {meta: {dimension: {label: Latitude, format: '0.00000'}}}
+      - name: longitude
+        description: Longitude of a point inside the centre's boundary.
+        config: {meta: {dimension: {label: Longitude, format: '0.00000'}}}
+      - name: has_indicators
+        description: True for the 1,245 centres with at least 50 retail units, which have CDRC's typology and indicators.
+        config: {meta: {dimension: {label: Has indicators}}}
+      - name: supergroup_name
+        description: CDRC's 2022 typology, top level, such as Traditional high streets and market towns.
+        config: {meta: {dimension: {label: Type of centre (broad)}}}
+      - name: group_name
+        description: CDRC's 2022 typology, second level, such as Indie high streets or Mass and value high streets.
+        config: {meta: {dimension: {label: Type of centre}}}
+      - name: clone_town_share
+        description: CDRC's clone town score, the share of the centre's shops that belong to chains, after the Clone Town Britain method. Blank for 177 centres, mostly retail parks.
+        config:
+          meta:
+            dimension: {label: Clone town score, format: '0%'}
+            metrics:
+              average_clone_town_share:
+                type: average
+                label: Average clone town score
+                format: '0%'
+      - name: supply_vulnerability_index
+        description: CDRC's index of supply vulnerability, 1 to 100. Higher means more of what the centre offers is easy to buy online instead.
+        config:
+          meta:
+            dimension: {label: Supply vulnerability (1 to 100), format: '0'}
+            metrics:
+              average_supply_vulnerability:
+                type: average
+                label: Average supply vulnerability
+                format: '0.0'
+      - name: online_exposure_index
+        description: CDRC's online exposure index, 1 to 100. Higher means the people who live around the centre do more of their shopping online.
+        config:
+          meta:
+            dimension: {label: Online exposure (1 to 100), format: '0'}
+            metrics:
+              average_online_exposure:
+                type: average
+                label: Average online exposure
+                format: '0.0'
+      - name: e_resilience_index
+        description: CDRC's e-resilience index, 1 to 100, which combines supply vulnerability and online exposure. Despite the name, higher means more at risk from online shopping, less resilient.
+        config:
+          meta:
+            dimension: {label: Online risk (CDRC e-resilience index), format: '0'}
+            metrics:
+              average_online_risk:
+                type: average
+                label: Average online risk (CDRC e-resilience index)
+                format: '0.0'
+      - name: drive_time_catchment_imd_score
+        description: The average deprivation score (Index of Multiple Deprivation) of the area within a short drive of the centre. Higher is more deprived.
+        config:
+          meta:
+            dimension: {label: Catchment deprivation (drive time), format: '0.0'}
+            metrics:
+              average_catchment_deprivation:
+                type: average
+                label: Average catchment deprivation (drive time)
+                format: '0.0'
+      - name: walking_catchment_imd_score
+        description: The average deprivation score (Index of Multiple Deprivation) of the area within a short walk of the centre. Higher is more deprived.
+        config: {meta: {dimension: {label: Catchment deprivation (walking), format: '0.0'}}}
+      - name: deprivation_quintile
+        description: Fifths of the centres with indicators by the deprivation of their drive-time catchment, 1 the least deprived.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: deprivation_quintile_label
+        description: Fifths of the centres with indicators by the deprivation of their drive-time catchment, from the least deprived fifth to the most deprived.
+        config: {meta: {dimension: {label: Catchment deprivation (fifths)}}}
+
+  - name: bridge_retail_centre_output_areas
+    description: >-
+      Which census output areas each retail centre overlaps, with the share of the centre in each. Many-to-many: weight
+      by the share before adding up anything that belongs to an output area.
+    config:
+      meta:
+        spotlight:
+          visibility: hide
+        label: Retail centre output areas
+        primary_key: centre_output_area_id
+    columns:
+      - name: centre_output_area_id
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: rc_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_retail_centres')
+                field: rc_id
+        config: {meta: {dimension: {hidden: true}}}
+      - name: output_area_code
+        description: The census output area code, as CDRC published it.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {label: Output area}
+            metrics:
+              output_areas:
+                type: count_distinct
+                label: Output areas
+                format: '#,##0'
+      - name: country
+        description: The nation the output area is in, from its code.
+        config: {meta: {dimension: {label: Output area nation}}}
+      - name: overlap_m2
+        description: Square metres of the centre inside the output area.
+        config: {meta: {dimension: {label: Overlap (m²), format: '#,##0'}}}
+      - name: share_of_centre
+        description: The share of the centre's area inside the output area.
+        config: {meta: {dimension: {label: Share of the centre, format: '0%'}}}
+
+  - name: dim_footfall_places
+    description: >-
+      One row per place the ONS footfall figures cover: the UK, its nations, the English regions and three kinds of
+      place (town and city centres, local centres and retail parks). It joins the weekly shop visits to CDRC's retail
+      centres of the same kind or in the same region, so one chart can set how busy a kind of place is against how many
+      centres it has and how exposed they are to online shopping.
+    config:
+      meta:
+        spotlight:
+          categories: [high_streets]
+        label: Footfall places and retail centres
+        primary_key: place
+        joins:
+          - join: fct_footfall_weeks
+            label: Shop visits
+            sql_on: ${dim_footfall_places.place} = ${fct_footfall_weeks.series}
+            relationship: one-to-many
+            fields: [week_ending, is_latest_13_weeks, christmas_week, season, average_footfall, average_against_last_year, weeks]
+          - join: dim_retail_centres
+            label: Retail centres there
+            sql_on: ${dim_footfall_places.place} in (${dim_retail_centres.footfall_kind_of_place}, ${dim_retail_centres.footfall_region})
+            relationship: one-to-many
+            fields: [rc_id, classification, group_name, retail_centres, centres_with_indicators, average_online_risk, average_online_exposure, average_supply_vulnerability, average_clone_town_share]
+    columns:
+      - name: place
+        description: The region, nation or kind of place, named as in the ONS footfall figures. UK total is every region together.
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {label: Place}}}
+      - name: place_group
+        description: Region for a region or nation, Kind of place for town and city centres, local centres or retail parks.
+        config: {meta: {dimension: {label: Split by}}}
+      - name: place_order
+        config: {meta: {dimension: {hidden: true}}}

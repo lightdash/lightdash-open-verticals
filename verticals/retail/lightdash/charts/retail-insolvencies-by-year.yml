@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_insolvencies_retail_insolvencies
+      splitBy: fct_company_insolvencies_case_type
+      x: fct_company_insolvencies_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Creditors' voluntary liquidation=creditors=#2c3e50; Compulsory liquidation=compulsory=#c0392b;
+        Administration=administration=#d4a017; Company voluntary arrangement=company=#9aa5b1; Receivership=receivership=#5b84b1
+      stack: normal
+      xAxisType: category
+      xName: Year
+      yName: Retail insolvencies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: when-shops-go-bust
+description: 'Retail companies that entered insolvency each year. Numbers fell during 2020 and 2021, when
+  government support and a pause on creditors winding companies up held them back, then more than doubled
+  to a peak of 2,336 in 2023. Almost all of the rise was creditors'' voluntary liquidations, where the
+  owners close an insolvent company themselves. Complete years only. Companies registered in England,
+  Wales and Scotland, counted as in the Insolvency Service''s official tables, so bulk liquidations are
+  left out. The month is when the insolvency was registered, which can be weeks after the shop stopped
+  trading. Source: Insolvency Service.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_insolvencies_year
+  - fct_company_insolvencies_case_type
+  exploreName: fct_company_insolvencies
+  filters:
+    dimensions:
+      and:
+      - id: ac147971-0298-522b-b90b-51d722cc30f3
+        operator: equals
+        target:
+          fieldId: fct_company_insolvencies_is_retail
+        values:
+        - true
+      - id: a25eb4d9-b3d4-5251-aeb3-da7a7bcc0c08
+        operator: equals
+        target:
+          fieldId: fct_company_insolvencies_is_complete_year
+        values:
+        - true
+      id: cee4d9ab-223b-5c76-9534-97c86f9ec083
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_company_insolvencies_retail_insolvencies
+  sorts:
+  - descending: false
+    fieldId: fct_company_insolvencies_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Retail insolvencies each year since 2016, by kind of insolvency
+slug: retail-insolvencies-by-year
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_company_insolvencies_year
+  - fct_company_insolvencies_case_type
+  - fct_company_insolvencies_retail_insolvencies
+tableName: fct_company_insolvencies
+verification: null
+version: 1

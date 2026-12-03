@@ -1,0 +1,78 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_uplift_on_the_year
+      splitBy: fct_retail_sales_month_name
+      x: fct_retail_sales_month_start_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      seriesType: line
+      showLegend: true
+      splitColorGroups: December=december=#c0392b; November=november=#d4a017
+      xAxisType: time
+      xName: Year
+      xTimeFormat: '{yyyy}'
+      yName: Busier than a typical week
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: How much more shops took in an average week of November and of December than in a typical
+  week of the same year. In 1990 a December week was 35% busier than typical and a November week 6% busier.
+  Black Friday discounts, which took hold in Britain from 2014, have moved Christmas shopping earlier.
+  Black Friday usually falls in ONS's November reporting month, but in 2019 and 2024 it fell on 29 November
+  and was counted in December, so those two years show a weaker November and a stronger December. All
+  retailing in Great Britain, leaving out petrol stations. Complete years only. Office for National Statistics
+  figures for Great Britain, in pounds of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_month_start_year
+  - fct_retail_sales_month_name
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: b84d92ed-9907-59dd-adc0-09c023f16235
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - All retailing
+      - id: 04725da6-4d48-5200-94ac-32d894444a62
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_complete_year
+        values:
+        - true
+      - id: ec5ecce8-85dd-591a-9e6a-dd3c9b06a351
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_month_name
+        values:
+        - November
+        - December
+      id: 50dcda2a-bc13-5e66-bf95-7bfcd75dad24
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_uplift_on_the_year
+  sorts:
+  - descending: false
+    fieldId: fct_retail_sales_month_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: November is catching December up, each year since 1986
+slug: november-and-december-since-1986
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_month_start_year
+  - fct_retail_sales_month_name
+  - fct_retail_sales_uplift_on_the_year
+tableName: fct_retail_sales
+verification: null
+version: 1

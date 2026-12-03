@@ -1,0 +1,23 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64
+  - name: ons_sectors
+    description: A plain name and a group for each retail sector ONS publishes. Level is total, group or detailed.
+    config:
+      column_types:
+        sort_order: int64
+  - name: ons_internet_series
+    description: The ONS series that hold online share and online weekly sales, and the sector each one covers.
+    config:
+      column_types:
+        sort_order: int64
+  - name: retail_sic_sectors
+    description: Maps each four-digit retail industry code (SIC 2007 class, 47xx) to the ONS retail sales sector that covers it, so insolvencies can be set against sales. Department stores and petrol stations are group-level ONS sectors with no detailed split.
+    config:
+      column_types:
+        sic_class: string

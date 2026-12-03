@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_daily_sales_total_cancelled_value
+      m2: fct_daily_sales_total_revenue
+      x: fct_daily_sales_invoice_date_week
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#c0392b'
+      m1Name: Cancelled value
+      m2Color: '#9aa5b1'
+      m2Name: Revenue (right axis)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: time
+      xName: Week
+      xTimeFormat: '{MMM} {d}'
+      yName: Cancelled value
+      yRightName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: 'The value of products on cancellation invoices each week from October 2010 to late March
+  2011, counted in the week the cancellation was raised. A sale cancelled the same day is treated as a
+  mistake at the till and left out of both figures. It shows whether returns pile up after Christmas.
+  For this retailer they do not: cancellations are highest in the autumn, when sales are, and fall away
+  in the new year, which fits customers who were mostly shops, not people returning presents. A real UK
+  online giftware retailer, most of whose customers were other businesses. Data from 2009 to 2011, published
+  by the UCI Machine Learning Repository.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_invoice_date_week
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: 46016d3d-e9ef-57c3-bad3-a3c9f774f04c
+        operator: inBetween
+        target:
+          fieldId: fct_daily_sales_invoice_date
+        values:
+        - '2010-10-03'
+        - '2011-03-26'
+      id: 56a7cab6-1bc9-57eb-9d46-988b13badb94
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_cancelled_value
+  - fct_daily_sales_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_daily_sales_invoice_date_week
+  tableCalculations: []
+  timezone: project_timezone
+name: Value cancelled each week around Christmas 2010
+slug: cancelled-value-by-week
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_invoice_date_week
+  - fct_daily_sales_total_cancelled_value
+  - fct_daily_sales_total_revenue
+tableName: fct_daily_sales
+verification: null
+version: 1

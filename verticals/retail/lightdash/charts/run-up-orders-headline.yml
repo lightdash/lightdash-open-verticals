@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_daily_sales_year
+      value: fct_daily_sales_total_orders
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the same weeks of 2010
+      comparisonSource: previousPeriod
+      label: Orders, 3 September to 9 December {fct_daily_sales_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#2c3e50'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: The number of orders the retailer took from 3 September to 9 December 2011, the 14 weeks
+  before Christmas that the data covers in both years. The comparison is with the same weeks of 2010.
+  Cancellations are left out. A real UK online giftware retailer, most of whose customers were other businesses.
+  Data from 2009 to 2011, published by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_year
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: d39bd00e-794d-5a36-be3b-28e6c36dc5ae
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_is_run_up
+        values:
+        - true
+      - id: 8ecd8264-ed02-51d8-af55-b678c5588e1b
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_year
+        values:
+        - 2010
+        - 2011
+      id: 540a93f7-8b01-5598-ac83-4cc547b3bb89
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_orders
+  sorts:
+  - descending: true
+    fieldId: fct_daily_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Orders in the 14 weeks before Christmas 2011
+slug: run-up-orders-headline
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_year
+  - fct_daily_sales_total_orders
+tableName: fct_daily_sales
+verification: null
+version: 1

@@ -1,0 +1,75 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_week_against_the_year
+      splitBy: fct_retail_sales_year
+      x: fct_retail_sales_month_name
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      markLineLabel: A typical week
+      markLineType: custom
+      markLineValue: '1'
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: 1990=1990=#9aa5b1; 2005=2005=#7f8c8d; 2015=2015=#d4a017; 2025=2025=#c0392b
+      xCustomOrder: January,February,March,April,May,June,July,August,September,October,November,December
+      xName: Month
+      yName: Week against the year's average
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: 'Each line is one year: 1990, 2005, 2015 and 2025. A value of 1.2 means a week in that month
+  took 20% more than a typical week of the same year. December still stands above every other month, but
+  less than it used to, and November has risen to meet it. All retailing in Great Britain, leaving out
+  petrol stations. Office for National Statistics figures for Great Britain, in pounds of the day and
+  not seasonally adjusted.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_month_name
+  - fct_retail_sales_year
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 038dc77a-d6aa-5bc8-afd2-15f7606d72e0
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - All retailing
+      - id: 268d2243-d116-59c2-836b-742a7f6c572b
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_year
+        values:
+        - 1990
+        - 2005
+        - 2015
+        - 2025
+      id: 74bd280f-efec-5e09-9a26-17be59896fe0
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_week_against_the_year
+  sorts:
+  - descending: false
+    fieldId: fct_retail_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: How a week in each month compares with a typical week, four years apart
+slug: shape-of-the-year
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_month_name
+  - fct_retail_sales_year
+  - fct_retail_sales_week_against_the_year
+tableName: fct_retail_sales
+verification: null
+version: 1

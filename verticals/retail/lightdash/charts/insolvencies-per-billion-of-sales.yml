@@ -1,0 +1,84 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_insolvencies_per_billion_of_sales
+      x: fct_retail_sales_sector
+    optionValues:
+      m1Color: '#d4a017'
+      m1Name: Insolvencies per £1bn of sales
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Insolvencies per £1bn of sales
+  type: data_app_viz
+contentType: chart
+dashboardSlug: when-shops-go-bust
+description: For each kind of shop, the companies that entered insolvency in the newest complete year
+  for every billion pounds of sales that year. Insolvencies come from the Insolvency Service and sales
+  from the ONS retail sales; the two are joined in the semantic layer on the kind of shop and the month.
+  Fabric shops and market stalls lose the most firms for their size, supermarkets the fewest. The measure
+  says as much about how many small firms a kind of shop has as about how hard trading is. Sales are for
+  Great Britain in pounds of the day. Office for National Statistics figures for Great Britain, in pounds
+  of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_sector
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: aab2da6b-2c40-5e0b-838e-254f48f3c0ab
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_latest_complete_year
+        values:
+        - true
+      - id: 0a44b0ff-d9c1-56e1-b92b-77cf84ccc9d5
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - Supermarkets
+        - Department stores
+        - Butchers, bakers and other specialist food shops
+        - Off-licences and tobacconists
+        - Petrol stations
+        - Computer and phone shops
+        - Music and video shops
+        - Fabric and textile shops
+        - DIY and hardware shops
+        - Carpet and flooring shops
+        - Electrical appliance shops
+        - Furniture and lighting shops
+        - Bookshops and newsagents
+        - Toy, jewellery, sports and other specialist shops
+        - Clothing shops
+        - Shoe and leather goods shops
+        - Chemists and cosmetics shops
+        - Market stalls and other non-store sellers
+        - Online and mail order retailers
+      id: 40442337-eccd-56fe-ab5b-ec1a3e2647cf
+  limit: 25
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_insolvencies_per_billion_of_sales
+  sorts:
+  - descending: true
+    fieldId: fct_retail_sales_insolvencies_per_billion_of_sales
+  tableCalculations: []
+  timezone: project_timezone
+name: Insolvencies for every £1bn of sales, by kind of shop, latest complete year
+slug: insolvencies-per-billion-of-sales
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_sector
+  - fct_retail_sales_insolvencies_per_billion_of_sales
+tableName: fct_retail_sales
+verification: null
+version: 1

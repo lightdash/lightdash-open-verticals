@@ -1,0 +1,55 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_retail_centres_total_retail_units
+      x: dim_retail_centres_classification
+    optionValues:
+      m1Color: '#d4a017'
+      m1Name: Retail units
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xCustomOrder: Regional Centre,Major Town Centre,Town Centre,Market Town Centre,District Centre,Local
+        Centre,Small Local Centre,Large Retail Park,Small Retail Park,Large Out of Town Shopping Centre,Small
+        Out of Town Shopping Centre
+      xName: ''
+      yName: Retail units
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'The number of retail units (shops, cafés and services) in each kind of centre. The 4,801
+  small local centres hold about 136,000 between them, more than any other kind, and the 270 town centres
+  about 98,000. The 497 retail parks, for all their car parks, hold about 13,000: under 3% of the UK''s
+  retail units. Central London alone, one of the 14 regional centres, has over 9,000. Retail centres are
+  drawn by the Consumer Data Research Centre (CDRC): its 2021 boundaries for every cluster of shops in
+  the UK, and its 2022 indicators for the 1,245 centres with at least 50 retail units. The data for this
+  research have been provided by the Consumer Data Research Centre, an ESRC data investment, under project
+  ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_retail_centres_classification
+  exploreName: dim_retail_centres
+  filters: {}
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - dim_retail_centres_total_retail_units
+  sorts:
+  - descending: false
+    fieldId: dim_retail_centres_classification
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Where the shops are: retail units by kind of centre'
+slug: retail-units-by-kind
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_retail_centres_classification
+  - dim_retail_centres_total_retail_units
+tableName: dim_retail_centres
+verification: null
+version: 1

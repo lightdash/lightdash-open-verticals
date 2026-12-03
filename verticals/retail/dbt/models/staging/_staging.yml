@@ -1,0 +1,122 @@
+version: 2
+
+models:
+  - name: stg_load_log
+    description: One row per load attempt.
+  - name: stg_ons_series_values
+    description: ONS Retail Sales Index series, one row per series and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cdid, month_start]
+    columns:
+      - name: cdid
+        description: ONS's four character id for the series.
+        data_tests: [not_null]
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+  - name: stg_ons_pounds_values
+    description: ONS average weekly retail sales in pounds, not seasonally adjusted, one row per sector and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sheet, published_sector, month_start]
+    columns:
+      - name: published_sector
+        description: Sector name as ONS publishes it.
+        data_tests: [not_null]
+      - name: weeks
+        description: Weeks in the reporting month, four or five.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [4, 5]
+                quote: false
+  - name: stg_revolut_spending_values
+    description: Daily card spending per Revolut account from ONS, 7-day rolling averages, one row per series group, series and day.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_group, series, spend_date]
+    columns:
+      - name: series_group
+        description: category, age or online.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [category, age, online]
+      - name: spend_date
+        description: Last day of the week the rolling average covers.
+        data_tests: [not_null]
+  - name: stg_uci_invoice_lines
+    description: Invoice lines of the gift retailer, December 2009 to December 2011, with the days the publisher's two sheets share kept once.
+    columns:
+      - name: line_id
+        description: The sheet (a or b) and the row number within it.
+        data_tests: [not_null, unique]
+  - name: stg_footfall_values
+    description: ONS weekly retail footfall, one row per group, series and week.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_group, series, week_ending]
+    columns:
+      - name: series_group
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [region, site_type]
+      - name: week_ending
+        data_tests: [not_null]
+  - name: stg_cpi_values
+    description: ONS consumer price indices, one row per series and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cdid, month_start]
+  - name: stg_boe_consumer_credit
+    description: Bank of England consumer credit, one row per series and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_code, month_start]
+  - name: stg_weather_daily
+    description: Daily weather for twelve cities, one per footfall region.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [place, weather_date]
+  - name: stg_bank_holidays
+    description: UK bank holidays by division.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [division, holiday_date, holiday]
+
+  - name: stg_company_insolvencies
+    description: Company insolvencies in Great Britain as counted in official statistics, by month, country, kind of insolvency and industry. Bulk liquidations, administrations that became liquidations and moratoriums are left out, as in the Insolvency Service's own tables.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, register_location, case_type, sic_section, sic_division, sic_class, sic_subclass]
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: insolvencies
+        data_tests: [not_null]
+
+  - name: stg_cdrc_retail_centres
+    description: CDRC's UK retail centres, one row each, with the 2022 typology and open indicators for the 1,245 centres that have them. Classification names follow CDRC's hierarchy file.
+    columns:
+      - name: rc_id
+        data_tests: [not_null, unique]
+      - name: classification
+        data_tests: [not_null]
+
+  - name: stg_cdrc_output_area_lookup
+    description: Census output areas each CDRC retail centre overlaps, with the share of the centre in each.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [rc_id, output_area_code]

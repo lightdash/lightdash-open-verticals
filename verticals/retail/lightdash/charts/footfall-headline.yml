@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_footfall_weeks_week_ending_day
+      value: fct_footfall_weeks_average_footfall
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the week before
+      comparisonSource: previousPeriod
+      label: Shop visits, week ending {fct_footfall_weeks_week_ending_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#2c3e50'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'Shop visits across the UK in the newest week published, 100 being an average week of 2023.
+  The comparison is with the week before. Shop visits come from BT Active Intelligence, via the Office
+  for National Statistics: counts of mobile phones near shopping places, leaving out people who live there,
+  as an index where 100 is an average week of 2023. Weeks run Monday to Sunday.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_footfall_weeks_week_ending_day
+  exploreName: fct_footfall_weeks
+  filters:
+    dimensions:
+      and:
+      - id: 644f1909-3123-5d86-813b-180c5a162975
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_series
+        values:
+        - UK total
+      id: cfde1cd3-280e-52e5-8cea-61e4ff7cacba
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_footfall
+  sorts:
+  - descending: true
+    fieldId: fct_footfall_weeks_week_ending_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Shop visits, newest week
+slug: footfall-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_footfall_weeks_week_ending_day
+  - fct_footfall_weeks_average_footfall
+tableName: fct_footfall_weeks
+verification: null
+version: 1

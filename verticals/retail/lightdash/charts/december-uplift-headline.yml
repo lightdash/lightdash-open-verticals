@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_retail_sales_year
+      value: fct_retail_sales_uplift_on_the_year_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the year before
+      comparisonSource: previousPeriod
+      label: A December week against a typical week, {fct_retail_sales_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: How much more shops in Great Britain took in an average week of December than in a typical
+  week of the same year, for the newest complete year. Petrol stations are left out. The comparison is
+  with the year before, in percentage points, and the line runs from 1986. Black Friday was counted in
+  December in 2019 and 2024 and in November in other years, so a change from or to one of those years
+  is partly the calendar. Office for National Statistics figures for Great Britain, in pounds of the day
+  and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_year
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 75bf4a6c-61d9-5753-8830-ce856c8f6d40
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - All retailing
+      - id: 3d18a3fb-ff21-5a3f-9ec6-28ad5caaa861
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_complete_year
+        values:
+        - true
+      - id: 65bed2f2-a1ed-5abb-9532-7d14ae2b0035
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_month_name
+        values:
+        - December
+      id: 0334e89a-02e3-515f-b304-cace88d263fc
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_uplift_on_the_year_points
+  sorts:
+  - descending: true
+    fieldId: fct_retail_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: How much busier a December week is than a typical week
+slug: december-uplift-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_year
+  - fct_retail_sales_uplift_on_the_year_points
+tableName: fct_retail_sales
+verification: null
+version: 1

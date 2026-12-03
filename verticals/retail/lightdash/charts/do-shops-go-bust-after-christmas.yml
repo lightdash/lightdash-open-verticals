@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_insolvencies_retail_insolvencies
+      x: fct_company_insolvencies_month_name
+    optionValues:
+      m1Color: '#c0392b'
+      m1Name: Retail insolvencies
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xCustomOrder: January,February,March,April,May,June,July,August,September,October,November,December
+      xName: Month registered
+      yName: Retail insolvencies, 2016 to 2025
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: when-shops-go-bust
+description: 'Retail insolvencies registered in each calendar month, with the ten years from 2016 to 2025
+  added together. There is no January wave: December, February and January are the three quietest months,
+  and March is the busiest, about 17% above January. A shop that has a bad Christmas usually takes weeks
+  or months to reach a formal insolvency, and the courts and Companies House slow down over the holidays.
+  Companies registered in England, Wales and Scotland, counted as in the Insolvency Service''s official
+  tables, so bulk liquidations are left out. The month is when the insolvency was registered, which can
+  be weeks after the shop stopped trading. Source: Insolvency Service.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_insolvencies_month_name
+  exploreName: fct_company_insolvencies
+  filters:
+    dimensions:
+      and:
+      - id: dae614d8-d8e4-505a-84ad-f911ce09bfba
+        operator: equals
+        target:
+          fieldId: fct_company_insolvencies_is_retail
+        values:
+        - true
+      - id: 55090f89-9fc5-5dec-a8b1-38f27eb8d640
+        operator: inBetween
+        target:
+          fieldId: fct_company_insolvencies_year
+        values:
+        - 2016
+        - 2025
+      id: ea4f2139-64c3-55f5-8a60-212225984618
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_company_insolvencies_retail_insolvencies
+  sorts:
+  - descending: false
+    fieldId: fct_company_insolvencies_month_name
+  tableCalculations: []
+  timezone: project_timezone
+name: Do shops go bust after Christmas? Retail insolvencies by month, 2016 to 2025
+slug: do-shops-go-bust-after-christmas
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_company_insolvencies_month_name
+  - fct_company_insolvencies_retail_insolvencies
+tableName: fct_company_insolvencies
+verification: null
+version: 1

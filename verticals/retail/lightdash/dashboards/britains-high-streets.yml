@@ -1,0 +1,171 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Every UK retail centre from the Consumer Data Research Centre: what kind it is, how many
+  chain shops it has and how exposed it is to online shopping, joined to the weekly ONS shop visits by
+  kind of place and region.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Britain's high streets
+ownerEmail: josh@lightdash.com
+slug: britains-high-streets
+spaceSlug: how-britain-shops-at-christmas
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Every cluster of shops in the UK, from a parade of a dozen units to central London, as the
+      Consumer Data Research Centre maps them: **6,423 retail centres** holding **473,000 retail units**.
+      Three in four are small local centres of under 100 shops. For the 1,245 centres with at least 50
+      units, CDRC also scores how many of the shops are chains and how exposed the centre is to online
+      shopping.
+
+
+      **The surprise:** the centres most at risk from online shopping are in the better-off places, because
+      their customers already shop online most, and the retail parks CDRC rates safest are the ones losing
+      visitors. The last two charts join CDRC''s centres to the weekly ONS shop visits in the semantic
+      layer, by kind of place and by region.
+
+
+      CDRC''s boundaries are from 2021 and its indicators from 2022: a fixed snapshot, not updated weekly.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Britain's high streets
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: What is a retail centre?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 4
+- h: 10
+  properties:
+    chartName: Britain's retail centres by kind
+    chartSlug: retail-centres-by-kind
+    hideTitle: false
+    title: Britain's retail centres by kind
+  tabSlug: null
+  tileSlug: retail-centres-by-kind
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 5
+- h: 10
+  properties:
+    chartName: 'Where the shops are: retail units by kind of centre'
+    chartSlug: retail-units-by-kind
+    hideTitle: false
+    title: Where the shops are
+  tabSlug: null
+  tileSlug: retail-units-by-kind
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 5
+- h: 1
+  properties:
+    showDivider: false
+    text: Who is most at risk from online shopping?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 15
+- h: 10
+  properties:
+    chartName: The better-off the area, the more exposed its shops are to online shopping
+    chartSlug: online-risk-by-deprivation
+    hideTitle: false
+    title: The better-off the area, the more exposed its shops are
+  tabSlug: null
+  tileSlug: online-risk-by-deprivation
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 16
+- h: 10
+  properties:
+    chartName: Online risk by type of centre
+    chartSlug: online-risk-by-type-of-centre
+    hideTitle: false
+    title: Online risk by type of centre
+  tabSlug: null
+  tileSlug: online-risk-by-type-of-centre
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 16
+- h: 11
+  properties:
+    chartName: The 15 centres most at risk from online shopping
+    chartSlug: centres-most-at-risk-online
+    hideTitle: false
+    title: The 15 centres most at risk from online shopping
+  tabSlug: null
+  tileSlug: centres-most-at-risk-online
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 26
+- h: 11
+  properties:
+    chartName: 'Britain''s clone towns: town centres with the most chain shops'
+    chartSlug: most-clone-like-town-centres
+    hideTitle: false
+    title: Britain's clone towns
+  tabSlug: null
+  tileSlug: most-clone-like-town-centres
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 26
+- h: 1
+  properties:
+    showDivider: false
+    text: Are they getting busier?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 37
+- h: 10
+  properties:
+    chartName: Retail parks are losing visitors, though they are the least exposed to online shopping
+    chartSlug: visits-against-online-risk-by-kind-of-place
+    hideTitle: false
+    title: Retail parks are losing visitors, though the least exposed online
+  tabSlug: null
+  tileSlug: visits-against-online-risk-by-kind-of-place
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 38
+- h: 10
+  properties:
+    chartName: London's shops are the most exposed to online shopping, and the only ones getting busier
+    chartSlug: visits-against-online-risk-by-region
+    hideTitle: false
+    title: London is the most exposed, and the only region getting busier
+  tabSlug: null
+  tileSlug: visits-against-online-risk-by-region
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 38
+verification: null
+version: 1

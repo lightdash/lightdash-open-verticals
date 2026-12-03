@@ -1,0 +1,78 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_uplift_on_the_year
+      splitBy: fct_retail_sales_month_name
+      x: fct_retail_sales_month_start_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      seriesType: line
+      showLegend: true
+      splitColorGroups: December=december=#c0392b; November=november=#d4a017
+      xAxisType: time
+      xName: Year
+      xTimeFormat: '{yyyy}'
+      yName: Busier than a typical week
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: How much busier a week of November and a week of December were than a typical week of the
+  same year, for shops selling electrical household appliances in Great Britain. Until 2014 December stood
+  far above November. The two drew level in 2017, and November has been ahead in most years since. Black
+  Friday usually falls in ONS's November reporting month, but in 2019 and 2024 it fell on 29 November
+  and was counted in December, so those two years show a weaker November and a stronger December. Complete
+  years only. Office for National Statistics figures for Great Britain, in pounds of the day and not seasonally
+  adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_month_start_year
+  - fct_retail_sales_month_name
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 2ae793c9-4d5e-5b45-a51c-58987621a18d
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - Electrical appliance shops
+      - id: 53603de6-8654-59b6-8288-cbe3a7982fd4
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_complete_year
+        values:
+        - true
+      - id: 001e2886-05d2-569d-a806-49333b5bc672
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_month_name
+        values:
+        - November
+        - December
+      id: d18b3895-5e2a-5d87-901e-cc7d88c2b880
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_uplift_on_the_year
+  sorts:
+  - descending: false
+    fieldId: fct_retail_sales_month_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Electrical shops: Black Friday now rivals Christmas'
+slug: electrical-shops-november-and-december
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_month_start_year
+  - fct_retail_sales_month_name
+  - fct_retail_sales_uplift_on_the_year
+tableName: fct_retail_sales
+verification: null
+version: 1

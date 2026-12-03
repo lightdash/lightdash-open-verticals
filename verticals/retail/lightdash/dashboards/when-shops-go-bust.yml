@@ -1,0 +1,144 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Retail company insolvencies in Great Britain since 2016 from the Insolvency Service, by year,
+  kind of insolvency and kind of shop, set against ONS retail sales. Updated monthly.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: When shops go bust
+ownerEmail: josh@lightdash.com
+slug: when-shops-go-bust
+spaceSlug: how-britain-shops-at-christmas
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'What happens to the shops that do not make it. Every retail company that entered insolvency
+      in Great Britain since 2016, from the Insolvency Service''s monthly statistics, by year, by kind
+      of insolvency and by kind of shop. The last chart sets insolvencies against the ONS retail sales
+      for the same kind of shop and month, joined in the semantic layer, so you can ask the same question
+      of both in one place.
+
+
+      The month is when the insolvency was registered, which can be weeks after the shop stopped trading.
+      A company is counted once, under the industry code it gave Companies House.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: When shops go bust
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Retail insolvencies in the latest complete year
+    chartSlug: retail-insolvencies-year-headline
+    hideTitle: false
+    title: Retail insolvencies, latest complete year
+  tabSlug: null
+  tileSlug: retail-insolvencies-year-headline
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Retail insolvencies in the latest month
+    chartSlug: retail-insolvencies-month-headline
+    hideTitle: false
+    title: Retail insolvencies, latest month
+  tabSlug: null
+  tileSlug: retail-insolvencies-month-headline
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: How many shops go bust?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Retail insolvencies each year since 2016, by kind of insolvency
+    chartSlug: retail-insolvencies-by-year
+    hideTitle: false
+    title: Retail insolvencies each year since 2016
+  tabSlug: null
+  tileSlug: retail-insolvencies-by-year
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartName: Retailers' share of all company insolvencies, each year since 2016
+    chartSlug: retail-share-of-insolvencies
+    hideTitle: false
+    title: Retailers' share of all company insolvencies
+  tabSlug: null
+  tileSlug: retail-share-of-insolvencies
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 10
+- h: 9
+  properties:
+    chartName: Do shops go bust after Christmas? Retail insolvencies by month, 2016 to 2025
+    chartSlug: do-shops-go-bust-after-christmas
+    hideTitle: false
+    title: Do shops go bust after Christmas?
+  tabSlug: null
+  tileSlug: do-shops-go-bust-after-christmas
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: Which shops?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 28
+- h: 12
+  properties:
+    chartName: Which kinds of shop went bust, 2023 to 2025
+    chartSlug: retail-insolvencies-by-kind-of-shop
+    hideTitle: false
+    title: Which kinds of shop went bust, 2023 to 2025
+  tabSlug: null
+  tileSlug: retail-insolvencies-by-kind-of-shop
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 29
+- h: 12
+  properties:
+    chartName: Insolvencies for every £1bn of sales, by kind of shop, latest complete year
+    chartSlug: insolvencies-per-billion-of-sales
+    hideTitle: false
+    title: Insolvencies for every £1bn of sales
+  tabSlug: null
+  tileSlug: insolvencies-per-billion-of-sales
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 29
+verification: null
+version: 1

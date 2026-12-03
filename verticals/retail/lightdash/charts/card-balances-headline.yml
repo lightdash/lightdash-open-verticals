@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_consumer_credit_month_start_month
+      value: fct_consumer_credit_amount_owed
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Owed on credit cards, {fct_consumer_credit_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'What households owed on credit cards at the end of the newest month the Bank of England
+  has published, seasonally adjusted. The comparison is with the month before; red when it rose. The line
+  runs from 2024. Consumer credit to UK households from the Bank of England: credit cards, and other consumer
+  credit such as car finance, personal loans and overdrafts. Student loans are left out. Source: Bank
+  of England Database, licensed under the Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_credit_month_start_month
+  exploreName: fct_consumer_credit
+  filters:
+    dimensions:
+      and:
+      - id: a390e26f-46e7-5e54-b93d-56cdff173ab4
+        operator: equals
+        target:
+          fieldId: fct_consumer_credit_product
+        values:
+        - Credit cards
+      - id: a96fe2cc-5b13-52f5-b4db-24abb675ce58
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_consumer_credit_year
+        values:
+        - 2024
+      id: 5ce17ae7-b487-5b4a-ac6f-80fa047c6225
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_credit_amount_owed
+  sorts:
+  - descending: true
+    fieldId: fct_consumer_credit_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Owed on credit cards, newest month
+slug: card-balances-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_consumer_credit_month_start_month
+  - fct_consumer_credit_amount_owed
+tableName: fct_consumer_credit
+verification: null
+version: 1

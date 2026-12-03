@@ -1,0 +1,155 @@
+version: 2
+
+models:
+  - name: fct_consumer_credit
+    description: Consumer credit to UK households from the Bank of England, one row per product and month since 1993. Credit cards, and other consumer credit (car finance, personal loans, overdrafts and the like; not student loans). Amounts owed at the end of the month, and net and gross new lending in the month, each seasonally adjusted (the season taken out) and not (December's borrowing and January's repayments left in). Source is the Bank of England Database, under the Open Government Licence.
+    config:
+      meta:
+        spotlight:
+          categories: [spending]
+        label: Consumer credit
+        primary_key: [product, month_start]
+        joins:
+          - join: dim_months
+            label: Prices that month
+            sql_on: ${fct_consumer_credit.month_start} = ${dim_months.month_start}
+            relationship: many-to-one
+            fields: [cpi_all_items, price_rise_on_the_year, average_price_rise_on_the_year, price_rise_points, is_cpi_published]
+          - join: fct_ons_series
+            alias: retail_volume
+            label: Retail sales volume
+            sql_on: ${fct_consumer_credit.month_start} = ${retail_volume.month_start} and ${retail_volume.cdid} = 'J45U'
+            relationship: many-to-one
+            fields: [series_value]
+          - join: fct_retail_sales
+            alias: all_retail_sales
+            label: Retail sales that month
+            sql_on: ${fct_consumer_credit.month_start} = ${all_retail_sales.month_start} and ${all_retail_sales.sector} = 'All retailing'
+            relationship: many-to-one
+            fields: [average_weekly_sales]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [product, month_start]
+    columns:
+      - name: product
+        description: Credit cards, or other consumer credit (car finance, personal loans, overdrafts and the like).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Credit cards, Other consumer credit]
+        config: {meta: {dimension: {label: Kind of credit}}}
+      - name: product_order
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: The month. The Bank dates each figure to the month's last day.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: year
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_of_year
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: month_name
+        config: {meta: {dimension: {label: Month name}}}
+      - name: is_latest_month
+        description: True for the newest month the Bank has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: is_complete_year
+        description: True when all twelve months of the year have been published.
+        config: {meta: {dimension: {label: Is a complete year}}}
+      - name: owed_sa_millions
+        description: Amount owed at the end of the month, seasonally adjusted, in millions of pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              amount_owed:
+                type: number
+                label: Amount owed
+                description: Amount owed at the end of the month, seasonally adjusted, in pounds. Kinds of credit add up; across several months it is the average month.
+                sql: sum(${TABLE}.owed_sa_millions) * 1e6 / nullif(count(distinct ${TABLE}.month_start), 0)
+                format: '[$£]#,##0.0,,,"bn"'
+      - name: owed_nsa_millions
+        description: Amount owed at the end of the month, not seasonally adjusted, in millions of pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              amount_owed_not_adjusted:
+                type: number
+                label: Amount owed (not seasonally adjusted)
+                description: Amount owed at the end of the month as it was, December's borrowing included, in pounds. Kinds of credit add up; across several months it is the average month.
+                sql: sum(${TABLE}.owed_nsa_millions) * 1e6 / nullif(count(distinct ${TABLE}.month_start), 0)
+                format: '[$£]#,##0.0,,,"bn"'
+      - name: net_lending_sa_millions
+        description: New borrowing less repayments in the month, seasonally adjusted, in millions of pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              net_borrowing:
+                type: sum
+                label: Net new borrowing
+                description: New borrowing less repayments, seasonally adjusted, in pounds, added up over the months in view.
+                sql: ${TABLE}.net_lending_sa_millions * 1e6
+                format: '[$£]#,##0.0,,,"bn"'
+      - name: net_lending_nsa_millions
+        description: New borrowing less repayments in the month, not seasonally adjusted, in millions of pounds. Negative when more was repaid than borrowed.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              net_borrowing_not_adjusted:
+                type: sum
+                label: Net new borrowing (not seasonally adjusted)
+                description: New borrowing less repayments as it happened, December's spending and January's repayments left in, in pounds, added up over the months in view. Negative when more was repaid than borrowed.
+                sql: ${TABLE}.net_lending_nsa_millions * 1e6
+                format: '[$£]#,##0,,"m"'
+              average_net_borrowing_not_adjusted:
+                type: number
+                label: Net new borrowing in an average month (not seasonally adjusted)
+                description: New borrowing less repayments as it happened, for an average one of the months in view, in pounds. Kinds of credit add up.
+                sql: sum(${TABLE}.net_lending_nsa_millions) * 1e6 / nullif(count(distinct ${TABLE}.month_start), 0)
+                format: '[$£]#,##0,,"m"'
+      - name: gross_lending_sa_millions
+        description: New borrowing in the month before repayments, seasonally adjusted, in millions of pounds. For credit cards, what was spent on the cards.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              gross_borrowing:
+                type: sum
+                label: Gross new borrowing
+                description: New borrowing before repayments, seasonally adjusted, in pounds, added up over the months in view. For credit cards, what was spent on them.
+                sql: ${TABLE}.gross_lending_sa_millions * 1e6
+                format: '[$£]#,##0.0,,,"bn"'
+      - name: gross_lending_nsa_millions
+        description: New borrowing in the month before repayments, not seasonally adjusted, in millions of pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              gross_borrowing_not_adjusted:
+                type: sum
+                label: Gross new borrowing (not seasonally adjusted)
+                description: New borrowing before repayments as it happened, in pounds, added up over the months in view. For credit cards, what was spent on them.
+                sql: ${TABLE}.gross_lending_nsa_millions * 1e6
+                format: '[$£]#,##0.0,,,"bn"'
+      - name: growth_on_the_year
+        description: How much the amount owed grew over the twelve months to this one, the Bank's way, compounding each month's seasonally adjusted net lending over the amount owed the month before. Empty for the first eleven months.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: -0.5
+                max_value: 1
+        config:
+          meta:
+            dimension: {label: Growth on the year, format: '0.0%'}
+            metrics:
+              growth_points:
+                type: number
+                label: Growth on the year (%)
+                description: How much the amount owed grew over the twelve months, as a number of percent, the Bank's way. Pick one kind of credit.
+                sql: avg(${TABLE}.growth_on_the_year) * 100
+                format: '0.0"%"'

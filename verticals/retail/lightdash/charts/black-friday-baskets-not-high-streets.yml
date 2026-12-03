@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: card_shopping_average_against_seven_days_before
+      m2: fct_footfall_weeks_average_against_week_before
+      x: fct_footfall_weeks_season_label
+    optionValues:
+      legendPosition: top
+      m1Color: '#d4a017'
+      m1Name: Card spending on shopping
+      m2Color: '#5b84b1'
+      m2Name: Shop visits
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xName: Black Friday
+      yName: Change on the week before
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'How much higher Black Friday week (the Monday to Sunday around Black Friday) was than the
+  week before. Card spending on shopping jumped by about 30% both years. Shop visits rose by 9% in 2024
+  and 3% in 2025, so most of the extra spending happened online. Shop visits come from BT Active Intelligence,
+  via the Office for National Statistics: counts of mobile phones near shopping places, leaving out people
+  who live there, as an index where 100 is an average week of 2023. Weeks run Monday to Sunday. Card spending
+  is per Revolut account, as an average of the seven days ending on each day, so a Sunday covers the same
+  week as the shop visits. Revolut customers are younger and more urban than the UK as a whole. Source:
+  Revolut, via the Office for National Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_footfall_weeks_season_label
+  exploreName: fct_footfall_weeks
+  filters:
+    dimensions:
+      and:
+      - id: 391e8d20-1142-5b53-8bf5-653f069f24f4
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_series
+        values:
+        - UK total
+      - id: c46f69d0-3929-5351-a84b-e41ffdd0a0b0
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_christmas_week
+        values:
+        - Black Friday week
+      id: 5e9a1d60-f985-5dd4-9585-7e73d557760f
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - card_shopping_average_against_seven_days_before
+  - fct_footfall_weeks_average_against_week_before
+  sorts:
+  - descending: false
+    fieldId: fct_footfall_weeks_season_label
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Black Friday week against the week before: card spending on shopping and shop visits'
+slug: black-friday-baskets-not-high-streets
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_footfall_weeks_season_label
+  - card_shopping_average_against_seven_days_before
+  - fct_footfall_weeks_average_against_week_before
+tableName: fct_footfall_weeks
+verification: null
+version: 1

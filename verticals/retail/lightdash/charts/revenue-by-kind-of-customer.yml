@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_daily_sales_total_revenue
+      splitBy: fct_daily_sales_customer_type
+      x: fct_daily_sales_invoice_date_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Bulk buyer=bulk=#5b84b1; Smaller buyer=smaller=#d4a017; No customer id=no=#9aa5b1
+      stack: normal
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: Monthly revenue split by kind of customer. A bulk buyer is a customer whose typical order
+  is 200 items or more, which stands in for a business buying stock, because the retailer did not record
+  who was a business. Sales with no customer id were made without an account. Runs from December 2009
+  to 9 December 2011. A real UK online giftware retailer, most of whose customers were other businesses.
+  Data from 2009 to 2011, published by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_invoice_date_month
+  - fct_daily_sales_customer_type
+  exploreName: fct_daily_sales
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_daily_sales_invoice_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue by month and kind of customer, 2009 to 2011
+slug: revenue-by-kind-of-customer
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_invoice_date_month
+  - fct_daily_sales_customer_type
+  - fct_daily_sales_total_revenue
+tableName: fct_daily_sales
+verification: null
+version: 1

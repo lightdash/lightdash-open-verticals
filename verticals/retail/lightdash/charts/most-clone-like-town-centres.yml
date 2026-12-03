@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_retail_centres_average_clone_town_share
+      x: dim_retail_centres_centre_name
+    optionValues:
+      m1Color: '#2c3e50'
+      m1Name: Clone town score
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Share of shops that are chains
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'The 15 town and city centres where chains hold the largest share of shops, by CDRC''s clone
+  town score. The list is led by post-war new towns, such as Bracknell, Cwmbrân, Welwyn Garden City and
+  Stevenage, whose centres were built as planned shopping precincts and let to national chains from the
+  start. Retail centres are drawn by the Consumer Data Research Centre (CDRC): its 2021 boundaries for
+  every cluster of shops in the UK, and its 2022 indicators for the 1,245 centres with at least 50 retail
+  units. The data for this research have been provided by the Consumer Data Research Centre, an ESRC data
+  investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_retail_centres_centre_name
+  exploreName: dim_retail_centres
+  filters:
+    dimensions:
+      and:
+      - id: 1e92f7d1-622a-54a1-a647-34e4c8ca99b5
+        operator: equals
+        target:
+          fieldId: dim_retail_centres_classification
+        values:
+        - Regional Centre
+        - Major Town Centre
+        - Town Centre
+        - Market Town Centre
+      - id: 0112da73-3d81-586c-ae60-7be32885bf2d
+        operator: notNull
+        target:
+          fieldId: dim_retail_centres_clone_town_share
+        values: []
+      id: 12e2290c-8f3e-5b4b-8b7f-da0c27586ac8
+  limit: 15
+  metricOverrides: {}
+  metrics:
+  - dim_retail_centres_average_clone_town_share
+  sorts:
+  - descending: true
+    fieldId: dim_retail_centres_average_clone_town_share
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Britain''s clone towns: town centres with the most chain shops'
+slug: most-clone-like-town-centres
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_retail_centres_centre_name
+  - dim_retail_centres_average_clone_town_share
+tableName: dim_retail_centres
+verification: null
+version: 1

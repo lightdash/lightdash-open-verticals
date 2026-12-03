@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_average_weekly_sales
+      splitBy: fct_retail_sales_year
+      x: fct_retail_sales_month_name
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: 2022=2022=#d5dbe1; 2023=2023=#aab4bf; 2024=2024=#7f8c8d; 2025=2025=#2c3e50; 2026=2026=#c0392b
+      xCustomOrder: January,February,March,April,May,June,July,August,September,October,November,December
+      xName: Month
+      yName: Average weekly sales (pounds)
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: The value of an average week's retail sales in Great Britain in each month, one line per
+  year from 2022. The newest year stops at the latest month published, so you can see how this year is
+  running against the last few before the Christmas months arrive. Leaves out petrol stations. Prices
+  have risen over these years, so later lines sit higher for that reason alone. Office for National Statistics
+  figures for Great Britain, in pounds of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_month_name
+  - fct_retail_sales_year
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 063d9c7a-83c0-5e5f-8c94-f50a81bbf182
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - All retailing
+      - id: 0023406a-3204-5233-b54f-d93de683717e
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_retail_sales_year
+        values:
+        - 2022
+      id: 48b7683d-bd78-5a2f-a1cf-6c69ecd9ad57
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_average_weekly_sales
+  sorts:
+  - descending: false
+    fieldId: fct_retail_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Average weekly sales by month, each year since 2022
+slug: this-year-so-far
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_month_name
+  - fct_retail_sales_year
+  - fct_retail_sales_average_weekly_sales
+tableName: fct_retail_sales
+verification: null
+version: 1

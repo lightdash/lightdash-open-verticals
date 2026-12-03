@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_customers_share_came_back_in_2011
+      m2: dim_customers_share_came_back_for_christmas_2011
+      x: dim_customers_customer_type
+    optionValues:
+      legendPosition: top
+      m1Color: '#5b84b1'
+      m1Name: Came back at any time in 2011
+      m2Color: '#c0392b'
+      m2Name: Came back for Christmas 2011
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xName: ''
+      yName: Share of customers
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: Of the customers whose first order was between October and December 2010, the share who bought
+  again at any time in 2011 and the share who bought again between October and 9 December 2011. Split
+  by kind of customer, where a bulk buyer is one whose typical order is 200 items or more. A real UK online
+  giftware retailer, most of whose customers were other businesses. Data from 2009 to 2011, published
+  by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_customers_customer_type
+  exploreName: dim_customers
+  filters:
+    dimensions:
+      and:
+      - id: 87fcadee-66c0-5b96-9eb2-7e8ca9d2d099
+        operator: equals
+        target:
+          fieldId: dim_customers_was_new_for_christmas_2010
+        values:
+        - true
+      id: e13edade-f01d-5150-805b-d0e2d8c7806e
+  limit: 10
+  metricOverrides: {}
+  metrics:
+  - dim_customers_share_came_back_in_2011
+  - dim_customers_share_came_back_for_christmas_2011
+  - dim_customers_customer_count
+  sorts:
+  - descending: false
+    fieldId: dim_customers_customer_type
+  tableCalculations: []
+  timezone: project_timezone
+name: Did customers who first bought for Christmas 2010 come back in 2011?
+slug: christmas-2010-newcomers-who-came-back
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - dim_customers_customer_type
+  - dim_customers_share_came_back_in_2011
+  - dim_customers_share_came_back_for_christmas_2011
+  - dim_customers_customer_count
+tableName: dim_customers
+verification: null
+version: 1

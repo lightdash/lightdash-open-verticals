@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_footfall_weeks_average_footfall
+      m2: card_all_average_index
+      x: fct_footfall_weeks_week_ending_day
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#2c3e50'
+      m1Name: Shop visits
+      m2Color: '#c0392b'
+      m2Name: Card spending
+      markLineLabel: 2023 average
+      markLineType: custom
+      markLineValue: '100'
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Week ending
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: 2023 = 100
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'Both lines are indexes where 100 is an average week of 2023, so they share a scale. The
+  chart stops at the newest week the card spending covers. Card spending has grown faster than shop visits:
+  in October 2026 it was about a fifth above 2023, while shop visits were close to 2023''s level. Some
+  of the gap is prices, and some is spending that never comes near a shop, such as online orders, bills
+  and travel. Shop visits come from BT Active Intelligence, via the Office for National Statistics: counts
+  of mobile phones near shopping places, leaving out people who live there, as an index where 100 is an
+  average week of 2023. Weeks run Monday to Sunday. Card spending is per Revolut account, as an average
+  of the seven days ending on each day, so a Sunday covers the same week as the shop visits. Revolut customers
+  are younger and more urban than the UK as a whole. Source: Revolut, via the Office for National Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_footfall_weeks_week_ending_day
+  exploreName: fct_footfall_weeks
+  filters:
+    dimensions:
+      and:
+      - id: ccd9586f-1eb7-5544-ad56-da8ddf36a95c
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_series
+        values:
+        - UK total
+      - id: 6fac4a66-a7cf-5e37-81d9-3d58b0fa9f27
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_is_covered_by_card_spending
+        values:
+        - true
+      id: c9c0243a-dcea-5ecd-b673-73962dbb6f52
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_footfall
+  - card_all_average_index
+  sorts:
+  - descending: false
+    fieldId: fct_footfall_weeks_week_ending_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Shop visits and card spending, week by week
+slug: footfall-against-card-spending
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_footfall_weeks_week_ending_day
+  - fct_footfall_weeks_average_footfall
+  - card_all_average_index
+tableName: fct_footfall_weeks
+verification: null
+version: 1

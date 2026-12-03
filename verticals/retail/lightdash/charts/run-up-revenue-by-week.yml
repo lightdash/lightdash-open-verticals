@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_daily_sales_total_revenue
+      splitBy: fct_daily_sales_year_label
+      x: fct_daily_sales_run_up_week
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: 2010=2010=#9aa5b1; 2011=2011=#c0392b
+      xName: Week of the run-up (week 14 ends on 9 December)
+      yName: Revenue
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: Revenue in each of the 14 weeks before Christmas, with 2010 and 2011 side by side. Week 1
+  starts on 3 September and week 14 ends on 9 December, where the 2011 data stops. Sales build from September
+  and peak in mid November, about six weeks before Christmas, because the retailer's customers were shops
+  stocking up ahead of their own busy weeks. A real UK online giftware retailer, most of whose customers
+  were other businesses. Data from 2009 to 2011, published by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_run_up_week
+  - fct_daily_sales_year_label
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: 11d2e451-dabb-5c61-ba77-89a89685c217
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_is_run_up
+        values:
+        - true
+      - id: fe675407-267d-59a9-b940-ce3036f8fb33
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_year
+        values:
+        - 2010
+        - 2011
+      id: 9e750b33-557d-5c82-9d6a-93b123eb3d33
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_daily_sales_run_up_week
+  tableCalculations: []
+  timezone: project_timezone
+name: Weekly revenue in the run-up to Christmas, 2010 against 2011
+slug: run-up-revenue-by-week
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_run_up_week
+  - fct_daily_sales_year_label
+  - fct_daily_sales_total_revenue
+tableName: fct_daily_sales
+verification: null
+version: 1

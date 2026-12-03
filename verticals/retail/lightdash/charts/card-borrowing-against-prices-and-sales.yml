@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_consumer_credit_growth_points
+      m2: dim_months_price_rise_points
+      m3: retail_volume_series_value
+      x: fct_consumer_credit_month_start_month
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#c0392b'
+      m1Name: Owed on credit cards
+      m2Color: '#d4a017'
+      m2Name: Consumer prices
+      m3Color: '#2c3e50'
+      m3Name: Retail sales volume
+      markLineType: custom
+      markLineValue: '0'
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Change on a year before (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'Three measures of change on the same month a year before, joined on the month in the semantic
+  layer: what households owe on credit cards (Bank of England), consumer prices (ONS, all items) and the
+  volume of retail sales, what shops sold after taking out price rises (ONS, all retailing excluding fuel,
+  seasonally adjusted). From mid-2022 card debt has grown about 10% to 13% a year, faster than prices,
+  while the volume of sales fell through 2022 and 2023 and has only partly recovered since: more is going
+  on the cards, not more into the shopping bags. The chart starts in 2022 because the 2020 and 2021 lockdowns
+  swing every line by 20% or more. Consumer credit to UK households from the Bank of England: credit cards,
+  and other consumer credit such as car finance, personal loans and overdrafts. Student loans are left
+  out. Source: Bank of England Database, licensed under the Open Government Licence v3.0. Retail sales
+  and prices: Office for National Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_credit_month_start_month
+  exploreName: fct_consumer_credit
+  filters:
+    dimensions:
+      and:
+      - id: e05779a1-5138-5ff3-a3bd-08c824c6b6ae
+        operator: equals
+        target:
+          fieldId: fct_consumer_credit_product
+        values:
+        - Credit cards
+      - id: 159c37d4-b0c4-5941-941e-0807b967a0f4
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_consumer_credit_year
+        values:
+        - 2022
+      id: 0cd50a92-4dce-515e-9ad9-5024bba3f597
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_credit_growth_points
+  - dim_months_price_rise_points
+  - retail_volume_series_value
+  sorts:
+  - descending: false
+    fieldId: fct_consumer_credit_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Credit card borrowing, prices and the amount shops sold, growth on the year, since 2022
+slug: card-borrowing-against-prices-and-sales
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_consumer_credit_month_start_month
+  - fct_consumer_credit_growth_points
+  - dim_months_price_rise_points
+  - retail_volume_series_value
+tableName: fct_consumer_credit
+verification: null
+version: 1

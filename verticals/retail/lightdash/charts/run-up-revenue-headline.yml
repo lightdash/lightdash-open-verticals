@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_daily_sales_year
+      value: fct_daily_sales_total_revenue
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the same weeks of 2010
+      comparisonSource: previousPeriod
+      label: Revenue, 3 September to 9 December {fct_daily_sales_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: The value of products the retailer sold from 3 September to 9 December 2011, the 14 weeks
+  before Christmas that the data covers in both years. The comparison is with the same weeks of 2010.
+  Postage, fees and sales cancelled the same day are left out. A real UK online giftware retailer, most
+  of whose customers were other businesses. Data from 2009 to 2011, published by the UCI Machine Learning
+  Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_year
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: 589787ae-54f6-54f3-bf19-db1ea9cf2ae7
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_is_run_up
+        values:
+        - true
+      - id: c4d2d6d6-db68-5cb9-bb0e-962491cb630b
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_year
+        values:
+        - 2010
+        - 2011
+      id: c76fccc9-8739-5514-87bb-bc15aed67c70
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_revenue
+  sorts:
+  - descending: true
+    fieldId: fct_daily_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue in the 14 weeks before Christmas 2011
+slug: run-up-revenue-headline
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_year
+  - fct_daily_sales_total_revenue
+tableName: fct_daily_sales
+verification: null
+version: 1

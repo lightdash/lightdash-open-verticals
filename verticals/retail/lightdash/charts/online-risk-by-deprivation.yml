@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_retail_centres_average_online_exposure
+      m2: dim_retail_centres_average_supply_vulnerability
+      m3: dim_retail_centres_average_online_risk
+      x: dim_retail_centres_deprivation_quintile_label
+    optionValues:
+      legendPosition: top
+      m1Color: '#5b84b1'
+      m1Name: Online exposure
+      m2Color: '#9aa5b1'
+      m2Name: Supply vulnerability
+      m3Color: '#c0392b'
+      m3Name: Online risk
+      m3Type: line
+      seriesType: bar
+      showDataLabels: false
+      showLegend: true
+      xAxisType: category
+      xName: Catchment deprivation, least to most deprived fifth
+      yName: Score, 1 to 100
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'Centres split into fifths by how deprived the area within a short drive of them is. Online
+  exposure falls steeply from the least deprived fifth to the most deprived, because better-off households
+  do more of their shopping online, while supply vulnerability barely moves. So the centres most at risk
+  from online shopping are in the most comfortable places, not the poorest. Online risk is CDRC''s e-resilience
+  index, 1 to 100, which combines supply vulnerability (how much of what the centre offers is easy to
+  buy online) and online exposure (how much the people living nearby shop online). Despite its name, a
+  higher score means more at risk. Retail centres are drawn by the Consumer Data Research Centre (CDRC):
+  its 2021 boundaries for every cluster of shops in the UK, and its 2022 indicators for the 1,245 centres
+  with at least 50 retail units. The data for this research have been provided by the Consumer Data Research
+  Centre, an ESRC data investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government
+  Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_retail_centres_deprivation_quintile_label
+  exploreName: dim_retail_centres
+  filters:
+    dimensions:
+      and:
+      - id: 8686601f-cd05-53c1-849e-38b10be5c631
+        operator: equals
+        target:
+          fieldId: dim_retail_centres_has_indicators
+        values:
+        - true
+      id: b35f1e05-591d-53a8-90ca-77713a82d48a
+  limit: 10
+  metricOverrides: {}
+  metrics:
+  - dim_retail_centres_average_online_exposure
+  - dim_retail_centres_average_supply_vulnerability
+  - dim_retail_centres_average_online_risk
+  sorts:
+  - descending: false
+    fieldId: dim_retail_centres_deprivation_quintile_label
+  tableCalculations: []
+  timezone: project_timezone
+name: The better-off the area, the more exposed its shops are to online shopping
+slug: online-risk-by-deprivation
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_retail_centres_deprivation_quintile_label
+  - dim_retail_centres_average_online_exposure
+  - dim_retail_centres_average_supply_vulnerability
+  - dim_retail_centres_average_online_risk
+tableName: dim_retail_centres
+verification: null
+version: 1

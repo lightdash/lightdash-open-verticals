@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_daily_sales_year
+      value: fct_daily_sales_christmas_product_share_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the same weeks of 2010
+      comparisonSource: previousPeriod
+      label: Christmas products, 3 September to 9 December {fct_daily_sales_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1e7b4f'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: The share of revenue from 3 September to 9 December 2011 that came from products made for
+  Christmas, such as paper chains, baubles and advent calendars. The comparison is with the same weeks
+  of 2010, in percentage points. Most of what a gift retailer sells before Christmas is not Christmas-themed.
+  A real UK online giftware retailer, most of whose customers were other businesses. Data from 2009 to
+  2011, published by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_year
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: 8139ed82-0199-50f6-8f2d-d4ee74b884c1
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_is_run_up
+        values:
+        - true
+      - id: eff68e29-56ca-5a75-a74e-2a16f86d11d9
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_year
+        values:
+        - 2010
+        - 2011
+      id: 0a68e950-e75c-5bc5-9ce2-a527a58e41f9
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_christmas_product_share_points
+  sorts:
+  - descending: true
+    fieldId: fct_daily_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Christmas products as a share of revenue before Christmas 2011
+slug: christmas-share-headline
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_year
+  - fct_daily_sales_christmas_product_share_points
+tableName: fct_daily_sales
+verification: null
+version: 1
