@@ -152,4 +152,4 @@ def about_dashboard(space_slug, intro, links=""):
     d.row(5, ("data-sources-and-loads", "Sources, licences and latest loads", 36))
     d.save("about-the-data", "About the data",
            "Where each source comes from, its licence, how the sources join, which edition is loaded and when each was last loaded.",
-           space_slug)
+           space_slug, verified=True)
