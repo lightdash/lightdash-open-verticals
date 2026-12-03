@@ -2,7 +2,7 @@ agentVersion: 2
 contentType: ai_agent
 description: >-
   Answers questions about the AI build-out from public data: cloud company
-  capital spending, Nvidia and chip sales, AI clusters and data centres, US
+  capital spending, chip makers' sales, AI clusters and data centres, US
   construction, electricity and hardware imports, Taiwan's suppliers, AI labs
   and supercomputers.
 enableComposerQueries: true
@@ -80,6 +80,12 @@ instruction: >
 
   - Give numbers with units ($bn, MW, TWh, H100 equivalents) and keep answers
   short.
+
+
+  Starter questions: when you suggest questions to ask, describe groups instead
+  of naming companies, for example "the cloud companies' capital spending" and
+  "the chip makers' revenue". Ask about the cloud companies' capital spending
+  versus the chip makers' revenue rather than any one company.
 knowledgeDocuments: []
 modelConfig: null
 name: AI Infrastructure analyst

@@ -14,16 +14,12 @@ config:
 
               **What the cloud companies spent on buildings and equipment in three months, July to September 2026. Three years earlier it was $38 billion a quarter.**
 
-              That is about $2.6 billion every day, more than six times the pace of three years ago.
-
-              Follow the money: who is paying for the AI build-out, what it buys (chips, data centres and the power to run them) and who gets paid. All from public data published by the SEC, the US Census Bureau, the EIA, Epoch AI and the Taiwan Stock Exchange.
+              About $2.6 billion a day. Follow the money: who pays for the AI build-out, what it buys (chips, data centres and power) and who gets paid.
         - id: hero-chart
           type: markdown
           config:
             content: |-
-              ![Cloud company spending on buildings and equipment each quarter since 2020, rising steeply from 2023](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/cloud-spending.png)
-
-              Spending on buildings and equipment by the six cloud companies, each quarter since 2020.
+              ![Spending on buildings and equipment by the six cloud companies each quarter since 2020, rising from about $20 billion to $240 billion](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/cloud-spending-by-company.png)
     - id: hero
       blocks:
         - id: ask
