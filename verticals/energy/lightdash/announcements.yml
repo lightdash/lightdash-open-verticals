@@ -1,0 +1,15 @@
+# The homepage's "What's new" announcements, kept in step by announcements.py: one entry per announcement, matched
+# on title. An announcement whose title is not here is deleted, so this file is the whole feed.
+#
+# Each one is a dated piece of news from the data, so it ages visibly on the page ("3 weeks ago"). Replace it when
+# the news moves on: Ofgem announces each quarter's price cap about five weeks before it starts (late February,
+# May, August and November), and fct_price_cap_costs has the new figures after the next refresh.
+# No company names here: the repo is public and the page is a demo.
+- title: The price cap jumps 26% on 1 January
+  category: update
+  body: |-
+    From 1 January to 31 March 2027 the cap on a typical home paying by Direct Debit is **£2,166 a year**, up £443 from £1,723 now.
+
+    Wholesale energy is almost all of it: that part of the cap rises from £812 to £1,216, while network and policy costs stay the same.
+
+    See the parts of the cap in **Prices and the price cap**.
