@@ -14,6 +14,8 @@ D_SHOPPER, D_RETAILER, D_ABOUT = "how-britain-shops-at-christmas", "a-gift-retai
 D_MOVES = "what-moves-christmas-shopping"
 D_BUST = "when-shops-go-bust"
 D_STREETS = "britains-high-streets"
+# The one place that says which dashboards carry the verified badge: every story dashboard, not About the data.
+VERIFIED = {D_SHOPPER, D_MOVES, D_STREETS, D_BUST, D_RETAILER}
 
 RED, GREEN, GOLD, INK, GREY = "#c0392b", "#1e7b4f", "#d4a017", "#2c3e50", "#9aa5b1"
 BLUE = "#5b84b1"  # bulk buyers: light enough for a dark data label to read on it
@@ -84,11 +86,11 @@ class Dash:
             name = yaml.safe_load((OUT / "charts" / f"{slug}.yml").read_text())["name"]
             self.tiles.append({"h": h, "properties": {"chartName": name, "chartSlug": slug, "hideTitle": False, "title": title}, "tabSlug": None, "tileSlug": slug, "type": "saved_chart", "w": w, "x": x, "y": self.y}); x += w
         self.y += h
-    def save(self, slug, name, desc, space_slug, verified=False):
+    def save(self, slug, name, desc, space_slug):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
                "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": space_slug,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
-        if verified: doc["verified"] = True  # the lead dashboard; every upload re-applies the badge
+        if slug in VERIFIED: doc["verified"] = True  # every upload re-applies the badge
         (OUT / "dashboards" / f"{slug}.yml").write_text(yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))
 
 
@@ -349,7 +351,7 @@ d.heading("How is this year going?")
 d.row(9, ("this-year-so-far", f"Average weekly sales by month, each year since {RECENT_FROM}", 36))
 d.heading("How much is bought online?")
 d.row(9, ("online-share-by-month", "Share of retail sales made online, each month since 2006", 22), ("online-share-by-sector", "Share of sales made online by kind of shop", 14))
-d.save(D_SHOPPER, "How Britain shops at Christmas", "How much busier the Christmas weeks are in British shops, which kinds of shop depend on them, how Black Friday has moved spending into November, and how much is bought online. ONS retail sales, updated monthly.", SHOPPER, verified=True)
+d.save(D_SHOPPER, "How Britain shops at Christmas", "How much busier the Christmas weeks are in British shops, which kinds of shop depend on them, how Black Friday has moved spending into November, and how much is bought online. ONS retail sales, updated monthly.", SHOPPER)
 
 d = Dash()
 d.md("Inside a gift retailer's peak season",

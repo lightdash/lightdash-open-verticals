@@ -1,0 +1,145 @@
+contentType: homepage
+version: 1
+name: retail
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # Does Christmas still make or break Britain's shops?
+
+              **Christmas is flattening out. In December 2025 an average week in Britain's shops took £11.1 billion, 20% more than a typical week that year. In 2016 December was 30% above.**
+
+              | December against a typical week | |
+              |---|---|
+              | 2016 | 30% more |
+              | 2019 | 28% more |
+              | 2022 | 24% more |
+              | 2025 | 20% more |
+
+              Forty years of British shopping, from card spending day by day through Christmas to the high streets and the shops that go bust, all public data from the ONS, the Bank of England, the Insolvency Service and the Consumer Data Research Centre, refreshed every week.
+        - id: countdown
+          type: resources
+          config:
+            title: Count down to Christmas
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: christmas-countdown
+                title: The Christmas countdown
+                description: Move through the days to Christmas and see how this year's spending runs against every Christmas since 2020.
+                url: lightdash://apps/christmas-countdown/view
+              - kind: data-app
+                appSlug: christmas-order-book
+                title: The Christmas order book
+                description: You run a gift shop. Pick the week you order your Christmas stock and see how many shops beat you to it.
+                url: lightdash://apps/christmas-order-book/view
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: explore
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: dashboard
+                dashboardSlug: britains-high-streets
+                label: Check your high street
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: numbers
+      blocks:
+        - id: headline-numbers
+          type: metrics
+          config:
+            title: The latest month
+            items:
+              - tableName: fct_retail_sales
+                metricName: uk_weekly_retail_sales
+                label: Spent in British shops a week
+              - tableName: fct_consumer_credit
+                metricName: owed_on_credit_cards
+                label: Owed on credit cards
+              - tableName: fct_company_insolvencies
+                metricName: retail_insolvencies
+                label: Retail insolvencies
+                flipColors: true
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Start with the story
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: how-britain-shops-at-christmas
+              - contentType: dashboard
+                slug: what-moves-christmas-shopping
+              - contentType: dashboard
+                slug: a-gift-retailers-peak-season
+              - contentType: dashboard
+                slug: when-shops-go-bust
+              - contentType: dashboard
+                slug: britains-high-streets
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: ONS retail sales
+                description: Every kind of shop, every month since 1986.
+                url: https://www.ons.gov.uk/businessindustryandtrade/retailindustry/datasets/retailsales
+              - kind: link
+                title: ONS card spending and footfall
+                description: Spending and shop visits, day by day and week by week.
+                url: https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/ukretailfootfall
+              - kind: link
+                title: Bank of England consumer credit
+                description: What households owe and borrow each month.
+                url: https://www.bankofengland.co.uk/statistics/money-and-credit
+              - kind: link
+                title: Insolvency Service
+                description: Every company that goes bust, by industry.
+                url: https://www.gov.uk/government/collections/company-insolvency-statistics-releases
+              - kind: link
+                title: Consumer Data Research Centre
+                description: Every UK retail centre and how exposed it is to online shopping.
+                url: https://data.geods.ac.uk/dataset/retail-centre-boundaries-and-open-indicators
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: custom
+            customColor: "#8B1E2D"
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []
