@@ -1,7 +1,7 @@
 """Every stage 2, 3 and 4 raw table with a publishing calendar has a freshness check, so a publisher
 that stops publishing fails the weekly run instead of being skipped quietly (the loaders' own calendar
 guards never run when the edition has not changed: see loaders/run.py). Tables with no calendar are
-listed in NO_CALENDAR with the reason, and named in the README."""
+listed in NO_CALENDAR with the reason, and named in docs/how-it-works.md."""
 import re
 from pathlib import Path
 
@@ -11,7 +11,7 @@ from loaders.registry import load_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 FRESHNESS = ROOT / "dbt" / "tests" / "freshness"
-README = ROOT / "README.md"
+README = ROOT / "docs" / "how-it-works.md"
 SOURCES = load_sources(ROOT / "sources.yml")
 
 
