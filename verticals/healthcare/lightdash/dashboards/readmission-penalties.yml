@@ -316,6 +316,25 @@ tiles:
   w: 36
   x: 0
   y: 67
+- h: 1
+  properties:
+    showDivider: false
+    text: What if a hospital had fewer readmissions?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 79
+- h: 28
+  properties:
+    appSlug: penalty-what-if
+    hideTitle: false
+    title: 'Penalty what-if: move a hospital''s readmissions and watch its cut recalculate'
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 80
 verification: null
 verified: true
 version: 1

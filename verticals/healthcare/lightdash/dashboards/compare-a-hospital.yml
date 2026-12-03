@@ -214,5 +214,24 @@ tiles:
   w: 36
   x: 0
   y: 51
+- h: 1
+  properties:
+    showDivider: false
+    text: The whole picture on one page
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 65
+- h: 34
+  properties:
+    appSlug: hospital-report-card
+    hideTitle: false
+    title: 'Hospital report card: any hospital on one printable page'
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 66
 verification: null
 version: 1
