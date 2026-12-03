@@ -1,6 +1,8 @@
 {
   "adopted": "Built before the showcase factory; only `showcase.py token` and `pending` apply.",
-  "api_keys": [],
+  "api_keys": [
+    "CENSUS_API_KEY"
+  ],
   "chart_types_service_account": {
     "expires_at": "2027-12-03T11:18:21.000Z",
     "uuid": "757c045a-a36c-41d8-a39f-060f7626e721"
