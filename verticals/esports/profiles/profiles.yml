@@ -4,7 +4,7 @@ esports:
     dev:
       type: bigquery
       method: oauth
-      project: lightdash-analytics
+      project: "{{ env_var('GCP_PROJECT', 'lightdash-analytics') }}"
       # local builds go to their own dataset so they never overwrite the live demo
       dataset: lightdash_demo_esports_dev
       location: US
@@ -14,7 +14,7 @@ esports:
       type: bigquery
       method: service-account
       keyfile: "{{ env_var('GOOGLE_APPLICATION_CREDENTIALS', '') }}"
-      project: lightdash-analytics
+      project: "{{ env_var('GCP_PROJECT', 'lightdash-analytics') }}"
       dataset: lightdash_demo_esports
       location: US
       threads: 8

@@ -18,7 +18,7 @@ No dataset files or video are stored in this repo. The replay app does include t
 
 ## Setup
 
-You need `uv`, Node 24, the Google Cloud CLI and access to the `lightdash-analytics` BigQuery project.
+You need `uv`, Node 24, the Google Cloud CLI and a Google Cloud project with BigQuery, named in `GCP_PROJECT`. The loaders, `scripts/build_map_meshes.py`, `profiles/profiles.yml` and the dbt sources read it; without it they use the maintainers' project, `lightdash-analytics`, which you cannot write to.
 
 ```bash
 make install
@@ -52,8 +52,8 @@ The CounterStrike-1K and ESTA loads are run by hand, and so is the full `make bu
 | Target | Needs |
 |---|---|
 | `make install`, `make test`, `make validate` | Nothing: no credentials, no network beyond package installs. This is what a pull request runs. |
-| `make load` | Google credentials with write access to `lightdash-analytics.lightdash_demo_esports_raw` (and `lightdash_demo_esports_poses_raw` for the full body poses). There is no dev raw dataset: `loaders/bq.py` fixes the project and raw dataset, so every load writes the live raw tables. To run against your own project, change `PROJECT` and `RAW_DATASET` there first. No source needs an API key. |
-| `make build`, `make build-light`, `make parse` | Google credentials (`make auth`, or `GOOGLE_APPLICATION_CREDENTIALS` for the `ci` target). The project and datasets come from `profiles/profiles.yml`: the `dev` target by default, the live datasets with `DBT_TARGET=ci`. This vertical does not read `GCP_PROJECT`; to use your own project, edit `profiles/profiles.yml`. |
+| `make load` | `GCP_PROJECT`, and Google credentials with write access to `$GCP_PROJECT.lightdash_demo_esports_raw` (and `lightdash_demo_esports_poses_raw` for the full body poses). There is no dev raw dataset: `loaders/bq.py` fixes the raw dataset, so every load writes the raw tables in that project. No source needs an API key. |
+| `make build`, `make build-light`, `make parse` | Google credentials (`make auth`, or `GOOGLE_APPLICATION_CREDENTIALS` for the `ci` target). The project is `GCP_PROJECT`, and the datasets come from `profiles/profiles.yml`: the `dev` target by default, the live datasets with `DBT_TARGET=ci`. |
 | `make deploy`, `make upload` | `LIGHTDASH_URL`, `LIGHTDASH_API_KEY` and `LIGHTDASH_PROJECT` (the Makefile defaults it to the Esports project, so always set your own if you are not Lightdash staff). `make upload` also pins the lead dashboards to the project home page. A Developer token on the project is enough. |
 | `make upload-app` | The same three variables, with a token that is Admin on the project: uploading a data app needs Admin. |
 

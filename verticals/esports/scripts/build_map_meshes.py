@@ -29,6 +29,7 @@ Run: uv run --with numpy python scripts/build_map_meshes.py ~/.awpy/2000951/geom
 
 from __future__ import annotations
 
+import os
 import struct
 import sys
 from pathlib import Path
@@ -38,13 +39,14 @@ import numpy as np
 OUT = Path("lightdash/apps/round-replay/src/assets/meshes")
 MAPS = ["de_ancient", "de_anubis", "de_cache", "de_dust2", "de_inferno", "de_mirage", "de_nuke", "de_overpass"]
 COLUMN, LEDGE, WALL, MARGIN = 48, 120, 150, 96
+PROJECT = os.environ.get("GCP_PROJECT", "lightdash-analytics")
 
 
 def standing_heights(client, map_name: str) -> dict[tuple[int, int], tuple[float, float]]:
     """For each column players have stood in: the lowest and highest height they stood at."""
     rows = client.query(
         f"select div(cast(pos_x as int64) + 100000, {COLUMN}) as cx, div(cast(pos_y as int64) + 100000, {COLUMN}) as cy, "
-        "min(pos_z) as low, max(pos_z) as high from `lightdash-analytics.lightdash_demo_esports.fct_player_positions` "
+        f"min(pos_z) as low, max(pos_z) as high from `{PROJECT}.lightdash_demo_esports.fct_player_positions` "
         f"where is_alive and map = '{map_name}' group by 1, 2 having count(*) >= 3").result()
     return {(r.cx, r.cy): (r.low, r.high) for r in rows}
 
@@ -153,7 +155,7 @@ if __name__ == "__main__":
     from google.cloud import bigquery
 
     folder = Path(sys.argv[1]).expanduser()
-    client = bigquery.Client(project="lightdash-analytics", location="US")
+    client = bigquery.Client(project=PROJECT, location="US")
     OUT.mkdir(parents=True, exist_ok=True)
     for name in MAPS:
         count, block, size = convert(folder / f"{name}.mesh", standing_heights(client, name), OUT / f"{name}.bin")

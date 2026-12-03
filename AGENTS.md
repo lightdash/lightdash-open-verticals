@@ -13,7 +13,7 @@ Ask the person you are working for, if you cannot tell. The answer decides which
 - the private `lightdash/lightdash-verticals` factory.
 
 So:
-- set `GCP_PROJECT`, `LIGHTDASH_URL`, `LIGHTDASH_PROJECT` and `LIGHTDASH_API_KEY` to your own before any target that reads or writes. Every vertical reads `GCP_PROJECT` except esports, whose project is still fixed to `lightdash-analytics` (see `verticals/esports/README.md`).
+- set `GCP_PROJECT`, `LIGHTDASH_URL`, `LIGHTDASH_PROJECT` and `LIGHTDASH_API_KEY` to your own before any target that reads or writes. Every vertical reads `GCP_PROJECT`; without it, it uses `lightdash-analytics`.
 - skip `make sync-dev-raw`, which copies between Lightdash's datasets;
 - skip `make upload-theme`, which changes a whole Lightdash organization;
 - pull requests are welcome. Lightdash runs the refresh after merging.
