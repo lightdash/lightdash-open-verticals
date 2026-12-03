@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_firm_quarters_total_revenue
+      splitBy: dim_firms_firm
+      x: fct_firm_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-listed-consultancies
+description: Quarterly revenue. Booz Allen, CACI, SAIC and Leidos, which earn most of their revenue from
+  the US government. Leidos jumped in 2016 when it bought Lockheed Martin's IT business. From the firms'
+  10-Q and 10-K filings with the SEC; fiscal quarters are placed in the calendar quarter holding their
+  midpoint.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_firm_quarters_quarter_quarter
+  - dim_firms_firm
+  exploreName: fct_firm_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 8660fbe3-0a70-530f-8362-6d602e4c3384
+        operator: equals
+        target:
+          fieldId: dim_firms_firm_key
+        values:
+        - booz_allen
+        - caci
+        - saic
+        - leidos
+      - id: e83eae68-8ed0-5665-aa13-3bbc2634ebdf
+        operator: inBetween
+        target:
+          fieldId: fct_firm_quarters_quarter_quarter
+        values:
+        - '2012-01-01'
+        - '2100-01-01'
+      id: d2532294-0aec-51a5-9671-49c5471922d1
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_firm_quarters_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_firm_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue of the government consultancies each quarter, since 2012
+slug: government-consultancies-revenue-by-quarter
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_firm_quarters_quarter_quarter
+  - dim_firms_firm
+  - fct_firm_quarters_total_revenue
+tableName: fct_firm_quarters
+verification: null
+version: 1

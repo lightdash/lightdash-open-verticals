@@ -1,0 +1,49 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here. Keys (all required):
+# id, name, publisher, url, cadence, licence, attribution (list), tables (list),
+# module (loaders.sources.<id>), stage.
+sources:
+  - id: census_qss
+    name: Revenue of US consulting industries
+    publisher: US Census Bureau
+    url: https://www.census.gov/services/qss/
+    cadence: quarterly
+    licence: US government work, public domain
+    attribution:
+      - "Source: US Census Bureau, Quarterly Services Survey."
+    tables: [census_qss]
+    module: loaders.sources.census_qss
+    stage: 1
+  - id: bls_industry
+    name: Jobs, pay and prices in US consulting industries
+    publisher: US Bureau of Labor Statistics
+    url: https://www.bls.gov/developers/
+    cadence: monthly
+    licence: US government work, public domain
+    attribution:
+      - "Source: US Bureau of Labor Statistics, Current Employment Statistics and Producer Price Indexes. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."
+    tables: [bls_industry]
+    module: loaders.sources.bls_industry
+    stage: 1
+  - id: usaspending
+    name: US federal contract spending on consulting
+    publisher: US Department of the Treasury
+    url: https://www.usaspending.gov/
+    cadence: daily
+    licence: US government work, public domain
+    attribution:
+      - "Source: USAspending.gov, US Department of the Treasury, Bureau of the Fiscal Service."
+    tables: [usaspending_months, usaspending_recipients, usaspending_agencies]
+    module: loaders.sources.usaspending
+    stage: 1
+  - id: sec_consultancies
+    name: Revenue and operating income of listed consultancies
+    publisher: US Securities and Exchange Commission
+    url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+    cadence: quarterly
+    licence: Public records, free to reuse
+    attribution:
+      - "Source: company 10-Q and 10-K filings, from the SEC's EDGAR company facts API."
+    tables: [sec_consultancies]
+    module: loaders.sources.sec_consultancies
+    stage: 1

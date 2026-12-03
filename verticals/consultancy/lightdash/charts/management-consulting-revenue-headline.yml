@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_industry_quarters_quarter_quarter
+      value: fct_industry_quarters_total_revenue
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: vs last quarter
+      comparisonSource: previousPeriod
+      label: Revenue, {fct_industry_quarters_quarter_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#3b6fb6'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: Revenue of US management, scientific and technical consulting firms (NAICS 5416) in the newest
+  quarter Census has published, against the quarter before, with every quarter since 2010 as the line.
+  Revenue from the US Census Bureau's Quarterly Services Survey, in dollars of the day, not seasonally
+  adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_quarters_quarter_quarter
+  exploreName: fct_industry_quarters
+  filters:
+    dimensions:
+      and:
+      - id: b11237cd-4158-5544-a55e-43354c8e431f
+        operator: equals
+        target:
+          fieldId: fct_industry_quarters_naics
+        values:
+        - '5416'
+      - id: cdc2bafc-ebd9-5d8f-995b-06d874f5c04e
+        operator: equals
+        target:
+          fieldId: fct_industry_quarters_has_revenue
+        values:
+        - true
+      - id: 0ce7eeb4-1ec1-54c5-8750-fcfeddfcc351
+        operator: inBetween
+        target:
+          fieldId: fct_industry_quarters_quarter_quarter
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      id: 997bbe00-44de-5b76-b5b8-2bb4821b20b7
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_industry_quarters_total_revenue
+  sorts:
+  - descending: true
+    fieldId: fct_industry_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Management consulting revenue, latest quarter
+slug: management-consulting-revenue-headline
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_quarters_quarter_quarter
+  - fct_industry_quarters_total_revenue
+tableName: fct_industry_quarters
+verification: null
+version: 1

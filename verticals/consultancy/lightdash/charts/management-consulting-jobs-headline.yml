@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_industry_months_month_month
+      value: fct_industry_months_total_employees
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: vs last month
+      comparisonSource: previousPeriod
+      label: Jobs, {fct_industry_months_month_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1a9e8f'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: People employed by US management, scientific and technical consulting firms (NAICS 5416)
+  in the newest month, against the month before. From the US Bureau of Labor Statistics, not seasonally
+  adjusted; the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: 80945238-130f-5cfb-9f94-32d04f0a1b4b
+        operator: equals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '5416'
+      - id: 4485524b-f5ff-5258-8eaa-ffe8bbb904be
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      - id: 45609d39-2b27-5c4a-ba53-95a4ab988574
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_employees
+        values: []
+      id: 115e06d6-bce5-51d8-97a6-160c1942dbb8
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_total_employees
+  sorts:
+  - descending: true
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: People employed in management consulting, latest month
+slug: management-consulting-jobs-headline
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - fct_industry_months_total_employees
+tableName: fct_industry_months
+verification: null
+version: 1

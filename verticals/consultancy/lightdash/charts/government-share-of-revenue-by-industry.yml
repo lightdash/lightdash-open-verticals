@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_quarters_government_share_of_revenue
+      splitBy: dim_industries_short_name
+      x: fct_industry_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Share paid by government
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: Revenue from federal, state and local government as a share of each industry's revenue in
+  the same quarter. IT consulting leans most on government (about three tenths of revenue), then engineering,
+  then management consulting; accounting barely at all. Gaps are quarters Census withheld. Census publishes
+  who pays a quarter after total revenue. Revenue from the US Census Bureau's Quarterly Services Survey,
+  in dollars of the day, not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  exploreName: fct_industry_quarters
+  filters:
+    dimensions:
+      and:
+      - id: a78aa0b9-fc92-5cdb-ba78-d6e49c423e29
+        operator: notEquals
+        target:
+          fieldId: fct_industry_quarters_naics
+        values:
+        - '54'
+      - id: 05273ac3-82d1-50d0-9f28-6ab81da49722
+        operator: notNull
+        target:
+          fieldId: fct_industry_quarters_revenue_from_governments_usd
+        values: []
+      - id: 8e3f4e02-dde2-599f-831e-8f2a80491b61
+        operator: inBetween
+        target:
+          fieldId: fct_industry_quarters_quarter_quarter
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      id: b57421c5-b906-568c-868b-31b05746ce28
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_quarters_government_share_of_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_industry_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of revenue paid by government, by industry
+slug: government-share-of-revenue-by-industry
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  - fct_industry_quarters_government_share_of_revenue
+tableName: fct_industry_quarters
+verification: null
+version: 1

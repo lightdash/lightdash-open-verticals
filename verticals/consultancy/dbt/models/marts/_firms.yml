@@ -1,0 +1,293 @@
+version: 2
+
+models:
+  - name: dim_firms
+    description: The consultancies in the showcase. Listed firms have SEC filings; the Big Four, strategy houses, Guidehouse and MITRE appear only as federal contract recipients.
+    config:
+      meta:
+        label: Firms
+        primary_key: firm_key
+        joins:
+          - join: fct_firm_years
+            label: Firm by federal year
+            sql_on: ${dim_firms.firm_key} = ${fct_firm_years.firm_key}
+            relationship: one-to-many
+    columns:
+      - name: firm_key
+        description: Short id of the firm.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: firm
+        description: The firm's name.
+        config: {meta: {dimension: {label: Firm}}}
+      - name: ticker
+        description: Stock ticker, for listed firms.
+        config: {meta: {dimension: {label: Ticker}}}
+      - name: kind
+        description: What kind of consultancy the firm mainly is.
+        config: {meta: {dimension: {label: Kind of firm}}}
+      - name: is_listed
+        description: True for firms listed in the US, whose SEC filings are loaded.
+        config: {meta: {dimension: {label: Listed}}}
+      - name: sort_order
+        description: Order to list firms in.
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: fct_firm_quarters
+    description: Revenue and operating income of ten listed consultancies, one row per firm and calendar quarter, from their 10-Q and 10-K filings with the SEC. Each fiscal quarter is placed in the calendar quarter holding its midpoint; fourth quarters are the full year less the first three.
+    config:
+      meta:
+        label: Listed consultancies by quarter
+        primary_key: firm_quarter_key
+        joins:
+          - join: dim_firms
+            sql_on: ${fct_firm_quarters.firm_key} = ${dim_firms.firm_key}
+            relationship: many-to-one
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, quarter]
+    columns:
+      - name: firm_quarter_key
+        description: Firm and quarter, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: firm_key
+        description: Short id of the firm.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_firms'), field: firm_key}
+        config: {meta: {dimension: {hidden: true}}}
+      - name: ticker
+        description: Stock ticker.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: quarter
+        description: Calendar quarter holding the middle of the fiscal quarter.
+        config:
+          meta:
+            dimension: {type: date, label: Quarter, time_intervals: [QUARTER, YEAR]}
+      - name: period_start
+        description: First day of the fiscal quarter.
+        config: {meta: {dimension: {label: Fiscal quarter start}}}
+      - name: period_end
+        description: Last day of the fiscal quarter.
+        config: {meta: {dimension: {label: Fiscal quarter end}}}
+      - name: quarters_back
+        description: 1 for the firm's latest reported quarter, 2 for the one before, and so on.
+        config: {meta: {dimension: {label: Quarters back, format: '0'}}}
+      - name: federal_fiscal_year
+        description: The US federal fiscal year (October to September) the quarter falls in.
+        config: {meta: {dimension: {label: Federal fiscal year, format: '0'}}}
+      - name: revenue_usd
+        description: Revenue in the quarter.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments: {min_value: 0}
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Revenue as filed with the SEC, in dollars of the day.
+                format: '[$$]#,##0.0,,,"bn"'
+      - name: revenue_year_before_usd
+        description: Revenue in the same quarter a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_year_before:
+                type: sum
+                label: Revenue a year before
+                description: Revenue in the same calendar quarter one year earlier.
+                format: '[$$]#,##0.0,,,"bn"'
+              revenue_growth:
+                type: number
+                label: Revenue growth on a year before
+                description: Revenue against the same quarter a year before.
+                sql: ${total_revenue} / nullif(${total_revenue_year_before}, 0) - 1
+                format: '0.0%'
+      - name: operating_income_usd
+        description: Operating income in the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_operating_income:
+                type: sum
+                label: Operating income
+                description: Revenue less the costs of running the business, before interest and tax, as filed with the SEC.
+                format: '[$$]#,##0.0,,,"bn"'
+              operating_margin:
+                type: number
+                label: Operating margin
+                description: Operating income as a share of revenue.
+                sql: ${total_operating_income} / nullif(${total_revenue}, 0)
+                format: '0.0%'
+
+  - name: fct_firm_years
+    description: One row per firm and US federal fiscal year (October to September). Federal consulting contract obligations to the firm across the four industries (from the 100 largest recipients per industry and year on USAspending.gov), and for listed firms revenue over the same twelve months from SEC filings. Obligations are commitments, not payments, and include work subcontracted to others.
+    config:
+      meta:
+        label: Firms by federal year
+        primary_key: firm_year_key
+        joins:
+          - join: dim_firms
+            sql_on: ${fct_firm_years.firm_key} = ${dim_firms.firm_key}
+            relationship: many-to-one
+    columns:
+      - name: firm_year_key
+        description: Firm and fiscal year, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: firm_key
+        description: Short id of the firm.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: fiscal_year
+        description: US federal fiscal year, October to September, named for the year it ends.
+        config: {meta: {dimension: {label: Federal fiscal year, format: '0'}}}
+      - name: is_current_fiscal_year
+        description: True for the federal year still under way.
+        config: {meta: {dimension: {label: Current federal year}}}
+      - name: is_last_full_fiscal_year
+        description: True for the most recent complete federal year.
+        config: {meta: {dimension: {label: Last full federal year}}}
+      - name: federal_obligations_usd
+        description: Federal consulting contract obligations to the firm in the year.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              federal_obligations:
+                type: sum
+                label: Federal consulting contracts
+                description: Money federal agencies committed to the firm on contracts under the four consulting industry codes in the federal year, from USAspending.gov.
+                format: '[$$]#,##0.0,,,"bn"'
+              federal_share_of_revenue:
+                type: number
+                label: Federal consulting contracts as a share of revenue
+                description: Federal consulting contract obligations divided by revenue over the same twelve months. A rough measure, because obligations are commitments that can run over several years.
+                sql: ${federal_obligations} / nullif(${total_revenue}, 0)
+                format: '0%'
+      - name: revenue_usd
+        description: Revenue over the four quarters of the federal year; empty unless all four are filed.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Revenue over the twelve months of the federal year, from SEC filings.
+                format: '[$$]#,##0.0,,,"bn"'
+      - name: operating_income_usd
+        description: Operating income over the same four quarters.
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: fct_federal_recipients
+    description: The 100 largest federal contract recipients for each consulting industry and US federal fiscal year, by obligations, from USAspending.gov. Where a recipient belongs to a firm in the showcase it carries the firm.
+    config:
+      meta:
+        label: Federal consulting contractors
+        primary_key: recipient_year_key
+        joins:
+          - join: dim_firms
+            sql_on: ${fct_federal_recipients.firm_key} = ${dim_firms.firm_key}
+            relationship: many-to-one
+          - join: dim_industries
+            sql_on: ${fct_federal_recipients.naics} = ${dim_industries.naics}
+            relationship: many-to-one
+    columns:
+      - name: recipient_year_key
+        description: Industry, year and recipient, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: naics
+        description: NAICS code of the contracts.
+        config: {meta: {dimension: {label: NAICS code}}}
+      - name: fiscal_year
+        description: US federal fiscal year, October to September.
+        config: {meta: {dimension: {label: Federal fiscal year, format: '0'}}}
+      - name: is_current_fiscal_year
+        description: True for the federal year still under way.
+        config: {meta: {dimension: {label: Current federal year}}}
+      - name: is_last_full_fiscal_year
+        description: True for the most recent complete federal year.
+        config: {meta: {dimension: {label: Last full federal year}}}
+      - name: rank
+        description: The recipient's rank in the industry that year, 1 for the largest.
+        config: {meta: {dimension: {label: Rank in industry, format: '0'}}}
+      - name: recipient
+        description: The recipient's name as registered with the government.
+        config: {meta: {dimension: {label: Contractor}}}
+      - name: recipient_uei
+        description: The recipient's unique entity id in SAM.gov.
+        config: {meta: {dimension: {label: Unique entity id}}}
+      - name: firm_key
+        description: The firm the recipient belongs to, if it is one in the showcase.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: obligations_usd
+        description: Obligations to the recipient.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              federal_obligations:
+                type: sum
+                label: Federal contract spending
+                description: Money federal agencies committed to the contractor on contracts under the industry's NAICS code in the federal year, from USAspending.gov.
+                format: '[$$]#,##0.0,,,"bn"'
+              contractors:
+                type: count_distinct
+                sql: ${TABLE}.recipient_uei
+                label: Contractors
+                description: How many different contractors.
+                format: '#,##0'
+
+  - name: fct_federal_agencies
+    description: Federal contract obligations by awarding agency for each consulting industry and US federal fiscal year, from USAspending.gov.
+    config:
+      meta:
+        label: Federal agencies buying consulting
+        primary_key: agency_year_key
+        joins:
+          - join: dim_industries
+            sql_on: ${fct_federal_agencies.naics} = ${dim_industries.naics}
+            relationship: many-to-one
+    columns:
+      - name: agency_year_key
+        description: Industry, year and agency, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: naics
+        description: NAICS code of the contracts.
+        config: {meta: {dimension: {label: NAICS code}}}
+      - name: fiscal_year
+        description: US federal fiscal year, October to September.
+        config: {meta: {dimension: {label: Federal fiscal year, format: '0'}}}
+      - name: is_current_fiscal_year
+        description: True for the federal year still under way.
+        config: {meta: {dimension: {label: Current federal year}}}
+      - name: is_last_full_fiscal_year
+        description: True for the most recent complete federal year.
+        config: {meta: {dimension: {label: Last full federal year}}}
+      - name: agency
+        description: The awarding agency (department or independent agency).
+        config: {meta: {dimension: {label: Agency}}}
+      - name: agency_code
+        description: The agency's code.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: obligations_usd
+        description: Obligations by the agency.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              federal_obligations:
+                type: sum
+                label: Federal contract spending
+                description: Money the agency committed to contracts under the industry's NAICS code in the federal year, from USAspending.gov.
+                format: '[$$]#,##0.0,,,"bn"'

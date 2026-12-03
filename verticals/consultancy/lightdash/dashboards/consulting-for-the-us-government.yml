@@ -1,0 +1,120 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: What federal agencies commit to consulting contracts, by industry, month, agency and firm,
+  from USAspending.gov.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Consulting for the US government
+ownerEmail: josh@lightdash.com
+slug: consulting-for-the-us-government
+spaceSlug: consultancy-about
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'The federal government is the largest single buyer of consulting in the US. This page shows
+      what agencies commit to consulting contracts each year and month, which agencies buy, and which
+      firms win, from USAspending.gov. A federal year runs October to September and is named for the year
+      it ends.
+
+
+      Contracts are counted by the industry code the contracting officer chose, so the large government
+      contractors win more work than shown here under other codes.
+
+
+      [The consulting market](../the-consulting-market/view) · [Consulting for the US government](../consulting-for-the-us-government/view)
+      · [The listed consultancies](../the-listed-consultancies/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Consulting for the US government
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 10
+  properties:
+    chartName: Federal contract spending on consulting each year, by industry
+    chartSlug: federal-consulting-by-year-by-industry
+    hideTitle: false
+    title: Contract spending on consulting each federal year
+  tabSlug: null
+  tileSlug: federal-consulting-by-year-by-industry
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 4
+- h: 10
+  properties:
+    chartName: Agencies buying the most consulting, last full federal year
+    chartSlug: agencies-buying-consulting-last-year
+    hideTitle: false
+    title: Agencies buying the most, last full federal year
+  tabSlug: null
+  tileSlug: agencies-buying-consulting-last-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 4
+- h: 10
+  properties:
+    chartName: Federal contract spending on consulting each month, since 2015
+    chartSlug: federal-consulting-by-month
+    hideTitle: false
+    title: Contract spending each month
+  tabSlug: null
+  tileSlug: federal-consulting-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 14
+- h: 1
+  properties:
+    showDivider: false
+    text: Who wins the work?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 24
+- h: 10
+  properties:
+    chartName: Federal consulting contracts to the largest firms each year
+    chartSlug: federal-consulting-by-firm-by-year
+    hideTitle: false
+    title: The largest firms each federal year
+  tabSlug: null
+  tileSlug: federal-consulting-by-firm-by-year
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 25
+- h: 10
+  properties:
+    chartName: Federal consulting contracts to the Big Four and strategy firms
+    chartSlug: big-four-and-strategy-firms-federal-consulting
+    hideTitle: false
+    title: The Big Four and strategy firms
+  tabSlug: null
+  tileSlug: big-four-and-strategy-firms-federal-consulting
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 25
+- h: 12
+  properties:
+    chartName: The 25 largest federal consulting contractors, last full federal year
+    chartSlug: largest-federal-consulting-contractors
+    hideTitle: false
+    title: The 25 largest contractors, last full federal year
+  tabSlug: null
+  tileSlug: largest-federal-consulting-contractors
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 35
+verification: null
+version: 1

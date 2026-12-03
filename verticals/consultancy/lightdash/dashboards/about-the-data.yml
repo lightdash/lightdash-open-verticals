@@ -1,0 +1,69 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where each source comes from, its licence, how the sources join, which edition is loaded
+  and when each was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: consultancy-about
+tabs: []
+tiles:
+- h: 7
+  properties:
+    content: '**How the sources join.** The four industries (NAICS 5412, 5413, 5415, 5416) are the spine:
+      Census revenue, BLS jobs, pay and prices, and USAspending contract spending all carry the industry
+      code and the period, so they meet in one row per industry and quarter. Firms join on a hand-kept
+      list that maps contractor names on USAspending to firms (with Science Applications International
+      Corporation counted as Leidos up to federal 2013 and as the spun-off SAIC after), and on stock tickers
+      to SEC filings. The Consulting by quarter explore joins industries and firms on the calendar quarter.
+
+
+      **US Census Bureau: Revenue of US consulting industries.** Updated quarterly. Licence: US government
+      work, public domain. Source: US Census Bureau, Quarterly Services Survey. [Source](https://www.census.gov/services/qss/)
+
+
+      **US Bureau of Labor Statistics: Jobs, pay and prices in US consulting industries.** Updated monthly.
+      Licence: US government work, public domain. Source: US Bureau of Labor Statistics, Current Employment
+      Statistics and Producer Price Indexes. BLS.gov cannot vouch for the data or analyses derived from
+      these data after the data have been retrieved from BLS.gov. [Source](https://www.bls.gov/developers/)
+
+
+      **US Department of the Treasury: US federal contract spending on consulting.** Updated daily. Licence:
+      US government work, public domain. Source: USAspending.gov, US Department of the Treasury, Bureau
+      of the Fiscal Service. [Source](https://www.usaspending.gov/)
+
+
+      **US Securities and Exchange Commission: Revenue and operating income of listed consultancies.**
+      Updated quarterly. Licence: Public records, free to reuse. Source: company 10-Q and 10-K filings,
+      from the SEC''s EDGAR company facts API. [Source](https://www.sec.gov/search-filings/edgar-application-programming-interfaces)
+
+
+      [The consulting market](../the-consulting-market/view) · [Consulting for the US government](../consulting-for-the-us-government/view)
+      · [The listed consultancies](../the-listed-consultancies/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Data sources and when they were last loaded
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Sources, licences and latest loads
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 7
+verification: null
+version: 1

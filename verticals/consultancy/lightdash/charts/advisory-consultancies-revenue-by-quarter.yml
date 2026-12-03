@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_firm_quarters_total_revenue
+      splitBy: dim_firms_firm
+      x: fct_firm_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-listed-consultancies
+description: Quarterly revenue. Gartner, EPAM, FTI Consulting, Huron and ICF, which sell mostly to businesses.
+  From the firms' 10-Q and 10-K filings with the SEC; fiscal quarters are placed in the calendar quarter
+  holding their midpoint.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_firm_quarters_quarter_quarter
+  - dim_firms_firm
+  exploreName: fct_firm_quarters
+  filters:
+    dimensions:
+      and:
+      - id: ce2bdec5-5abd-5263-a8e7-9a1724794d70
+        operator: equals
+        target:
+          fieldId: dim_firms_firm_key
+        values:
+        - gartner
+        - epam
+        - fti
+        - huron
+        - icf
+      - id: 012f136d-9126-5e0a-8705-f09f70ca128f
+        operator: inBetween
+        target:
+          fieldId: fct_firm_quarters_quarter_quarter
+        values:
+        - '2012-01-01'
+        - '2100-01-01'
+      id: 5c1daf3a-41ac-50c2-9b75-dc699e03bb6b
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_firm_quarters_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_firm_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue of the advisory and IT consultancies each quarter, since 2012
+slug: advisory-consultancies-revenue-by-quarter
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_firm_quarters_quarter_quarter
+  - dim_firms_firm
+  - fct_firm_quarters_total_revenue
+tableName: fct_firm_quarters
+verification: null
+version: 1

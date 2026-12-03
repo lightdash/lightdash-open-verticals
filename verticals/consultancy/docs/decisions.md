@@ -1,0 +1,14 @@
+# Decisions
+
+Calls made while building this showcase, newest last, each with its reason, so they can be checked later.
+
+- 2026-12-03. Built overnight as the pilot of the showcase factory; Josh said "consultancy" as the example industry.
+- US data only. Every source is US federal public domain, they share NAICS codes and periods, and they are current to Q3 / October 2026. UK alternatives were weaker: Companies House bulk data has no clear licence statement, and the UK tender feeds (Find a Tender, Contracts Finder, OGL) need heavy OCDS paging and rate-limit handling for a first build. Good second-phase candidates; the gender pay gap service (OGL, company number, SIC) is the best UK add.
+- Four industries (NAICS 5412, 5413, 5415, 5416) rather than management consulting alone, so the market view compares the kinds of consulting. BLS has no producer price index for 5415, so prices cover three of the four.
+- BLS through the keyless v1 API (25 queries a day per IP, 10 years per query): a load makes three queries. A free v2 key would lift the limit if GitHub's shared runner IPs hit it; the loader reads BLS_API_KEY if present.
+- USAspending: contract award types A to D only (no grants), searchable from FY2008. Recipients are the top 100 per industry and fiscal year by obligations, which covers the large firms without loading every contract. NAICS on a contract is chosen by the contracting officer, so a few odd recipients appear (a metals distributor under 5416); left as published.
+- Listed consultancies: Accenture, Booz Allen, CACI, ICF, FTI, Huron, Gartner, EPAM, SAIC, Leidos. A mix of advisory and government IT services, because the federal view is where the joins are strongest. Fiscal quarters are placed in the calendar quarter holding their midpoint (same rule as the AI infrastructure showcase).
+- SEC figures as first filed, not latest. Huron restated 2010 and 2013 in later 10-Ks without restating the nine-month figures, so "latest filing" made fourth quarters of $43m and $113m. First-filed figures stay consistent with the year's own 10-Qs. Where the restatement sits in the year's own 10-K (Huron 2015), the 10-K's four tagged quarters are used as a set when they add to its full year. A firm's growth can still jump across a restatement year; that is the filing, not a bug.
+- The BLS management consulting price index (PCU541610541610) breaks in January 2021 (+18% in one month). Price growth charts start in 2022 and the metric description says so. The headline index is still shown since it is the published figure.
+- Industry short names (IT, Management, Engineering, Accounting) and firm names (Booz Allen, FTI, BCG) are short so legends fit on one line at half width; prose uses full names.
+- The current month's federal obligations are left out of the monthly chart (`is_complete_month`), because USAspending fills in for weeks.

@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    columns:
+      dim_firms_firm:
+        name: Firm
+        visible: true
+      dim_industries_short_name:
+        name: Industry
+        visible: true
+      fct_federal_recipients_federal_obligations:
+        name: Contract spending
+        visible: true
+      fct_federal_recipients_recipient:
+        name: Contractor
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: consulting-for-the-us-government
+description: 'The contractors federal agencies committed the most to under the four consulting industry
+  codes in the last complete federal year, with the firm they belong to where it is one in this project.
+  Engineering services include naval and weapons design work, so shipbuilders and defence firms sit near
+  the top. From USAspending.gov: money federal agencies committed to contracts, by the industry code on
+  the contract.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_federal_recipients_recipient
+  - dim_firms_firm
+  - dim_industries_short_name
+  exploreName: fct_federal_recipients
+  filters:
+    dimensions:
+      and:
+      - id: cb283f6c-fddb-5499-a8dc-ba66dd10600b
+        operator: equals
+        target:
+          fieldId: fct_federal_recipients_is_last_full_fiscal_year
+        values:
+        - true
+      id: 58936cdc-f981-532e-a11a-1fcda84f0b50
+  limit: 25
+  metricOverrides: {}
+  metrics:
+  - fct_federal_recipients_federal_obligations
+  sorts:
+  - descending: true
+    fieldId: fct_federal_recipients_federal_obligations
+  tableCalculations: []
+  timezone: project_timezone
+name: The 25 largest federal consulting contractors, last full federal year
+slug: largest-federal-consulting-contractors
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_federal_recipients_recipient
+  - dim_firms_firm
+  - dim_industries_short_name
+  - fct_federal_recipients_federal_obligations
+tableName: fct_federal_recipients
+verification: null
+version: 1

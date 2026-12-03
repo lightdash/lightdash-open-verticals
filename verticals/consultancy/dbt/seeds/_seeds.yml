@@ -1,0 +1,25 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64
+  - name: industries
+    description: The consulting industries by NAICS code, with plain names. 54 is all professional, scientific and technical services, shown for comparison.
+    config:
+      column_types:
+        naics: string
+        sort_order: int64
+  - name: firms
+    description: Consultancies named in the showcase. Listed ones have a ticker and SEC filings; the Big Four, strategy houses, Guidehouse and MITRE appear only as federal contract recipients.
+    config:
+      column_types:
+        sort_order: int64
+  - name: firm_recipients
+    description: Which USAspending recipient names belong to which firm, by a regular expression on the upper-case name and a range of federal fiscal years. Science Applications International Corporation is Leidos up to fiscal 2013 and the spun-off SAIC from fiscal 2014.
+    config:
+      column_types:
+        first_fiscal_year: int64
+        last_fiscal_year: int64

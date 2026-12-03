@@ -1,0 +1,194 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Revenue, who pays, jobs, pay and prices for US management, IT, engineering and accounting
+  consulting, from the Census Bureau and the Bureau of Labor Statistics.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: The consulting market
+ownerEmail: josh@lightdash.com
+slug: the-consulting-market
+spaceSlug: consultancy-about
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'How big US consulting is, how fast it is growing, who pays for it, and what it pays and
+      charges. Four industries: **management consulting** (NAICS 5416), **IT consulting** (computer systems
+      design, 5415), **engineering** (architecture and engineering, 5413) and **accounting** (5412). Revenue
+      is quarterly from the Census Bureau; jobs, pay and prices are monthly from the Bureau of Labor Statistics.
+
+
+      [The consulting market](../the-consulting-market/view) · [Consulting for the US government](../consulting-for-the-us-government/view)
+      · [The listed consultancies](../the-listed-consultancies/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: The consulting market
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: Management consulting today
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Management consulting revenue, latest quarter
+    chartSlug: management-consulting-revenue-headline
+    hideTitle: false
+    title: Revenue
+  tabSlug: null
+  tileSlug: management-consulting-revenue-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: People employed in management consulting, latest month
+    chartSlug: management-consulting-jobs-headline
+    hideTitle: false
+    title: People employed
+  tabSlug: null
+  tileSlug: management-consulting-jobs-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Average hourly pay in management consulting, latest month
+    chartSlug: management-consulting-pay-headline
+    hideTitle: false
+    title: Hourly pay
+  tabSlug: null
+  tileSlug: management-consulting-pay-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: What management consultants charge, latest month
+    chartSlug: management-consulting-prices-headline
+    hideTitle: false
+    title: Prices charged
+  tabSlug: null
+  tileSlug: management-consulting-prices-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: How big is it, and is it growing?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: Revenue of US consulting industries each quarter, since 2010
+    chartSlug: revenue-by-industry-by-quarter
+    hideTitle: false
+    title: Revenue each quarter, by industry
+  tabSlug: null
+  tileSlug: revenue-by-industry-by-quarter
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 10
+- h: 10
+  properties:
+    chartName: Revenue growth on the same quarter a year before, by industry
+    chartSlug: revenue-growth-by-industry
+    hideTitle: false
+    title: Revenue growth on a year before
+  tabSlug: null
+  tileSlug: revenue-growth-by-industry
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 10
+- h: 10
+  properties:
+    chartName: Share of revenue paid by government, by industry
+    chartSlug: government-share-of-revenue-by-industry
+    hideTitle: false
+    title: Share of revenue paid by government
+  tabSlug: null
+  tileSlug: government-share-of-revenue-by-industry
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 20
+- h: 1
+  properties:
+    showDivider: false
+    text: People, pay and prices
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 30
+- h: 10
+  properties:
+    chartName: People employed in US consulting industries each month, since 2010
+    chartSlug: jobs-by-industry-by-month
+    hideTitle: false
+    title: People employed, by industry
+  tabSlug: null
+  tileSlug: jobs-by-industry-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 31
+- h: 10
+  properties:
+    chartName: Revenue per employee, yearly rate, by industry
+    chartSlug: revenue-per-employee-by-industry
+    hideTitle: false
+    title: Revenue per employee
+  tabSlug: null
+  tileSlug: revenue-per-employee-by-industry
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 31
+- h: 10
+  properties:
+    chartName: Average hourly pay by industry, each month
+    chartSlug: hourly-pay-by-industry-by-month
+    hideTitle: false
+    title: Average hourly pay, by industry
+  tabSlug: null
+  tileSlug: hourly-pay-by-industry-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 41
+- h: 10
+  properties:
+    chartName: Pay growth and price growth in management consulting, since 2022
+    chartSlug: pay-and-prices-in-management-consulting
+    hideTitle: false
+    title: Pay growth and price growth, management consulting, since 2022
+  tabSlug: null
+  tileSlug: pay-and-prices-in-management-consulting
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 41
+verification: null
+version: 1

@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_firm_years_federal_share_of_revenue
+      splitBy: dim_firms_firm
+      x: fct_firm_years_fiscal_year
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      xAxisType: category
+      xName: Federal year
+      yName: Share of revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-listed-consultancies
+description: 'Money federal agencies committed to each listed firm on contracts under the four consulting
+  industry codes, divided by its revenue over the same federal year. Government contractors also win work
+  under other codes, so their true federal share is higher. From USAspending.gov: money federal agencies
+  committed to contracts, by the industry code on the contract. From the firms'' 10-Q and 10-K filings
+  with the SEC; fiscal quarters are placed in the calendar quarter holding their midpoint.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_firm_years_fiscal_year
+  - dim_firms_firm
+  exploreName: fct_firm_years
+  filters:
+    dimensions:
+      and:
+      - id: d40c128d-ffd5-54ab-a5fa-3438c201fec9
+        operator: equals
+        target:
+          fieldId: dim_firms_firm_key
+        values:
+        - booz_allen
+        - saic
+        - caci
+        - leidos
+        - accenture
+      - id: 29a99692-62de-5df3-847d-d6828a4ab4c2
+        operator: equals
+        target:
+          fieldId: fct_firm_years_is_current_fiscal_year
+        values:
+        - false
+      - id: de13151f-9cd5-5014-b590-6362bfd57220
+        operator: notNull
+        target:
+          fieldId: fct_firm_years_revenue_usd
+        values: []
+      id: 939677f9-19d0-5d66-a70c-73a389938d48
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_firm_years_federal_share_of_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_firm_years_fiscal_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Federal consulting contracts as a share of revenue, by firm
+slug: federal-share-of-revenue-by-firm
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_firm_years_fiscal_year
+  - dim_firms_firm
+  - fct_firm_years_federal_share_of_revenue
+tableName: fct_firm_years
+verification: null
+version: 1

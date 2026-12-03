@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_months_total_employees
+      splitBy: dim_industries_short_name
+      x: fct_industry_months_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{yyyy}'
+      yName: Employees
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: People employed by firms in each consulting industry, each month. From the US Bureau of Labor
+  Statistics, not seasonally adjusted; the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: 38f8789c-6fd2-5745-8357-e4bceb699508
+        operator: notEquals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '54'
+      - id: e6b1d9c6-2d1a-5621-806e-87e70338bcea
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      - id: 23209c26-c786-5d70-9013-e46d1e612d7e
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_employees
+        values: []
+      id: 400f5d7f-cee5-5cbc-b75a-7b038eda61eb
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_total_employees
+  sorts:
+  - descending: false
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: People employed in US consulting industries each month, since 2010
+slug: jobs-by-industry-by-month
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  - fct_industry_months_total_employees
+tableName: fct_industry_months
+verification: null
+version: 1

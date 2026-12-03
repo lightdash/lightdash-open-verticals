@@ -1,0 +1,80 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_quarters_revenue_per_employee
+      splitBy: dim_industries_short_name
+      x: fct_industry_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Revenue per employee
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: 'Each quarter''s revenue divided by the average number of people employed, multiplied by
+  four, so it reads as a year. A rough productivity measure: it rises with prices as well as with output.
+  Revenue from the US Census Bureau''s Quarterly Services Survey, in dollars of the day, not seasonally
+  adjusted. Employees from BLS.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  exploreName: fct_industry_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 31364e38-d64f-5ee5-a437-4af8fbf1581e
+        operator: notEquals
+        target:
+          fieldId: fct_industry_quarters_naics
+        values:
+        - '54'
+      - id: e1625b00-d146-5061-a792-ec1b2bc8a309
+        operator: equals
+        target:
+          fieldId: fct_industry_quarters_has_revenue
+        values:
+        - true
+      - id: f8956ee5-5235-5d4c-b40a-38cfe4598ea4
+        operator: inBetween
+        target:
+          fieldId: fct_industry_quarters_quarter_quarter
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      - id: a1cd97e2-cdcb-549f-af38-12bccf1df56d
+        operator: equals
+        target:
+          fieldId: fct_industry_quarters_has_whole_quarter_of_jobs
+        values:
+        - true
+      id: 2898f3ea-dbe7-596c-afcc-605ec519fb6d
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_quarters_revenue_per_employee
+  sorts:
+  - descending: false
+    fieldId: fct_industry_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue per employee, yearly rate, by industry
+slug: revenue-per-employee-by-industry
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  - fct_industry_quarters_revenue_per_employee
+tableName: fct_industry_quarters
+verification: null
+version: 1
