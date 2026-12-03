@@ -35,7 +35,7 @@ config:
                 primary: true
               - type: dashboard
                 dashboardSlug: compare-a-hospital
-                label: Look up a hospital
+                label: Compare hospitals
               - type: browse-dashboards
               - type: dashboard
                 dashboardSlug: about-the-data
@@ -54,6 +54,25 @@ config:
               2. **The same hospitals, year after year.** 1,376 hospitals have been penalised in every one of the nine years since 2019.
               3. **Penalties come in pairs.** Of the 710 hospitals Medicare penalised for infections and injuries in fiscal year 2026, 564 were also penalised for readmissions.
               4. **Small cuts, large sums.** The cut is at most 3% of payments and averages 0.44% for penalised hospitals, but across the programme it comes to as much as $379 million of Medicare's 2024 inpatient payments.
+        - id: play
+          type: resources
+          config:
+            title: Play with the data
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: hospital-report-card
+                title: Look up a hospital
+                description: A one-page report card for any hospital in the programme.
+                url: lightdash://apps/hospital-report-card/view
+              - kind: data-app
+                appSlug: penalty-what-if
+                title: Penalty what-if
+                description: Move a hospital's readmissions and watch its cut recalculate.
+                url: lightdash://apps/penalty-what-if/view
+    - id: story
+      blocks:
         - id: start-here
           type: collection
           config:
@@ -69,8 +88,6 @@ config:
                 slug: what-penalties-cost
               - contentType: dashboard
                 slug: where-patients-come-from
-    - id: method
-      blocks:
         - id: how-it-works
           type: markdown
           config:
@@ -78,6 +95,8 @@ config:
               ## How the penalty works
 
               Medicare compares each hospital's readmissions within 30 days for six conditions (heart attack, heart failure, pneumonia, lung disease, hip and knee replacements, and heart bypass surgery) with what it expects for the hospital's patients. Hospitals are judged against peers with a similar share of low-income patients. Readmit more than expected and Medicare cuts its payments to the hospital for the whole year, by up to 3%.
+    - id: sources-row
+      blocks:
         - id: sources
           type: resources
           config:
