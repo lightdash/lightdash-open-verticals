@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_tariff_prices_average_annual_bill
+      splitBy: fct_tariff_prices_tariff
+      x: fct_tariff_prices_month_start
+    optionValues:
+      legendPosition: bottom
+      lineWidth: 2.5
+      m1Name: Annual bill
+      seriesType: line
+      showLegend: true
+      splitColorGroups: SVT - prepayment (market average)=svt=#1d3c6e; Cheapest tariff - prepayment (all
+        suppliers)=cheapest=#00b894; Prepayment price cap=prepayment=#ec4647
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Pounds a year
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: 'The yearly bill for a typical household that pays by prepayment meter: the market''s average
+  standard variable tariff, the cheapest prepayment tariff and the prepayment cap.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_tariff_prices_month_start
+  - fct_tariff_prices_tariff
+  exploreName: fct_tariff_prices
+  filters:
+    dimensions:
+      and:
+      - id: d4f337e2-99fd-5cb3-bc09-5e99cd32fb1b
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_price_group
+        values:
+        - Prepayment
+      id: a7c5c48c-7487-54cf-91aa-988c32177314
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_average_annual_bill
+  sorts:
+  - descending: false
+    fieldId: fct_tariff_prices_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Prepayment prices against the prepayment cap, each month since 2016
+slug: prepayment-prices-by-month
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_tariff_prices_month_start
+  - fct_tariff_prices_tariff
+  - fct_tariff_prices_average_annual_bill
+tableName: fct_tariff_prices
+verification: null
+version: 1

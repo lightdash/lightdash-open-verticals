@@ -1,0 +1,78 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_ratings_average_star_rating
+      splitBy: fct_supplier_ratings_supplier
+      x: fct_supplier_ratings_quarter_start
+    optionValues:
+      layout: panels
+      lineWidth: 2.5
+      m1Name: Star rating
+      panelColumns: '3'
+      seriesType: line
+      sharedY: true
+      showLegend: false
+      smooth: false
+      splitColorGroups: Octopus Energy=octopus energy=#f050f8; British Gas=british gas=#0397d6; E.ON=e.on=#ea1b0a;
+        OVO=ovo=#0a9828; EDF=edf=#fe5716; Scottish Power=scottish power=#9bd32c; SSE=sse=#1d3c6e; npower=npower=#7a5195;
+        Shell Energy=shell energy=#fbce07; Bulb Energy=bulb energy=#c2185b; Utilita=utilita=#00b5ad; Utility
+        Warehouse=utility warehouse=#5f259f; Avro Energy=avro energy=#8d6e63; Green Network Energy=green
+        network energy=#2e7d32; So Energy=so energy=#26c6da; Fuse Energy=fuse energy=#1a1a1a; Small suppliers=small
+        suppliers=#b0b0b0
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{MMM} {yyyy}'
+      yMax: '5'
+      yMin: '1'
+      yName: Star rating (out of 5)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'The Citizens Advice star rating, out of five, of the six suppliers that hold most households
+  today, one panel each. Ratings fell through the 2021 and 2022 energy crisis. British Gas went from four
+  stars in 2017 to about two and a half and has not recovered; E.ON and Octopus Energy have. Citizens
+  Advice changed its method in Q3 2020 and Q4 2025, so compare suppliers within a period rather than across
+  them. Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_quarter_start
+  - fct_supplier_ratings_supplier
+  exploreName: fct_supplier_ratings
+  filters:
+    dimensions:
+      and:
+      - id: 97548268-030d-551c-9daa-57cf788504ab
+        operator: equals
+        target:
+          fieldId: fct_supplier_ratings_supplier
+        values:
+        - Octopus Energy
+        - British Gas
+        - E.ON
+        - OVO
+        - EDF
+        - Scottish Power
+      id: eadf4839-d39e-5f4f-ba1a-23cc9be834fc
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_ratings_average_star_rating
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_ratings_quarter_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Star ratings of the six largest suppliers, each quarter since 2017
+slug: star-ratings-large-suppliers
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_quarter_start
+  - fct_supplier_ratings_supplier
+  - fct_supplier_ratings_average_star_rating
+tableName: fct_supplier_ratings
+verification: null
+version: 1

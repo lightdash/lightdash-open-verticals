@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    label: Dirtiest grid in Europe
+    selectedField: dim_countries_country
+    showBigNumberLabel: true
+    showComparison: false
+  type: big_number
+contentType: chart
+dashboardSlug: europes-power
+description: The European country whose electricity released the most CO2 per kWh over the latest 12 months,
+  among countries with all 12 months. The latest 12 months are the 12 months to the newest month Ember
+  has for the UK. From Ember's monthly electricity data, CC BY 4.0. Ember counts greenhouse gases over
+  the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's, which count the chimney
+  only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_country
+  exploreName: dim_countries
+  filters:
+    dimensions:
+      and:
+      - id: f719b518-6fab-50ee-ae5b-221bb8e4f0e4
+        operator: equals
+        target:
+          fieldId: dim_countries_is_dirtiest_in_europe
+        values:
+        - true
+      id: bba15081-4612-5837-a8e8-118057ef9995
+  limit: 1
+  metricOverrides: {}
+  metrics: []
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Europe's dirtiest grid, latest 12 months
+slug: europe-dirtiest-grid-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_country
+tableName: dim_countries
+verification: null
+version: 1

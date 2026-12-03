@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_wholesale_prices_month_start_month
+      value: fct_wholesale_prices_gas_day_ahead_price
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Wholesale gas, {fct_wholesale_prices_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#f47230'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: The average price of gas bought a day ahead at Britain's National Balancing Point, in pence
+  per therm, in the latest month Ofgem has published. The comparison is with the month before. The line
+  runs from 2009. Wholesale prices are monthly averages of day-ahead contracts, from Ofgem's wholesale
+  market indicators.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_wholesale_prices_month_start_month
+  exploreName: fct_wholesale_prices
+  filters:
+    dimensions:
+      and:
+      - id: d4d4523b-6aaa-532f-bcc6-236fcd76bf12
+        operator: equals
+        target:
+          fieldId: fct_wholesale_prices_fuel
+        values:
+        - Gas
+      id: 7b8d53b9-c007-5649-beba-e89d98400d28
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_wholesale_prices_gas_day_ahead_price
+  sorts:
+  - descending: true
+    fieldId: fct_wholesale_prices_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Wholesale gas price, latest month
+slug: wholesale-gas-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_wholesale_prices_month_start_month
+  - fct_wholesale_prices_gas_day_ahead_price
+tableName: fct_wholesale_prices
+verification: null
+version: 1

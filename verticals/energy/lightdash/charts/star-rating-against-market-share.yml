@@ -1,0 +1,76 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_market_share_total_market_share
+      splitBy: fct_supplier_ratings_supplier
+      x: fct_supplier_ratings_star_rating
+    optionValues:
+      legendPosition: top
+      m1Name: Market share
+      seriesType: scatter
+      showLegend: true
+      splitColorGroups: Octopus Energy=octopus energy=#f050f8; British Gas=british gas=#0397d6; E.ON=e.on=#ea1b0a;
+        OVO=ovo=#0a9828; EDF=edf=#fe5716; Scottish Power=scottish power=#9bd32c; SSE=sse=#1d3c6e; npower=npower=#7a5195;
+        Shell Energy=shell energy=#fbce07; Bulb Energy=bulb energy=#c2185b; Utilita=utilita=#00b5ad; Utility
+        Warehouse=utility warehouse=#5f259f; Avro Energy=avro energy=#8d6e63; Green Network Energy=green
+        network energy=#2e7d32; So Energy=so energy=#26c6da; Fuse Energy=fuse energy=#1a1a1a; Small suppliers=small
+        suppliers=#b0b0b0
+      symbolSize: 16
+      xAxisType: value
+      xName: Star rating (out of 5)
+      yName: Share of households (%)
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'Each supplier''s Citizens Advice star rating, out of five, against its share of household
+  electricity meter points in the same quarter. Bigger is not better: the largest suppliers sit in the
+  middle of the field. Suppliers below 1% of the market are left out because Ofgem does not name them.
+  Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_star_rating
+  - fct_supplier_ratings_supplier
+  exploreName: fct_supplier_ratings
+  filters:
+    dimensions:
+      and:
+      - id: 5e62f6f3-3b1b-5b58-9c5e-221bb50edc0a
+        operator: equals
+        target:
+          fieldId: fct_supplier_ratings_is_latest_quarter
+        values:
+        - true
+      id: e03df568-5c73-51d5-9630-460dba595f0f
+    metrics:
+      and:
+      - id: c15adca6-e714-547b-a715-1072164d89d0
+        operator: greaterThan
+        target:
+          fieldId: fct_market_share_total_market_share
+        values:
+        - 0
+      id: 532b3e77-f70e-594e-8099-d97422ace25b
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: true
+    fieldId: fct_market_share_total_market_share
+  tableCalculations: []
+  timezone: project_timezone
+name: Star rating against market share, latest quarter
+slug: star-rating-against-market-share
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_star_rating
+  - fct_supplier_ratings_supplier
+  - fct_market_share_total_market_share
+tableName: fct_supplier_ratings
+verification: null
+version: 1

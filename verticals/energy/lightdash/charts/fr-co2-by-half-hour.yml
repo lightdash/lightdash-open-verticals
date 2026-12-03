@@ -1,0 +1,58 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_fr_grid_avg_co2_g_per_kwh
+      x: fct_fr_grid_local_time
+    optionValues:
+      areaOpacity: 25
+      lineWidth: 2.5
+      m1Color: '#f050f8'
+      m1Name: CO2 per kWh
+      seriesType: area
+      showLegend: false
+      smooth: true
+      xAxisType: category
+      xName: Time of day in France
+      yName: Grams of CO2 per kWh
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: french-grid
+description: Grams of CO2 released for each kilowatt hour generated in France, every half hour of the
+  newest complete day, in French time. The lower the line, the cleaner the power. From RTE's éCO2mix.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_fr_grid_local_time
+  exploreName: fct_fr_grid
+  filters:
+    dimensions:
+      and:
+      - id: 768622b8-c559-533d-94ea-6dabbcd7a9e1
+        operator: equals
+        target:
+          fieldId: fct_fr_grid_is_latest_day
+        values:
+        - true
+      id: bda1e849-f255-5263-b2d9-712958d84ba6
+  limit: 60
+  metricOverrides: {}
+  metrics:
+  - fct_fr_grid_avg_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_fr_grid_local_time
+  tableCalculations: []
+  timezone: project_timezone
+name: CO2 per kWh through the latest day, France
+slug: fr-co2-by-half-hour
+spaceSlug: french-grid
+tableConfig:
+  columnOrder:
+  - fct_fr_grid_local_time
+  - fct_fr_grid_avg_co2_g_per_kwh
+tableName: fct_fr_grid
+verification: null
+version: 1

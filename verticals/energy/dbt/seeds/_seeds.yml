@@ -1,0 +1,8 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64

@@ -1,0 +1,36 @@
+{
+  "adopted": "Built before the showcase factory; only `showcase.py token` and `pending` apply.",
+  "api_keys": [],
+  "chart_types_service_account": {
+    "expires_at": "2027-12-03T11:18:04.000Z",
+    "uuid": "c3b84662-ede7-44b8-9b0c-e8ad9afca818"
+  },
+  "cron": "15 14 * * 1",
+  "dataset": "lightdash_demo_energy",
+  "demo": {
+    "chart_types_service_account": {
+      "expires_at": "2027-12-03T11:20:37.043Z",
+      "uuid": "ba4fd745-cb1b-4fbe-a08f-6404e9bec015"
+    },
+    "project_uuid": "79cb7651-1607-46e4-b5ce-0a35b0ae13c3",
+    "service_account": {
+      "expires_at": "2027-12-03T10:31:23.949Z",
+      "uuid": "cf2ef77e-ecb5-4cb5-9f63-dc73d8c8a944"
+    },
+    "token_secret": "DEMO_LIGHTDASH_API_KEY",
+    "url": "https://lightdash-demo-thyme-admin.onrender.com"
+  },
+  "github": "lightdash/lightdash-demo-energy",
+  "lightdash_project_uuid": "f323954f-5f2a-4bc7-8c6a-f21d024e4f10",
+  "lightdash_service_account": {
+    "expires_at": "2027-12-03T10:10:02.000Z",
+    "uuid": "74065201-2524-4b56-82ba-19d39003b759"
+  },
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "energy",
+  "pending": {},
+  "repo": "lightdash-demo-energy",
+  "service_account": "lightdash-demo-energy@lightdash-analytics.iam.gserviceaccount.com",
+  "slug": "energy",
+  "title": "Energy"
+}

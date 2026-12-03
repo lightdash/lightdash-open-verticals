@@ -1,0 +1,85 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_power_by_source_total_generation_twh
+      splitBy: fct_power_by_source_source
+      x: dim_countries_country
+    optionValues:
+      legendPosition: top
+      m1Name: Electricity generated (TWh)
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Coal=coal=#4a4a4a; Gas=gas=#f47230; Other fossil=other fossil=#a1887f; Nuclear=nuclear=#8f7cf7;
+        Hydro=hydro=#3f8cff; Wind=wind=#7fd6f5; Solar=solar=#ffc24a; Bioenergy=bioenergy=#6fd08c; Other
+        renewables=other renewables=#26c6da
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: category
+      xName: ''
+      yName: Share of generation (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: Each source's share of the electricity each country generated over the latest 12 months,
+  in the same order as the chart above, cleanest first. Grey and orange are coal and gas. Hover a bar
+  for the figures. Countries without all 12 months are left out. The latest 12 months are the 12 months
+  to the newest month Ember has for the UK. From Ember's monthly electricity data, CC BY 4.0. Ember counts
+  greenhouse gases over the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's,
+  which count the chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_country
+  - dim_countries_co2_rank_in_europe
+  - fct_power_by_source_source
+  - fct_power_by_source_source_order
+  exploreName: fct_power_by_source
+  filters:
+    dimensions:
+      and:
+      - id: 5e212777-0416-5e3c-8bf5-80bcdad99093
+        operator: equals
+        target:
+          fieldId: dim_countries_is_in_europe
+        values:
+        - true
+      - id: fa53f296-696c-5b1c-a0f5-9cdc619dbeba
+        operator: equals
+        target:
+          fieldId: dim_countries_has_latest_12_months
+        values:
+        - true
+      - id: 91bb5527-77a7-52ff-9f97-94eb61219873
+        operator: equals
+        target:
+          fieldId: fct_power_by_source_is_in_latest_12_months
+        values:
+        - true
+      id: 4d0921c4-ca0b-5a36-a292-157873a533cb
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_source_total_generation_twh
+  sorts:
+  - descending: false
+    fieldId: dim_countries_co2_rank_in_europe
+  - descending: false
+    fieldId: fct_power_by_source_source_order
+  tableCalculations: []
+  timezone: project_timezone
+name: Where each European country's electricity came from, latest 12 months
+slug: europe-mix-by-country
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_country
+  - dim_countries_co2_rank_in_europe
+  - fct_power_by_source_source
+  - fct_power_by_source_source_order
+  - fct_power_by_source_total_generation_twh
+tableName: fct_power_by_source
+verification: null
+version: 1

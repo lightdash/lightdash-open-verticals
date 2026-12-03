@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_tariff_prices_month_start_month
+      value: fct_tariff_prices_average_annual_bill
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Cheapest tariff, any supplier, {fct_tariff_prices_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#00b894'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The yearly bill on the cheapest tariff from any supplier, for a typical household taking
+  gas and electricity. Not changed by the payment method filter.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_tariff_prices_month_start_month
+  exploreName: fct_tariff_prices
+  filters:
+    dimensions:
+      and:
+      - id: 744ef79c-da32-5403-a208-661618acad4e
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_price_group
+        values:
+        - All payment methods
+      - id: c6ecb857-a130-5518-8ea8-760b255e6563
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_tariff
+        values:
+        - Cheapest tariff (All suppliers)
+      id: 25420048-4d31-5233-9a7a-97d64eaa056f
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_average_annual_bill
+  sorts:
+  - descending: true
+    fieldId: fct_tariff_prices_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Cheapest tariff on the market, latest month
+slug: cheapest-tariff-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_tariff_prices_month_start_month
+  - fct_tariff_prices_average_annual_bill
+tableName: fct_tariff_prices
+verification: null
+version: 1

@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    label: Cleanest grid in Europe
+    selectedField: dim_countries_country
+    showBigNumberLabel: true
+    showComparison: false
+  type: big_number
+contentType: chart
+dashboardSlug: europes-power
+description: The European country whose electricity released the least CO2 per kWh over the latest 12
+  months, among countries with all 12 months. The latest 12 months are the 12 months to the newest month
+  Ember has for the UK. From Ember's monthly electricity data, CC BY 4.0. Ember counts greenhouse gases
+  over the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's, which count the
+  chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_country
+  exploreName: dim_countries
+  filters:
+    dimensions:
+      and:
+      - id: 3bdb1ac5-79b5-51ea-b53c-49777697e963
+        operator: equals
+        target:
+          fieldId: dim_countries_is_cleanest_in_europe
+        values:
+        - true
+      id: 9064b5f6-9dd5-561d-8ee1-97888558867f
+  limit: 1
+  metricOverrides: {}
+  metrics: []
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Europe's cleanest grid, latest 12 months
+slug: europe-cleanest-grid-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_country
+tableName: dim_countries
+verification: null
+version: 1

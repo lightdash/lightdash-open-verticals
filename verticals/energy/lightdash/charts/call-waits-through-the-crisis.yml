@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_ratings_average_call_wait_minutes
+      m2: fct_supplier_ratings_average_complaints_per_10000
+      x: fct_supplier_ratings_quarter_start
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#f47230'
+      m1Name: Call wait (minutes)
+      m2Color: '#ec4647'
+      m2Name: Complaints per 10,000 customers
+      m2Right: true
+      seriesType: line
+      showLegend: true
+      smooth: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Minutes
+      yRightName: Complaints per 10,000
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'How long customers waited for their supplier to answer the phone (minutes) and how many
+  complained (per 10,000 customers), averaged across the suppliers Citizens Advice rated each quarter.
+  Waits quadrupled, from under two minutes in mid-2020 to seven and a half at the end of 2022, and complaints
+  peaked in early 2023 as bills reached their highest. Starts in Q4 2018, when Citizens Advice began publishing
+  complaints. Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_quarter_start
+  exploreName: fct_supplier_ratings
+  filters:
+    dimensions:
+      and:
+      - id: d1ece34d-6d78-5fc1-90d5-cf188477b926
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_supplier_ratings_quarter_start
+        values:
+        - '2018-10-01'
+      id: 80c8cd55-ecd5-5914-9dec-fd9626689d6d
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_ratings_average_call_wait_minutes
+  - fct_supplier_ratings_average_complaints_per_10000
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_ratings_quarter_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Call waits and complaints through the energy crisis, each quarter since 2018
+slug: call-waits-through-the-crisis
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_quarter_start
+  - fct_supplier_ratings_average_call_wait_minutes
+  - fct_supplier_ratings_average_complaints_per_10000
+tableName: fct_supplier_ratings
+verification: null
+version: 1

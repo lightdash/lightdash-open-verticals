@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_gb_grid_daily_day_day
+      value: fct_gb_grid_daily_low_carbon_share
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the day before
+      comparisonSource: previousPeriod
+      label: Low carbon share, {fct_gb_grid_daily_day_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#00b894'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: The share of the newest complete day's electricity from nuclear, wind, solar, hydro and biomass.
+  The comparison is with the day before. The line is this year. From NESO's historic generation mix, which
+  counts everything supplied to Britain's grid, imports included. Supported by National Energy SO Open
+  Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_grid_daily_day_day
+  exploreName: fct_gb_grid_daily
+  filters:
+    dimensions:
+      and:
+      - id: 75ffbde7-ed73-5838-a14e-c56c8218db09
+        operator: equals
+        target:
+          fieldId: fct_gb_grid_daily_is_complete_day
+        values:
+        - true
+      - id: 1de7b149-c234-50cd-9f5b-1106666a0c7c
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gb_grid_daily_day_year
+        values:
+        - '2026-01-01'
+      id: 2b035dbc-ec1e-5536-a2e4-2e2431ac98b3
+  limit: 400
+  metricOverrides: {}
+  metrics:
+  - fct_gb_grid_daily_low_carbon_share
+  sorts:
+  - descending: true
+    fieldId: fct_gb_grid_daily_day_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Low carbon share of Britain's electricity, latest day
+slug: gb-low-carbon-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_grid_daily_day_day
+  - fct_gb_grid_daily_low_carbon_share
+tableName: fct_gb_grid_daily
+verification: null
+version: 1

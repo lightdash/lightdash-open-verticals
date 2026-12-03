@@ -1,0 +1,76 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_market_share_total_market_share
+      splitBy: fct_market_share_supplier
+      x: fct_market_share_quarter_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Market share
+      seriesType: line
+      showLegend: true
+      smooth: true
+      splitColorGroups: Octopus Energy=octopus energy=#f050f8; British Gas=british gas=#0397d6; E.ON=e.on=#ea1b0a;
+        OVO=ovo=#0a9828; EDF=edf=#fe5716; Scottish Power=scottish power=#9bd32c; SSE=sse=#1d3c6e; npower=npower=#7a5195;
+        Shell Energy=shell energy=#fbce07; Bulb Energy=bulb energy=#c2185b; Utilita=utilita=#00b5ad; Utility
+        Warehouse=utility warehouse=#5f259f; Avro Energy=avro energy=#8d6e63; Green Network Energy=green
+        network energy=#2e7d32; So Energy=so energy=#26c6da; Fuse Energy=fuse energy=#1a1a1a; Small suppliers=small
+        suppliers=#b0b0b0
+      splitSort: total
+      splitTopN: 8
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Share of households (%)
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'Each supplier''s share of household meter points in Great Britain, for the fuel chosen at
+  the top. A line stops when a supplier leaves the market or is bought: npower joined E.ON in 2021, SSE''s
+  customers went to OVO in 2020, and Bulb (2022) and Shell Energy (2023) went to Octopus. The eight suppliers
+  with the most customers over the years have their own line; every other supplier, including Bulb, Shell
+  Energy and those below 1%, is added together as Other. The eight are fixed for the whole period, so
+  Other always means the same suppliers. Its rise to 24% in 2020 is real: challengers such as Bulb, Shell
+  Energy, Utilita and Avro, plus dozens of small suppliers, took customers from the big six, then most
+  of them failed or were bought in the 2021 to 2022 price crisis. Click a name in the legend to hide or
+  show it.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_market_share_quarter_start
+  - fct_market_share_supplier
+  exploreName: fct_market_share
+  filters:
+    dimensions:
+      and:
+      - id: d757315f-8cd3-519f-88dd-f8a376d66182
+        operator: equals
+        target:
+          fieldId: fct_market_share_has_customers
+        values:
+        - true
+      id: 205df260-cdba-5ef1-be44-d9301e9e0e4a
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: false
+    fieldId: fct_market_share_quarter_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Market share by supplier, each quarter since 2004
+slug: market-share-by-supplier
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_market_share_quarter_start
+  - fct_market_share_supplier
+  - fct_market_share_total_market_share
+tableName: fct_market_share
+verification: null
+version: 1

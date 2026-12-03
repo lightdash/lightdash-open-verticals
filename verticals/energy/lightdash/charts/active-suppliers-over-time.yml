@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_active_suppliers_active_suppliers
+      x: fct_active_suppliers_month_start
+    optionValues:
+      areaOpacity: 30
+      lineWidth: 2.5
+      m1Color: '#00b894'
+      m1Name: Active suppliers
+      markMaxMin: false
+      seriesType: area
+      showLegend: false
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yIntegerTicks: true
+      yName: Active suppliers
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: The number of companies supplying households in Great Britain. A dozen until 2012, 70 at
+  the peak in 2018, then a collapse when wholesale gas prices rose in 2021 and 2022. Counted once a year
+  to 2015 and each quarter since.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_active_suppliers_month_start
+  exploreName: fct_active_suppliers
+  filters:
+    dimensions:
+      and:
+      - id: f4cff919-ec38-502c-a9d6-3263ec38f1e3
+        operator: equals
+        target:
+          fieldId: fct_active_suppliers_supplies
+        values:
+        - Total
+      id: 1c0078df-8235-5cb1-b9ee-03e6087f0dd4
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_active_suppliers_active_suppliers
+  sorts:
+  - descending: false
+    fieldId: fct_active_suppliers_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Active household suppliers since 2004
+slug: active-suppliers-over-time
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_active_suppliers_month_start
+  - fct_active_suppliers_active_suppliers
+tableName: fct_active_suppliers
+verification: null
+version: 1

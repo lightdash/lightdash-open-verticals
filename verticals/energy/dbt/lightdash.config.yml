@@ -1,0 +1,24 @@
+# Project-wide Lightdash settings. The categories group the metrics in the Metrics Catalog; each model's YAML
+# picks its categories under config.meta.spotlight. The source list and the long-format Ofgem indicators table
+# are hidden from the catalog but stay in Explore.
+spotlight:
+  default_visibility: show
+  categories:
+    market:
+      label: Supplier market
+      color: blue
+    bills:
+      label: Bills and the price cap
+      color: orange
+    wholesale:
+      label: Wholesale prices
+      color: red
+    britain_grid:
+      label: Britain's grid
+      color: green
+    france_grid:
+      label: France's grid
+      color: violet
+    europe:
+      label: Europe's power
+      color: indigo

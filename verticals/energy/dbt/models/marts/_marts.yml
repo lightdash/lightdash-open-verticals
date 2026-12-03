@@ -1,0 +1,408 @@
+version: 2
+
+models:
+  - name: fct_market_share
+    description: Domestic energy market share by supplier, fuel and quarter in Great Britain, from Ofgem. Shares are percentages of meter points. Suppliers below 1% in both fuels are grouped as "Small suppliers".
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Market share
+        primary_key: [quarter_start, fuel, supplier]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [quarter_start, fuel, supplier]
+    columns:
+      - name: quarter_start
+        description: First day of the quarter.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: quarter
+        description: The quarter as published, such as 2026 Q2.
+        config: {meta: {dimension: {label: Quarter label}}}
+      - name: fuel
+        description: Electricity or Gas.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Electricity, Gas]
+        config: {meta: {dimension: {label: Fuel}}}
+      - name: supplier
+        description: Supplier name, spelt the same way across charts.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Supplier}}}
+      - name: supplier_group
+        description: Big six brands (British Gas, EDF, E.ON, npower, Scottish Power and SSE, the six that held nearly every customer in 2004), Newer suppliers (every other named supplier) or Small suppliers.
+        config: {meta: {dimension: {label: Supplier group}}}
+      - name: has_customers
+        description: True when the supplier has a share above zero in the quarter. Ofgem shows zero for a supplier that has left the market or been bought.
+        config: {meta: {dimension: {label: Has customers}}}
+      - name: is_latest_quarter
+        description: True for the newest quarter Ofgem has published.
+        config: {meta: {dimension: {label: Is the latest quarter}}}
+      - name: share_change_1y
+        description: Share now less share in the same quarter a year earlier, in percentage points. A supplier not yet in the market counts as zero.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_share_change_1y:
+                type: sum
+                label: Change in share over one year
+                description: Percentage points gained or lost against the same quarter a year earlier.
+                format: '0.0'
+      - name: share_change_5y
+        description: Share now less share in the same quarter five years earlier, in percentage points. A supplier not yet in the market counts as zero.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_share_change_5y:
+                type: sum
+                label: Change in share over five years
+                description: Percentage points gained or lost against the same quarter five years earlier.
+                format: '0.0'
+      - name: has_share_change_5y
+        description: True when the supplier's share differs from five years earlier. False for a supplier that had no customers in either quarter.
+        config: {meta: {dimension: {label: Share changed over five years}}}
+      - name: market_share
+        description: Share of domestic meter points, in percent. Zero after a supplier has left the market.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_market_share:
+                type: sum
+                label: Market share
+                description: Market share in percent. Adds up across suppliers. Look at one fuel and one quarter at a time, or group by them.
+                format: '0.0"%"'
+
+  - name: fct_active_suppliers
+    description: Number of active domestic suppliers in Great Britain by the fuels they supply, from Ofgem. Yearly to 2015 or so, then quarterly.
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Active suppliers
+    columns:
+      - name: month_start
+        description: Month the count was taken.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: supplies
+        description: What the suppliers supply (Gas, Electricity, Gas and electricity, or Total).
+        config: {meta: {dimension: {label: Supplies}}}
+      - name: suppliers
+        description: Number of active suppliers.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              active_suppliers:
+                type: sum
+                label: Active suppliers
+                description: Number of active suppliers. "Total" already includes the other three groups, so filter to one group.
+
+  - name: fct_supplier_entries_exits
+    description: Suppliers entering and leaving the domestic energy market each quarter since 2016, from Ofgem.
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Supplier entries and exits
+    columns:
+      - name: quarter_start
+        description: First day of the quarter.
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: quarter
+        description: The quarter as published.
+        config: {meta: {dimension: {label: Quarter label}}}
+      - name: entries
+        description: Suppliers that entered the market in the quarter.
+        config: {meta: {dimension: {hidden: true}, metrics: {supplier_entries: {type: sum, label: Supplier entries}}}}
+      - name: exits
+        description: Suppliers that left the market in the quarter.
+        config: {meta: {dimension: {hidden: true}, metrics: {supplier_exits: {type: sum, label: Supplier exits}}}}
+      - name: continuing_suppliers
+        description: Suppliers active through the quarter.
+        config: {meta: {dimension: {hidden: true}, metrics: {max_continuing_suppliers: {type: max, label: Continuing suppliers}}}}
+
+  - name: fct_switching
+    description: Domestic customers switching energy supplier in Great Britain, by fuel and month since 2003, from Ofgem.
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Switching
+        primary_key: [month_start, fuel]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_start, fuel]
+    columns:
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: fuel
+        description: Electricity or Gas.
+        config: {meta: {dimension: {label: Fuel}}}
+      - name: switches
+        description: Customers who switched supplier in the month.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_switches: {type: sum, label: Switches}}}}
+      - name: switches_to_other_suppliers
+        description: Switches to suppliers outside the large legacy group.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_switches_to_other_suppliers: {type: sum, label: Switches to other suppliers}}}}
+      - name: net_gains_for_other_suppliers
+        description: Customers gained, less customers lost, by suppliers outside the large legacy group.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_net_gains_for_other_suppliers: {type: sum, label: Net gains for other suppliers}}}}
+
+  - name: fct_tariff_prices
+    description: Annual dual fuel bill for a typical domestic customer by tariff group and month, with the price cap level, from Ofgem.
+    config:
+      meta:
+        spotlight:
+          categories: [bills]
+        label: Tariff prices
+        primary_key: [month_start, price_group, tariff]
+        default_time_dimension:
+          field: month_start
+          interval: MONTH
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_start, price_group, tariff]
+    columns:
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: price_group
+        description: Which Ofgem chart the price comes from (All payment methods, Cheapest by payment method, or Prepayment).
+        config: {meta: {dimension: {label: Price group}}}
+      - name: tariff
+        description: The tariff or cap the price is for, as Ofgem names it.
+        config: {meta: {dimension: {label: Tariff}}}
+      - name: annual_bill
+        description: Annual bill in pounds for a typical dual fuel customer.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_annual_bill:
+                type: average
+                label: Annual bill
+                description: Annual bill in pounds. An average, so group by tariff.
+                format: '"£"#,##0'
+              price_cap_level:
+                type: average
+                label: Price cap level
+                description: The default tariff cap for a typical household taking gas and electricity, in pounds a year, all payment methods. Ofgem's chart starts in January 2019.
+                format: '"£"#,##0'
+                filters:
+                  - price_group: All payment methods
+                  - tariff: Default tariff cap level
+              cheapest_tariff:
+                type: average
+                label: Cheapest tariff on the market
+                description: The yearly bill on the cheapest tariff from any supplier, for a typical household taking gas and electricity.
+                format: '"£"#,##0'
+                filters:
+                  - price_group: All payment methods
+                  - tariff: Cheapest tariff (All suppliers)
+
+  - name: fct_price_cap_costs
+    description: The costs that make up the energy price cap, by payment method and cap period, from Ofgem. Pounds a year for a typical customer.
+    config:
+      meta:
+        spotlight:
+          categories: [bills]
+        label: Price cap costs
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [period_start, payment_method, component]
+    columns:
+      - name: period_start
+        description: First day of the cap period.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Cap period start, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: cap_period
+        description: The cap period as published, such as Oct - Dec 2026.
+        config: {meta: {dimension: {label: Cap period}}}
+      - name: payment_method
+        description: Prepayment, Direct Debit or Standard credit.
+        config: {meta: {dimension: {label: Payment method}}}
+      - name: component
+        description: The cost the amount is for, such as Wholesale costs or Network costs. "Total" is the cap level.
+        config: {meta: {dimension: {label: Cost}}}
+      - name: is_total
+        description: True for the row that holds the cap level, which is the sum of the other rows.
+        config: {meta: {dimension: {label: Is the cap level}}}
+      - name: amount
+        description: Pounds a year.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_amount:
+                type: sum
+                label: Amount
+                description: Pounds a year. Filter "Is the cap level" to false to add up costs, or to true for the cap level.
+                format: '"£"#,##0'
+
+  - name: fct_supplier_accounts
+    description: Domestic customer accounts by supplier, fuel and tariff type for the latest published quarter, from Ofgem. Prepayment customers are not included.
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Supplier accounts
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [fuel, supplier, tariff_type]
+    columns:
+      - name: fuel
+        description: Electricity or Gas.
+        config: {meta: {dimension: {label: Fuel}}}
+      - name: supplier
+        description: Supplier name.
+        config: {meta: {dimension: {label: Supplier}}}
+      - name: tariff_type
+        description: Tariff type as Ofgem names it.
+        config: {meta: {dimension: {label: Tariff type}}}
+      - name: is_default_tariff
+        description: True for default tariffs (the ones the price cap applies to).
+        config: {meta: {dimension: {label: Is a default tariff}}}
+      - name: accounts
+        description: Number of customer accounts.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_accounts: {type: sum, label: Accounts}}}}
+
+  - name: fct_supplier_tariff_prices
+    description: Each large supplier's average standard variable tariff and cheapest tariff for the latest published month, against the market's cheapest tariff and the price cap, from Ofgem. Pounds a year.
+    config:
+      meta:
+        spotlight:
+          categories: [bills]
+        label: Supplier tariff prices
+    columns:
+      - name: supplier
+        description: Supplier name.
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {label: Supplier}}}
+      - name: standard_variable_tariff
+        description: The supplier's average standard variable tariff.
+        config: {meta: {dimension: {hidden: true}, metrics: {average_standard_variable_tariff: {type: average, label: Standard variable tariff, format: '"£"#,##0'}}}}
+      - name: cheapest_tariff
+        description: The supplier's cheapest tariff.
+        config: {meta: {dimension: {hidden: true}, metrics: {average_cheapest_tariff: {type: average, label: Cheapest tariff, format: '"£"#,##0'}}}}
+      - name: market_cheapest_tariff
+        description: The cheapest tariff in the market.
+        config: {meta: {dimension: {hidden: true}, metrics: {average_market_cheapest_tariff: {type: average, label: Market cheapest tariff, format: '"£"#,##0'}}}}
+      - name: default_tariff_cap
+        description: The price cap level.
+        config: {meta: {dimension: {hidden: true}, metrics: {average_default_tariff_cap: {type: average, label: Price cap, format: '"£"#,##0'}}}}
+
+  - name: fct_ofgem_indicators
+    description: Every Ofgem retail market indicator as published, one row per filled cell. Use it for the charts with no table of their own (bill breakdown, supply margins, switching time, switching rates and customer credit balances).
+    config:
+      meta:
+        spotlight:
+          visibility: hide
+        label: All Ofgem indicators
+    columns:
+      - name: chart_key
+        description: Our short name for the chart.
+        config: {meta: {dimension: {label: Chart key}}}
+      - name: chart_title
+        description: The chart's title on Ofgem's page.
+        config: {meta: {dimension: {label: Chart}}}
+      - name: row_order
+        description: Position of the row in the chart's data.
+        config: {meta: {dimension: {label: Row order}}}
+      - name: row_label
+        description: The row's label as published (a period or a supplier).
+        config: {meta: {dimension: {label: Row}}}
+      - name: series_order
+        description: Position of the series in the chart's data.
+        config: {meta: {dimension: {label: Series order}}}
+      - name: series
+        description: The series name as published.
+        config: {meta: {dimension: {label: Series}}}
+      - name: value
+        description: The number in the cell.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_value: {type: sum, label: Value, description: The published number. Units differ by chart, so filter to one chart.}}}}
+
+  - name: data_sources
+    description: Where each table comes from, its licence and attribution, and when it was last loaded.
+    config:
+      meta:
+        spotlight:
+          visibility: hide
+        label: Data sources
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [source_id, table_name]
+    columns:
+      - name: source_id
+        description: Short identifier of the source.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: source_name
+        description: Name of the dataset.
+        config: {meta: {dimension: {label: Source}}}
+      - name: publisher
+        description: Organisation that publishes the data.
+        config: {meta: {dimension: {label: Publisher}}}
+      - name: url
+        description: Where the publisher describes and offers the data.
+        config: {meta: {dimension: {label: Link}}}
+      - name: cadence
+        description: How often the publisher updates it.
+        config: {meta: {dimension: {label: Updated}}}
+      - name: licence
+        description: Licence the data is used under.
+        config: {meta: {dimension: {label: Licence}}}
+      - name: attribution
+        description: Attribution statement the publisher asks for.
+        config: {meta: {dimension: {label: Attribution}}}
+      - name: table_name
+        description: Raw table the data lands in.
+        config: {meta: {dimension: {label: Table}}}
+      - name: stage
+        description: Build stage the source belongs to.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: edition
+        description: Edition of the publisher's file that is currently loaded.
+        config: {meta: {dimension: {label: Edition loaded}}}
+      - name: row_count
+        description: Rows in the loaded table.
+        config:
+          meta:
+            dimension:
+              label: Rows
+              format: '#,##0'
+            metrics:
+              rows_loaded:
+                type: sum
+                label: Rows loaded
+                description: Total rows across the tables in view.
+                format: '#,##0'
+      - name: last_loaded_at
+        description: When the table was last loaded successfully. Empty if the table has never loaded.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+        config:
+          meta:
+            dimension:
+              type: timestamp
+              label: Last loaded
+              time_intervals: [RAW, DAY]
+      - name: last_attempt_failed
+        description: True if the most recent load attempt for this source failed, so the data shown is from an earlier load.
+        config: {meta: {dimension: {label: Latest load failed}}}

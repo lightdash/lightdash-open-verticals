@@ -1,0 +1,12 @@
+codeVersion: 1
+projectUuid: f323954f-5f2a-4bc7-8c6a-f21d024e4f10
+slug: france-grid-replay
+version: 1
+name: France grid replay
+description: "Press play on a day of France's electricity grid: watch each
+  region's mix change and power move across the borders."
+template: null
+downloadedAt: 2026-12-01T20:39:59.826Z
+scaffoldingVersion: 3.159.2
+spaceSlug: french-grid
+externalConnections: []

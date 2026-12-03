@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher data loaded as it arrives by the loaders in this repo.
+    database: lightdash-analytics
+    schema: lightdash_demo_energy_raw
+    tables:
+      - name: ofgem_chart_values
+        description: Every chart on Ofgem's retail market indicators page, one row per filled cell.
+      - name: rte_eco2mix_national
+        description: France's electricity demand, generation by source, CO2 intensity and trade across each border, every half hour from 2023, from RTE's éCO2mix.
+      - name: rte_eco2mix_regional
+        description: Electricity demand, generation by source and net exchange for each of the 12 mainland French regions, every half hour from 2023, from RTE's éCO2mix.
+      - name: neso_generation_mix
+        description: Great Britain's generation by source and carbon intensity, every half hour (UTC) from 2009, from NESO.
+      - name: ofgem_wholesale_chart_values
+        description: Wholesale gas and electricity price charts from Ofgem's wholesale market indicators, one row per filled cell.
+      - name: ons_consumer_prices
+        description: CPI index (2015 = 100) for all items, electricity and gas, monthly from 1988, from the ONS.
+      - name: ember_generation_monthly
+        description: Electricity generated, used and imported, and the CO2 released, by area, month and source, for 88 countries and regions, from Ember. CC BY 4.0.
+      - name: ember_wholesale_prices_monthly
+        description: Average day-ahead wholesale electricity prices by European country and month from 2015, in euros per MWh, from Ember. CC BY 4.0.
+      - name: citizens_advice_ratings
+        description: Citizens Advice energy supplier ratings by measure, supplier and quarter from Q4 2017, as published in its chart sheets.
+      - name: _load_log
+        description: One row per load attempt.

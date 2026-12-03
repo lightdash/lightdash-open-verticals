@@ -1,0 +1,76 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_power_by_country_month_co2_g_per_kwh
+      m2: fct_gb_grid_daily_gb_co2_g_per_kwh
+      x: fct_power_by_country_month_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Color: '#1d3c6e'
+      m1Name: Ember (whole life, UK)
+      m2Color: '#ec4647'
+      m2Name: NESO (chimney, Great Britain)
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Grams of CO2 per kWh
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: Grams of CO2 per kWh on the UK's grid each month by Ember (whole UK, greenhouse gases over
+  the whole life of the fuel) and NESO (Great Britain, the chimney only, imports included). Both fall
+  as coal goes and wind grows, but the gap has widened, from about a sixth in 2015 to two-thirds in 2025.
+  That is largely because Ember counts the CO2 from burning wood pellets (biomass), which NESO counts
+  as zero, and the methane and CO2 from producing and shipping gas. Ember's UK months are joined to NESO's
+  days in the semantic layer. From Ember's monthly electricity data, CC BY 4.0. Ember counts greenhouse
+  gases over the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's, which count
+  the chimney only. From NESO's historic generation mix, which counts everything supplied to Britain's
+  grid, imports included. Supported by National Energy SO Open Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_power_by_country_month_month_start
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 05e9b980-9a8f-5118-a70a-53f66db85680
+        operator: equals
+        target:
+          fieldId: dim_countries_is_uk
+        values:
+        - true
+      - id: f79ae479-fb83-5dc7-b127-af04d4f2827a
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_power_by_country_month_year
+        values:
+        - 2015
+      id: 2c02a790-14dd-5b79-9508-2354ba8c07ec
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_country_month_co2_g_per_kwh
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_power_by_country_month_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Two ways to count the UK''s CO2: Ember against NESO, each month since 2015'
+slug: uk-co2-two-ways
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_power_by_country_month_month_start
+  - fct_power_by_country_month_co2_g_per_kwh
+  - fct_gb_grid_daily_gb_co2_g_per_kwh
+tableName: fct_power_by_country_month
+verification: null
+version: 1

@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_market_share_total_share_change_5y
+      x: fct_market_share_supplier
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#f050f8'
+      m1Name: Change in share
+      markLineLabel: none
+      markLineStyle: solid
+      markLineType: custom
+      markLineValue: '0'
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Percentage points
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: Each supplier's share in the newest quarter less its share in the same quarter five years
+  earlier, in percentage points, for the fuel chosen at the top. A supplier that has left the market shows
+  the share it gave up, and one that entered since shows all of its share as a gain.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_market_share_supplier
+  exploreName: fct_market_share
+  filters:
+    dimensions:
+      and:
+      - id: a9a039e5-73ba-5bdf-807a-bc2ce04f9dc4
+        operator: equals
+        target:
+          fieldId: fct_market_share_is_latest_quarter
+        values:
+        - true
+      - id: 1195d228-d46c-5a38-b173-44f8f63fe89a
+        operator: notEquals
+        target:
+          fieldId: fct_market_share_supplier
+        values:
+        - Small suppliers
+      - id: 0b44aa05-a510-5738-92f1-cd8db42a131f
+        operator: equals
+        target:
+          fieldId: fct_market_share_has_share_change_5y
+        values:
+        - true
+      id: 289bd152-6c1f-504f-bee5-eb057b18648c
+  limit: 50
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_share_change_5y
+  sorts:
+  - descending: true
+    fieldId: fct_market_share_total_share_change_5y
+  tableCalculations: []
+  timezone: project_timezone
+name: Share gained or lost over five years, by supplier
+slug: share-change-five-years
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_market_share_supplier
+  - fct_market_share_total_share_change_5y
+tableName: fct_market_share
+verification: null
+version: 1

@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_ofgem_chart_values
+    description: Ofgem retail market indicator charts as loaded, one row per filled cell.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [chart_key, row_order, series_order]
+    columns:
+      - name: chart_key
+        description: Our short name for the chart.
+        data_tests: [not_null]
+      - name: value
+        description: The number in the cell.
+        data_tests: [not_null]
+  - name: stg_load_log
+    description: One row per load attempt.
+  - name: stg_rte_eco2mix_national
+    description: France's grid every half hour from RTE's éCO2mix, one row per half hour. The checked figure is kept where the history and the real-time feed overlap.
+    columns:
+      - name: ts
+        description: The start of the half hour.
+        data_tests: [not_null, unique]
+  - name: stg_rte_eco2mix_regional
+    description: Each mainland region's grid every half hour from RTE's éCO2mix, one row per region and half hour.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ts, region_code]
+  - name: stg_ember_generation_monthly
+    description: Ember's monthly electricity data, one row per area, month and source.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start, source]
+  - name: stg_ember_wholesale_prices_monthly
+    description: Ember's European wholesale electricity prices, one row per country and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [country_code, month_start]

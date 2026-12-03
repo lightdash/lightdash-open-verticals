@@ -1,0 +1,63 @@
+codeVersion: 1
+projectUuid: f323954f-5f2a-4bc7-8c6a-f21d024e4f10
+slug: day-mix-clock
+version: 1
+name: Day mix clock
+description: "A 24-hour clock of where the power came from: one slice per half
+  hour, stacked by source, with a figure in the middle."
+template: data_app_viz
+vizSchema:
+  inputGuidance: One row per time of day, in order, such as each half hour. Each measure becomes a ring of colour. Rows are drawn clockwise from the top.
+  fields:
+    - name: time
+      label: Time of day
+      type: dimension
+      required: true
+    - name: values
+      label: Measures to stack
+      type: metric
+      required: true
+      multiple: true
+    - name: centre
+      label: Figure in the middle
+      type: metric
+      required: false
+  configOptions:
+    - type: boolean
+      name: showLegend
+      label: Show the legend
+      group: Display
+      default: true
+    - type: select
+      name: centreSummary
+      label: Figure in the middle shows
+      group: Display
+      default: average
+      choices:
+        - value: average
+          label: Average of the day
+        - value: min
+          label: Lowest of the day
+        - value: max
+          label: Highest of the day
+    - type: text
+      name: centreCaption
+      label: Caption under the figure
+      group: Display
+      default: ""
+    - type: number
+      name: holeSize
+      label: Size of the middle (percent)
+      group: Display
+      default: 42
+      min: 20
+      max: 70
+    - type: text
+      name: seriesColours
+      label: Colours for the measures, in order (hex codes separated by commas)
+      group: Colours
+      default: ""
+  colorPalette:
+    group: Colours
+downloadedAt: 2026-12-01T20:53:31.947Z
+scaffoldingVersion: 3.159.2

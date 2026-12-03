@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: fct_supplier_ratings
+    description: >-
+      Citizens Advice's quarterly rating of every domestic energy supplier with more than 25,000 customers, from Q4 2017:
+      the overall star rating, the contact ease rating, the average call wait and complaints per 10,000 customers. One row
+      per supplier and quarter, joined to Ofgem's electricity market share on supplier and quarter. Citizens Advice changed
+      its method in Q3 2020 and Q4 2025 and warns against comparing overall ratings across methods (see Rating method).
+      Source: Citizens Advice, historic star rating data.
+    config:
+      meta:
+        spotlight:
+          categories: [market]
+        label: Supplier ratings
+        primary_key: supplier_quarter_id
+        joins:
+          - join: fct_market_share
+            label: Electricity market share
+            sql_on: >-
+              ${fct_supplier_ratings.supplier} = ${fct_market_share.supplier}
+              and ${fct_supplier_ratings.quarter_start} = ${fct_market_share.quarter_start}
+              and ${fct_market_share.fuel} = 'Electricity'
+            relationship: one-to-one
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [supplier, quarter_start]
+    columns:
+      - name: supplier_quarter_id
+        description: Supplier and quarter, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: supplier
+        description: Supplier name, spelt as for market share (E.ON Next is E.ON, EDF Energy is EDF, Ovo Energy is OVO).
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Supplier}}}
+      - name: quarter_start
+        description: First day of the quarter rated.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: quarter
+        description: The quarter, such as 2026 Q1.
+        config: {meta: {dimension: {label: Quarter label}}}
+      - name: rating_method
+        description: Which Citizens Advice method the rating uses. Before Q3 2020, Q3 2020 to Q3 2025 (complaints, contact ease, guarantees and switching) or From Q4 2025 (complaints, contact ease, billing and metering).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Before Q3 2020, Q3 2020 to Q3 2025, From Q4 2025]
+        config: {meta: {dimension: {label: Rating method}}}
+      - name: is_latest_quarter
+        description: True for the newest quarter Citizens Advice has rated.
+        config: {meta: {dimension: {label: Is the latest rated quarter}}}
+      - name: star_rating
+        description: Overall star rating out of five. Before Q3 2020 the score could fall below one.
+        config:
+          meta:
+            dimension: {label: Star rating, format: '0.00'}
+            metrics:
+              average_star_rating:
+                type: average
+                label: Star rating
+                description: Average overall Citizens Advice star rating, out of five.
+                format: '0.00'
+              suppliers_rated:
+                type: count_distinct
+                sql: ${fct_supplier_ratings.supplier}
+                label: Suppliers rated
+                description: Suppliers with a star rating.
+      - name: contact_ease_rating
+        description: Contact ease rating out of five, from call waits, email replies and, from Q4 2025, other channels. From Q3 2020.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_contact_ease_rating:
+                type: average
+                label: Contact ease rating
+                description: Average Citizens Advice contact ease rating, out of five.
+                format: '0.00'
+      - name: call_wait_seconds
+        description: Average time to answer a customer's call, in seconds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_call_wait_seconds:
+                type: average
+                label: Call wait (seconds)
+                description: Average time to answer a call, in seconds, averaged over the suppliers chosen.
+                format: '0'
+      - name: call_wait_minutes
+        description: Average time to answer a customer's call, in minutes.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_call_wait_minutes:
+                type: average
+                label: Call wait (minutes)
+                description: Average time to answer a call, in minutes, averaged over the suppliers chosen.
+                format: '0.0'
+      - name: complaints_per_10000
+        description: Weighted complaints per 10,000 customers, from the Energy Ombudsman, the Citizens Advice consumer service and the Extra Help Unit. From Q4 2018.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_complaints_per_10000:
+                type: average
+                label: Complaints per 10,000 customers
+                description: Weighted complaints per 10,000 customers, averaged over the suppliers chosen.
+                format: '0.0'

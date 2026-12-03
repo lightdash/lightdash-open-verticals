@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_accounts_total_accounts
+      splitBy: fct_supplier_accounts_tariff_type
+      x: fct_supplier_accounts_supplier
+    optionValues:
+      legendPosition: top
+      m1Name: Accounts
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Default tariffs (3 years or more)=default tariffs (3=#1d3c6e; Default tariffs
+        (less than 3 years)=default tariffs (l=#0397d6; Fixed tariff - active choice=fixed=#00b894; Other
+        non-standard variable tariffs=other=#f2a600
+      stack: normal
+      tooltipStackPercent: true
+      xAxisType: category
+      xCustomOrder: Octopus Energy,British Gas,E.ON,OVO,EDF,Scottish Power,Utility Warehouse,So Energy,Utilita
+      xName: ''
+      yName: Electricity accounts
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: 'Household electricity accounts at each supplier, split by the kind of tariff they are on.
+  Default tariffs are the ones the price cap applies to: a customer who has never chosen a deal, or whose
+  fixed deal has ended, is on one. Prepayment customers are not counted.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_accounts_supplier
+  - fct_supplier_accounts_tariff_type
+  exploreName: fct_supplier_accounts
+  filters:
+    dimensions:
+      and:
+      - id: b7a2a38f-bd5b-5d4b-b02a-4e6d33a11b6c
+        operator: equals
+        target:
+          fieldId: fct_supplier_accounts_fuel
+        values:
+        - Electricity
+      id: 8a904921-3331-5d09-84a9-c4c9a7d513e0
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_accounts_total_accounts
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_accounts_total_accounts
+  tableCalculations: []
+  timezone: project_timezone
+name: Electricity accounts by supplier and tariff type, latest quarter
+slug: accounts-by-tariff-type
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_accounts_supplier
+  - fct_supplier_accounts_tariff_type
+  - fct_supplier_accounts_total_accounts
+tableName: fct_supplier_accounts
+verification: null
+version: 1

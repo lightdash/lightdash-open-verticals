@@ -1,0 +1,75 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_tariff_prices_average_annual_bill
+      splitBy: fct_tariff_prices_tariff
+      x: fct_tariff_prices_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Annual bill
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Average standard variable tariff (Large legacy suppliers)=average standard=#1d3c6e;
+        Average fixed tariff=average fixed=#f47230; Cheapest tariff (All suppliers)=cheapest=#00b894;
+        Default tariff cap level=default=#ec4647
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Pounds a year
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: 'The yearly bill for a typical household taking gas and electricity: the large established
+  suppliers'' average standard variable tariff, the average fixed deal on sale, the cheapest tariff from
+  any supplier, and the price cap. The gap between the standard variable tariffs and the cheapest tariff
+  is what a household could save by switching. It closed in 2022, when the cheapest deals rose to meet
+  the cap. Since 2019 the standard variable tariff has matched the cap, so its line sits under the cap
+  line. No fixed deals were on sale for part of 2022 and 2023.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_tariff_prices_month_start
+  - fct_tariff_prices_tariff
+  exploreName: fct_tariff_prices
+  filters:
+    dimensions:
+      and:
+      - id: 2c1018de-5ceb-5d24-b3cf-3319ee33bf50
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_price_group
+        values:
+        - All payment methods
+      - id: 33b76d7f-4f66-5173-bad7-809875a3c637
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_tariff
+        values:
+        - Average standard variable tariff (Large legacy suppliers)
+        - Average fixed tariff
+        - Cheapest tariff (All suppliers)
+        - Default tariff cap level
+      id: 0aca7525-032b-53bd-86aa-3f49b4b8c47a
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_average_annual_bill
+  sorts:
+  - descending: false
+    fieldId: fct_tariff_prices_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Tariff prices against the price cap, each month since 2012
+slug: tariff-prices-by-month
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_tariff_prices_month_start
+  - fct_tariff_prices_tariff
+  - fct_tariff_prices_average_annual_bill
+tableName: fct_tariff_prices
+verification: null
+version: 1

@@ -1,0 +1,98 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: ofgem_retail
+    name: Retail market indicators
+    publisher: Ofgem
+    url: https://www.ofgem.gov.uk/retail-market-indicators
+    cadence: quarterly
+    licence: Open Government Licence v3.0 for Ofgem's own material. Some indicators reproduce third-party data with permission.
+    attribution:
+      - "Source: Ofgem retail market indicators. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [ofgem_chart_values]
+    module: loaders.sources.ofgem_retail
+    stage: 1
+
+  - id: rte_eco2mix
+    name: éCO2mix
+    publisher: RTE
+    url: https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
+    cadence: every 15 minutes (loaded weekly)
+    licence: Licence Ouverte v2.0 (Etalab)
+    attribution:
+      - "Source: RTE éCO2mix, via ODRÉ. Licence Ouverte v2.0."
+    tables: [rte_eco2mix_national, rte_eco2mix_regional]
+    module: loaders.sources.rte_eco2mix
+    stage: 2
+
+  - id: neso_generation_mix
+    name: Historic GB generation mix
+    publisher: National Energy System Operator (NESO)
+    url: https://www.neso.energy/data-portal/historic-generation-mix
+    cadence: daily (loaded weekly)
+    licence: NESO Open Data Licence
+    attribution:
+      - "Supported by National Energy SO Open Data."
+    tables: [neso_generation_mix]
+    module: loaders.sources.neso_generation_mix
+    stage: 3
+
+  - id: ofgem_wholesale
+    name: Wholesale market indicators
+    publisher: Ofgem
+    url: https://www.ofgem.gov.uk/wholesale-market-indicators
+    cadence: quarterly
+    licence: Open Government Licence v3.0 for Ofgem's own material. Prices are assessed by price reporting agencies, credited by Ofgem on the page.
+    attribution:
+      - "Source: Ofgem wholesale market indicators. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [ofgem_wholesale_chart_values]
+    module: loaders.sources.ofgem_wholesale
+    stage: 3
+
+  - id: ons_consumer_prices
+    name: Consumer price inflation (CPI)
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Office for National Statistics, consumer price inflation. Licensed under the Open Government Licence v3.0."
+    tables: [ons_consumer_prices]
+    module: loaders.sources.ons_consumer_prices
+    stage: 3
+
+  - id: ember_generation
+    name: Monthly electricity data
+    publisher: Ember
+    url: https://ember-energy.org/data/monthly-electricity-data
+    cadence: twice a month (loaded weekly)
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0)
+    attribution:
+      - "Source: Ember, monthly electricity data. Licensed under CC BY 4.0."
+    tables: [ember_generation_monthly]
+    module: loaders.sources.ember_generation
+    stage: 4
+
+  - id: ember_wholesale_prices
+    name: European wholesale electricity prices
+    publisher: Ember
+    url: https://ember-energy.org/data/european-wholesale-electricity-price-data
+    cadence: daily (loaded weekly)
+    licence: Creative Commons Attribution 4.0 (CC BY 4.0). Ember sources the prices from ENTSO-E, EMR and SEMOpx.
+    attribution:
+      - "Source: Ember, European wholesale electricity price data. Licensed under CC BY 4.0."
+    tables: [ember_wholesale_prices_monthly]
+    module: loaders.sources.ember_wholesale_prices
+    stage: 4
+
+  - id: citizens_advice_ratings
+    name: Energy supplier rating, historic star rating data
+    publisher: Citizens Advice
+    url: https://www.citizensadvice.org.uk/policy/publications/historic-star-rating-data/
+    cadence: quarterly
+    licence: "Not an open licence: Citizens Advice reserves copyright and its website terms (https://www.citizensadvice.org.uk/about-us/information/terms-and-conditions/) forbid commercial reuse without written permission. Included by Josh Elston-Green's decision of 2026-12-03."
+    attribution:
+      - "Source: Citizens Advice energy supplier rating. © Citizens Advice."
+    tables: [citizens_advice_ratings]
+    module: loaders.sources.citizens_advice_ratings
+    stage: 5
