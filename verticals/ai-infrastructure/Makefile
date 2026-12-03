@@ -24,7 +24,11 @@ DBT_FLAGS := --project-dir dbt --profiles-dir profiles
 LD := lightdash
 LIGHTDASH_DIR := lightdash
 # Always name the project, so a deploy never lands in whichever project the CLI last used.
-LIGHTDASH_PROJECT ?= 4ef72532-ae7c-43c7-84a4-7ca79461d185
+# Set it to your project UUID: export LIGHTDASH_PROJECT=... (the weekly refresh sets it from the environment's secret).
+LIGHTDASH_PROJECT ?=
+# The Google Cloud project that holds the BigQuery datasets. Also read by loaders/bq.py, profiles/ and _sources.yml.
+GCP_PROJECT ?= lightdash-analytics
+export GCP_PROJECT
 SOURCE ?=
 FORCE ?=
 
@@ -55,11 +59,11 @@ load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchan
 
 .PHONY: sync-dev-raw
 sync-dev-raw: ## Copy every live raw table, _load_log included, into the dev raw dataset
-	@tables=$$(bq ls --max_results=1000 --format=json lightdash-analytics:lightdash_demo_ai_infrastructure_raw | jq -r '.[].tableReference.tableId'); \
+	@tables=$$(bq ls --max_results=1000 --format=json $(GCP_PROJECT):lightdash_demo_ai_infrastructure_raw | jq -r '.[].tableReference.tableId'); \
 	test -n "$$tables" || { echo "no raw tables listed"; exit 1; }; \
 	for t in $$tables; do \
 		echo "copying $$t"; \
-		bq cp -f lightdash-analytics:lightdash_demo_ai_infrastructure_raw.$$t lightdash-analytics:lightdash_demo_ai_infrastructure_dev_raw.$$t || exit 1; \
+		bq cp -f $(GCP_PROJECT):lightdash_demo_ai_infrastructure_raw.$$t $(GCP_PROJECT):lightdash_demo_ai_infrastructure_dev_raw.$$t || exit 1; \
 	done
 
 .PHONY: registry
@@ -78,27 +82,31 @@ parse: registry ## Parse the dbt project
 lint: ## Lint Lightdash charts and dashboards
 	@if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) lint ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 
+.PHONY: require-project
+require-project:
+	$(if $(LIGHTDASH_PROJECT),,$(error Set LIGHTDASH_PROJECT to the UUID of your Lightdash project (see the README)))
+
 .PHONY: deploy
 .PHONY: deploy-once
-deploy-once: registry
+deploy-once: require-project registry
 	@$(LD_AUTH) cd dbt && $(LD) deploy --project $(LIGHTDASH_PROJECT) --profiles-dir ../profiles --select tag:lightdash
 
 # A deploy that cannot read the warehouse column types types every column as text and still succeeds, which
 # breaks date and boolean filters. Check the deployed types and deploy once more if they were lost.
-deploy: ## Deploy the semantic layer to Lightdash
+deploy: require-project ## Deploy the semantic layer to Lightdash
 	@$(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once
 	@$(LD_AUTH) python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)" || { echo "the deploy lost the warehouse column types; deploying again" >&2; \
 	  $(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once && python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)"; }
 
 .PHONY: upload
-upload: ## Upload charts and dashboards to Lightdash
+upload: require-project ## Upload charts and dashboards to Lightdash
 	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 	@# Pinning is not part of content as code, so pin the lead dashboard to the home page through the API.
 	@$(LD_AUTH) python3 $(LIGHTDASH_DIR)/pin_home.py $(LIGHTDASH_PROJECT)
 
 # Homepages need Admin on the project too, so they use the chart types token (the workflow publishes them on main).
 .PHONY: upload-homepages
-upload-homepages: ## Upload and publish the homepages in lightdash/homepages (CI does this on main)
+upload-homepages: require-project ## Upload and publish the homepages in lightdash/homepages (CI does this on main)
 	@$(LD_AUTH_CHART_TYPES) if [ -z "$$(python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names)" ]; then \
 	  echo "no homepages"; else python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names | tr '\n' '\0' | \
 	  xargs -0 sh -c '$(LD) upload --homepages "$$@" --publish --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)' _; fi
@@ -106,7 +114,7 @@ upload-homepages: ## Upload and publish the homepages in lightdash/homepages (CI
 # Chart type uploads need Admin on the project, so they use the separate chart types token (the chart-types workflow
 # does this on every change on main; run it by hand only to try a chart type before merging).
 .PHONY: upload-chart-types
-upload-chart-types: ## Upload the custom chart types, then wait for each build (CI does this on main)
+upload-chart-types: require-project ## Upload the custom chart types, then wait for each build (CI does this on main)
 	@$(LD_AUTH_CHART_TYPES) $(LD) upload --chart-types-only --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR) \
 	  && python3 $(LIGHTDASH_DIR)/check_chart_types.py $(LIGHTDASH_PROJECT)
 
