@@ -153,6 +153,7 @@ def test_connectivity_licence_quotes_the_file():
         "sources.yml": " ".join([connectivity["licence"], *connectivity["attribution"]]),
         "about-the-data": " ".join(about_lines()),
         "README.md": (ROOT.parent / "README.md").read_text(),
+        "how-it-works.md": (ROOT.parent / "docs/how-it-works.md").read_text(),
         "_places.yml": (ROOT.parent / "dbt/models/marts/_places.yml").read_text(),
     }
     assert not [name for name, text in texts.items() if "file itself states none" in text]

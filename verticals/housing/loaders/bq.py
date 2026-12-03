@@ -6,7 +6,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-PROJECT = "lightdash-analytics"
+PROJECT = os.environ.get("GCP_PROJECT", "lightdash-analytics")
 LIVE_RAW_DATASET = "lightdash_demo_housing_raw"
 DEV_RAW_DATASET = "lightdash_demo_housing_dev_raw"
 LOCATION = "US"

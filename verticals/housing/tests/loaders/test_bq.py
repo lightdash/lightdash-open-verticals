@@ -97,7 +97,7 @@ def test_warehouse_defaults_to_raw_dataset(monkeypatch):
     monkeypatch.setitem(sys.modules, "google.cloud.bigquery", fake_bigquery)
 
     monkeypatch.delenv("DBT_TARGET", raising=False)
-    assert bq.Warehouse()._dataset == "lightdash-analytics.lightdash_demo_housing_dev_raw"
+    assert bq.Warehouse()._dataset == f"{bq.PROJECT}.lightdash_demo_housing_dev_raw"
     monkeypatch.setenv("DBT_TARGET", "ci")
-    assert bq.Warehouse()._dataset == "lightdash-analytics.lightdash_demo_housing_raw"
-    assert bq.Warehouse(dataset="other")._dataset == "lightdash-analytics.other"
+    assert bq.Warehouse()._dataset == f"{bq.PROJECT}.lightdash_demo_housing_raw"
+    assert bq.Warehouse(dataset="other")._dataset == f"{bq.PROJECT}.other"

@@ -8,6 +8,12 @@ DBT := uv run dbt
 DBT_FLAGS := --project-dir dbt --profiles-dir profiles
 LD := lightdash
 LIGHTDASH_DIR := lightdash
+# Always name the project, so a deploy never lands in whichever project the CLI last used.
+# Set it to your project UUID: export LIGHTDASH_PROJECT=... (the weekly refresh sets it from the environment's secret).
+LIGHTDASH_PROJECT ?=
+# The Google Cloud project that holds the BigQuery datasets. Also read by loaders/bq.py, profiles/ and _sources.yml.
+GCP_PROJECT ?= lightdash-analytics
+export GCP_PROJECT
 SOURCE ?=
 FORCE ?=
 
@@ -38,9 +44,9 @@ load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchan
 
 .PHONY: sync-dev-raw
 sync-dev-raw: ## Copy every live raw table, _load_log included, into the dev raw dataset
-	@for t in $$(bq ls --max_results=1000 --format=json lightdash-analytics:lightdash_demo_housing_raw | python3 -c "import json,sys; print(' '.join(t['tableReference']['tableId'] for t in json.load(sys.stdin) if t['type'] == 'TABLE'))"); do \
+	@for t in $$(bq ls --max_results=1000 --format=json $(GCP_PROJECT):lightdash_demo_housing_raw | python3 -c "import json,sys; print(' '.join(t['tableReference']['tableId'] for t in json.load(sys.stdin) if t['type'] == 'TABLE'))"); do \
 		echo "copying $$t"; \
-		bq cp -f lightdash-analytics:lightdash_demo_housing_raw.$$t lightdash-analytics:lightdash_demo_housing_dev_raw.$$t || exit 1; \
+		bq cp -f $(GCP_PROJECT):lightdash_demo_housing_raw.$$t $(GCP_PROJECT):lightdash_demo_housing_dev_raw.$$t || exit 1; \
 	done
 
 .PHONY: registry
@@ -68,14 +74,18 @@ catalog: registry ## Rewrite tests/fixtures/warehouse_columns.json from the ware
 lint: ## Lint Lightdash charts and dashboards
 	@if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) lint ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 
+.PHONY: require-project
+require-project:
+	$(if $(LIGHTDASH_PROJECT),,$(error Set LIGHTDASH_PROJECT to the UUID of your Lightdash project (see the README)))
+
 .PHONY: deploy
 .PHONY: deploy-once
-deploy-once: registry
-	cd dbt && $(LD) deploy --profiles-dir ../profiles --select tag:lightdash
+deploy-once: require-project registry
+	cd dbt && $(LD) deploy --project $(LIGHTDASH_PROJECT) --profiles-dir ../profiles --select tag:lightdash
 
 # A deploy that cannot read the warehouse column types types every column as text and still succeeds, which
 # breaks date and boolean filters. Check the deployed types and deploy once more if they were lost.
-deploy: ## Deploy the semantic layer to Lightdash
+deploy: require-project ## Deploy the semantic layer to Lightdash
 	@$(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once
 	@$(LD_AUTH) python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)" || { echo "the deploy lost the warehouse column types; deploying again" >&2; \
 	  $(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once && python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)"; }
@@ -84,8 +94,8 @@ deploy: ## Deploy the semantic layer to Lightdash
 # Dashboards pinned to the project homepage, lead first (lightdash/pin_home.py).
 PINNED := prices-and-sales market-health across-the-uk
 
-upload: ## Upload charts and dashboards to Lightdash, then pin the lead dashboards
-	$(LD) upload --force --skip-homepages -p ./$(LIGHTDASH_DIR)
+upload: require-project ## Upload charts and dashboards to Lightdash, then pin the lead dashboards
+	$(LD) upload --force --skip-homepages --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)
 	python3 lightdash/pin_home.py $(PINNED)
 
 .PHONY: validate

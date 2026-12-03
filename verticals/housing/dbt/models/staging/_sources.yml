@@ -3,7 +3,7 @@ version: 2
 sources:
   - name: raw
     description: Publisher files loaded as they arrive by the loaders in this repo.
-    database: lightdash-analytics
+    database: "{{ env_var('GCP_PROJECT', 'lightdash-analytics') }}"
     # the weekly job (target ci) reads the live raw dataset; every other target reads the dev copy
     schema: "{{ 'lightdash_demo_housing_raw' if target.name == 'ci' else 'lightdash_demo_housing_dev_raw' }}"
     tables:
