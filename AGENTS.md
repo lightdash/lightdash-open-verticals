@@ -18,7 +18,7 @@ So:
 - skip `make upload-theme`, which changes a whole Lightdash organization;
 - pull requests are welcome. Lightdash runs the refresh after merging.
 
-**Lightdash staff.** You may run the shared workflows, use the environments and the factory, and point targets at the analytics instance. Deploys to `demo.lightdash.com` happen only through the Refresh and Admin workflows; never deploy there by hand.
+**Lightdash staff.** You may run the shared workflows, use the environments and the factory, and point targets at the analytics instance. Deploys to `demo.lightdash.com` happen only through the Refresh and Admin workflows; never deploy there by hand. For the demo instance itself (its deploys, visitor roles, the demo-mode allow list), follow the guide in [lightdash/demo-thyme.lightdash.com](https://github.com/lightdash/demo-thyme.lightdash.com).
 
 ## Work on a vertical
 
