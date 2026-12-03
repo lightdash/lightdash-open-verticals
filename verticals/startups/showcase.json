@@ -2,37 +2,11 @@
   "api_keys": [
     "SEC_USER_AGENT"
   ],
-  "chart_types_service_account": {
-    "expires_at": "2027-12-03T11:18:36.000Z",
-    "uuid": "5c8785f3-5adf-4854-bea7-d6269ca27158"
-  },
   "cron": "30 14 * * 1",
   "dataset": "lightdash_demo_startups",
-  "gcp": {
-    "datasets": [
-      "lightdash_demo_startups_raw",
-      "lightdash_demo_startups",
-      "lightdash_demo_startups_stg",
-      "lightdash_demo_startups_dev_raw",
-      "lightdash_demo_startups_dev",
-      "lightdash_demo_startups_dev_stg"
-    ],
-    "key": "/Users/jelstongreen/.config/lightdash-demo-startups/key.json",
-    "workload_identity_provider": null
-  },
-  "github": "lightdash/lightdash-demo-startups",
   "lightdash_project_uuid": "7df85142-225f-45ad-8f2e-650714e4dcdf",
-  "lightdash_service_account": {
-    "expires_at": "2027-12-03T10:10:03.000Z",
-    "uuid": "3f5d68c9-295f-48cd-b566-33e256f9e953"
-  },
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "startups",
-  "pending": {
-    "workload_identity": "CI still uses a service account key. A GCP admin on lightdash-analytics (iam.workloadIdentityPools.create) runs once: `gcloud iam workload-identity-pools create github-showcases --project lightdash-analytics --location global --display-name 'GitHub showcases'` and `gcloud iam workload-identity-pools providers create-oidc github --project lightdash-analytics --location global --workload-identity-pool github-showcases --issuer-uri https://token.actions.githubusercontent.com --attribute-mapping google.subject=assertion.sub,attribute.repository=assertion.repository --attribute-condition \"assertion.repository_owner_id == '65912827' && assertion.repository.startsWith('lightdash/lightdash-demo-') && assertion.ref == 'refs/heads/main'\"`. Then add GCP_WORKLOAD_IDENTITY_PROVIDER=projects/<project number>/locations/global/workloadIdentityPools/github-showcases/providers/github to ~/.config/lightdash-showcases/env and rerun `showcase.py gcp` and `showcase.py github` for each showcase; the key secret is then deleted from GitHub."
-  },
-  "repo": "lightdash-demo-startups",
-  "service_account": "lightdash-demo-startups@lightdash-analytics.iam.gserviceaccount.com",
   "slug": "startups",
   "title": "Startups"
 }

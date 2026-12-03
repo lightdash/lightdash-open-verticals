@@ -150,3 +150,37 @@ def test_admin_demo_needs_a_demo_project(root, capsys):
         (home / "x.yml").write_text("name: x\n")
     assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin") == ["offdemo", "ondemo"]
     assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin-demo") == ["ondemo"]
+
+
+def test_check_refuses_machine_local_state(root, capsys):
+    vertical(root, "a", pending={"x": "ask"})
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "pending" in capsys.readouterr().out
+
+
+def test_check_refuses_demo_fields_beyond_the_project(root, capsys):
+    vertical(root, "a", demo={"project_uuid": "p", "url": "https://x-admin.onrender.com"})
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "demo.url" in capsys.readouterr().out
+
+
+def test_check_refuses_local_paths_anywhere(root, capsys):
+    folder = vertical(root, "a")
+    (folder / "README.md").write_text("key at /Users/someone/.config/x/key.json\n")
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "README.md" in capsys.readouterr().out
+
+
+def test_public_state_keeps_only_the_allowlist():
+    full = {"slug": "a", "cron": "0 13 * * 1", "api_keys": ["K"], "pending": {"x": 1}, "gcp": {"key": "/Users/x"},
+            "demo": {"project_uuid": "p", "url": "https://x", "service_account": {"uuid": "u"}}, "github": "o/r"}
+    assert v.public_state(full) == {"slug": "a", "cron": "0 13 * * 1", "api_keys": ["K"], "demo": {"project_uuid": "p"}}

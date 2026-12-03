@@ -34,6 +34,14 @@ env:
 
 jobs:
   plan:
+    # A workflow_run event fires for any workflow named Refresh, including one a fork's pull request adds. Only
+    # this repository's own refresh.yml, run on main by a push, schedule or dispatch, may start the Admin uploads.
+    if: >-
+      github.event_name != 'workflow_run' || (
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.path == '.github/workflows/refresh.yml' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-latest
     outputs:
       verticals: ${{ steps.plan.outputs.verticals }}
@@ -48,6 +56,8 @@ jobs:
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: refreshed
+          # Outside the checkout, so nothing in the artifact can replace a file this job runs.
+          path: ${{ runner.temp }}/refreshed
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
 
@@ -62,8 +72,9 @@ jobs:
           choose() {  # $1: admin or admin-demo
             if [ "$EVENT" = workflow_run ]; then
               # The verticals the refresh ran, kept to those this leg covers.
-              python3 -c 'import json,sys; ran=json.load(open("verticals.json")); print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' \
-                "$(python3 scripts/verticals.py matrix --event workflow_dispatch --kind "$1")"
+              # Only names that are already verticals here survive, so the artifact cannot add one.
+              python3 -c 'import json,sys; ran=json.load(open(sys.argv[2])); ran=ran if isinstance(ran, list) else []; print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' \
+                "$(python3 scripts/verticals.py matrix --event workflow_dispatch --kind "$1")" "$RUNNER_TEMP/refreshed/verticals.json"
             else
               python3 scripts/verticals.py "${args[@]}" --kind "$1"
             fi
@@ -102,7 +113,6 @@ jobs:
     env:
       LIGHTDASH_URL: ${{ vars.LIGHTDASH_URL }}
       LIGHTDASH_PROJECT: ${{ vars.LIGHTDASH_PROJECT_UUID }}
-      LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
       CI: true
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -112,9 +122,11 @@ jobs:
           node-version: "24"
 
       - name: Install the Lightdash CLI
-        run: npm install -g "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
+        run: npm install -g --ignore-scripts "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
 
       - name: Upload chart types
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
         run: |
           # Official chart types (installed from Lightdash's registry) cannot be uploaded over; send only our own.
           [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
@@ -124,14 +136,20 @@ jobs:
           lightdash upload --chart-types-only --chart-types "${slugs[@]}" --allow-custom-dependencies --project "$LIGHTDASH_PROJECT" -p ./lightdash
 
       - name: Wait for every build
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
         run: |
           [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
           python3 lightdash/check_chart_types.py "$LIGHTDASH_PROJECT"
 
       - name: Set data app thumbnails
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
         run: python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
 
       - name: Upload and publish homepages
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
         run: |
           mapfile -t names < <(python3 lightdash/check_chart_types.py --homepage-names)
           if [ ${#names[@]} -eq 0 ]; then echo "no homepages"; exit 0; fi
@@ -157,28 +175,20 @@ jobs:
     env:
       LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
       LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
-      LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
       CI: true
     steps:
-      - name: Skip when this vertical is not on the demo
-        if: env.LIGHTDASH_API_KEY == ''
-        working-directory: .
-        run: echo "no demo token in the ${{ matrix.vertical }}-admin-demo environment; skipping"
-
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-        if: env.LIGHTDASH_API_KEY != ''
 
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
-        if: env.LIGHTDASH_API_KEY != ''
         with:
           node-version: "24"
 
       - name: Install the Lightdash CLI
-        if: env.LIGHTDASH_API_KEY != ''
-        run: npm install -g "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
+        run: npm install -g --ignore-scripts "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
 
       - name: Upload chart types to the demo
-        if: env.LIGHTDASH_API_KEY != ''
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
         run: |
           [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
           own="$(python3 lightdash/check_chart_types.py --uploadable "$LIGHTDASH_PROJECT")"
@@ -187,17 +197,20 @@ jobs:
           lightdash upload --chart-types-only --chart-types "${slugs[@]}" --allow-custom-dependencies --project "$LIGHTDASH_PROJECT" -p ./lightdash
 
       - name: Wait for every demo build
-        if: env.LIGHTDASH_API_KEY != ''
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
         run: |
           [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
           python3 lightdash/check_chart_types.py "$LIGHTDASH_PROJECT"
 
       - name: Set data app thumbnails on the demo
-        if: env.LIGHTDASH_API_KEY != ''
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
         run: python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
 
       - name: Upload and publish homepages on the demo
-        if: env.LIGHTDASH_API_KEY != ''
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
         run: |
           mapfile -t names < <(python3 lightdash/check_chart_types.py --homepage-names)
           if [ ${#names[@]} -eq 0 ]; then echo "no homepages"; exit 0; fi

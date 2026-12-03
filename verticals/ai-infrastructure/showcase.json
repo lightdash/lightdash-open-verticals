@@ -1,38 +1,15 @@
 {
-  "adopted": "Built before the showcase factory; only `showcase.py token` and `pending` apply.",
   "api_keys": [
     "CENSUS_API_KEY"
   ],
-  "chart_types_service_account": {
-    "expires_at": "2027-12-03T11:18:21.000Z",
-    "uuid": "757c045a-a36c-41d8-a39f-060f7626e721"
-  },
   "cron": "0 13 * * 1",
   "dataset": "lightdash_demo_ai_infrastructure",
   "demo": {
-    "chart_types_service_account": {
-      "expires_at": "2027-12-03T11:20:37.043Z",
-      "uuid": "bb6e4549-47c8-4eb4-8dff-6b9434d500d7"
-    },
-    "project_uuid": "20d2ee74-c8b8-4616-aea7-9589a05347b9",
-    "service_account": {
-      "expires_at": "2027-12-03T10:29:12.287Z",
-      "uuid": "789215fb-fbf2-4b78-bc36-e7049f5b53b5"
-    },
-    "token_secret": "DEMO_LIGHTDASH_API_KEY",
-    "url": "https://lightdash-demo-thyme-admin.onrender.com"
+    "project_uuid": "20d2ee74-c8b8-4616-aea7-9589a05347b9"
   },
-  "github": "lightdash/lightdash-demo-ai-infrastructure",
   "lightdash_project_uuid": "4ef72532-ae7c-43c7-84a4-7ca79461d185",
-  "lightdash_service_account": {
-    "expires_at": "2027-12-03T10:10:02.000Z",
-    "uuid": "bdeab782-ccbd-4b26-8237-47160505f19f"
-  },
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "ai_infrastructure",
-  "pending": {},
-  "repo": "lightdash-demo-ai-infrastructure",
-  "service_account": "lightdash-demo-ai-infrastructu@lightdash-analytics.iam.gserviceaccount.com",
   "slug": "ai-infrastructure",
   "title": "AI Infrastructure"
 }
