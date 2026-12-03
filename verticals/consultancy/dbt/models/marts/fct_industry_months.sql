@@ -35,7 +35,9 @@ select
     prior.average_hourly_earnings as average_hourly_earnings_year_before,
     prior.producer_price_index as producer_price_index_year_before,
     date_trunc(joined.month, quarter) as quarter,
-    joined.month < date_trunc(current_date(), month) as is_complete_month
+    joined.month < date_trunc(current_date(), month) as is_complete_month,
+    if(joined.employees is not null, joined.month, null) as jobs_month,
+    if(joined.average_hourly_earnings is not null, joined.month, null) as pay_month
 from joined
 left join joined prior
     on prior.naics = joined.naics and prior.month = date_sub(joined.month, interval 1 year)
