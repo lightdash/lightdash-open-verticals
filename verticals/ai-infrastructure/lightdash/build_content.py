@@ -93,6 +93,8 @@ class Dash:
             name = yaml.safe_load((OUT / "charts" / f"{slug}.yml").read_text())["name"]
             self.tiles.append({"h": h, "properties": {"chartName": name, "chartSlug": slug, "hideTitle": False, "title": title}, "tabSlug": None, "tileSlug": slug, "type": "saved_chart", "w": w, "x": x, "y": self.y}); x += w
         self.y += h
+    def app(self, slug, title, h):  # a data app in lightdash/apps/<slug>; upload pushes the apps its dashboards use
+        self.tiles.append({"h": h, "properties": {"appSlug": slug, "hideTitle": True, "title": title}, "tabSlug": None, "type": "data_app", "w": 36, "x": 0, "y": self.y}); self.y += h
     def save(self, slug, name, desc, space_slug, verified=False):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
                "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": space_slug,
@@ -585,6 +587,7 @@ d.row(10, ("ai-computing-power-sold-by-kind", "AI computing power sold each quar
 d.heading("Who is buying it?")
 d.row(10, ("ai-computing-power-bought-by-owner", "AI computing power bought each quarter, by owner", 22), ("capital-spending-per-unit-of-computing-power", "Capital spending per H100 equivalent bought", 14))
 d.heading("Where does it go?")
+d.app("data-centre-timelapse", "Data centre timelapse", 18)
 d.row(10, ("data-centre-power-built-and-planned", "Power of the largest AI data centres, built and planned", 36))
 d.row(10, ("data-centre-power-by-us-state", "By US state, this quarter", 12), ("largest-ai-data-centres", "The 20 largest AI data centres", 24))
 d.heading("Are they using more electricity?")
@@ -603,6 +606,8 @@ d.md("Who earns from the AI build-out?",
      "**Taiwan's figures are hard numbers**: every listed company reports its revenue each month. TSMC and the cloud companies are joined to Nvidia on the calendar quarter in the semantic layer.\n\n" + LINKS, 3)
 d.row(5, ("anthropic-run-rate-headline", "Anthropic, annualised revenue", 9), ("openai-run-rate-headline", "OpenAI, annualised revenue", 9),
       ("tsmc-revenue-headline", "TSMC revenue, latest month", 9), ("top500-accelerated-share-headline", "Supercomputer power with accelerators", 9))
+d.heading("Follow the money, quarter by quarter")
+d.app("follow-the-money", "Follow the money", 18)
 d.heading("Are the AI labs earning it back?")
 d.row(10, ("ai-lab-run-rates", "Annualised revenue of the AI labs, as reported", 22), ("ai-lab-latest-revenue", "Latest reported revenue, with Epoch's confidence", 14))
 d.row(9, ("ai-lab-equity-raised-by-year", "Equity the AI labs raised each year", 36))

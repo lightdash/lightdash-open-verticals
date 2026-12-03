@@ -294,6 +294,15 @@ models:
       - name: address
         description: Address, as Epoch gives it.
         config: {meta: {dimension: {label: Address}}}
+      - name: latitude
+        description: Latitude of the data centre, for maps. From its address where the US Census Bureau geocoder matches it, otherwise the town it is in (OpenStreetMap). Empty for a data centre added since the locations were last looked up.
+        config: {meta: {dimension: {label: Latitude}}}
+      - name: longitude
+        description: Longitude of the data centre, for maps. See latitude.
+        config: {meta: {dimension: {label: Longitude}}}
+      - name: located_by
+        description: How the location was found, "address" (US Census Bureau geocoder) or "town" (the town or county, from OpenStreetMap, where the address was missing or did not match). Town locations are only right to a few miles.
+        config: {meta: {dimension: {label: Located by}}}
       - name: figures_as_of
         description: Date of the observation or plan the quarter's figures come from.
         config: {meta: {dimension: {label: Figures as of, type: date, time_intervals: [DAY]}}}

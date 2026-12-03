@@ -29,6 +29,7 @@ This folder contains code, not data: the loaders download each source from its p
 - Source: Taiwan Stock Exchange, monthly revenue summary of listed companies (上市公司每月營業收入彙總表), from its open data API and Market Observation Post System, under Taiwan's Open Government Data License, version 1.0.
 - Source: Board of Governors of the Federal Reserve System, H.10 foreign exchange rates (Taiwan).
 - Source: TOP500.org, the TOP500 lists of the world's fastest supercomputers (https://top500.org), June 2012 onwards.
+- Data centre locations (`dbt/seeds/data_centre_locations.csv`): geocoded once from Epoch AI's addresses with the US Census Bureau geocoder (public domain); where an address was missing or did not match, the town, © OpenStreetMap contributors, Open Database Licence.
 
 ## Run it on your own Lightdash
 
@@ -177,6 +178,12 @@ Around the dashboards:
 - **`make upload` pins it to the project home page**, through `lightdash/pin_home.py`. Pinning isn't part of content as code, so the script uses the API and only pins what isn't pinned already.
 - **The AI Infrastructure analyst** (Ask AI) is defined in `lightdash/ai-agents/ai-infrastructure-analyst.yml` and uploaded with the content.
 - **The Metrics Catalog groups metrics into five categories,** set in `dbt/lightdash.config.yml` and picked per model under `config.meta.spotlight`. The load log and helper baselines are hidden from the catalog.
+
+Two data apps in `lightdash/apps`, each placed on a dashboard so `make upload` pushes it (the CLI uploads the apps a dashboard tile uses) and listed on the homepage:
+- **Follow the money** (on Who earns from the AI build-out): an animated flow, quarter by quarter, from the cloud companies' capital spending to the AI chips it buys, beside Taiwan's chip makers', server makers' and packagers' revenue.
+- **Data centre timelapse** (on AI chips and data centres): a world map where Epoch AI's largest AI data centres switch on and grow, sized by power, with plans to 2030. The map outlines are bundled in the app, so it needs no external connection.
+
+Their data shaping is unit tested with `node --test` (part of `make test`). Each app's `thumbnail.png` is uploaded by the Admin workflow. Data centre locations come from the `data_centre_locations` seed: a data centre Epoch adds later has no location, and the timelapse leaves it off the map, until the seed gets a row for it.
 
 See `docs/data-roadmap.md` for the open datasets that could be joined in next.
 

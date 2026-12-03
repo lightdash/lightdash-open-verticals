@@ -91,12 +91,31 @@ tiles:
 - h: 1
   properties:
     showDivider: false
-    text: Are the AI labs earning it back?
+    text: Follow the money, quarter by quarter
   tabSlug: null
   type: heading
   w: 36
   x: 0
   y: 8
+- h: 18
+  properties:
+    appSlug: follow-the-money
+    hideTitle: true
+    title: Follow the money
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 9
+- h: 1
+  properties:
+    showDivider: false
+    text: Are the AI labs earning it back?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 27
 - h: 10
   properties:
     chartName: Annualised revenue of the AI labs, as reported, since 2023
@@ -108,7 +127,7 @@ tiles:
   type: saved_chart
   w: 22
   x: 0
-  y: 9
+  y: 28
 - h: 10
   properties:
     chartName: The latest reported revenue of each AI lab, with Epoch AI's confidence
@@ -120,7 +139,7 @@ tiles:
   type: saved_chart
   w: 14
   x: 22
-  y: 9
+  y: 28
 - h: 9
   properties:
     chartName: Equity the AI labs raised each year, since 2019
@@ -132,7 +151,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 19
+  y: 38
 - h: 1
   properties:
     showDivider: false
@@ -141,7 +160,7 @@ tiles:
   type: heading
   w: 36
   x: 0
-  y: 28
+  y: 47
 - h: 10
   properties:
     chartName: TSMC's revenue against Nvidia's revenue and the cloud companies' capital spending, each
@@ -154,7 +173,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 29
+  y: 48
 - h: 10
   properties:
     chartName: Monthly revenue of TSMC and Taiwan's AI server makers, since 2019
@@ -166,7 +185,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 39
+  y: 58
 - h: 1
   properties:
     showDivider: false
@@ -175,7 +194,7 @@ tiles:
   type: heading
   w: 36
   x: 0
-  y: 49
+  y: 68
 - h: 10
   properties:
     chartName: TOP500 computing power by accelerator maker, each list since 2012
@@ -187,7 +206,7 @@ tiles:
   type: saved_chart
   w: 18
   x: 0
-  y: 50
+  y: 69
 - h: 10
   properties:
     chartName: TOP500 computing power by country, each list since 2012
@@ -199,7 +218,7 @@ tiles:
   type: saved_chart
   w: 18
   x: 18
-  y: 50
+  y: 69
 - h: 8
   properties:
     chartName: The ten fastest public supercomputers, latest list
@@ -211,7 +230,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 60
+  y: 79
 verification: null
 verified: true
 version: 1

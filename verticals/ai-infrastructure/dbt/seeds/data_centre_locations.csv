@@ -1,0 +1,102 @@
+data_centre,latitude,longitude,located_by
+AWS Berwick,41.0602,-76.2461,town
+AWS New Albany,40.0812,-82.8088,town
+Alibaba Zhangbei,41.2878,114.7693,town
+Amazon Madison Mega Site,32.6126,-90.0368,town
+Amazon Ridgeland,32.3995,-90.1205,address
+Anthropic Abernathy,33.8762,-101.8518,address
+Anthropic Barber Lake,32.393,-100.8635,town
+Anthropic Lake Mariner,43.3489,-78.6034,address
+Anthropic River Bend,30.7807,-91.3763,town
+Anthropic-Amazon New Carlisle,41.6938,-86.4605,address
+Bridge Data Centres MY06,1.7127,103.5257,town
+China Mobile Horinger,40.2952,111.9045,town
+China Unicom Hohhot,40.8185,111.6602,town
+Colossus 1,35.146,-90.0518,town
+Colossus 2,34.9995,-90.043,address
+Core42 Lake Mariner,43.3489,-78.6034,address
+CoreWeave Chester VA,37.3617,-77.3253,address
+CoreWeave Dalton 1 & 2,34.7135,-84.9522,address
+CoreWeave Denton TX,33.1839,-97.1413,town
+CoreWeave Ellendale ND,46.0061,-98.5687,address
+CoreWeave Lancaster Greenfield site,40.0487,-76.2561,address
+CoreWeave Marble NC,35.185,-83.9141,address
+CoreWeave Muskogee OK,35.663,-95.3928,town
+CoreWeave Norway,58.293,7.7879,town
+Coreweave Helios,33.7806,-100.8671,address
+Crusoe Abilene Expansion,32.4536,-99.7311,town
+DayOne Kempas,1.5288,103.7051,town
+DayOne Nusajaya,1.4523,103.6145,town
+EcoDataCenter 2,60.4856,15.4235,town
+Envision Galaxy Ulanqab,40.9903,113.1316,town
+Goodnight,35.1081,-101.3627,town
+Google Arcola,39.0037,-77.4083,town
+Google Bristow,38.7825,-77.5797,address
+Google Cedar Rapids,41.9219,-91.7156,address
+Google Columbus,39.9623,-83.0007,town
+Google Council Bluffs (East),41.1674,-95.7931,address
+Google Fort Wayne,41.0312,-85.0578,address
+Google Kansas City East,39.1001,-94.5781,town
+Google Lancaster,39.727,-82.6831,address
+Google Lincoln,40.8089,-96.7078,town
+Google Mesa,33.4151,-111.8315,town
+Google Midlothian,32.4824,-96.9944,town
+Google New Albany,40.0812,-82.8088,town
+Google Omaha,41.3357,-96.0885,address
+Google Papillion,41.1544,-96.0422,town
+Google Pryor (North),36.3084,-95.3169,town
+Google Red Oak,32.53,-96.7998,address
+Google Storey County,39.4572,-119.5158,town
+Google The Dalles,45.6015,-121.1842,town
+Google Waltham Cross,51.7021,-0.0336,town
+Huawei Horinger,40.2952,111.9045,town
+Huawei Wuhu,31.1801,118.2142,town
+Meta Aiken,33.5723,-81.6182,town
+Meta Bowling Green,41.4583,-83.6362,address
+Meta Cheyenne,41.14,-104.8202,town
+Meta Eagle Mountain,40.3093,-112.012,town
+Meta Gallatin,36.3883,-86.4476,town
+Meta Huntsville,34.7298,-86.5859,town
+Meta Hyperion,32.4676,-91.6268,town
+Meta Jeffersonville,38.2791,-85.7391,address
+Meta Kuna,43.4592,-116.4211,address
+Meta Los Lunas,34.8142,-106.7613,town
+Meta Montgomery,32.265,-86.3635,address
+Meta Prometheus,40.0812,-82.8088,town
+Meta Rosemount,44.7388,-93.057,address
+Meta Sarpy,41.1036,-96.1479,address
+Meta Temple,31.0984,-97.343,town
+Meta-QTS Hillsboro 2,45.557,-122.9319,address
+Microsoft Fairwater Atlanta,33.4453,-84.5254,address
+Microsoft Fairwater Wisconsin,42.6749,-87.8949,address
+Microsoft Goodyear,33.4672,-112.3853,town
+Microsoft Narvik Norway,68.4384,17.4272,town
+Microsoft Project Osmium,41.4833,-93.7624,town
+Microsoft SAT14,29.4732,-98.6815,address
+Microsoft SAT40,29.4246,-98.4951,town
+Microsoft-Nebius New Jersey,39.4282,-75.0185,address
+Mistral Bruyères-le-Châtel,48.5923,2.1909,town
+Nebius Mantsala,60.6353,25.3159,town
+Nscale Keflavik,63.9833,-22.5561,town
+OpenAI Stargate Abilene,32.4536,-99.7311,town
+OpenAI Stargate Lordstown,41.1437,-80.8833,address
+OpenAI Stargate Michigan,42.1245,-83.8386,town
+OpenAI Stargate Milam,30.7627,-96.9982,town
+OpenAI Stargate New Mexico,31.87,-106.6866,town
+OpenAI Stargate Shackelford,32.7089,-99.3308,town
+OpenAI Stargate UAE,24.4538,54.3774,town
+OpenAI Stargate Wisconsin,43.3886,-87.8693,town
+Oracle Batam,1.1031,104.0384,town
+QTS Cedar Rapids,41.9056,-91.7511,address
+QTS Eagle Mountain,40.3093,-112.012,town
+QTS Richmond 1,37.5107,-77.3116,town
+QTS Richmond 2,37.5107,-77.3116,town
+QTS Richmond 3,37.5107,-77.3116,town
+STACK Infrastructure NVA02,38.7498,-77.5358,address
+Southgate Melbourne,-37.8254,144.964,town
+Start Campus Sines Data Campus,37.9565,-8.869,town
+Stream Phoenix,33.4793,-112.3593,address
+VNET Bayin Ulanqab,40.9903,113.1316,town
+Vantage TX1,29.4167,-98.7886,address
+YTL Johor,1.6667,103.6,town
+xAI QTS Atlanta,33.7757,-84.4226,address
