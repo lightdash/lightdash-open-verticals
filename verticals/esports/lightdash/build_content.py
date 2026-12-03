@@ -355,7 +355,7 @@ class Dash:
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
                "filters": {"dimensions": filters, "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": SPACE,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
-        if verified: doc["verified"] = True  # the lead dashboard; every upload re-applies the badge
+        if verified: doc["verified"] = True  # the story dashboards; every upload re-applies the badge
         (OUT / "dashboards" / f"{slug}.yml").write_text(yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))
 
 
@@ -390,7 +390,7 @@ d.heading("How does money move through a match?")
 d.row(9, ("money-left-by-round", "Money left after buying, by round", 36))
 d.heading("What does losing a round do to the next one?")
 d.row(9, ("buy-after-winning-or-losing", "What a team buys after winning or losing", 18), ("win-rate-after-winning-or-losing", "Win rate after winning or losing", 18))
-d.save(D2, "Economy and buys", "How the money a Counter-Strike team has, and what it buys, changes its chance of winning the round.")
+d.save(D2, "Economy and buys", "How the money a Counter-Strike team has, and what it buys, changes its chance of winning the round.", verified=True)
 
 d = Dash()
 d.md("What players fight with", INTRO + "This page covers the weapons that get the kills and the grenades thrown around them. "
@@ -406,7 +406,7 @@ d.heading("How are grenades used?")
 d.row(9, ("grenades-per-round", "Grenades thrown per round, by side", 16), ("when-grenades-are-thrown", "When in the round grenades are thrown", 20))
 d.heading("Where does the bomb go down?")
 d.row(9, ("bomb-site-choice", "Which bomb site attackers choose, by map", 18), ("win-rate-after-planting", "How often attackers win once the bomb is planted", 18))
-d.save(D3, "Weapons and utility", "The weapons that get the kills, how grenades are used and where the bomb is planted, across 318 professional Counter-Strike matches.")
+d.save(D3, "Weapons and utility", "The weapons that get the kills, how grenades are used and where the bomb is planted, across 318 professional Counter-Strike matches.", verified=True)
 
 d = Dash()
 d.md("Named teams, and the game before", "The rest of this project is anonymous Counter-Strike 2 matches: no teams, players or dates. This page adds two sources that do name them.\n\n"
@@ -425,7 +425,7 @@ d.row(9, ("defenders-win-rate-both-games", "Defenders' win rate by map, then and
 d.row(9, ("headshot-rate-both-games", "Headshot rate by weapon, then and now", 36))
 d.save(D5, "Teams and the older game", "Valve's team rankings and the matches behind them, and professional CS:GO from 2021 and 2022 set against Counter-Strike 2 on the map, the buy and the weapon.",
        fixed=("favourite-win-rate-headline", "big-gap-win-rate-headline", "ranked-matches-headline", "favourite-win-rate-by-gap", "top-teams-points-over-time", "top-20-teams",
-              "defenders-win-rate-both-games", "win-rate-by-buy-both-games", "headshot-rate-both-games"))
+              "defenders-win-rate-both-games", "win-rate-by-buy-both-games", "headshot-rate-both-games"), verified=True)
 
 d = Dash()
 d.md("About this project", "Everything here comes from [CounterStrike-1K](https://arnieramesh.com/counterstrike/dataset/), a research dataset of 318 professional Counter-Strike 2 matches "
