@@ -83,7 +83,7 @@ sources:
     publisher: TOP500.org
     url: https://top500.org/lists/top500/
     cadence: twice a year (June and November)
-    licence: No open licence stated (Copyright TOP500.org, https://top500.org/imprint/); included at Josh's decision, 2026-12-03
+    licence: No open licence stated (Copyright TOP500.org, https://top500.org/imprint/); the lists are free downloads, no open source covers the same systems, and every chart cites TOP500.org
     attribution:
       - "Source: TOP500.org, the TOP500 lists of the world's fastest supercomputers (https://top500.org), June 2012 onwards."
     tables: [top500_systems]

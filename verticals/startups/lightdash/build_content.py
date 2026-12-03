@@ -88,7 +88,7 @@ def table_config(names):
 
 def space(slug, name):
     (OUT / "spaces" / f"{slug}.space.yml").write_text(yaml.safe_dump({
-        "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": [{"email": "josh@lightdash.com", "role": "admin"}]},
+        "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": []},
         "contentType": "space", "slug": slug, "spaceName": name, "version": 1}))
 
 
@@ -104,7 +104,7 @@ class Dash:
         self.y += h
     def save(self, slug, name, desc):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
-               "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "ownerEmail": "josh@lightdash.com", "slug": slug, "spaceSlug": SPACE,
+               "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": SPACE,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
         (OUT / "dashboards" / f"{slug}.yml").write_text(yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))
 

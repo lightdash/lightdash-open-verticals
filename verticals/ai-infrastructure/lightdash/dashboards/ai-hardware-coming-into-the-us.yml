@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: AI hardware coming into the US
-ownerEmail: josh@lightdash.com
 slug: ai-hardware-coming-into-the-us
 spaceSlug: ai-hardware-imports
 tabs: []

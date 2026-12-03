@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Britain's high streets
-ownerEmail: josh@lightdash.com
 slug: britains-high-streets
 spaceSlug: how-britain-shops-at-christmas
 tabs: []

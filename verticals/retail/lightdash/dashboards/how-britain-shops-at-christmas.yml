@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: How Britain shops at Christmas
-ownerEmail: josh@lightdash.com
 slug: how-britain-shops-at-christmas
 spaceSlug: how-britain-shops-at-christmas
 tabs: []

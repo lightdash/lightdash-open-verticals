@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: What moves Christmas shopping
-ownerEmail: josh@lightdash.com
 slug: what-moves-christmas-shopping
 spaceSlug: how-britain-shops-at-christmas
 tabs: []

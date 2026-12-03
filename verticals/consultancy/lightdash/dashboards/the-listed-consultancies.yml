@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: The listed consultancies
-ownerEmail: josh@lightdash.com
 slug: the-listed-consultancies
 spaceSlug: consultancy-about
 tabs: []

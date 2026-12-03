@@ -3408,7 +3408,7 @@ models:
         config: {meta: {dimension: {hidden: true}}}
 
   - name: fct_short_lets
-    description: "Airbnb listings in London, Bristol, Greater Manchester and Edinburgh on the day of Inside Airbnb's newest scrape of each city, one row per listing, placed in today's council and neighbourhood by the nearest live postcode to the listing's published point (Airbnb moves each point up to about 150 metres, so neighbourhoods near a boundary can be wrong; councils are sound). Titles and host details are not loaded. Source: Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped, independent source, included at Josh's decision on 3 December 2026."
+    description: "Airbnb listings in London, Bristol, Greater Manchester and Edinburgh on the day of Inside Airbnb's newest scrape of each city, one row per listing, placed in today's council and neighbourhood by the nearest live postcode to the listing's published point (Airbnb moves each point up to about 150 metres, so neighbourhoods near a boundary can be wrong; councils are sound). Titles and host details are not loaded. Source: Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped, independent source."
     config:
       meta:
         label: Airbnb listings

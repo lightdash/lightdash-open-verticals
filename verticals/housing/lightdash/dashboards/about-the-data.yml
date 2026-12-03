@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: About the data
-ownerEmail: josh@lightdash.com
 slug: about-the-data
 spaceSlug: home-truths
 tabs: []
@@ -31,7 +30,7 @@ tiles:
 
         - **Scotland, Northern Ireland and Welsh new homes**: house prices by council from Registers of Scotland and Land & Property Services, and new homes started and completed by council from the Scottish Government and the Department of Finance (Northern Ireland), and new homes in Wales from the Welsh Government (StatsWales). Open data only, a year or two behind England and Wales.
 
-        - **Homes on Airbnb**: every Airbnb listing in London, Bristol, Greater Manchester and Edinburgh on the day of the newest scrape by Inside Airbnb, an independent project that scrapes Airbnb and publishes the results under CC BY 4.0. It is a scraped source, not Airbnb's own data, and was included at Josh's decision on 3 December 2026 (Inside Airbnb's terms: https://insideairbnb.com/data-policies/). Listing titles and host names are never loaded, and each listing is placed at its nearest postcode.
+        - **Homes on Airbnb**: every Airbnb listing in London, Bristol, Greater Manchester and Edinburgh on the day of the newest scrape by Inside Airbnb, an independent project that scrapes Airbnb and publishes the results under CC BY 4.0. It is a scraped source, not Airbnb's own data (Inside Airbnb's terms: https://insideairbnb.com/data-policies/). Listing titles and host names are never loaded, and each listing is placed at its nearest postcode.
 
         - **Postcode lookup**: places each sale in a local authority, region and neighbourhood.
 

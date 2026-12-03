@@ -10,7 +10,6 @@ filters:
   tableCalculations: []
 name: Across the UK
 verified: true
-ownerEmail: josh@lightdash.com
 slug: across-the-uk
 spaceSlug: home-truths
 tabs: []

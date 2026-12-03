@@ -79,7 +79,7 @@ def headline(value, time, label, cmp_label, fmt="percentage", color=INK, compare
 
 def space(slug, name):
     (OUT / "spaces" / f"{slug}.space.yml").write_text(yaml.safe_dump({
-        "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": [{"email": "josh@lightdash.com", "role": "admin"}]},
+        "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": []},
         "contentType": "space", "slug": slug, "spaceName": name, "version": 1}))
 
 
@@ -95,7 +95,7 @@ class Dash:
         self.y += h
     def save(self, slug, name, desc, space_slug, verified=False):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
-               "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "ownerEmail": "josh@lightdash.com", "slug": slug, "spaceSlug": space_slug,
+               "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": space_slug,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
         if verified:  # the lead dashboard carries the verified badge; upload applies it
             doc["verified"] = True
@@ -437,7 +437,7 @@ LABS = (" From Epoch AI's Data on AI companies (CC BY 4.0). Most figures are ann
         " Epoch gives each a confidence level (Confident, Likely or Uncertain), shown in the table.")
 TAIWAN = (" From the Taiwan Stock Exchange's monthly revenue summary of listed companies (Open Government Data License, version 1.0). Taiwanese companies report revenue every month,"
           " so they are the earliest hard figures on AI demand. US dollars use each month's average Federal Reserve H.10 rate.")
-TOP = (" From the TOP500 lists of the world's fastest public supercomputers (TOP500.org, no open licence stated, included at Josh's decision), June and November since 2012."
+TOP = (" From the TOP500 lists of the world's fastest public supercomputers (TOP500.org, no open licence stated, cited on every chart), June and November since 2012."
        " Computing power is the LINPACK benchmark speed in petaflops. Accelerators are the GPUs or other co-processors next to the CPUs. The big AI companies' clusters are mostly not on the list.")
 LAB_COLOURS = f"OpenAI=openai={INK}; Anthropic=anthropic=#d97757; xAI=xai={GREY}; Mistral AI=mistral={GOLD}; Moonshot AI=moonshot={PURPLE}; Z.ai (Zhipu)=z.ai={BLUE}; DeepSeek=deepseek={TEAL}; Cohere=cohere={GREEN}; MiniMax=minimax={RED}"
 TAIWAN_COLOURS = f"TSMC=tsmc={GREEN}; Foxconn (Hon Hai)=foxconn={BLUE}; Quanta=quanta={GOLD}; Wistron=wistron={PURPLE}; Wiwynn=wiwynn={TEAL}; ASE=ase={GREY}"
@@ -639,7 +639,7 @@ d.md("About this project",
      "**Taiwan Stock Exchange, monthly revenue.** Revenue each month from January 2015 for TSMC, Foxconn (Hon Hai), Quanta, Wistron, Wiwynn and ASE, from the exchange's monthly revenue summary of listed companies. "
      "Source: Taiwan Stock Exchange, under Taiwan's Open Government Data License, version 1.0.\n\n"
      "**Federal Reserve, H.10 exchange rates.** New Taiwan dollars per US dollar each working day, averaged by month to put Taiwanese revenue in US dollars. Source: Board of Governors of the Federal Reserve System. Public domain.\n\n"
-     "**TOP500.** The 500 fastest public supercomputers on each list from June 2012, with country, maker, accelerator, LINPACK speed and power. TOP500 states no open licence (Copyright TOP500.org); no open source covers the same systems, so it is included at Josh's decision of 3 December 2026. "
+     "**TOP500.** The 500 fastest public supercomputers on each list from June 2012, with country, maker, accelerator, LINPACK speed and power. TOP500 states no open licence (Copyright TOP500.org) and gives the lists as free downloads; no open source covers the same systems. "
      "Source: TOP500.org.\n\n"
      "**How the sources join.** The joins are in the semantic layer. AI build-out by quarter joins company figures, construction, imports and clusters on the calendar quarter. Companies joins each company's quarters and the clusters it owns. AI computing clusters joins each cluster to its owner and the owner's spending that quarter, and AI chips bought joins each owner's purchases to its spending that quarter. AI build-out by quarter and Companies also join chip sales, chip purchases and data centres, and AI build-out by quarter joins electricity sales. US states joins electricity sales and the largest AI data centres on the state. AI build-out by quarter also joins Taiwan's monthly revenue, the AI labs' revenue reports and funding rounds, and the TOP500 lists on the quarter, and AI labs joins each lab's revenue reports and funding rounds. Lightdash keeps each source's totals right across the joins.\n\n" + LINKS, 9)
 d.row(6, ("data-sources-and-loads", "Sources, licences and latest loads", 36))

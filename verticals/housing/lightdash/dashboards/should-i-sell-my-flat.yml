@@ -102,7 +102,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Should I sell my flat?
-ownerEmail: josh@lightdash.com
 slug: should-i-sell-my-flat
 spaceSlug: home-owners
 tabs: []

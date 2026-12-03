@@ -1,5 +1,9 @@
 .DEFAULT_GOAL := help
 
+# Lightdash credentials, checked only by the recipes that call Lightdash. The weekly refresh sets LIGHTDASH_URL and
+# LIGHTDASH_API_KEY from the environment's secrets; locally, export them yourself (see the README).
+LD_AUTH = $(if $(LIGHTDASH_URL),,$(error Set LIGHTDASH_URL to the address of your Lightdash instance (see the README)))$(if $(LIGHTDASH_API_KEY),,$(error Set LIGHTDASH_API_KEY to a Lightdash personal access token (see the README)))
+
 # The Lightdash CLI calls a bare `dbt`, which only exists in the uv environment.
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
@@ -81,7 +85,7 @@ require-project:
 .PHONY: deploy
 .PHONY: deploy-once
 deploy-once: require-project registry
-	cd dbt && $(LD) deploy --project $(LIGHTDASH_PROJECT) --profiles-dir ../profiles --select tag:lightdash
+	$(LD_AUTH)cd dbt && $(LD) deploy --project $(LIGHTDASH_PROJECT) --profiles-dir ../profiles --select tag:lightdash
 
 # A deploy that cannot read the warehouse column types types every column as text and still succeeds, which
 # breaks date and boolean filters. Check the deployed types and deploy once more if they were lost.
@@ -95,8 +99,8 @@ deploy: require-project ## Deploy the semantic layer to Lightdash
 PINNED := prices-and-sales market-health across-the-uk
 
 upload: require-project ## Upload charts and dashboards to Lightdash, then pin the lead dashboards
-	$(LD) upload --force --skip-homepages --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)
-	python3 lightdash/pin_home.py $(PINNED)
+	$(LD_AUTH)$(LD) upload --force --skip-homepages --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)
+	$(LD_AUTH)python3 lightdash/pin_home.py $(PINNED)
 
 .PHONY: validate
 validate: parse lint ## Parse dbt and lint Lightdash content (same as CI)

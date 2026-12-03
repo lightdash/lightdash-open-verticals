@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Launching on Hacker News
-ownerEmail: josh@lightdash.com
 slug: launching-on-hacker-news
 spaceSlug: y-combinator
 tabs: []

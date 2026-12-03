@@ -10,7 +10,6 @@ filters:
   tableCalculations: []
 name: Homes on Airbnb
 verified: true
-ownerEmail: josh@lightdash.com
 slug: short-lets
 spaceSlug: home-truths
 tabs: []

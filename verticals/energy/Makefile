@@ -1,16 +1,8 @@
 .DEFAULT_GOAL := help
 
-# Lightdash credentials, loaded only by the recipes that call Lightdash. CI sets LIGHTDASH_URL and LIGHTDASH_API_KEY
-# as secrets. Locally the key is this showcase's own service account token (written by showcase.py) and the URL
-# comes from the factory's env file, so no recipe holds the factory's personal token.
-LIGHTDASH_ENV := $(HOME)/.config/lightdash-showcases/env
-LIGHTDASH_TOKEN := $(HOME)/.config/lightdash-demo-energy/lightdash-token
-LD_AUTH = if [ -z "$$LIGHTDASH_API_KEY" ]; then \
-	  [ -f $(LIGHTDASH_TOKEN) ] || { echo "no Lightdash token: run showcase.py token energy" >&2; exit 1; }; \
-	  LIGHTDASH_API_KEY="$$(cat $(LIGHTDASH_TOKEN))"; export LIGHTDASH_API_KEY; \
-	  LIGHTDASH_URL="$${LIGHTDASH_URL:-$$(sed -n 's/^LIGHTDASH_URL=//p' $(LIGHTDASH_ENV) 2>/dev/null)}"; \
-	  export LIGHTDASH_URL="$${LIGHTDASH_URL:-https://analytics.lightdash.cloud}"; \
-	fi;
+# Lightdash credentials, checked only by the recipes that call Lightdash. The weekly refresh sets LIGHTDASH_URL and
+# LIGHTDASH_API_KEY from the environment's secrets; locally, export them yourself (see the README).
+LD_AUTH = $(if $(LIGHTDASH_URL),,$(error Set LIGHTDASH_URL to the address of your Lightdash instance (see the README)))$(if $(LIGHTDASH_API_KEY),,$(error Set LIGHTDASH_API_KEY to a Lightdash personal access token (see the README)))
 # The Lightdash CLI calls a bare `dbt`, which only exists in the uv environment.
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 

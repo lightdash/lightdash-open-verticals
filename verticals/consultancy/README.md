@@ -4,7 +4,7 @@ A Lightdash open-data showcase of the US consulting industry: how big it is, who
 
 "Consultancy" on analytics.lightdash.cloud, project `15d47cff-3f24-491a-b012-33223c62a359`.
 
-Each loader pulls one source and replaces a raw table in BigQuery. dbt builds the models. Charts and dashboards are kept as code in `lightdash/`. A weekly GitHub Action reloads, rebuilds and redeploys. Scaffolded by the showcase factory in `lightdash/lightdash-verticals` (`showcase/`); `showcase.json` records how it was provisioned.
+Each loader pulls one source and replaces a raw table in BigQuery. dbt builds the models. Charts and dashboards are kept as code in `lightdash/`. A weekly GitHub Action reloads, rebuilds and redeploys. `showcase.json` records how it was provisioned.
 
 ## Setup
 

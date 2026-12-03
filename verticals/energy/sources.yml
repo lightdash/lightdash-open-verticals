@@ -90,7 +90,7 @@ sources:
     publisher: Citizens Advice
     url: https://www.citizensadvice.org.uk/policy/publications/historic-star-rating-data/
     cadence: quarterly
-    licence: "Not an open licence: Citizens Advice reserves copyright and its website terms (https://www.citizensadvice.org.uk/about-us/information/terms-and-conditions/) forbid commercial reuse without written permission. Included by Josh Elston-Green's decision of 2026-12-03."
+    licence: "Not an open licence: Citizens Advice reserves copyright and its website terms (https://www.citizensadvice.org.uk/about-us/information/terms-and-conditions/) forbid commercial reuse without written permission. Included in this showcase, credited to Citizens Advice on every chart."
     attribution:
       - "Source: Citizens Advice energy supplier rating. © Citizens Advice."
     tables: [citizens_advice_ratings]

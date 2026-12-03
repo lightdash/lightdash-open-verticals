@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: French grid
-ownerEmail: josh@lightdash.com
 slug: french-grid
 spaceSlug: french-grid
 tabs: []

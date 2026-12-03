@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Wholesale prices and bills
-ownerEmail: josh@lightdash.com
 slug: wholesale-prices-and-bills
 spaceSlug: uk-energy-suppliers
 tabs: []

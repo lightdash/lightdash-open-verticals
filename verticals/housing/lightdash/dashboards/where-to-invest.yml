@@ -99,7 +99,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Where to invest
-ownerEmail: josh@lightdash.com
 slug: where-to-invest
 spaceSlug: property-investing
 tabs: []

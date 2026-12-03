@@ -25,8 +25,8 @@ Guards: the page must list every city in `REQUIRED`, the header, a listing id on
 that parse, points inside Great Britain, and each city at least `MINIMUM_ROWS` listings.
 
 Licence: Creative Commons Attribution 4.0 International (CC BY 4.0), stated on the "Get the data" and "Data policies"
-pages. Inside Airbnb is an independent, scraped source, not Airbnb's own data. Included at Josh's decision, 2026-12-03
-(scraped source, covering four cities): https://insideairbnb.com/data-policies/. Attribution: Inside Airbnb.
+pages. Inside Airbnb is an independent, scraped source, not Airbnb's own data, covering four cities:
+https://insideairbnb.com/data-policies/. Attribution: Inside Airbnb.
 """
 
 from __future__ import annotations

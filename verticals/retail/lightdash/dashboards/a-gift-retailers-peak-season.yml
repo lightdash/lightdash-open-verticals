@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: A gift retailer's peak season, 2009 to 2011
-ownerEmail: josh@lightdash.com
 slug: a-gift-retailers-peak-season
 spaceSlug: inside-a-gift-retailers-peak-season
 tabs: []
