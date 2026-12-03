@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_gb_grid_daily_day_day
+      value: fct_gb_grid_daily_wind_share
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the day before
+      comparisonSource: previousPeriod
+      label: Wind share, {fct_gb_grid_daily_day_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#0397d6'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: The share of the newest complete day's electricity from wind farms, large and small. The
+  comparison is with the day before. The line is this year. From NESO's historic generation mix, which
+  counts everything supplied to Britain's grid, imports included. Supported by National Energy SO Open
+  Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_grid_daily_day_day
+  exploreName: fct_gb_grid_daily
+  filters:
+    dimensions:
+      and:
+      - id: bdd2918d-8a2c-5119-a368-a5178dd75277
+        operator: equals
+        target:
+          fieldId: fct_gb_grid_daily_is_complete_day
+        values:
+        - true
+      - id: f6e3df6e-6e54-570d-96fa-2443ed1fcaa3
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gb_grid_daily_day_year
+        values:
+        - '2026-01-01'
+      id: 8e95d7ed-5998-5b7f-a172-f7e7b20b65d5
+  limit: 400
+  metricOverrides: {}
+  metrics:
+  - fct_gb_grid_daily_wind_share
+  sorts:
+  - descending: true
+    fieldId: fct_gb_grid_daily_day_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Wind share of Britain's electricity, latest day
+slug: gb-wind-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_grid_daily_day_day
+  - fct_gb_grid_daily_wind_share
+tableName: fct_gb_grid_daily
+verification: null
+version: 1

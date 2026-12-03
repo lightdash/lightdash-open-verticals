@@ -1,0 +1,209 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: How Europe makes its electricity, how clean it is and what it costs, country by country,
+  from Ember, with Britain and France picked out.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Europe's power
+ownerEmail: josh@lightdash.com
+slug: europes-power
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 5
+  properties:
+    content: 'How Europe makes its electricity, how clean it is and what it costs, country by country,
+      from the energy think tank Ember. Britain and France, which have their own grid pages here, are
+      picked out in each chart. Ember''s figures are monthly: most European countries from 2015, wholesale
+      prices from 2015 (the UK from June 2016).
+
+
+      Ember counts greenhouse gases over the whole life of the fuel, so its CO2 per kWh is higher than
+      the figures on Britain''s grid page. Source: Ember, CC BY 4.0.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Europe's power
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Europe's cleanest grid, latest 12 months
+    chartSlug: europe-cleanest-grid-headline
+    hideTitle: false
+    title: Cleanest grid in Europe
+  tabSlug: null
+  tileSlug: europe-cleanest-grid-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 5
+- h: 5
+  properties:
+    chartName: The UK's place among Europe's grids, cleanest first
+    chartSlug: uk-place-in-europe-headline
+    hideTitle: false
+    title: The UK's place, cleanest first
+  tabSlug: null
+  tileSlug: uk-place-in-europe-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 5
+- h: 5
+  properties:
+    chartName: Europe's dirtiest grid, latest 12 months
+    chartSlug: europe-dirtiest-grid-headline
+    hideTitle: false
+    title: Dirtiest grid in Europe
+  tabSlug: null
+  tileSlug: europe-dirtiest-grid-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 5
+- h: 5
+  properties:
+    chartName: EU wind and solar share, latest month
+    chartSlug: eu-wind-solar-headline
+    hideTitle: false
+    title: EU wind and solar share
+  tabSlug: null
+  tileSlug: eu-wind-solar-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 5
+- h: 1
+  properties:
+    showDivider: false
+    text: Whose electricity is cleanest?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 10
+- h: 14
+  properties:
+    chartName: CO2 per kWh by European country, latest 12 months
+    chartSlug: europe-co2-by-country
+    hideTitle: false
+    title: CO2 per kWh by country, latest 12 months
+  tabSlug: null
+  tileSlug: europe-co2-by-country
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 11
+- h: 14
+  properties:
+    chartName: Where each European country's electricity came from, latest 12 months
+    chartSlug: europe-mix-by-country
+    hideTitle: false
+    title: Where each country's electricity came from, latest 12 months
+  tabSlug: null
+  tileSlug: europe-mix-by-country
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 11
+- h: 1
+  properties:
+    showDivider: false
+    text: How fast is coal going, and wind and solar coming?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 25
+- h: 9
+  properties:
+    chartName: Wind and solar share of electricity, Europe's biggest markets, each year since 2015
+    chartSlug: europe-wind-solar-share-by-year
+    hideTitle: false
+    title: Wind and solar share, biggest markets, each year since 2015
+  tabSlug: null
+  tileSlug: europe-wind-solar-share-by-year
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 26
+- h: 9
+  properties:
+    chartName: Coal's share of electricity, Europe's biggest markets, each year since 2015
+    chartSlug: europe-coal-share-by-year
+    hideTitle: false
+    title: Coal's share, biggest markets, each year since 2015
+  tabSlug: null
+  tileSlug: europe-coal-share-by-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 26
+- h: 1
+  properties:
+    showDivider: false
+    text: What does power cost across Europe?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 35
+- h: 9
+  properties:
+    chartName: Wholesale electricity prices across Europe, each month since 2015
+    chartSlug: europe-wholesale-prices-by-month
+    hideTitle: false
+    title: Wholesale electricity prices, each month since 2015
+  tabSlug: null
+  tileSlug: europe-wholesale-prices-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 36
+- h: 10
+  properties:
+    chartName: Do cleaner grids pay less? Wholesale price against CO2 per kWh, latest 12 months
+    chartSlug: europe-price-against-co2
+    hideTitle: false
+    title: Do cleaner grids pay less?
+  tabSlug: null
+  tileSlug: europe-price-against-co2
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 45
+- h: 1
+  properties:
+    showDivider: false
+    text: Counting Britain's CO2
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 55
+- h: 8
+  properties:
+    chartName: 'Two ways to count the UK''s CO2: Ember against NESO, each month since 2015'
+    chartSlug: uk-co2-two-ways
+    hideTitle: false
+    title: 'Two ways to count the UK''s CO2: Ember against NESO'
+  tabSlug: null
+  tileSlug: uk-co2-two-ways
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 56
+verification: null
+verified: true
+version: 1

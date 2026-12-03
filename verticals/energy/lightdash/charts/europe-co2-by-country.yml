@@ -1,0 +1,78 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_power_by_country_month_co2_g_per_kwh
+      splitBy: dim_countries_highlight
+      x: dim_countries_country
+    optionValues:
+      barBorderRadius: 4
+      m1Name: g CO2 per kWh
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      splitColorGroups: United Kingdom=united kingdom=#1d3c6e; France=france=#f050f8; Other countries=other=#b0b0b0
+      stack: normal
+      xAxisType: category
+      xName: ''
+      yName: Grams of CO2 per kWh
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: 'Grams of CO2 for each kilowatt hour generated over the latest 12 months, cleanest first.
+  Iceland and Norway run on hydro, Sweden and France on nuclear and hydro, and the cleanest grids release
+  less than a twentieth of the CO2 of the dirtiest, which still burn coal (Poland, Serbia, Bosnia). The
+  UK, in dark blue, sits mid-table: wind and nuclear pull it down, gas pushes it up. Countries without
+  all 12 months are left out. The latest 12 months are the 12 months to the newest month Ember has for
+  the UK. From Ember''s monthly electricity data, CC BY 4.0. Ember counts greenhouse gases over the whole
+  life of the fuel, so its CO2 figures run higher than NESO''s and RTE''s, which count the chimney only.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_country
+  - dim_countries_highlight
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 9f397a5b-92a1-57ca-97be-e83931a6c4fe
+        operator: equals
+        target:
+          fieldId: dim_countries_is_in_europe
+        values:
+        - true
+      - id: 9f419fa3-abdf-567d-911e-ee90413d4ec6
+        operator: equals
+        target:
+          fieldId: dim_countries_has_latest_12_months
+        values:
+        - true
+      - id: 9ea5e1f6-0fd8-5e87-8b87-28afecee4068
+        operator: equals
+        target:
+          fieldId: fct_power_by_country_month_is_in_latest_12_months
+        values:
+        - true
+      id: cbc02dd7-b553-518e-899b-e88462b1f9f5
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_country_month_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_power_by_country_month_co2_g_per_kwh
+  tableCalculations: []
+  timezone: project_timezone
+name: CO2 per kWh by European country, latest 12 months
+slug: europe-co2-by-country
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_country
+  - dim_countries_highlight
+  - fct_power_by_country_month_co2_g_per_kwh
+tableName: fct_power_by_country_month
+verification: null
+version: 1

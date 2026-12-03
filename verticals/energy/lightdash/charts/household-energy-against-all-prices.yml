@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_consumer_prices_average_index_2015
+      splitBy: fct_consumer_prices_series
+      x: fct_consumer_prices_month_start
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Price index
+      markLineLabel: none
+      markLineStyle: dashed
+      markLineType: custom
+      markLineValue: '100'
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Electricity=electricity=#6a4ce2; Gas=gas=#ec4647; All items=all=#9c9c9c
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Price index (2015 = 100)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: The consumer price index for household electricity, household gas and everything people buy,
+  where 2015 is 100. Between January 2021 and January 2023 household electricity prices doubled and gas
+  prices tripled, while prices in general rose about a sixth. Energy prices have fallen back since but
+  are still far above where general prices have gone. From the ONS.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_prices_month_start
+  - fct_consumer_prices_series
+  exploreName: fct_consumer_prices
+  filters:
+    dimensions:
+      and:
+      - id: d829daf6-292f-57b3-be90-5985c4b4bcb0
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_consumer_prices_month_start_year
+        values:
+        - '2015-01-01'
+      id: ea934721-5bb5-55b6-9790-21980aeec5c4
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_prices_average_index_2015
+  sorts:
+  - descending: false
+    fieldId: fct_consumer_prices_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Household energy prices against all prices, each month since 2015
+slug: household-energy-against-all-prices
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_consumer_prices_month_start
+  - fct_consumer_prices_series
+  - fct_consumer_prices_average_index_2015
+tableName: fct_consumer_prices
+verification: null
+version: 1

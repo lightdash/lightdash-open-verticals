@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_price_cap_costs_period_start_quarter
+      value: fct_price_cap_costs_total_amount
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the period before
+      comparisonSource: previousPeriod
+      label: Price cap from {fct_price_cap_costs_period_start_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#6a4ce2'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The yearly bill for a typical household on a default tariff, for the payment method chosen
+  at the top, in the newest cap period Ofgem has set. That period can be one that has been announced and
+  not yet started. The comparison is with the period before.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_price_cap_costs_period_start_quarter
+  exploreName: fct_price_cap_costs
+  filters:
+    dimensions:
+      and:
+      - id: 9b1f59ce-742b-5b89-af17-5b5fc545b03b
+        operator: equals
+        target:
+          fieldId: fct_price_cap_costs_is_total
+        values:
+        - true
+      id: 99bd7dcb-ae5a-5be9-a2b1-53fabaf81586
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_price_cap_costs_total_amount
+  sorts:
+  - descending: true
+    fieldId: fct_price_cap_costs_period_start_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Price cap level, newest period
+slug: price-cap-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_price_cap_costs_period_start_quarter
+  - fct_price_cap_costs_total_amount
+tableName: fct_price_cap_costs
+verification: null
+version: 1

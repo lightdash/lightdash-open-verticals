@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_gb_grid_daily_day_day
+      value: fct_gb_grid_daily_fossil_share
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the day before
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Gas and coal share, {fct_gb_grid_daily_day_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#f47230'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-grid
+description: The share of the newest complete day's electricity from gas and coal. Britain has burned
+  no coal for power since its last coal station closed in September 2024, so this is gas. The comparison
+  is with the day before, green when the share fell. The line is this year. From NESO's historic generation
+  mix, which counts everything supplied to Britain's grid, imports included. Supported by National Energy
+  SO Open Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gb_grid_daily_day_day
+  exploreName: fct_gb_grid_daily
+  filters:
+    dimensions:
+      and:
+      - id: 244d7b28-a6db-5ea6-b9aa-028b4a6e7f33
+        operator: equals
+        target:
+          fieldId: fct_gb_grid_daily_is_complete_day
+        values:
+        - true
+      - id: f9e06d19-92da-53c9-b356-d45b7f4f7520
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gb_grid_daily_day_year
+        values:
+        - '2026-01-01'
+      id: 48abc09f-fec5-553a-95b1-763ade7ffade
+  limit: 400
+  metricOverrides: {}
+  metrics:
+  - fct_gb_grid_daily_fossil_share
+  sorts:
+  - descending: true
+    fieldId: fct_gb_grid_daily_day_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Gas share of Britain's electricity, latest day
+slug: gb-gas-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_gb_grid_daily_day_day
+  - fct_gb_grid_daily_fossil_share
+tableName: fct_gb_grid_daily
+verification: null
+version: 1

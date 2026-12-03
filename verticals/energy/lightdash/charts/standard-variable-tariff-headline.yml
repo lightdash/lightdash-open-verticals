@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_tariff_prices_month_start_month
+      value: fct_tariff_prices_average_annual_bill
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Average standard variable tariff, {fct_tariff_prices_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1d3c6e'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The average yearly bill on the large established suppliers' standard variable tariffs, for
+  a typical household taking gas and electricity. Not changed by the payment method filter.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_tariff_prices_month_start_month
+  exploreName: fct_tariff_prices
+  filters:
+    dimensions:
+      and:
+      - id: 7493398c-8a70-551f-8f2c-19c9b28d8978
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_price_group
+        values:
+        - All payment methods
+      - id: 37010a2a-c0af-5415-b42d-9432cd712b0d
+        operator: equals
+        target:
+          fieldId: fct_tariff_prices_tariff
+        values:
+        - Average standard variable tariff (Large legacy suppliers)
+      id: a5e13c25-62b5-5c22-960a-4986550082c6
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_tariff_prices_average_annual_bill
+  sorts:
+  - descending: true
+    fieldId: fct_tariff_prices_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average standard variable tariff, latest month
+slug: standard-variable-tariff-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_tariff_prices_month_start_month
+  - fct_tariff_prices_average_annual_bill
+tableName: fct_tariff_prices
+verification: null
+version: 1

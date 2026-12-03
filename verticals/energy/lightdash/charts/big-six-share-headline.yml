@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_market_share_quarter_start_quarter
+      value: fct_market_share_total_market_share
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the quarter before
+      comparisonSource: previousPeriod
+      label: Big six brands, {fct_market_share_quarter_start_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1d3c6e'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: The combined share of British Gas, EDF, E.ON, npower, Scottish Power and SSE, the six brands
+  that held nearly every household in 2004. Share of meter points, for the fuel chosen at the top. The
+  comparison is with the quarter before. The line runs from 2004.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_market_share_quarter_start_quarter
+  exploreName: fct_market_share
+  filters:
+    dimensions:
+      and:
+      - id: ffe0dfd1-20a5-554c-bc4d-aeeea27a107e
+        operator: equals
+        target:
+          fieldId: fct_market_share_supplier_group
+        values:
+        - Big six brands
+      id: 0241d825-7af5-52d8-a0ed-7cca51d110ce
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: true
+    fieldId: fct_market_share_quarter_start_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Share held by the big six brands, latest quarter
+slug: big-six-share-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_market_share_quarter_start_quarter
+  - fct_market_share_total_market_share
+tableName: fct_market_share
+verification: null
+version: 1

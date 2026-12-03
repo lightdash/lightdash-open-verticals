@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_switching_month_start_month
+      value: fct_switching_total_switches
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Switches, {fct_switching_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#f47230'
+      style: compact
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: Households that moved to a different supplier in the latest month Ofgem has published, for
+  the fuel chosen at the top. The comparison is with the month before. The line runs from 2003.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_switching_month_start_month
+  exploreName: fct_switching
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_switching_total_switches
+  sorts:
+  - descending: true
+    fieldId: fct_switching_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Customers who switched supplier, latest month
+slug: switches-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_switching_month_start_month
+  - fct_switching_total_switches
+tableName: fct_switching
+verification: null
+version: 1

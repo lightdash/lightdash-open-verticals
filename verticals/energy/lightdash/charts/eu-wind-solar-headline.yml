@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_power_by_country_month_month_start_month
+      value: fct_power_by_country_month_wind_and_solar_share
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the month before
+      comparisonSource: previousPeriod
+      label: EU wind and solar, {fct_power_by_country_month_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#0397d6'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: The share of the EU's electricity that came from wind and solar in the newest month Ember
+  has published. The comparison is with the month before, and solar makes it swing with the seasons. The
+  line runs from 2015. From Ember's monthly electricity data, CC BY 4.0. Ember counts greenhouse gases
+  over the whole life of the fuel, so its CO2 figures run higher than NESO's and RTE's, which count the
+  chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_power_by_country_month_month_start_month
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 26982233-de3c-5567-b1a9-3d255617f389
+        operator: equals
+        target:
+          fieldId: dim_countries_country_code
+        values:
+        - EU
+      - id: 1056a5a4-ef04-52ba-9c83-6f0b2a7e1ef2
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_power_by_country_month_year
+        values:
+        - 2015
+      id: 15946507-8490-5518-afe1-c740e5b888b2
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_country_month_wind_and_solar_share
+  sorts:
+  - descending: true
+    fieldId: fct_power_by_country_month_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: EU wind and solar share, latest month
+slug: eu-wind-solar-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_power_by_country_month_month_start_month
+  - fct_power_by_country_month_wind_and_solar_share
+tableName: fct_power_by_country_month
+verification: null
+version: 1

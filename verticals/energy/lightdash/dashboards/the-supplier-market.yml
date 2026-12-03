@@ -1,0 +1,335 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Who supplies gas and electricity to homes in Great Britain, how that has changed since 2004,
+  how often households switch, and how well each supplier serves its customers.
+filters:
+  dimensions:
+  - label: Fuel
+    operator: equals
+    required: true
+    singleValue: true
+    target:
+      fieldId: fct_market_share_fuel
+      tableName: fct_market_share
+    tileTargets:
+      active-suppliers-headline: false
+      active-suppliers-over-time: false
+      average-star-rating-headline: false
+      best-rated-large-supplier-headline: false
+      call-wait-headline: false
+      call-waits-through-the-crisis: false
+      complaints-headline: false
+      star-rating-against-market-share: false
+      star-ratings-large-suppliers: false
+      supplier-entries-and-exits: false
+      supplier-ratings-latest-quarter: false
+      switches-headline:
+        fieldId: fct_switching_fuel
+        tableName: fct_switching
+      switching-by-month:
+        fieldId: fct_switching_fuel
+        tableName: fct_switching
+    values:
+    - Electricity
+  metrics: []
+  tableCalculations: []
+name: The supplier market
+ownerEmail: josh@lightdash.com
+slug: the-supplier-market
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'In 2004 six companies supplied nearly every home in Great Britain. This page follows what
+      happened next: who took customers from them, how many suppliers came and went, how often households
+      switch, and which suppliers serve their customers best. Market figures are Ofgem''s, published each
+      quarter; customer service ratings are Citizens Advice''s.
+
+
+      **Choose Electricity or Gas at the top.** Shares are of household meter points, so a home with both
+      fuels counts once in each.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Who supplies Britain's homes
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Share held by the big six brands, latest quarter
+    chartSlug: big-six-share-headline
+    hideTitle: false
+    title: Share held by the big six brands
+  tabSlug: null
+  tileSlug: big-six-share-headline
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Active household suppliers, latest count
+    chartSlug: active-suppliers-headline
+    hideTitle: false
+    title: Active household suppliers
+  tabSlug: null
+  tileSlug: active-suppliers-headline
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 4
+- h: 5
+  properties:
+    chartName: Customers who switched supplier, latest month
+    chartSlug: switches-headline
+    hideTitle: false
+    title: Customers who switched supplier
+  tabSlug: null
+  tileSlug: switches-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: Who has the customers?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 11
+  properties:
+    chartName: Market share by supplier, each quarter since 2004
+    chartSlug: market-share-by-supplier
+    hideTitle: false
+    title: Market share by supplier, each quarter since 2004
+  tabSlug: null
+  tileSlug: market-share-by-supplier
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 9
+  properties:
+    chartName: Market share by supplier, latest quarter
+    chartSlug: market-share-latest-quarter
+    hideTitle: false
+    title: Market share by supplier, latest quarter
+  tabSlug: null
+  tileSlug: market-share-latest-quarter
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 21
+- h: 9
+  properties:
+    chartName: Share gained or lost over five years, by supplier
+    chartSlug: share-change-five-years
+    hideTitle: false
+    title: Share gained or lost over five years
+  tabSlug: null
+  tileSlug: share-change-five-years
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 21
+- h: 8
+  properties:
+    chartName: The big six brands against everyone else, since 2004
+    chartSlug: market-share-by-supplier-group
+    hideTitle: false
+    title: The big six brands against everyone else, since 2004
+  tabSlug: null
+  tileSlug: market-share-by-supplier-group
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+- h: 1
+  properties:
+    showDivider: false
+    text: How many suppliers are there?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 38
+- h: 8
+  properties:
+    chartName: Active household suppliers since 2004
+    chartSlug: active-suppliers-over-time
+    hideTitle: false
+    title: Active household suppliers since 2004
+  tabSlug: null
+  tileSlug: active-suppliers-over-time
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 39
+- h: 8
+  properties:
+    chartName: Suppliers entering and leaving the market, each quarter since 2016
+    chartSlug: supplier-entries-and-exits
+    hideTitle: false
+    title: Suppliers entering and leaving, each quarter since 2016
+  tabSlug: null
+  tileSlug: supplier-entries-and-exits
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 39
+- h: 1
+  properties:
+    showDivider: false
+    text: Are households switching?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 47
+- h: 8
+  properties:
+    chartName: Customers switching supplier, each month since 2003
+    chartSlug: switching-by-month
+    hideTitle: false
+    title: Customers switching supplier, each month since 2003
+  tabSlug: null
+  tileSlug: switching-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 48
+- h: 1
+  properties:
+    showDivider: false
+    text: Who serves customers best?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 56
+- h: 2
+  properties:
+    content: 'Citizens Advice rates every household energy supplier with more than 25,000 customers each
+      quarter, out of five stars, on complaints, how easy it is to get in touch, and (since Q4 2025) billing
+      and metering. The ratings are joined to Ofgem''s market share on the supplier and quarter, using
+      electricity shares whichever fuel is chosen at the top. Citizens Advice changed its method in Q3
+      2020 and Q4 2025 and warns against comparing overall ratings across methods. Source: Citizens Advice
+      energy supplier rating.'
+    hideFrame: false
+    title: About the ratings
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 57
+- h: 5
+  properties:
+    chartName: Best-rated large supplier, latest quarter
+    chartSlug: best-rated-large-supplier-headline
+    hideTitle: false
+    title: Best-rated large supplier
+  tabSlug: null
+  tileSlug: best-rated-large-supplier-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 59
+- h: 5
+  properties:
+    chartName: Average star rating, latest quarter
+    chartSlug: average-star-rating-headline
+    hideTitle: false
+    title: Average star rating
+  tabSlug: null
+  tileSlug: average-star-rating-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 59
+- h: 5
+  properties:
+    chartName: Average call wait, latest quarter
+    chartSlug: call-wait-headline
+    hideTitle: false
+    title: Average call wait
+  tabSlug: null
+  tileSlug: call-wait-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 59
+- h: 5
+  properties:
+    chartName: Complaints per 10,000 customers, latest quarter
+    chartSlug: complaints-headline
+    hideTitle: false
+    title: Complaints per 10,000 customers
+  tabSlug: null
+  tileSlug: complaints-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 59
+- h: 9
+  properties:
+    chartName: Star rating against market share, latest quarter
+    chartSlug: star-rating-against-market-share
+    hideTitle: false
+    title: Star rating against market share, latest quarter
+  tabSlug: null
+  tileSlug: star-rating-against-market-share
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 64
+- h: 9
+  properties:
+    chartName: Every supplier's star rating, latest quarter
+    chartSlug: supplier-ratings-latest-quarter
+    hideTitle: false
+    title: Every supplier's star rating, latest quarter
+  tabSlug: null
+  tileSlug: supplier-ratings-latest-quarter
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 64
+- h: 9
+  properties:
+    chartName: Star ratings of the six largest suppliers, each quarter since 2017
+    chartSlug: star-ratings-large-suppliers
+    hideTitle: false
+    title: Star ratings of the six largest suppliers since 2017
+  tabSlug: null
+  tileSlug: star-ratings-large-suppliers
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 73
+- h: 9
+  properties:
+    chartName: Call waits and complaints through the energy crisis, each quarter since 2018
+    chartSlug: call-waits-through-the-crisis
+    hideTitle: false
+    title: Call waits and complaints through the energy crisis
+  tabSlug: null
+  tileSlug: call-waits-through-the-crisis
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 73
+verification: null
+verified: true
+version: 1

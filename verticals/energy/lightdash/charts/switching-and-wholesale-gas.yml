@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_switching_total_switches
+      m2: fct_wholesale_prices_gas_day_ahead_price
+      x: dim_months_month_start
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#00b894'
+      m1Name: Electricity switches
+      m2Color: '#f47230'
+      m2Name: Wholesale gas (p/therm)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Switches a month
+      yRightName: Pence per therm
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: Bars are households that moved electricity supplier each month (Ofgem). The line is the wholesale
+  gas price. When gas prices took off in autumn 2021, suppliers pulled their cheap deals and switching
+  all but stopped, because no deal beat the price cap. It has come back as wholesale prices fell, to about
+  275,000 a month in 2026, still well below the nearly 500,000 a month of 2019. Wholesale prices are monthly
+  averages of day-ahead contracts, from Ofgem's wholesale market indicators. The sources are joined on
+  the month in the semantic layer, through the Energy by month table.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_months_month_start
+  exploreName: dim_months
+  filters:
+    dimensions:
+      and:
+      - id: 059f7bcf-cd79-5ca8-92b1-e9ef8841655b
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_months_year
+        values:
+        - 2015
+      - id: ae5802dc-d0d3-5cc1-94ac-b2e5764b6ab7
+        operator: equals
+        target:
+          fieldId: fct_switching_fuel
+        values:
+        - Electricity
+      id: ca20a738-2eb4-527d-a456-d4ca2c47bbc6
+    metrics:
+      and:
+      - id: 7fb8ac51-9656-5d07-bb0e-27beb63a791e
+        operator: notNull
+        target:
+          fieldId: fct_wholesale_prices_gas_day_ahead_price
+        values: []
+      id: 4e5330c8-cc8e-559a-9b54-117f57d0183d
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_switching_total_switches
+  - fct_wholesale_prices_gas_day_ahead_price
+  sorts:
+  - descending: false
+    fieldId: dim_months_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Customers switching supplier against the wholesale gas price, each month since 2015
+slug: switching-and-wholesale-gas
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_months_month_start
+  - fct_switching_total_switches
+  - fct_wholesale_prices_gas_day_ahead_price
+tableName: dim_months
+verification: null
+version: 1

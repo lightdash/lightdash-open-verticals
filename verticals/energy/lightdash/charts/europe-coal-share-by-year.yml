@@ -1,0 +1,80 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_power_by_country_month_coal_share
+      splitBy: dim_countries_country
+      x: fct_power_by_country_month_month_start_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Coal share
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Germany=germany=#1a1a1a; United Kingdom=united kingdom=#1d3c6e; France=france=#f050f8;
+        Spain=spain=#f2a600; Italy=italy=#00b894; Poland=poland=#ec4647; Netherlands=netherlands=#f47230;
+        EU=eu=#9c9c9c
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{yyyy}'
+      yName: Coal share
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: The share of each country's electricity from coal, each year, with 2026 so far, and the EU
+  as a whole in grey (from 2016). The UK went from nearly a quarter in 2015 to none after its last coal
+  station closed in September 2024, and Spain from a fifth to almost none. Germany has halved its coal
+  share to about a fifth; Poland's fell from 87% to about half. From Ember's monthly electricity data,
+  CC BY 4.0. Ember counts greenhouse gases over the whole life of the fuel, so its CO2 figures run higher
+  than NESO's and RTE's, which count the chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_power_by_country_month_month_start_year
+  - dim_countries_country
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 8658fd3c-b7ad-5227-981a-b43f769abd50
+        operator: equals
+        target:
+          fieldId: dim_countries_country
+        values:
+        - Germany
+        - United Kingdom
+        - France
+        - Spain
+        - Italy
+        - Poland
+        - Netherlands
+        - EU
+      - id: ced6a0ec-503d-56ab-a7fd-cc8ea645a6f6
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_power_by_country_month_year
+        values:
+        - 2015
+      id: 8c261cbb-16ff-5ca8-b55e-38fcbbc83a2b
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_country_month_coal_share
+  sorts:
+  - descending: false
+    fieldId: fct_power_by_country_month_month_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Coal's share of electricity, Europe's biggest markets, each year since 2015
+slug: europe-coal-share-by-year
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_power_by_country_month_month_start_year
+  - dim_countries_country
+  - fct_power_by_country_month_coal_share
+tableName: fct_power_by_country_month
+verification: null
+version: 1

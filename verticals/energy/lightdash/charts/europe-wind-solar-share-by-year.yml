@@ -1,0 +1,80 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_power_by_country_month_wind_and_solar_share
+      splitBy: dim_countries_country
+      x: fct_power_by_country_month_month_start_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Wind and solar share
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Germany=germany=#1a1a1a; United Kingdom=united kingdom=#1d3c6e; France=france=#f050f8;
+        Spain=spain=#f2a600; Italy=italy=#00b894; Poland=poland=#ec4647; Netherlands=netherlands=#f47230;
+        EU=eu=#9c9c9c
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{yyyy}'
+      yName: Wind and solar share
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: The share of each country's electricity from wind and solar, each year, with 2026 so far,
+  and the EU as a whole in grey. The Netherlands went from 8% in 2015 to nearly half, Germany from a fifth
+  to nearly half, and the UK from 14% to about 40%, mostly wind. France stays near a sixth because nuclear
+  already makes its power clean. Ember's EU and Italy figures start in 2016. From Ember's monthly electricity
+  data, CC BY 4.0. Ember counts greenhouse gases over the whole life of the fuel, so its CO2 figures run
+  higher than NESO's and RTE's, which count the chimney only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_power_by_country_month_month_start_year
+  - dim_countries_country
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 48d66983-4b62-598e-bdf1-4321a9d7f96d
+        operator: equals
+        target:
+          fieldId: dim_countries_country
+        values:
+        - Germany
+        - United Kingdom
+        - France
+        - Spain
+        - Italy
+        - Poland
+        - Netherlands
+        - EU
+      - id: 7137ec02-2a7a-5ec6-99ed-ae998a8665e5
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_power_by_country_month_year
+        values:
+        - 2015
+      id: 7548ee51-22e4-5d9c-9311-0a15046ed4b4
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_power_by_country_month_wind_and_solar_share
+  sorts:
+  - descending: false
+    fieldId: fct_power_by_country_month_month_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Wind and solar share of electricity, Europe's biggest markets, each year since 2015
+slug: europe-wind-solar-share-by-year
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_power_by_country_month_month_start_year
+  - dim_countries_country
+  - fct_power_by_country_month_wind_and_solar_share
+tableName: fct_power_by_country_month
+verification: null
+version: 1

@@ -1,0 +1,69 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where the data comes from, its licence, which edition is loaded and when it was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: uk-energy-suppliers
+tabs: []
+tiles:
+- h: 9
+  properties:
+    content: 'The supplier market and the price cap come from Ofgem''s [retail market indicators](https://www.ofgem.gov.uk/retail-market-indicators),
+      updated each quarter. Wholesale prices come from Ofgem''s [wholesale market indicators](https://www.ofgem.gov.uk/wholesale-market-indicators),
+      household price indices from the [ONS](https://www.ons.gov.uk/economy/inflationandpriceindices),
+      and Britain''s generation mix and carbon intensity from [NESO](https://www.neso.energy/data-portal/historic-generation-mix),
+      every half hour since 2009. France''s grid comes from RTE''s éCO2mix. Europe''s generation, emissions
+      and wholesale prices come from [Ember](https://ember-energy.org/data/monthly-electricity-data).
+      Supplier star ratings, call waits and complaints come from the [Citizens Advice energy supplier
+      rating](https://www.citizensadvice.org.uk/policy/publications/historic-star-rating-data/). A weekly
+      job checks each source for a new edition and reloads it.
+
+
+      **How the sources join.** The joins are in the semantic layer. Energy by month joins tariff prices,
+      switching, wholesale prices, consumer prices and Britain''s grid on the month. Britain''s grid by
+      day joins France''s grid on the day. Supplier ratings join electricity market share on the supplier
+      and quarter. Electricity by country (Ember) joins the Countries hub, European wholesale prices on
+      the country and month, and Britain''s and France''s grids on the month. Lightdash keeps each source''s
+      totals right across the joins.
+
+
+      Sources: Ofgem retail and wholesale market indicators, and the Office for National Statistics, licensed
+      under the Open Government Licence v3.0 (Ofgem says some indicators reproduce other organisations''
+      data with permission). Supported by National Energy SO Open Data. RTE éCO2mix, via ODRÉ, Licence
+      Ouverte v2.0. Ember monthly electricity data and European wholesale electricity prices, CC BY 4.0.
+      Citizens Advice energy supplier rating, © Citizens Advice: not openly licensed; its website terms
+      reserve copyright, and Lightdash shows the ratings with credit to Citizens Advice.
+
+
+      [The supplier market](../the-supplier-market/view) · [Prices and the price cap](../prices-and-the-price-cap/view)
+      · [Wholesale prices and bills](../wholesale-prices-and-bills/view) · [Britain''s grid](../britains-grid/view)
+      · [Europe''s power](../europes-power/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 8
+  properties:
+    chartName: Data sources and when they were last loaded
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Sources, licences and latest loads
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+verification: null
+verified: false
+version: 1

@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: fct_market_share_total_market_share
+      value: fct_supplier_ratings_average_star_rating
+    optionValues:
+      label: '{fct_supplier_ratings_supplier}, {fct_supplier_ratings_quarter}'
+      labelTransform: none
+      secondaryLabel: Share of household electricity (%)
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'The highest Citizens Advice star rating, out of five, among suppliers with at least 5% of
+  household electricity meter points in the same quarter. The figure under it is that supplier''s electricity
+  market share. Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_supplier
+  - fct_supplier_ratings_quarter
+  exploreName: fct_supplier_ratings
+  filters:
+    dimensions:
+      and:
+      - id: 37d9551b-ed9c-55b2-8fe4-b1237c88de09
+        operator: equals
+        target:
+          fieldId: fct_supplier_ratings_is_latest_quarter
+        values:
+        - true
+      id: 69f0fe9b-bfe7-5f6f-b325-b5efedfe8f8c
+    metrics:
+      and:
+      - id: 4bc353e5-e9a3-55f0-a01e-73f1ee2b1ec8
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_market_share_total_market_share
+        values:
+        - 5
+      id: 830122df-7d73-55a1-92f4-6e3139cc6356
+  limit: 50
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_ratings_average_star_rating
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_ratings_average_star_rating
+  tableCalculations: []
+  timezone: project_timezone
+name: Best-rated large supplier, latest quarter
+slug: best-rated-large-supplier-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_supplier
+  - fct_supplier_ratings_quarter
+  - fct_supplier_ratings_average_star_rating
+  - fct_market_share_total_market_share
+tableName: fct_supplier_ratings
+verification: null
+version: 1

@@ -1,0 +1,92 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_europe_wholesale_prices_average_price_eur_per_mwh
+      m2: fct_power_by_country_month_co2_g_per_kwh
+      x: dim_countries_country
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#6a4ce2'
+      m1Name: Wholesale price (€/MWh)
+      m2Color: '#ec4647'
+      m2Name: CO2 per kWh (g)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: category
+      xLabelRotate: 45
+      xName: ''
+      yName: Euros per MWh
+      yRightName: Grams of CO2 per kWh
+  type: data_app_viz
+contentType: chart
+dashboardSlug: europes-power
+description: 'Bars are each country''s average wholesale electricity price over the latest 12 months,
+  cheapest first; the line is its CO2 per kWh over the same months. The cheapest markets are mostly the
+  clean Nordic and Iberian ones, rich in hydro, wind and solar, and France, clean thanks to nuclear, is
+  among the cheaper too. Italy, which burns a lot of gas, and the Balkans pay most. The fit is loose,
+  because wholesale prices also follow gas prices and links to neighbours: coal-heavy Serbia and Poland
+  sit mid-table, and Estonia is cheap but burns oil shale. Only countries with all 12 months of generation
+  and a wholesale price. The latest 12 months are the 12 months to the newest month Ember has for the
+  UK. The price and the generation are joined on the country and month in the semantic layer. From Ember''s
+  European wholesale electricity prices (sourced from ENTSO-E, EMR and SEMOpx), CC BY 4.0. From Ember''s
+  monthly electricity data, CC BY 4.0. Ember counts greenhouse gases over the whole life of the fuel,
+  so its CO2 figures run higher than NESO''s and RTE''s, which count the chimney only.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_countries_country
+  exploreName: fct_power_by_country_month
+  filters:
+    dimensions:
+      and:
+      - id: 61b9525f-a0b6-55b9-a55a-846424056d55
+        operator: equals
+        target:
+          fieldId: dim_countries_is_in_europe
+        values:
+        - true
+      - id: 782d12ac-c8de-5364-98d3-57227d1be6b4
+        operator: equals
+        target:
+          fieldId: dim_countries_has_latest_12_months
+        values:
+        - true
+      - id: 41e98358-f37f-5ea1-a867-4bace892bff1
+        operator: equals
+        target:
+          fieldId: dim_countries_has_wholesale_prices
+        values:
+        - true
+      - id: 60f41b01-549c-5153-9585-47a8944c08b9
+        operator: equals
+        target:
+          fieldId: fct_power_by_country_month_is_in_latest_12_months
+        values:
+        - true
+      id: 5274c552-d245-5b16-837f-dfa0a3f474ad
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_europe_wholesale_prices_average_price_eur_per_mwh
+  - fct_power_by_country_month_co2_g_per_kwh
+  sorts:
+  - descending: false
+    fieldId: fct_europe_wholesale_prices_average_price_eur_per_mwh
+  tableCalculations: []
+  timezone: project_timezone
+name: Do cleaner grids pay less? Wholesale price against CO2 per kWh, latest 12 months
+slug: europe-price-against-co2
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - dim_countries_country
+  - fct_europe_wholesale_prices_average_price_eur_per_mwh
+  - fct_power_by_country_month_co2_g_per_kwh
+tableName: fct_power_by_country_month
+verification: null
+version: 1

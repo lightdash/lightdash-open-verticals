@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_entries_exits_supplier_entries
+      m2: fct_supplier_entries_exits_supplier_exits
+      x: fct_supplier_entries_exits_quarter_start
+    optionValues:
+      legendPosition: top
+      m1Color: '#00b894'
+      m1Name: Entered
+      m2Color: '#ec4647'
+      m2Name: Left
+      seriesType: bar
+      showLegend: true
+      xAxisType: time
+      xName: ''
+      xTimeFormat: '{MMM} {yyyy}'
+      yIntegerTicks: true
+      yName: Suppliers
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: New suppliers that started serving households each quarter, and suppliers that stopped. Most
+  exits in 2021 and 2022 were failures, with customers moved to another supplier by Ofgem.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_entries_exits_quarter_start
+  exploreName: fct_supplier_entries_exits
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_entries_exits_supplier_entries
+  - fct_supplier_entries_exits_supplier_exits
+  sorts:
+  - descending: false
+    fieldId: fct_supplier_entries_exits_quarter_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Suppliers entering and leaving the market, each quarter since 2016
+slug: supplier-entries-and-exits
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_entries_exits_quarter_start
+  - fct_supplier_entries_exits_supplier_entries
+  - fct_supplier_entries_exits_supplier_exits
+tableName: fct_supplier_entries_exits
+verification: null
+version: 1

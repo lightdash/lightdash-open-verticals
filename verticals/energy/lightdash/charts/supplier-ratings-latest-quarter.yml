@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_supplier_ratings_average_star_rating
+      x: fct_supplier_ratings_supplier
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#00b894'
+      m1Name: Star rating
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yMax: '5'
+      yName: Star rating (out of 5)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: 'The Citizens Advice star rating, out of five, of every supplier it rated in the newest quarter,
+  best first. It rates every supplier with more than 25,000 customers on complaints, ease of contact,
+  and billing and metering. Source: Citizens Advice energy supplier rating.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_supplier_ratings_supplier
+  exploreName: fct_supplier_ratings
+  filters:
+    dimensions:
+      and:
+      - id: 4d4aec5d-6dd8-5b20-a85d-9106bd975314
+        operator: equals
+        target:
+          fieldId: fct_supplier_ratings_is_latest_quarter
+        values:
+        - true
+      id: 802c1353-80f0-5d8f-8dc2-fe60e44ec827
+  limit: 50
+  metricOverrides: {}
+  metrics:
+  - fct_supplier_ratings_average_star_rating
+  sorts:
+  - descending: true
+    fieldId: fct_supplier_ratings_average_star_rating
+  tableCalculations: []
+  timezone: project_timezone
+name: Every supplier's star rating, latest quarter
+slug: supplier-ratings-latest-quarter
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_supplier_ratings_supplier
+  - fct_supplier_ratings_average_star_rating
+tableName: fct_supplier_ratings
+verification: null
+version: 1

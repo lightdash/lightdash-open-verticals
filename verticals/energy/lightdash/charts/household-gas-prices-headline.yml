@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_consumer_prices_month_start_month
+      value: fct_consumer_prices_average_index_2015
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Household gas, {fct_consumer_prices_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#ec4647'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: wholesale-prices-and-bills
+description: The consumer price index for household gas, where 2015 is 100, so 190 means prices nearly
+  twice what they were in 2015. From the ONS. The comparison is with the month before. The line runs from
+  1988.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_prices_month_start_month
+  exploreName: fct_consumer_prices
+  filters:
+    dimensions:
+      and:
+      - id: 4deb0d70-462b-5532-9d6b-a6c640e67e8a
+        operator: equals
+        target:
+          fieldId: fct_consumer_prices_series
+        values:
+        - Gas
+      id: 1086993a-c587-5b42-b2bd-dd357e064a3c
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_prices_average_index_2015
+  sorts:
+  - descending: true
+    fieldId: fct_consumer_prices_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Household gas prices against 2015, latest month
+slug: household-gas-prices-headline
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_consumer_prices_month_start_month
+  - fct_consumer_prices_average_index_2015
+tableName: fct_consumer_prices
+verification: null
+version: 1

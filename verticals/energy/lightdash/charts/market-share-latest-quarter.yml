@@ -1,0 +1,63 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_market_share_total_market_share
+      x: fct_market_share_supplier
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#1f6f8b'
+      m1Name: Market share
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Share of households (%)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-supplier-market
+description: Every supplier with customers in the newest quarter Ofgem has published, largest first, for
+  the fuel chosen at the top. Suppliers below 1% are counted together as Small suppliers.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_market_share_supplier
+  exploreName: fct_market_share
+  filters:
+    dimensions:
+      and:
+      - id: 48768e1a-7eb2-57a2-9a52-58cdf834d0b4
+        operator: equals
+        target:
+          fieldId: fct_market_share_is_latest_quarter
+        values:
+        - true
+      - id: e45178da-3bc2-5a82-a3c4-bb400b70f4ef
+        operator: equals
+        target:
+          fieldId: fct_market_share_has_customers
+        values:
+        - true
+      id: 25807a4e-e525-570c-9a90-3d4b3a572a96
+  limit: 50
+  metricOverrides: {}
+  metrics:
+  - fct_market_share_total_market_share
+  sorts:
+  - descending: true
+    fieldId: fct_market_share_total_market_share
+  tableCalculations: []
+  timezone: project_timezone
+name: Market share by supplier, latest quarter
+slug: market-share-latest-quarter
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_market_share_supplier
+  - fct_market_share_total_market_share
+tableName: fct_market_share
+verification: null
+version: 1

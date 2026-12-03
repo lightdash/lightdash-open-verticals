@@ -1,0 +1,329 @@
+version: 2
+
+models:
+  - name: dim_months
+    description: One row per month from 2003, the hub that joins the monthly sources in the semantic layer. Pick the month here, then metrics from tariff prices and switching (Ofgem), wholesale prices (Ofgem), consumer prices (ONS), Britain's grid (NESO), Ember's electricity and wholesale prices by country, and Citizens Advice supplier ratings (each month shows its quarter's rating). Lightdash keeps each source's totals right across the joins.
+    config:
+      meta:
+        label: Energy by month
+        primary_key: month_start
+        joins:
+          - join: fct_tariff_prices
+            label: Tariff prices
+            sql_on: ${dim_months.month_start} = ${fct_tariff_prices.month_start}
+            relationship: one-to-many
+          - join: fct_wholesale_prices
+            label: Wholesale prices
+            sql_on: ${dim_months.month_start} = ${fct_wholesale_prices.month_start}
+            relationship: one-to-many
+          - join: fct_consumer_prices
+            label: Consumer prices
+            sql_on: ${dim_months.month_start} = ${fct_consumer_prices.month_start}
+            relationship: one-to-many
+          - join: fct_switching
+            label: Switching
+            sql_on: ${dim_months.month_start} = ${fct_switching.month_start}
+            relationship: one-to-many
+          - join: fct_gb_grid_daily
+            label: Britain's grid
+            sql_on: ${dim_months.month_start} = date_trunc(${fct_gb_grid_daily.day}, month)
+            relationship: one-to-many
+          - join: fct_power_by_country_month
+            label: Electricity by country (Ember)
+            sql_on: ${dim_months.month_start} = ${fct_power_by_country_month.month_start}
+            relationship: one-to-many
+          - join: fct_europe_wholesale_prices
+            label: European wholesale prices (Ember)
+            sql_on: ${dim_months.month_start} = ${fct_europe_wholesale_prices.month_start}
+            relationship: one-to-many
+          - join: fct_supplier_ratings
+            label: Supplier ratings
+            sql_on: ${dim_months.month_start} >= ${fct_supplier_ratings.quarter_start} and ${dim_months.month_start} < date_add(${fct_supplier_ratings.quarter_start}, interval 3 month)
+            relationship: one-to-many
+    columns:
+      - name: month_start
+        description: First day of the month.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+
+  - name: fct_wholesale_prices
+    description: Wholesale gas and electricity prices in Great Britain, monthly averages of day-ahead contracts, from Ofgem's wholesale market indicators. Electricity from 2010, gas from 2009.
+    config:
+      meta:
+        spotlight:
+          categories: [wholesale]
+        label: Wholesale prices
+        primary_key: [month_start, fuel]
+        default_time_dimension:
+          field: month_start
+          interval: MONTH
+        metrics:
+          electricity_day_ahead_price:
+            type: average
+            sql: ${TABLE}.price
+            label: Wholesale electricity price
+            description: Average day-ahead baseload price for electricity in Great Britain, in pounds per megawatt hour.
+            format: '"£"#,##0"/MWh"'
+            filters:
+              - fuel: Electricity
+          gas_day_ahead_price:
+            type: average
+            sql: ${TABLE}.price
+            label: Wholesale gas price
+            description: Average day-ahead price for gas at the National Balancing Point, in pence per therm.
+            format: '#,##0"p"'
+            filters:
+              - fuel: Gas
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_start, fuel]
+    columns:
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: fuel
+        description: Electricity or Gas.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Fuel}}}
+      - name: price
+        description: The price as Ofgem quotes it, in the unit in `unit`.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: unit
+        description: £/MWh for electricity, p/therm for gas.
+        config: {meta: {dimension: {label: Unit}}}
+      - name: price_p_per_kwh
+        description: The price in pence per kilowatt hour, so gas and electricity can be compared.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_price_p_per_kwh:
+                type: average
+                label: Wholesale price (p/kWh)
+                description: Average day-ahead wholesale price in pence per kilowatt hour. Group by fuel.
+                format: '0.00"p"'
+
+  - name: fct_consumer_prices
+    description: The consumer price index (2015 = 100) for all items, electricity and gas, monthly from 1988, from the ONS, with the change on a year earlier.
+    config:
+      meta:
+        spotlight:
+          categories: [bills]
+        label: Consumer prices
+        primary_key: [month_start, series]
+        metrics:
+          electricity_inflation:
+            type: average
+            sql: ${TABLE}.annual_change
+            label: Electricity price inflation
+            description: How much household electricity prices rose or fell on the same month a year earlier, from the CPI.
+            format: '0.0%'
+            filters:
+              - series: Electricity
+          gas_inflation:
+            type: average
+            sql: ${TABLE}.annual_change
+            label: Gas price inflation
+            description: How much household gas prices rose or fell on the same month a year earlier, from the CPI.
+            format: '0.0%'
+            filters:
+              - series: Gas
+          all_items_inflation:
+            type: average
+            sql: ${TABLE}.annual_change
+            label: CPI inflation
+            description: How much prices in general rose on the same month a year earlier (CPI, all items).
+            format: '0.0%'
+            filters:
+              - series: All items
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month_start, series]
+    columns:
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, QUARTER, YEAR]}}}
+      - name: series
+        description: All items, Electricity or Gas.
+        config: {meta: {dimension: {label: Prices of}}}
+      - name: index_2015
+        description: The price index, 2015 = 100.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_index_2015:
+                type: average
+                label: Price index (2015 = 100)
+                description: Consumer price index, 2015 = 100. Group by what it is the prices of.
+                format: '0.0'
+      - name: annual_change
+        description: Change in the index on the same month a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_annual_change:
+                type: average
+                label: Change on a year earlier
+                format: '0.0%'
+
+  - name: fct_gb_grid_daily
+    description: Great Britain's electricity by day in UK time, from NESO's historic generation mix, from 2009. Generation is everything supplied to the national grid, imports included. Joined to France's day in the semantic layer.
+    config:
+      meta:
+        spotlight:
+          categories: [britain_grid]
+        label: Britain's grid by day
+        primary_key: day
+        default_time_dimension:
+          field: day
+          interval: MONTH
+        joins:
+          - join: fct_fr_grid_daily
+            label: France
+            sql_on: ${fct_gb_grid_daily.day} = ${fct_fr_grid_daily.local_date} and ${fct_fr_grid_daily.region_code} = 'FR'
+            relationship: one-to-one
+            fields: [avg_co2_g_per_kwh, total_production_gwh, nuclear_share, wind_share]
+        metrics:
+          gb_co2_g_per_kwh:
+            type: number
+            default_time_dimension:
+              field: complete_month_day
+              interval: MONTH
+            label: CO2 intensity, Britain
+            description: Grams of CO2 for each kilowatt hour supplied to Britain's grid, over the days chosen (total CO2 over total generation).
+            format: '0" g/kWh"'
+            sql: safe_divide(${total_co2_tonnes}, ${total_generation_gwh})
+          low_carbon_share:
+            type: number
+            label: Low carbon share
+            description: Share of Britain's supply from nuclear, wind, solar, hydro and biomass.
+            format: '0.0%'
+            sql: safe_divide(${total_low_carbon_gwh}, ${total_generation_gwh})
+          fossil_share:
+            type: number
+            label: Fossil share
+            description: Share of Britain's supply from gas and coal.
+            format: '0.0%'
+            sql: safe_divide(${total_fossil_gwh}, ${total_generation_gwh})
+          wind_share:
+            type: number
+            default_time_dimension:
+              field: complete_month_day
+              interval: MONTH
+            label: Wind share
+            description: Share of Britain's supply from wind farms, large and small.
+            format: '0.0%'
+            sql: safe_divide(${total_wind_gwh}, ${total_generation_gwh})
+          coal_share:
+            type: number
+            label: Coal share
+            description: Share of Britain's supply from coal. Britain's last coal power station closed on 30 September 2024.
+            format: '0.0%'
+            sql: safe_divide(${total_coal_gwh}, ${total_generation_gwh})
+    columns:
+      - name: day
+        description: The day in UK time.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Day, type: date, time_intervals: [DAY, WEEK, MONTH, QUARTER, YEAR]}}}
+      - name: half_hours
+        description: Half hours NESO published for the day (48, or 46 and 50 when the clocks change).
+        config: {meta: {dimension: {hidden: true}}}
+      - name: day_wind_share
+        description: The day's share of electricity from wind, as a dimension, for plotting days against each other.
+        config: {meta: {dimension: {label: Wind share of the day, format: '0%'}}}
+      - name: complete_month_day
+        description: The day, left empty for days in the month still in progress, so a headline compares whole months.
+        config: {meta: {dimension: {label: Day in a complete month, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: is_complete_day
+        description: True when the day has all its half hours.
+        config: {meta: {dimension: {label: Is a complete day}}}
+      - name: is_latest_day
+        description: True for the newest complete day.
+        config: {meta: {dimension: {label: Is the latest complete day}}}
+      - name: is_current_month
+        description: True for days in the month of the newest complete day, which is still filling in.
+        config: {meta: {dimension: {label: Is in the current month}}}
+      - name: generation_gwh
+        description: Electricity supplied to the grid in the day, imports included, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_generation_gwh: {type: sum, label: Electricity supplied (GWh), format: '#,##0'}}}}
+      - name: co2_tonnes
+        description: Tonnes of CO2 from the day's supply, from NESO's carbon intensity.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_co2_tonnes: {type: sum, label: CO2 (tonnes), format: '#,##0'}}}}
+      - name: fossil_gwh
+        description: Gas and coal, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_fossil_gwh: {type: sum, label: Fossil (GWh), format: '#,##0'}}}}
+      - name: low_carbon_gwh
+        description: Nuclear, wind, solar, hydro and biomass, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_low_carbon_gwh: {type: sum, label: Low carbon (GWh), format: '#,##0'}}}}
+      - name: renewable_gwh
+        description: Wind, solar, hydro and biomass, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_renewable_gwh: {type: sum, label: Renewable (GWh), format: '#,##0'}}}}
+      - name: wind_gwh
+        description: Wind, in gigawatt hours.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_wind_gwh: {type: sum, label: Wind (GWh), format: '#,##0'}
+              avg_daily_wind_gwh:
+                type: average
+                label: Wind power a day
+                description: Electricity Britain's wind farms supplied on an average day, in gigawatt hours. On the homepage it compares the last complete month with the one before.
+                format: '#,##0" GWh"'
+                default_time_dimension:
+                  field: complete_month_day
+                  interval: MONTH
+      - name: coal_gwh
+        description: Coal, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_coal_gwh: {type: sum, label: Coal (GWh), format: '#,##0'}}}}
+      - name: gas_gwh
+        description: Gas, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_gas_gwh: {type: sum, label: Gas (GWh), format: '#,##0'}}}}
+      - name: peak_generation_mw
+        description: The highest half hour's supply in the day, in megawatts.
+        config: {meta: {dimension: {hidden: true}, metrics: {max_peak_generation_mw: {type: max, label: Peak supply (MW), format: '#,##0'}}}}
+      - name: cleanest_half_hour_co2
+        description: CO2 per kWh in the day's cleanest half hour.
+        config: {meta: {dimension: {hidden: true}, metrics: {min_cleanest_half_hour_co2: {type: min, label: Cleanest half hour (g CO2 per kWh), format: '0'}}}}
+      - name: dirtiest_half_hour_co2
+        description: CO2 per kWh in the day's dirtiest half hour.
+        config: {meta: {dimension: {hidden: true}, metrics: {max_dirtiest_half_hour_co2: {type: max, label: Dirtiest half hour (g CO2 per kWh), format: '0'}}}}
+
+  - name: fct_gb_generation_by_source
+    description: Great Britain's electricity by day in UK time and source, in gigawatt hours, from NESO, from 2009.
+    config:
+      meta:
+        spotlight:
+          categories: [britain_grid]
+        label: Britain's generation by source
+        primary_key: [day, source]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [day, source]
+    columns:
+      - name: day
+        description: The day in UK time.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Day, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: source
+        description: Gas, Coal, Nuclear, Wind, Solar, Hydro, Biomass, Imports, Storage or Other.
+        config: {meta: {dimension: {label: Source}}}
+      - name: source_order
+        description: Order of the sources, gas first. Sort by it to stack the sources in a fixed order.
+        config: {meta: {dimension: {label: Source order}}}
+      - name: source_group
+        description: Fossil, Low carbon, or Imports, storage and other.
+        config: {meta: {dimension: {label: Kind of source}}}
+      - name: gwh
+        description: Electricity supplied, in gigawatt hours.
+        config: {meta: {dimension: {hidden: true}, metrics: {total_gwh: {type: sum, label: Electricity supplied (GWh), format: '#,##0'}}}}

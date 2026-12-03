@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_price_cap_costs_total_amount
+      splitBy: fct_price_cap_costs_component
+      x: fct_price_cap_costs_period_start
+    optionValues:
+      legendMode: groups
+      legendPosition: top
+      m1Name: Amount
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Wholesale costs=wholesale=#1d3c6e; Network costs=network=#f2a600; Policy costs=policy=#00b894;
+        Operating costs=operating=#6a4ce2; Debt related costs=debt=#c2185b; EBIT=ebit=#f47230; VAT=vat=#9c9c9c;
+        Allowances=adjustment|headroom|payment method=#26c6da; Levelisation=levelisation=#8d6e63
+      stack: normal
+      stackTotalLabels: true
+      xAxisType: time
+      xName: Start of the cap period
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Pounds a year
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-the-price-cap
+description: The costs Ofgem adds up to set the cap, in pounds a year for a typical household, for the
+  payment method chosen at the top. Wholesale costs are what suppliers pay for gas and electricity. Network
+  costs pay for pipes and wires, policy costs for government schemes. EBIT is the profit suppliers are
+  allowed. The cap was set twice a year until October 2022 and every three months since. These are the
+  figures on Ofgem's own chart, which can differ from the cap levels quoted in the news at the time.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_price_cap_costs_period_start
+  - fct_price_cap_costs_component
+  exploreName: fct_price_cap_costs
+  filters:
+    dimensions:
+      and:
+      - id: bb98e1e2-3ccc-5369-8799-b4c49a3df5be
+        operator: equals
+        target:
+          fieldId: fct_price_cap_costs_is_total
+        values:
+        - false
+      id: c9e13beb-0562-51b2-9bb8-23da3ef2f3eb
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_price_cap_costs_total_amount
+  sorts:
+  - descending: false
+    fieldId: fct_price_cap_costs_period_start
+  tableCalculations: []
+  timezone: project_timezone
+name: What the price cap is made of, each cap period
+slug: price-cap-costs-by-period
+spaceSlug: uk-energy-suppliers
+tableConfig:
+  columnOrder:
+  - fct_price_cap_costs_period_start
+  - fct_price_cap_costs_component
+  - fct_price_cap_costs_total_amount
+tableName: fct_price_cap_costs
+verification: null
+version: 1
