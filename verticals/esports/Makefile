@@ -11,6 +11,9 @@ LIGHTDASH_DIR := lightdash
 # Always name the project, so a deploy never lands in whichever project the CLI last used.
 # `:=` with `or`, so an empty value from the environment (an unset CI secret) still gets the pinned project.
 LIGHTDASH_PROJECT := $(or $(LIGHTDASH_PROJECT),8722b7a9-f2e8-4c31-af55-20252da1f5d1)
+# The Google Cloud project that holds the BigQuery datasets. Also read by loaders/bq.py, scripts/build_map_meshes.py, profiles/ and _sources.yml.
+GCP_PROJECT ?= lightdash-analytics
+export GCP_PROJECT
 SOURCE ?=
 FORCE ?=
 
