@@ -10,11 +10,18 @@ config:
           type: markdown
           config:
             content: |-
-              # Who is paying for the AI build-out, and who is getting paid?
+              # $240 billion
 
-              **The cloud companies spent $240 billion on buildings and equipment in the third quarter of 2026, more than six times as much as three years before.**
+              **What the cloud companies spent on buildings and equipment in three months, July to September 2026. Three years earlier it was $38 billion a quarter.**
 
-              What the cloud companies spend, the chips, data centres and power it buys, and who earns from it, all from public data published by the SEC, the US Census Bureau, the EIA, Epoch AI and the Taiwan Stock Exchange.
+              Follow the money: who is paying for the AI build-out, what it buys (chips, data centres and the power to run them) and who gets paid. All from public data published by the SEC, the US Census Bureau, the EIA, Epoch AI and the Taiwan Stock Exchange.
+        - id: hero-chart
+          type: markdown
+          config:
+            content: |-
+              ![Cloud company spending on buildings and equipment each quarter since 2015, flat for years and then rising steeply from 2023](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/cloud-spending.png)
+
+              Spending on buildings and equipment by the six cloud companies, each quarter since 2015.
     - id: hero
       blocks:
         - id: ask
@@ -40,7 +47,7 @@ config:
         - id: headline-numbers
           type: metrics
           config:
-            title: The numbers right now
+            title: The money, month by month
             items:
               - tableName: fct_construction
                 metricName: data_centre_construction_annual_rate
@@ -56,21 +63,35 @@ config:
                 label: AI server makers' revenue
     - id: story
       blocks:
-        - id: start-here
-          type: collection
+        - id: follow-the-money
+          type: resources
           config:
-            title: Start with the story
-            source: manual
-            layout: list
+            title: Follow the money
+            layout: card
+            showDescriptions: true
             items:
-              - contentType: dashboard
-                slug: the-ai-build-out
-              - contentType: dashboard
-                slug: ai-chips-and-data-centres
-              - contentType: dashboard
-                slug: who-earns-from-the-ai-build-out
-              - contentType: dashboard
-                slug: ai-hardware-coming-into-the-us
+              - kind: link
+                title: "1. Who is paying"
+                description: Cloud spending against chips, servers and buildings.
+                url: /projects/ai-infrastructure/dashboards/the-ai-build-out/view
+                imageUrl: https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/the-ai-build-out.png
+              - kind: link
+                title: "2. What it buys"
+                description: AI chips, and the data centres and power they need.
+                url: /projects/ai-infrastructure/dashboards/ai-chips-and-data-centres/view
+                imageUrl: https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/chips-and-data-centres.png
+              - kind: link
+                title: "3. Who gets paid"
+                description: The chip makers and suppliers earning from it.
+                url: /projects/ai-infrastructure/dashboards/who-earns-from-the-ai-build-out/view
+                imageUrl: https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/who-earns.png
+              - kind: link
+                title: "4. What comes in"
+                description: Servers, chips and parts arriving in the US each month.
+                url: /projects/ai-infrastructure/dashboards/ai-hardware-coming-into-the-us/view
+                imageUrl: https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/hardware-imports.png
+    - id: sources-and-talk
+      blocks:
         - id: sources
           type: resources
           config:
@@ -94,8 +115,6 @@ config:
                 title: EIA electricity sales
                 description: Power sold in every US state.
                 url: https://www.eia.gov/electricity/data/eia861m/
-    - id: talk
-      blocks:
         - id: own-data
           type: cta
           config:
