@@ -2,17 +2,35 @@
 
 Open-data industry showcases for Lightdash, one per folder under `verticals/<name>/`. Each is a self-contained project: Python loaders pull public data into BigQuery, dbt models it, and `lightdash/` holds the charts, dashboards, data apps and chart types deployed to its Lightdash project. This repository is **public**: everything you commit is published.
 
+## Lightdash staff or not
+
+Ask the person you are working for, if you cannot tell. The answer decides which half of this file applies.
+
+**Not Lightdash staff.** You run a vertical against your own BigQuery project and your own Lightdash. These belong to Lightdash and are not yours to use, even if a default or a doc names them:
+- the `lightdash-analytics` Google Cloud project and its `lightdash_demo_*` datasets;
+- `analytics.lightdash.cloud` and `demo.lightdash.com`;
+- this repository's workflows, GitHub Environments and secrets;
+- the private `lightdash/lightdash-verticals` factory.
+
+So:
+- set `GCP_PROJECT`, `LIGHTDASH_URL`, `LIGHTDASH_PROJECT` and `LIGHTDASH_API_KEY` to your own before any target that reads or writes. Where a vertical's README does not mention `GCP_PROJECT`, its datasets are fixed to `lightdash-analytics`; change `profiles/` and `loaders/bq.py` to your project first.
+- skip `make sync-dev-raw`, which copies between Lightdash's datasets;
+- skip `make upload-theme`, which changes a whole Lightdash organization;
+- pull requests are welcome. Lightdash runs the refresh after merging.
+
+**Lightdash staff.** You may run the shared workflows, use the environments and the factory, and point targets at the analytics instance. Deploys to `demo.lightdash.com` happen only through the Refresh and Admin workflows; never deploy there by hand.
+
 ## Work on a vertical
 
 1. `cd verticals/<name>` and read its `README.md` (sources, licences, what each dashboard answers) and `make help` (every command).
 2. `make install`, then `make test` and `make validate`. These three are exactly what a pull request's CI runs, with no credentials, so green here means green there.
-3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs your own credentials: Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT` where the README lists it) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
+3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs credentials (see above for whose): Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT` where the README lists it) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
 4. Before committing, run `python3 scripts/verticals.py check` from the repository root. It fails on any file you could commit under `verticals/` that holds a local path or private host, and on `showcase.json` fields that are not public.
 
 ## Ship a change
 
-- Open a pull request; never push to main. The required check is `all-checks`, which fails if any vertical the change touches fails its tests. Merge only when every check is green.
-- Merging starts `Refresh` for the verticals the change touched (load, build, deploy, upload, chart check), then `Admin` (chart types, data app thumbnails, homepages). Watch them with `gh run list -R lightdash/lightdash-open-verticals` and read the failed step's log; the change is done when both are green.
+- Open a pull request; never push to main. The required check is `all-checks`, which fails if any vertical the change touches fails its tests. Staff merge only when every check is green; everyone else's pull request is merged by staff.
+- Staff only, from here down. Merging starts `Refresh` for the verticals the change touched (load, build, deploy, upload, chart check), then `Admin` (chart types, data app thumbnails, homepages). Watch them with `gh run list -R lightdash/lightdash-open-verticals` and read the failed step's log; the change is done when both are green.
 - To rerun one by hand: `gh workflow run refresh.yml -R lightdash/lightdash-open-verticals -f vertical=<name>`.
 
 ## Shared machinery
