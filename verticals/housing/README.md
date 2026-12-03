@@ -96,6 +96,19 @@ You need:
 - [`uv`](https://docs.astral.sh/uv/) and Node 24
 - Room for the data: the sales file alone is about 5.5 GB to download, and a full load takes a while
 
+### Environment variables for a local run
+
+| Variable | Needed by | Value |
+|---|---|---|
+| `LIGHTDASH_URL` | `make deploy`, `make upload` and every other target that talks to Lightdash | The address of your Lightdash instance, such as `https://app.lightdash.cloud` |
+| `LIGHTDASH_API_KEY` | The same targets | A Lightdash personal access token (Settings, then Personal access tokens). Uploading custom chart types and homepages needs Admin on the project |
+| `LIGHTDASH_PROJECT` | The same targets | The UUID of your Lightdash project: printed by `lightdash deploy --create`, and in the project's URL |
+| `GCP_PROJECT` | `make load`, `make build`, `make deploy` | Your Google Cloud project with BigQuery. Read by the loaders, `profiles/profiles.yml` and the dbt sources; without it they use the maintainers' project, which you cannot write to |
+| Google credentials | `make load`, `make build`, `make deploy` | Run `make auth` to sign in with your own Google account (application default credentials, used by the default `dev` target). Or set `GOOGLE_APPLICATION_CREDENTIALS` to a service account key file and `DBT_TARGET=ci`, as the weekly refresh does. The account must be able to create tables and run jobs in BigQuery (for example the BigQuery Data Editor and BigQuery Job User roles) |
+| `EPC_API_TOKEN` (optional) | `make load SOURCE=energy_certificates` only | Your token from the energy certificates service; the source is loaded by hand, not by the weekly refresh |
+
+The weekly refresh sets these from each vertical's GitHub environment secrets. Locally, export them in your shell. A Lightdash target stops with `Set LIGHTDASH_URL ...`, `Set LIGHTDASH_API_KEY ...` or `Set LIGHTDASH_PROJECT ...` when one is missing; it never falls back to another instance.
+
 Point the project at your own Google Cloud project, create the raw dataset the loaders write to, then install:
 
 ```bash
@@ -128,7 +141,7 @@ make upload   # charts, dashboards and the AI agent, then pins the lead dashboar
 lightdash upload --homepages housing --publish --project "$LIGHTDASH_PROJECT" -p ./lightdash   # the project homepage
 ```
 
-Before `make upload`, change the email in `lightdash/spaces/*.space.yml` to your own Lightdash user, or remove the `users` entries. The AI agent in `lightdash/ai-agents` needs Lightdash's AI features; delete the folder if your instance does not have them. After that, `make deploy` and `make upload` redeploy your changes. Both stop with a message if `LIGHTDASH_PROJECT` is not set. Run `make` to list every command.
+The spaces in `lightdash/spaces` are open to everyone in the project and name no users, so they upload as they are. The AI agent in `lightdash/ai-agents` needs Lightdash's AI features; delete the folder if your instance does not have them. After that, `make deploy` and `make upload` redeploy your changes. Both stop with a message if `LIGHTDASH_PROJECT` is not set. Run `make` to list every command.
 
 `DBT_TARGET=ci` switches to the `ci` target, which uses application default credentials (a service account key named by `GOOGLE_APPLICATION_CREDENTIALS`, or Workload Identity Federation) and the `lightdash_demo_housing` datasets, with raw data in `lightdash_demo_housing_raw`. That is what the monorepo's weekly `Refresh` workflow uses: at the `cron` in `showcase.json` it reloads any source with a new edition, rebuilds, redeploys, and checks every source is fresh. The `Admin` workflow then uploads the chart types and publishes the homepage.
 

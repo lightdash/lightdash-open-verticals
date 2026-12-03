@@ -17,6 +17,18 @@ make install
 make auth
 ```
 
+### Environment variables for a local run
+
+| Variable | Needed by | Value |
+|---|---|---|
+| `LIGHTDASH_URL` | `make deploy`, `make upload` and every other target that talks to Lightdash | The address of your Lightdash instance, such as `https://app.lightdash.cloud` |
+| `LIGHTDASH_API_KEY` | The same targets | A Lightdash personal access token (Settings, then Personal access tokens). Uploading custom chart types and homepages needs Admin on the project |
+| `LIGHTDASH_PROJECT` | The same targets | The UUID of your Lightdash project: printed by `lightdash deploy --create`, and in the project's URL |
+| Google Cloud project | `make load`, `make build`, `make deploy` | Not read from the environment yet: this vertical uses the `lightdash-analytics` project, written in `loaders/bq.py` (`PROJECT`), `profiles/profiles.yml` and `dbt/models/staging/_sources.yml` (`database`). To run it in your own Google Cloud project, change all three |
+| Google credentials | `make load`, `make build`, `make deploy` | Run `make auth` to sign in with your own Google account (application default credentials, used by the default `dev` target). Or set `GOOGLE_APPLICATION_CREDENTIALS` to a service account key file and `DBT_TARGET=ci`, as the weekly refresh does. The account must be able to create tables and run jobs in BigQuery (for example the BigQuery Data Editor and BigQuery Job User roles) |
+
+The weekly refresh sets these from each vertical's GitHub environment secrets. Locally, export them in your shell. A Lightdash target stops with `Set LIGHTDASH_URL ...`, `Set LIGHTDASH_API_KEY ...` or `Set LIGHTDASH_PROJECT ...` when one is missing; it never falls back to another instance.
+
 ## Commands
 
 Run `make` to list everything. The common ones:
