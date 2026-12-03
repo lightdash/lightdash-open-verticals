@@ -9,6 +9,9 @@ models:
           categories: [sales]
         label: Retail sales
         primary_key: [sector, month_start]
+        default_time_dimension:
+          field: month_start
+          interval: MONTH
         joins:
           - join: dim_months
             label: Prices that month
@@ -46,7 +49,7 @@ models:
       - name: month_start
         description: First day of the month. ONS reporting months are four or five weeks long and do not start exactly on the first.
         data_tests: [not_null]
-        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
       - name: year
         description: Calendar year.
         config: {meta: {dimension: {label: Year, format: '0'}}}
@@ -85,6 +88,13 @@ models:
                 label: Average weekly sales (£m)
                 description: Value of an average week's sales, in millions of pounds of the day. Averaged across the months in view.
                 format: '[$£]#,##0,,"M"'
+              uk_weekly_retail_sales:
+                type: average
+                label: Spent in British shops a week
+                description: Value of an average week's sales across all retailing in Great Britain (petrol stations left out), in pounds of the day and not seasonally adjusted. For one month it is that month's published figure.
+                format: '[$£]#,##0.0,,,"bn"'
+                filters:
+                  - sector: All retailing
       - name: monthly_sales_gbp
         description: Sales in the whole reporting month, in pounds. Five week months are bigger than four week months for that reason alone.
         config:

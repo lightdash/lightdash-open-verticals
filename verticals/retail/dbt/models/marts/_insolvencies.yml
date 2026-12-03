@@ -9,6 +9,9 @@ models:
           categories: [insolvencies]
         label: Company insolvencies
         primary_key: insolvency_id
+        default_time_dimension:
+          field: month
+          interval: MONTH
     data_tests:
       - dbt_utils.unique_combination_of_columns:
           arguments:
@@ -21,7 +24,7 @@ models:
       - name: month
         description: The month the insolvency was registered with Companies House, or the date of the court order for a compulsory liquidation.
         data_tests: [not_null]
-        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
       - name: year
         description: Calendar year the insolvency was registered.
         config: {meta: {dimension: {label: Year, format: '0'}}}
@@ -76,7 +79,7 @@ models:
               retail_insolvencies:
                 type: sum
                 label: Retail insolvencies
-                description: Retail companies (industry division 47) that entered insolvency.
+                description: Retail companies (industry division 47) that entered insolvency, in Great Britain.
                 format: '#,##0'
                 filters:
                   - is_retail: true

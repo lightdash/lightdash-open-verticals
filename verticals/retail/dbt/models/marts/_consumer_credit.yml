@@ -9,6 +9,9 @@ models:
           categories: [spending]
         label: Consumer credit
         primary_key: [product, month_start]
+        default_time_dimension:
+          field: month_start
+          interval: MONTH
         joins:
           - join: dim_months
             label: Prices that month
@@ -45,7 +48,7 @@ models:
       - name: month_start
         description: The month. The Bank dates each figure to the month's last day.
         data_tests: [not_null]
-        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
       - name: year
         config: {meta: {dimension: {label: Year, format: '0'}}}
       - name: month_of_year
@@ -70,6 +73,14 @@ models:
                 description: Amount owed at the end of the month, seasonally adjusted, in pounds. Kinds of credit add up; across several months it is the average month.
                 sql: sum(${TABLE}.owed_sa_millions) * 1e6 / nullif(count(distinct ${TABLE}.month_start), 0)
                 format: '[$£]#,##0.0,,,"bn"'
+              owed_on_credit_cards:
+                type: sum
+                label: Owed on credit cards
+                description: What UK households owe on credit cards at the end of the month, seasonally adjusted, in pounds. For one month it is that month's figure.
+                sql: ${TABLE}.owed_sa_millions * 1e6
+                format: '[$£]#,##0.0,,,"bn"'
+                filters:
+                  - product: Credit cards
       - name: owed_nsa_millions
         description: Amount owed at the end of the month, not seasonally adjusted, in millions of pounds.
         config:
