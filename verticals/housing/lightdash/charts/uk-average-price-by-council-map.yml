@@ -1,13 +1,20 @@
 chartConfig:
   config:
+    backgroundColor: '#ffffff'
     colorRange:
-    - '#eaf3f7'
-    - '#9cc5d4'
-    - '#1f6f8b'
-    - '#123f50'
-    - '#071e27'
+    - '#fff5d6'
+    - '#fdc46b'
+    - '#f28a3c'
+    - '#d9512a'
+    - '#a82a1e'
+    - '#76141a'
+    - '#4d0b14'
+    - '#4d0b14'
+    - '#4d0b14'
+    - '#4d0b14'
+    - '#4d0b14'
     customGeoJsonUrl: https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=1%3D1&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
-    dataLayerOpacity: 0.9
+    dataLayerOpacity: 1
     defaultCenterLat: 55.0
     defaultCenterLon: -3.6
     defaultZoom: 6
@@ -24,9 +31,9 @@ chartConfig:
     locationFieldId: fct_house_price_index_area_code
     locationType: area
     mapType: custom
-    noDataColor: '#e5e7eb'
+    noDataColor: '#d1d5db'
     showLegend: true
-    tileBackground: light
+    tileBackground: none
     valueFieldId: fct_house_price_index_index_average_price
   type: map
 contentType: chart
