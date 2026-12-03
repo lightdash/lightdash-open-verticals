@@ -5,7 +5,7 @@
     verticals.py matrix --event push --changed-file verticals/a/x.sql   verticals a push touched
     verticals.py matrix --event workflow_dispatch [--only <name>]       one vertical, or every shared one
     verticals.py matrix ... --kind admin|admin-demo|validate                      Admin keeps those with chart types,
-                                                                        homepages or app thumbnails; Validate
+                                                                        homepages, app thumbnails or announcements; Validate
                                                                         also covers verticals with their own
                                                                         workflows
     verticals.py render-schedules | render-secrets | check
@@ -102,7 +102,8 @@ def for_changes(root: Path, paths: list[str]) -> list[str]:
 def has_admin_content(root: Path, name: str) -> bool:
     lightdash = root / "verticals" / name / "lightdash"
     return any((lightdash / "chart-types").glob("*/lightdash-app.yml")) or \
-        any((lightdash / "homepages").glob("*.yml")) or any((lightdash / "apps").glob("*/thumbnail.png"))
+        any((lightdash / "homepages").glob("*.yml")) or any((lightdash / "apps").glob("*/thumbnail.png")) or \
+        (lightdash / "announcements.yml").is_file()
 
 
 def matrix(root: Path, event: str, cron: str, changed: list[str], only: str, kind: str) -> list[str]:

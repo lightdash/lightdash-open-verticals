@@ -5,7 +5,8 @@ name: Admin
 # in its `<name>-admin` environment, whose token is an Admin service account on that project only (main only); the
 # refresh keeps its Developer token. Runs after every Refresh for the verticals it refreshed, so a homepage lands
 # after the dashboards it links to. The demo leg mirrors it on the demo admin copy (`<name>-admin-demo`) and never
-# fails the run. Verticals with no chart types, homepages or thumbnails are skipped.
+# fails the run. Verticals with no chart types, homepages or thumbnails are skipped. A vertical with
+# lightdash/announcements.yml also gets its homepage announcements set to match that file.
 
 on:
   push:
@@ -15,6 +16,8 @@ on:
       - "verticals/*/lightdash/homepages/**"
       - "verticals/*/lightdash/apps/*/thumbnail.png"
       - "verticals/*/lightdash/check_chart_types.py"
+      - "verticals/*/lightdash/announcements.yml"
+      - "verticals/*/lightdash/announcements.py"
   workflow_run:
     workflows: [Refresh]
     types: [completed]
@@ -121,6 +124,8 @@ jobs:
         with:
           node-version: "24"
 
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+
       - name: Install the Lightdash CLI
         run: npm install -g --ignore-scripts "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
 
@@ -155,6 +160,14 @@ jobs:
           if [ ${#names[@]} -eq 0 ]; then echo "no homepages"; exit 0; fi
           lightdash upload --homepages "${names[@]}" --publish --project "$LIGHTDASH_PROJECT" -p ./lightdash
 
+      # Announcements live on the server, not in the homepage upload: make the project's feed match the file.
+      - name: Set homepage announcements
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
+        run: |
+          [ -f lightdash/announcements.yml ] || { echo "no announcements"; exit 0; }
+          uv run --no-project --with pyyaml==6.0.2 python lightdash/announcements.py "$LIGHTDASH_PROJECT"
+
   demo:
     needs: plan
     if: needs.plan.outputs.demo != '[]'
@@ -182,6 +195,8 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version: "24"
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
 
       - name: Install the Lightdash CLI
         run: npm install -g --ignore-scripts "@lightdash/cli@${LIGHTDASH_CLI_VERSION}"
@@ -215,3 +230,11 @@ jobs:
           mapfile -t names < <(python3 lightdash/check_chart_types.py --homepage-names)
           if [ ${#names[@]} -eq 0 ]; then echo "no homepages"; exit 0; fi
           lightdash upload --homepages "${names[@]}" --publish --project "$LIGHTDASH_PROJECT" -p ./lightdash
+
+      # Announcements live on the server, not in the homepage upload: make the project's feed match the file.
+      - name: Set homepage announcements on the demo
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+        run: |
+          [ -f lightdash/announcements.yml ] || { echo "no announcements"; exit 0; }
+          uv run --no-project --with pyyaml==6.0.2 python lightdash/announcements.py "$LIGHTDASH_PROJECT"

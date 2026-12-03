@@ -201,3 +201,10 @@ def test_check_skips_git_ignored_files_but_not_untracked_ones(root, capsys):
     assert v.main(["--root", str(root), "check"]) == 1
     out = capsys.readouterr().out
     assert "notes.md" in out and ".venv" not in out
+
+
+def test_admin_covers_a_vertical_with_only_announcements(root, capsys):
+    news = vertical(root, "news") / "lightdash"
+    news.mkdir()
+    (news / "announcements.yml").write_text("- title: x\n")
+    assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin") == ["news"]
