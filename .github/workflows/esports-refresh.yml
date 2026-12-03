@@ -75,6 +75,13 @@ jobs:
           npm_config_ignore_scripts: "true"
         run: make install
 
+      # Set when esports also runs on demo.lightdash.com; the demo steps are skipped without it.
+      - name: Is esports on the demo
+        id: demo
+        env:
+          DEMO_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+        run: if [ -n "$DEMO_KEY" ]; then echo "on=true" >> "$GITHUB_OUTPUT"; fi
+
       # dbt reads profiles/profiles.yml (target ci), which uses these application default credentials.
       # Keyless once the environment has the Workload Identity Federation variables; the key secret is the fallback.
       - name: Authenticate to Google Cloud (Workload Identity Federation)
@@ -119,6 +126,26 @@ jobs:
       - name: Upload charts and dashboards
         env:
           LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
+        run: make upload
+
+      # The same deploy and upload to esports' copy on demo.lightdash.com, through the demo's admin copy. A demo-side
+      # failure must not fail the analytics refresh.
+      - name: Deploy semantic layer to the public demo
+        if: steps.demo.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+          LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
+          LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
+        run: make deploy
+
+      - name: Upload charts and dashboards to the public demo
+        if: steps.demo.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+          LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
+          LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
         run: make upload
 
       - name: Fail the run if a source failed to load
