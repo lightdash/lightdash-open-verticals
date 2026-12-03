@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_hn_launches_posted_year
+      value: fct_hn_launches_median_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on last year
+      comparisonSource: previousPeriod
+      label: Median points, {fct_hn_launches_posted_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: The middle number of points (upvotes) that YC companies' Launch HN posts received this year,
+  against last year. It peaked in 2023 at about 160 and has fallen since, to about 70 this year. From
+  Hacker News, through the HN Algolia search API. Posts are matched to a YC company on the name and batch
+  in the title; posts by people outside YC who borrowed the Launch HN name are left unmatched.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_hn_launches_posted_year
+  exploreName: fct_hn_launches
+  filters:
+    dimensions:
+      and:
+      - id: cc501a5b-c731-5820-8f6d-ec4385f51fdb
+        operator: equals
+        target:
+          fieldId: fct_hn_launches_is_matched
+        values:
+        - true
+      - id: 6282a020-2e10-5c44-9bc8-210d5bc88e03
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_hn_launches_posted_year
+        values:
+        - 2017
+      id: d6a1e2ae-be96-5b90-a23e-8016616c5fe2
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_hn_launches_median_points
+  sorts:
+  - descending: true
+    fieldId: fct_hn_launches_posted_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Median points for a YC launch this year
+slug: median-points-headline
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_hn_launches_posted_year
+  - fct_hn_launches_median_points
+tableName: fct_hn_launches
+verification: null
+version: 1

@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_yc_companies_total_companies
+      x: fct_yc_companies_country
+    optionValues:
+      m1Color: '#1a9e8f'
+      m1Name: Companies
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Companies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: YC companies by the country of the first location on their directory page, across all batches.
+  About three quarters are in the United States, followed by the United Kingdom, India and Canada. A company's
+  location is where it is today, not where it started. From Y Combinator's public company directory, as
+  copied daily by the yc-oss API. It lists only companies with a public page on YC's site, so companies
+  that never launched publicly are missing and older batches look smaller and more successful than they
+  were.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_country
+  exploreName: fct_yc_companies
+  filters:
+    dimensions:
+      and:
+      - id: 8da92348-5914-5f60-8226-d010e1a5bec1
+        operator: notNull
+        target:
+          fieldId: fct_yc_companies_country
+        values: []
+      - id: cdb7da43-c1c0-5485-89c9-ab61cf11fd7e
+        operator: notEquals
+        target:
+          fieldId: fct_yc_companies_country
+        values:
+        - Remote
+      id: e7428a8a-e60c-533b-a016-7fcfb2f1f79f
+  limit: 12
+  metricOverrides: {}
+  metrics:
+  - fct_yc_companies_total_companies
+  sorts:
+  - descending: true
+    fieldId: fct_yc_companies_total_companies
+  tableCalculations: []
+  timezone: project_timezone
+name: Where YC companies are based
+slug: where-yc-companies-are
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_country
+  - fct_yc_companies_total_companies
+tableName: fct_yc_companies
+verification: null
+version: 1

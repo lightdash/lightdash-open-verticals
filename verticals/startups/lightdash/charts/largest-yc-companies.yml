@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    columns:
+      fct_yc_companies_batch:
+        name: Batch
+        visible: true
+      fct_yc_companies_company:
+        name: Company
+        visible: true
+      fct_yc_companies_country:
+        name: Country
+        visible: true
+      fct_yc_companies_industry:
+        name: Industry
+        visible: true
+      fct_yc_companies_one_liner:
+        name: What it does
+        visible: true
+      fct_yc_companies_status:
+        name: Status
+        visible: true
+      fct_yc_companies_team_size:
+        name: People
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: YC companies with the most people as YC lists them today, with their batch, status, industry,
+  country and one-line description. Team sizes come from the companies' own YC pages and are not always
+  up to date. From Y Combinator's public company directory, as copied daily by the yc-oss API. It lists
+  only companies with a public page on YC's site, so companies that never launched publicly are missing
+  and older batches look smaller and more successful than they were.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_company
+  - fct_yc_companies_batch
+  - fct_yc_companies_status
+  - fct_yc_companies_industry
+  - fct_yc_companies_country
+  - fct_yc_companies_one_liner
+  - fct_yc_companies_team_size
+  exploreName: fct_yc_companies
+  filters: {}
+  limit: 25
+  metricOverrides: {}
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: fct_yc_companies_team_size
+  tableCalculations: []
+  timezone: project_timezone
+name: The 25 largest YC companies by team size
+slug: largest-yc-companies
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_company
+  - fct_yc_companies_batch
+  - fct_yc_companies_status
+  - fct_yc_companies_industry
+  - fct_yc_companies_country
+  - fct_yc_companies_one_liner
+  - fct_yc_companies_team_size
+tableName: fct_yc_companies
+verification: null
+version: 1

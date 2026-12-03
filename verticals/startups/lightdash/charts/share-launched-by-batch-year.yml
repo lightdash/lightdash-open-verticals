@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_yc_companies_share_launched_on_hn
+      x: fct_yc_companies_batch_year
+    optionValues:
+      m1Color: '#1a9e8f'
+      m1Name: Launched on Hacker News
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: Batch year
+      yName: Share of companies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: Of the companies in each batch year, the share with a Launch HN post matched to them. About
+  a quarter from 2017 to 2021, falling to about one in eight in 2024 and 2025 as batches grew. Recent
+  companies may still launch. From Hacker News, through the HN Algolia search API. Posts are matched to
+  a YC company on the name and batch in the title; posts by people outside YC who borrowed the Launch
+  HN name are left unmatched. From Y Combinator's public company directory, as copied daily by the yc-oss
+  API. It lists only companies with a public page on YC's site, so companies that never launched publicly
+  are missing and older batches look smaller and more successful than they were.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_batch_year
+  exploreName: fct_yc_companies
+  filters:
+    dimensions:
+      and:
+      - id: 8d8d0f60-95c5-5b63-8f2e-f9b652714622
+        operator: equals
+        target:
+          fieldId: fct_yc_companies_is_upcoming
+        values:
+        - false
+      - id: 9d8c7c3c-868e-5761-b78f-dc8f0949d550
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_yc_companies_batch_year
+        values:
+        - 2017
+      id: 1d903bd0-ff71-5bec-ab48-8aa8e5004a95
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_yc_companies_share_launched_on_hn
+  sorts:
+  - descending: false
+    fieldId: fct_yc_companies_batch_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of each year's YC companies that launched on Hacker News
+slug: share-launched-by-batch-year
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_batch_year
+  - fct_yc_companies_share_launched_on_hn
+tableName: fct_yc_companies
+verification: null
+version: 1

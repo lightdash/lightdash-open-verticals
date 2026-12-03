@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_tags_companies_with_tag
+      x: fct_company_tags_tag
+    optionValues:
+      m1Color: '#f26522'
+      m1Name: Companies
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Companies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: The tags most often listed by companies in batches from 2025 on. AI is on about half of them,
+  followed by business software, developer tools, robotics and infrastructure. A company lists several
+  tags, so the bars add up to more than the number of companies. From Y Combinator's public company directory,
+  as copied daily by the yc-oss API. It lists only companies with a public page on YC's site, so companies
+  that never launched publicly are missing and older batches look smaller and more successful than they
+  were.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_tags_tag
+  exploreName: fct_company_tags
+  filters:
+    dimensions:
+      and:
+      - id: 7f3ffb82-a28b-57f9-8a2a-ecbb1148e519
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_yc_companies_batch_year
+        values:
+        - 2025
+      - id: 561d7698-e060-545a-ac28-f2a2379b5be9
+        operator: equals
+        target:
+          fieldId: fct_yc_companies_is_upcoming
+        values:
+        - false
+      id: 438563fb-c4ec-5602-b097-ebdaa537543b
+  limit: 15
+  metricOverrides: {}
+  metrics:
+  - fct_company_tags_companies_with_tag
+  sorts:
+  - descending: true
+    fieldId: fct_company_tags_companies_with_tag
+  tableCalculations: []
+  timezone: project_timezone
+name: What YC companies since 2025 say they do
+slug: top-tags-since-2025
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_company_tags_tag
+  - fct_company_tags_companies_with_tag
+tableName: fct_company_tags
+verification: null
+version: 1

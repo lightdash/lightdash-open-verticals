@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_hn_launches_posted_year
+      value: fct_hn_launches_median_days_after_batch_start
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on last year
+      comparisonSource: previousPeriod
+      label: Days after batch start, {fct_hn_launches_posted_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#3b6fb6'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: The middle number of days between the start of a company's batch and its Launch HN post,
+  for posts this year, against last year. Most companies launch two to three months in, around Demo Day.
+  Batch start dates are approximate. From Hacker News, through the HN Algolia search API. Posts are matched
+  to a YC company on the name and batch in the title; posts by people outside YC who borrowed the Launch
+  HN name are left unmatched.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_hn_launches_posted_year
+  exploreName: fct_hn_launches
+  filters:
+    dimensions:
+      and:
+      - id: 83bd2e49-c3c2-561a-ba0e-ae3e8aaca2dc
+        operator: equals
+        target:
+          fieldId: fct_hn_launches_is_matched
+        values:
+        - true
+      - id: e479cd5a-90aa-5c1e-bd3c-725288862ac3
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_hn_launches_posted_year
+        values:
+        - 2017
+      id: 1d4d69b8-2aa6-5479-97e6-33f5ab0a0fb3
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_hn_launches_median_days_after_batch_start
+  sorts:
+  - descending: true
+    fieldId: fct_hn_launches_posted_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Median days from batch start to a YC launch
+slug: median-days-headline
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_hn_launches_posted_year
+  - fct_hn_launches_median_days_after_batch_start
+tableName: fct_hn_launches
+verification: null
+version: 1

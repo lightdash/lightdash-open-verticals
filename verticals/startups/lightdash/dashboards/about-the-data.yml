@@ -1,0 +1,75 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where each source comes from, its licence, how the sources join, and when each was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: y-combinator
+tabs: []
+tiles:
+- h: 8
+  properties:
+    content: '**Y Combinator''s company directory.** Every company with a public page on ycombinator.com/companies,
+      one row per company, with batch, status, industry, tags, locations and team size. YC publishes no
+      API; the community yc-oss project copies the directory every day from the search index behind YC''s
+      site, and this project loads that copy. No licence is stated; it is used here for a non-commercial
+      showcase with attribution, and is not endorsed by Y Combinator.
+
+
+      **Hacker News Launch HN posts.** Every Hacker News story whose title starts with Launch HN, with
+      its points and comments, through the HN Search API by Algolia.
+
+
+      **How the sources join.** A Launch HN post is matched to a YC company when the name in its title,
+      reduced to letters and digits, matches the company''s name, page name or a former name, and the
+      batch in the title matches the company''s batch. Posts without a batch in the title match only when
+      exactly one company has that name and its batch began before the post. About 92% of posts with a
+      batch in the title match one company. The join is in the semantic layer: Launch HN posts join YC
+      companies, and YC batches join both.
+
+
+      **SEC Form D raises.** Every private raise filed with the SEC on Form D since 2008, from the SEC''s
+      quarterly data sets, with investment funds left out. A raise is a company''s first filing and its
+      amendments. It is matched to a YC company when the issuer''s name, with Inc., Corp. or LLC removed,
+      is a name only that company has used, the issuer is a corporation incorporated within four years
+      before the batch, and it filed no earlier than a year before the batch. Form D raises join YC companies
+      in the semantic layer.
+
+
+      **Batch start dates are approximate.** YC does not publish them, so winter batches start in January,
+      spring in April, summer in June and fall in September.
+
+
+      **Working on AI** means an AI tag (AI, Generative AI, Machine Learning, AI Assistant and similar)
+      or AI words in the one-line description.
+
+
+      [Y Combinator, batch by batch](../y-combinator-batch-by-batch/view) · [Launching on Hacker News](../launching-on-hacker-news/view)
+      · [Raising money after YC](../raising-money-after-yc/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Data sources and when they were last loaded
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Sources, licences and latest loads
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 8
+verification: null
+version: 1

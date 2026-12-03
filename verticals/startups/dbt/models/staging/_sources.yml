@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher data loaded as it arrives by the loaders in this repo.
+    database: lightdash-analytics
+    schema: lightdash_demo_startups_raw
+    tables:
+      - name: yc_companies
+        description: Every launched Y Combinator company, one row per company, from the yc-oss copy of YC's directory. Lists are joined with " | ".
+      - name: hn_launches
+        description: Every Hacker News post whose title starts with "Launch HN", from the HN Algolia search API.
+      - name: sec_form_d_issuers
+        description: Companies named on SEC Form D filings (ISSUERS.tsv), one row per quarter, filing and issuer. Investment funds are dropped.
+      - name: sec_form_d_offerings
+        description: What each SEC Form D filing offered and sold (OFFERING.tsv, with filing date and form type), one row per quarter and filing.
+      - name: _load_log
+        description: One row per load attempt.

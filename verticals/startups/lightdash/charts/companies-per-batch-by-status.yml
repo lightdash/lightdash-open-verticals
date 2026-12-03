@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_yc_companies_total_companies
+      splitBy: fct_yc_companies_status
+      x: fct_yc_companies_batch_start_day
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Active=active=#1a9e8f; Acquired=acquired=#3b6fb6; Public=public=#7b4fa8; Inactive=inactive=#9aa5b1
+      stack: normal
+      xAxisType: time
+      xName: Batch
+      xTimeFormat: '{yyyy}'
+      yName: Companies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: 'Every YC batch since 2005, with each company coloured by its status today. Batches grew
+  from 8 companies in 2005 to about 400 in 2021 and 2022. From 2024 there are four smaller batches a year.
+  Older batches are mostly acquired or shut down; recent ones are nearly all still active. Status is what
+  YC lists today: Active, Acquired, Public, or Inactive (shut down). From Y Combinator''s public company
+  directory, as copied daily by the yc-oss API. It lists only companies with a public page on YC''s site,
+  so companies that never launched publicly are missing and older batches look smaller and more successful
+  than they were.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_batch_start_day
+  - fct_yc_companies_status
+  exploreName: fct_yc_companies
+  filters:
+    dimensions:
+      and:
+      - id: 312c5b72-5acc-5d7a-8d53-9d2f1391d90e
+        operator: equals
+        target:
+          fieldId: fct_yc_companies_is_upcoming
+        values:
+        - false
+      id: 1a17d121-f793-5985-8aef-ed643eb1b567
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_yc_companies_total_companies
+  sorts:
+  - descending: false
+    fieldId: fct_yc_companies_batch_start_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Companies in each YC batch, by what happened to them
+slug: companies-per-batch-by-status
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_batch_start_day
+  - fct_yc_companies_status
+  - fct_yc_companies_total_companies
+tableName: fct_yc_companies
+verification: null
+version: 1
