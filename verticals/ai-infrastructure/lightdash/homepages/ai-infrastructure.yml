@@ -61,31 +61,12 @@ config:
               - tableName: fct_taiwan_monthly_revenue
                 metricName: server_makers_revenue_usd
                 label: AI server makers' revenue
-    - id: play
-      blocks:
-        - id: apps
-          type: resources
-          config:
-            title: Press play on the AI build-out
-            layout: card
-            showDescriptions: true
-            items:
-              - kind: data-app
-                appSlug: follow-the-money
-                title: Follow the money
-                description: Watch cloud spending flow into AI chips, quarter by quarter.
-                url: lightdash://apps/follow-the-money/view
-              - kind: data-app
-                appSlug: data-centre-timelapse
-                title: Data centre timelapse
-                description: Watch the largest AI data centres switch on and grow.
-                url: lightdash://apps/data-centre-timelapse/view
     - id: story
       blocks:
         - id: follow-the-money
           type: resources
           config:
-            title: Follow the money
+            title: Follow the money, in four dashboards
             layout: card
             showDescriptions: true
             items:
@@ -109,6 +90,25 @@ config:
                 description: Servers, chips and parts arriving in the US each month.
                 url: /projects/ai-infrastructure/dashboards/ai-hardware-coming-into-the-us/view
                 imageUrl: https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/ai-infrastructure/lightdash/homepages/images/hardware-imports.png
+    - id: play
+      blocks:
+        - id: apps
+          type: resources
+          config:
+            title: Play with the data
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: follow-the-money
+                title: Follow the money
+                description: Watch cloud spending flow into AI chips, quarter by quarter.
+                url: lightdash://apps/follow-the-money/view
+              - kind: data-app
+                appSlug: data-centre-timelapse
+                title: Data centre timelapse
+                description: Watch the largest AI data centres switch on and grow.
+                url: lightdash://apps/data-centre-timelapse/view
     - id: sources-and-talk
       blocks:
         - id: sources
