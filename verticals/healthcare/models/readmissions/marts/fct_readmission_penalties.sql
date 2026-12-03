@@ -43,6 +43,7 @@ joined as (
         counties.county_fips,
         counties.county_fips_2022,
         years.payment_adjustment_factor,
+        years.neutrality_modifier,
         round((1 - years.payment_adjustment_factor) * 100, 2) as penalty_pct,
         years.dual_proportion * 100 as low_income_patient_pct,
         years.peer_group,

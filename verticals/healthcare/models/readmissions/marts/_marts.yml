@@ -118,6 +118,9 @@ models:
       - name: payment_adjustment_factor
         description: What CMS multiplies the hospital's base Medicare inpatient payments by. 1 is no penalty and 0.97 is the largest the law allows.
         config: {meta: {dimension: {label: Payment adjustment factor, format: '0.0000'}}}
+      - name: neutrality_modifier
+        description: "The number CMS scales every hospital's penalty by in the fiscal year, so the penalties add up to the same total as the method used before peer groups (fiscal year 2019). One value per year, a little under 1. The penalty is one minus the payment adjustment factor: the sum over the six conditions of the condition's share of payments times how far its excess readmission ratio is above the peer group median, times this modifier, rounded to four decimals and capped at 3%."
+        config: {meta: {dimension: {label: Neutrality modifier, format: '0.0000'}}}
       - name: penalty_pct
         description: The cut to the hospital's base Medicare inpatient payments, in percent. Worked out as one minus the payment adjustment factor.
         config:

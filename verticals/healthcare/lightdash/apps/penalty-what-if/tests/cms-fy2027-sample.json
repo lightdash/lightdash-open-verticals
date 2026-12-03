@@ -1,0 +1,250 @@
+{
+ "fiscal_year": 2027,
+ "neutrality_modifier": 0.9628474399912925,
+ "hospitals": [
+  {
+   "facility_id": "050030",
+   "hospital": "OROVILLE HOSPITAL (Oroville, CA)",
+   "payment_adjustment_factor": 0.97,
+   "conditions": [
+    {
+     "condition_code": "HIP-KNEE",
+     "eligible_discharges": 176.0,
+     "excess_readmission_ratio": 1.32978417830536,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.993055446671304,
+     "share_of_payments_pct": 2.0648719531431903
+    },
+    {
+     "condition_code": "COPD",
+     "eligible_discharges": 96.0,
+     "excess_readmission_ratio": 1.13173881407896,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 1.00277657283608,
+     "share_of_payments_pct": 0.586996561173459
+    },
+    {
+     "condition_code": "CABG",
+     "eligible_discharges": null,
+     "excess_readmission_ratio": null,
+     "has_enough_cases": false,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.00372697935768,
+     "share_of_payments_pct": null
+    },
+    {
+     "condition_code": "AMI",
+     "eligible_discharges": 39.0,
+     "excess_readmission_ratio": 0.984757732680239,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.00420367862168,
+     "share_of_payments_pct": 0.493860720463096
+    },
+    {
+     "condition_code": "PN",
+     "eligible_discharges": 851.0,
+     "excess_readmission_ratio": 1.45367345098053,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 1.0092783312852,
+     "share_of_payments_pct": 9.21974337773685
+    },
+    {
+     "condition_code": "HF",
+     "eligible_discharges": 239.0,
+     "excess_readmission_ratio": 1.24436829644023,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 1.01428584967139,
+     "share_of_payments_pct": 1.6935971451528202
+    }
+   ]
+  },
+  {
+   "facility_id": "450010",
+   "hospital": "UNITED REGIONAL HEALTH CARE SYSTEM (Wichita Falls, TX)",
+   "payment_adjustment_factor": 0.9708,
+   "conditions": [
+    {
+     "condition_code": "PN",
+     "eligible_discharges": 1314.0,
+     "excess_readmission_ratio": 1.2284463604353,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.990896063057433,
+     "share_of_payments_pct": 7.538148119722591
+    },
+    {
+     "condition_code": "HF",
+     "eligible_discharges": 807.0,
+     "excess_readmission_ratio": 1.12124892720521,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.994027787444376,
+     "share_of_payments_pct": 4.05306640581722
+    },
+    {
+     "condition_code": "COPD",
+     "eligible_discharges": 410.0,
+     "excess_readmission_ratio": 1.05003668395037,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.994355536205026,
+     "share_of_payments_pct": 1.65138082626229
+    },
+    {
+     "condition_code": "CABG",
+     "eligible_discharges": 86.0,
+     "excess_readmission_ratio": 1.21473001393596,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.996090595270707,
+     "share_of_payments_pct": 1.95324740615634
+    },
+    {
+     "condition_code": "AMI",
+     "eligible_discharges": 326.0,
+     "excess_readmission_ratio": 1.07462359633188,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.996840347776364,
+     "share_of_payments_pct": 2.7113938206866
+    },
+    {
+     "condition_code": "HIP-KNEE",
+     "eligible_discharges": 21.0,
+     "excess_readmission_ratio": 1.00846760191036,
+     "has_enough_cases": false,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.998774879788306,
+     "share_of_payments_pct": 0.171068398837432
+    }
+   ]
+  },
+  {
+   "facility_id": "360180",
+   "hospital": "CLEVELAND CLINIC (Cleveland, OH)",
+   "payment_adjustment_factor": 0.9998,
+   "conditions": [
+    {
+     "condition_code": "PN",
+     "eligible_discharges": 619.0,
+     "excess_readmission_ratio": 1.00038687492761,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.990896063057433,
+     "share_of_payments_pct": 0.653852401536348
+    },
+    {
+     "condition_code": "HF",
+     "eligible_discharges": 1840.0,
+     "excess_readmission_ratio": 0.999921644542494,
+     "has_enough_cases": true,
+     "is_penalised": true,
+     "peer_group_median_ratio": 0.994027787444376,
+     "share_of_payments_pct": 1.89706981556628
+    },
+    {
+     "condition_code": "COPD",
+     "eligible_discharges": 393.0,
+     "excess_readmission_ratio": 0.927036141210625,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.994355536205026,
+     "share_of_payments_pct": 0.513399596211506
+    },
+    {
+     "condition_code": "CABG",
+     "eligible_discharges": 447.0,
+     "excess_readmission_ratio": 0.787612629425349,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.996090595270707,
+     "share_of_payments_pct": 1.94561788961473
+    },
+    {
+     "condition_code": "AMI",
+     "eligible_discharges": 812.0,
+     "excess_readmission_ratio": 0.980290327272849,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.996840347776364,
+     "share_of_payments_pct": 1.4748013867257
+    },
+    {
+     "condition_code": "HIP-KNEE",
+     "eligible_discharges": 343.0,
+     "excess_readmission_ratio": 0.967430900854069,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.998774879788306,
+     "share_of_payments_pct": 0.633896105418043
+    }
+   ]
+  },
+  {
+   "facility_id": "050625",
+   "hospital": "CEDARS-SINAI MEDICAL CENTER (Los Angeles, CA)",
+   "payment_adjustment_factor": 1.0,
+   "conditions": [
+    {
+     "condition_code": "HIP-KNEE",
+     "eligible_discharges": 449.0,
+     "excess_readmission_ratio": 0.80803769679441,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 0.993055446671304,
+     "share_of_payments_pct": 0.8337805998084971
+    },
+    {
+     "condition_code": "COPD",
+     "eligible_discharges": 241.0,
+     "excess_readmission_ratio": 0.984454534366714,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.00277657283608,
+     "share_of_payments_pct": 0.371584194269036
+    },
+    {
+     "condition_code": "CABG",
+     "eligible_discharges": 172.0,
+     "excess_readmission_ratio": 0.911020114444684,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.00372697935768,
+     "share_of_payments_pct": 1.02457793772213
+    },
+    {
+     "condition_code": "AMI",
+     "eligible_discharges": 492.0,
+     "excess_readmission_ratio": 0.980712415718274,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.00420367862168,
+     "share_of_payments_pct": 1.1231303445770902
+    },
+    {
+     "condition_code": "PN",
+     "eligible_discharges": 1572.0,
+     "excess_readmission_ratio": 0.954458592959051,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.0092783312852,
+     "share_of_payments_pct": 3.01750030739024
+    },
+    {
+     "condition_code": "HF",
+     "eligible_discharges": 1751.0,
+     "excess_readmission_ratio": 0.898982305393042,
+     "has_enough_cases": true,
+     "is_penalised": false,
+     "peer_group_median_ratio": 1.01428584967139,
+     "share_of_payments_pct": 2.67687324129138
+    }
+   ]
+  }
+ ]
+}

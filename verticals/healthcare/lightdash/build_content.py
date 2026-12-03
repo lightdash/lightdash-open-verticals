@@ -503,6 +503,10 @@ class Dash:
         self.tiles.append({"h": 1, "properties": {"showDivider": False, "text": text}, "tabSlug": None, "type": "heading", "w": 36, "x": 0, "y": self.y})
         self.y += 1
 
+    def app(self, slug, title, h):
+        self.tiles.append({"h": h, "properties": {"appSlug": slug, "hideTitle": False, "title": title}, "tabSlug": None, "type": "data_app", "w": 36, "x": 0, "y": self.y})
+        self.y += h
+
     def row(self, h, *charts):
         x = 0
         for slug, title, w in charts:
@@ -554,6 +558,8 @@ d.heading("For which conditions?")
 d.row(9, ("share-penalised-by-condition", "Share of hospitals penalised on each condition", 14), ("hospitals-penalised-by-condition-by-year", "Hospitals penalised on each condition, each fiscal year", 22))
 d.heading("Who has the largest penalties?")
 d.row(12, ("largest-penalties", "The 50 largest penalties", 36))
+d.heading("What if a hospital had fewer readmissions?")
+d.app("penalty-what-if", "Penalty what-if: move a hospital's readmissions and watch its cut recalculate", 28)
 d.save(D1, "Readmission penalties", "How many US hospitals have their Medicare payments cut for excess readmissions, by how much, where and for which conditions, each fiscal year since 2019.",
        [{"label": "State", "operator": "equals", "target": {"fieldId": P + "state", "tableName": RP}, "tileTargets": d.targets("state"), "values": [], "singleValue": False, "required": False}])
 
@@ -568,6 +574,8 @@ d.row(9, ("hospital-ratio-by-condition", "Against its peer group on each conditi
 d.heading("How does it score on quality?")
 d.row(18, ("hospital-rank-by-measure", "Where it ranks on each quality measure", 36))
 d.row(14, ("hospital-measures-table", "Score on each quality measure", 36))
+d.heading("The whole picture on one page")
+d.app("hospital-report-card", "Hospital report card: any hospital on one printable page", 34)
 d.save(D2, "Compare a hospital", "One hospital's readmission penalty each year, the conditions behind it, and how it scores on Medicare's quality measures against the average hospital.",
        [{"label": "Hospital", "operator": "equals", "target": {"fieldId": P + "hospital", "tableName": RP}, "tileTargets": d.targets("hospital"), "values": [DEFAULT_HOSPITAL], "singleValue": True, "required": True}])
 

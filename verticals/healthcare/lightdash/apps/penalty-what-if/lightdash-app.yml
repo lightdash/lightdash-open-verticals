@@ -1,0 +1,9 @@
+codeVersion: 1
+slug: penalty-what-if
+version: 1
+name: Readmissions penalty what-if
+description: Pick a hospital and move its excess readmission ratio on each of the six conditions CMS measures, and
+  watch its Medicare payment cut recalculate with CMS's own formula against the actual cut, up to the 3% cap.
+template: null
+spaceSlug: us-hospitals
+scaffoldingVersion: 3.240.5

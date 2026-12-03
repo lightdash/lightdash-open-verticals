@@ -1,0 +1,10 @@
+codeVersion: 1
+slug: hospital-report-card
+version: 1
+name: Hospital report card
+description: Search any hospital in Medicare's readmissions programme for a one-page report card of its penalties,
+  star rating and standing against hospitals in its state, its CMS peer group and its size. Shareable by link and
+  printable.
+template: null
+spaceSlug: us-hospitals
+scaffoldingVersion: 3.240.5
