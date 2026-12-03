@@ -94,6 +94,7 @@ config:
               - tableName: fct_consumer_credit
                 metricName: owed_on_credit_cards
                 label: Owed on credit cards
+                flipColors: true
               - tableName: fct_company_insolvencies
                 metricName: retail_insolvencies
                 label: Retail insolvencies
