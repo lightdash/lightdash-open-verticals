@@ -48,7 +48,7 @@ config:
             content: |-
               ## What the data shows
 
-              ![Bar chart: between 75% and 83% of hospitals in the programme were penalised in every fiscal year from 2019 to 2027, 80% in fiscal year 2027.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/healthcare/assets/homepage/readmission-penalties-by-year.png)
+              ![Bar chart: between 75% and 83% of hospitals in the programme were penalised in every fiscal year from 2019 to 2027, 80% in fiscal year 2027.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/healthcare/assets/homepage/readmission-penalties-by-year.png?v=2)
 
               1. **Good ratings are no shield.** 198 of the 281 hospitals with Medicare's top five-star rating are penalised in fiscal year 2027, seven in ten.
               2. **The same hospitals, year after year.** 1,376 hospitals have been penalised in every one of the nine years since 2019.
