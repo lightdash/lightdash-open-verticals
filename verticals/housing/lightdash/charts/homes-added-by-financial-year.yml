@@ -1,0 +1,83 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_housing_supply_total_net_additional_dwellings
+      m2: fct_house_building_completions
+      x: dim_local_authority_year_financial_year
+    optionValues:
+      barBorderRadius: 0
+      legendPosition: top
+      m1Color: "#2e7d5b"
+      m1Name: Net additional homes
+      m2Color: "#c8553d"
+      m2Name: New homes completed (building control)
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: category
+      xName: Financial year (April to March)
+      yIntegerTicks: true
+      yName: Homes
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Homes added each financial year (April to March), England only, 2001-02
+  onwards. The bars are net additional homes: new builds plus conversions and
+  changes of use, minus demolitions, the government's main measure of supply.
+  The line is new homes completed as counted by building control, a quicker
+  count that runs below the bars. With no local authority chosen both add up
+  every English authority, which falls slightly short of England's published
+  totals because a few councils' history cannot be placed.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_financial_year
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000805
+          operator: equals
+          target:
+            fieldId: dim_local_authority_country
+          values:
+            - England
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000802
+          operator: greaterThanOrEqual
+          target:
+            fieldId: dim_local_authority_year_year
+          values:
+            - 2001
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000801
+    metrics:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000804
+          operator: notNull
+          target:
+            fieldId: fct_housing_supply_total_net_additional_dwellings
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000803
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_housing_supply_total_net_additional_dwellings
+    - fct_house_building_completions
+  sorts:
+    - descending: false
+      fieldId: dim_local_authority_year_financial_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Homes added by financial year since 2001-02, England only
+slug: homes-added-by-financial-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_financial_year
+    - fct_housing_supply_total_net_additional_dwellings
+    - fct_house_building_completions
+tableName: dim_local_authority_year
+verification: null
+version: 1

@@ -1,0 +1,343 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Whether people can afford to buy or rent, whether new homes are keeping up, and where money
+  trouble is showing, in England and Wales.
+filters:
+  dimensions:
+  - label: Local authority
+    operator: equals
+    target:
+      fieldId: dim_local_authority_local_authority_name
+      tableName: dim_local_authority
+    tileTargets:
+      affordability-ratio-by-year:
+        fieldId: fct_affordability_area_name
+        tableName: fct_affordability
+      affordability-ratio-headline-year:
+        fieldId: fct_affordability_area_name
+        tableName: fct_affordability
+      average-rent-by-month:
+        fieldId: fct_rents_area_name
+        tableName: fct_rents
+      average-rent-headline-month:
+        fieldId: fct_rents_area_name
+        tableName: fct_rents
+      band-d-council-tax-headline-year:
+        fieldId: fct_council_tax_levels_area_name_current
+        tableName: fct_council_tax_levels
+      mortgage-rate-headline-month: false
+      mortgage-rates-by-month: false
+      rent-quartiles-snapshot:
+        fieldId: fct_rent_quartiles_area_name
+        tableName: fct_rent_quartiles
+    values: []
+  metrics: []
+  tableCalculations: []
+name: Market health
+verified: true
+ownerEmail: josh@lightdash.com
+slug: market-health
+spaceSlug: home-truths
+tabs:
+- name: Affording a home
+  order: 0
+  slug: affording-a-home
+- name: New homes
+  order: 1
+  slug: new-homes
+- name: Empty homes
+  order: 2
+  slug: empty-homes
+- name: Money trouble
+  order: 3
+  slug: money-trouble
+tiles:
+- h: 3
+  properties:
+    content: 'Can people afford to buy or rent here, is the supply of new homes keeping up, and where
+      is money trouble showing? Every figure is real, public data, and each tile says which years and
+      nations it covers. New homes, planning and council tax are England only, so those tiles are empty
+      for a Welsh council; mortgage rates are UK-wide.
+
+
+      **With no local authority chosen,** years of pay, rents and the Band D bill are the publishers''
+      own national figures, named on each tile. Homes added, planning, empty homes and possession claims
+      add up every council, and rates and shares are worked out from those totals. Choose a local authority
+      at the top to see its own figures. [Prices and sales: what homes sold for](../prices-and-sales/view)
+      · [What makes a place expensive: neighbourhoods and what they have in common](../what-makes-a-place-expensive/view)
+      · [About the data: sources and licences](../about-the-data/view)'
+    hideFrame: false
+    title: Market health in England and Wales
+  tabSlug: affording-a-home
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: Can people afford to buy or rent here?
+  tabSlug: affording-a-home
+  type: heading
+  w: 36
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Years of pay to buy a home, latest year
+    chartSlug: affordability-ratio-headline-year
+    hideTitle: false
+    title: Years of pay to buy a home
+  tabSlug: affording-a-home
+  tileSlug: affordability-ratio-headline-year
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Two-year fixed mortgage rate, latest month
+    chartSlug: mortgage-rate-headline-month
+    hideTitle: false
+    title: Two-year fixed rate, UK
+  tabSlug: affording-a-home
+  tileSlug: mortgage-rate-headline-month
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Average monthly private rent, latest month
+    chartSlug: average-rent-headline-month
+    hideTitle: false
+    title: Average private rent
+  tabSlug: affording-a-home
+  tileSlug: average-rent-headline-month
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: Band D council tax, latest year, England only
+    chartSlug: band-d-council-tax-headline-year
+    hideTitle: false
+    title: Band D bill, England only
+  tabSlug: affording-a-home
+  tileSlug: band-d-council-tax-headline-year
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 6
+  properties:
+    chartName: Years of pay to buy a home, by year since 1997
+    chartSlug: affordability-ratio-by-year
+    hideTitle: false
+    title: Years of pay to buy a home, by year since 1997
+  tabSlug: affording-a-home
+  tileSlug: affordability-ratio-by-year
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 9
+- h: 6
+  properties:
+    chartName: Average monthly private rent, by month since 2015
+    chartSlug: average-rent-by-month
+    hideTitle: false
+    title: Average monthly private rent, by month since 2015
+  tabSlug: affording-a-home
+  tileSlug: average-rent-by-month
+  type: saved_chart
+  w: 14
+  x: 14
+  y: 9
+- h: 6
+  properties:
+    chartName: Middle private rent, latest snapshot month
+    chartSlug: rent-quartiles-snapshot
+    hideTitle: false
+    title: Private rent snapshot
+  tabSlug: affording-a-home
+  tileSlug: rent-quartiles-snapshot
+  type: saved_chart
+  w: 8
+  x: 28
+  y: 9
+- h: 1
+  properties:
+    showDivider: false
+    text: Is the supply of new homes keeping up? England only, so these tiles are empty for a Welsh council
+  tabSlug: new-homes
+  type: heading
+  w: 36
+  x: 0
+  y: 0
+- h: 8
+  properties:
+    chartName: Homes added, latest financial year, England only
+    chartSlug: net-additional-homes-headline-year
+    hideTitle: false
+    title: Homes added, England only
+  tabSlug: new-homes
+  tileSlug: net-additional-homes-headline-year
+  type: saved_chart
+  w: 8
+  x: 0
+  y: 1
+- h: 8
+  properties:
+    chartName: Homes added by financial year since 2001-02, England only
+    chartSlug: homes-added-by-financial-year
+    hideTitle: false
+    title: Homes added by year, England only
+  tabSlug: new-homes
+  tileSlug: homes-added-by-financial-year
+  type: saved_chart
+  w: 14
+  x: 8
+  y: 1
+- h: 8
+  properties:
+    chartName: Planning applications for 10 or more homes, by year, England only
+    chartSlug: major-housing-applications-by-year
+    hideTitle: false
+    title: Planning for 10 or more homes, England only
+  tabSlug: new-homes
+  tileSlug: major-housing-applications-by-year
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 1
+- h: 1
+  properties:
+    showDivider: false
+    text: How many homes stand empty? England only, so these tiles are empty for a Welsh council
+  tabSlug: empty-homes
+  type: heading
+  w: 36
+  x: 0
+  y: 0
+- h: 8
+  properties:
+    chartName: Long-term empty homes, latest count, England only
+    chartSlug: empty-homes-headline-year
+    hideTitle: false
+    title: Long-term empty homes, England only
+  tabSlug: empty-homes
+  tileSlug: empty-homes-headline-year
+  type: saved_chart
+  w: 8
+  x: 0
+  y: 1
+- h: 8
+  properties:
+    chartName: Empty homes in England each October since 2004
+    chartSlug: empty-homes-by-year
+    hideTitle: false
+    title: Empty homes each October since 2004, England only
+  tabSlug: empty-homes
+  tileSlug: empty-homes-by-year
+  type: saved_chart
+  w: 14
+  x: 8
+  y: 1
+- h: 8
+  properties:
+    chartName: Where homes stand empty longest, per 1,000 homes, England
+    chartSlug: long-term-empty-homes-rate-by-local-authority
+    hideTitle: false
+    title: Where homes stand empty longest, England
+  tabSlug: empty-homes
+  tileSlug: long-term-empty-homes-rate-by-local-authority
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 1
+- h: 10
+  properties:
+    chartName: Empty homes, size and affordability by council, England
+    chartSlug: empty-homes-and-affordability-table
+    hideTitle: false
+    title: Empty homes, size and affordability by council, England
+  tabSlug: empty-homes
+  tileSlug: empty-homes-and-affordability-table
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+- h: 1
+  properties:
+    showDivider: false
+    text: Where is money trouble showing?
+  tabSlug: money-trouble
+  type: heading
+  w: 36
+  x: 0
+  y: 0
+- h: 13
+  properties:
+    chartName: Possession claims per 1,000 homes by local authority, latest year
+    chartSlug: possession-claims-rate-map
+    hideTitle: false
+    title: Possession claims per 1,000 homes, latest year
+  tabSlug: money-trouble
+  tileSlug: possession-claims-rate-map
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 1
+- h: 5
+  properties:
+    chartName: Possession claims per 1,000 homes, latest year
+    chartSlug: possession-claims-rate-headline-year
+    hideTitle: false
+    title: Possession claims, England and Wales
+  tabSlug: money-trouble
+  tileSlug: possession-claims-rate-headline-year
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 1
+- h: 5
+  properties:
+    chartName: Homes repossessed per 1,000 homes, latest year
+    chartSlug: repossessions-rate-headline-year
+    hideTitle: false
+    title: Repossessions, England and Wales
+  tabSlug: money-trouble
+  tileSlug: repossessions-rate-headline-year
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 1
+- h: 8
+  properties:
+    chartName: Possession claims by landlords and mortgage lenders, by year since 2003
+    chartSlug: possession-claims-by-year
+    hideTitle: false
+    title: Possession claims by year since 2003
+  tabSlug: money-trouble
+  tileSlug: possession-claims-by-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 6
+- h: 9
+  properties:
+    chartName: Bank Rate and fixed mortgage rates, by month since 1995
+    chartSlug: mortgage-rates-by-month
+    hideTitle: false
+    title: Bank Rate and fixed mortgage rates, by month since 1995, UK
+  tabSlug: money-trouble
+  tileSlug: mortgage-rates-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 14
+verification: null
+version: 1

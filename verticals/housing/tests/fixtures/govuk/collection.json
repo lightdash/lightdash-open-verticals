@@ -1,0 +1,50 @@
+{
+ "base_path": "/government/collections/mortgage-and-landlord-possession-statistics",
+ "title": "Mortgage and landlord possession statistics",
+ "links": {
+  "documents": [
+   {
+    "api_path": "/api/content/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026",
+    "base_path": "/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026",
+    "content_id": "99a64b82-3e14-4fab-8ca1-5d429dcba5da",
+    "document_type": "national_statistics",
+    "links": {},
+    "locale": "en",
+    "public_updated_at": "2026-11-12T14:11:31Z",
+    "schema_name": "publication",
+    "title": "Mortgage and landlord possession statistics: July to September 2026",
+    "web_url": "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026",
+    "base_path": "/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026",
+    "content_id": "36009d34-8f9f-43a7-92f7-9ed21c20de95",
+    "document_type": "national_statistics",
+    "links": {},
+    "locale": "en",
+    "public_updated_at": "2026-08-19T15:21:59Z",
+    "schema_name": "publication",
+    "title": "Mortgage and landlord possession statistics: April to June 2026",
+    "web_url": "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-april-to-june-2026",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026",
+    "base_path": "/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026",
+    "content_id": "b83136d5-71c0-4e95-8c24-88103d61077a",
+    "document_type": "national_statistics",
+    "links": {},
+    "locale": "en",
+    "public_updated_at": "2026-05-21T08:30:09Z",
+    "schema_name": "publication",
+    "title": "Mortgage and landlord possession statistics: January to March 2026",
+    "web_url": "https://www.gov.uk/government/statistics/mortgage-and-landlord-possession-statistics-january-to-march-2026",
+    "withdrawn": false
+   }
+  ]
+ }
+}

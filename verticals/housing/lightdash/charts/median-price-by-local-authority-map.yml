@@ -1,0 +1,105 @@
+chartConfig:
+  config:
+    colorRange:
+      - "#eef4f7"
+      - "#4a97b5"
+      - "#165d78"
+      - "#0b3a4d"
+      - "#03202b"
+    customGeoJsonUrl: >-
+      https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=LAD26CD%20LIKE%20%27E%25%27%20OR%20LAD26CD%20LIKE%20%27W%25%27&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 52.8
+    defaultCenterLon: -1.8
+    defaultZoom: 6
+    fieldConfig:
+      dim_local_authority_local_authority_name:
+        label: Local authority
+        visible: true
+      fct_sales_local_authority_code:
+        visible: false
+      fct_sales_median_price:
+        label: Median price
+        visible: true
+      fct_sales_sales_count:
+        label: Sales
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: fct_sales_local_authority_code
+    locationType: area
+    mapType: custom
+    noDataColor: "#e5e7eb"
+    showLegend: true
+    tileBackground: light
+    valueFieldId: fct_sales_median_price
+  type: map
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The middle sale price of standard sales (ordinary sales at full market
+  value, the basis the ONS uses) in each local authority in England and Wales.
+  To include every sale, choose both Standard and Additional in the Sale
+  category filter. Medians here are close estimates, not exact. Covers the last 12 months unless you set
+  the sale date filter, and always leaves out the two newest months, which are
+  still filling in. Darker areas are more expensive. Hover over an area for its
+  figures. Boundaries: Office for National Statistics.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_local_authority_code
+    - dim_local_authority_local_authority_name
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e52
+          operator: equals
+          target:
+            fieldId: fct_sales_sale_category
+          values:
+            - Standard
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e0e
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: fct_sales_sale_date_month
+          values:
+            - 12
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e23
+          operator: equals
+          target:
+            fieldId: fct_sales_has_geography
+          values:
+            - true
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e34
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e0d
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_median_price
+    - fct_sales_sales_count
+  sorts:
+    - descending: true
+      fieldId: fct_sales_median_price
+  tableCalculations: []
+  timezone: project_timezone
+name: Median price by local authority
+slug: median-price-by-local-authority-map
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_local_authority_code
+    - dim_local_authority_local_authority_name
+    - fct_sales_median_price
+    - fct_sales_sales_count
+tableName: fct_sales
+verification: null
+version: 1

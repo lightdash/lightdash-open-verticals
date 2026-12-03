@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: agg_yield_and_mortgage_rates_month_month
+      value: agg_yield_and_mortgage_rates_monthly_gross_rental_yield
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Middle local authority, {agg_yield_and_mortgage_rates_month_month}
+      labelSize: 14
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'A year of the average private rent as a share of the average house price,
+  before any cost, in the middle local authority of England and Wales: half of authorities
+  yield more, half less. The line under it is every month since January 2015. Rents:
+  ONS. Prices: official house price index. The filters at the top do not change this
+  tile.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_yield_and_mortgage_rates_month_month
+  exploreName: agg_yield_and_mortgage_rates
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007001
+        operator: equals
+        target:
+          fieldId: agg_yield_and_mortgage_rates_area_name
+        values:
+        - England and Wales
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007002
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_yield_and_mortgage_rates_monthly_gross_rental_yield
+  sorts:
+  - descending: true
+    fieldId: agg_yield_and_mortgage_rates_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield of the middle local authority, latest month
+slug: investing-yield-headline
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_yield_and_mortgage_rates_month_month
+  - agg_yield_and_mortgage_rates_monthly_gross_rental_yield
+tableName: agg_yield_and_mortgage_rates
+verification: null
+version: 1

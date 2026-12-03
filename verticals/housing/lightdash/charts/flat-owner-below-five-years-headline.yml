@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: agg_flat_owner_local_authority_authorities_with_a_flat_price
+      value: agg_flat_owner_local_authority_authorities_flat_price_below_5_years_ago
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Local authorities, {agg_flat_owner_local_authority_price_month_label}
+      labelSize: 14
+      labelTransform: none
+      secondaryLabel: local authorities with a flat price
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: The number of local authorities where the average flat price in the newest
+  month is lower than in the same month five years earlier, and under it how many
+  authorities have a flat price for both months. Official house price index, not adjusted
+  for inflation. England and Wales, or the region or authority chosen at the top.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_price_month_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_authorities_flat_price_below_5_years_ago
+  - agg_flat_owner_local_authority_authorities_with_a_flat_price
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Local authorities where flats cost less than five years ago
+slug: flat-owner-below-five-years-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_price_month_label
+  - agg_flat_owner_local_authority_authorities_flat_price_below_5_years_ago
+  - agg_flat_owner_local_authority_authorities_with_a_flat_price
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

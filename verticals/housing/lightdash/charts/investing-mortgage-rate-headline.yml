@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: agg_yield_and_mortgage_rates_month_month
+      value: agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Percent, whole UK, {agg_yield_and_mortgage_rates_month_month}
+      labelSize: 14
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#c8553d'
+      valueAggregation: latest
+      valueSuffix: '%'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: The Bank of England's quoted rate for a five-year fixed mortgage at 75%
+  loan to value, in percent, in the same month as the yield beside it. It is a home
+  buyer's rate for the whole UK, used here as a marker for the cost of borrowing;
+  landlord mortgages usually cost more. The line under it is every month since January
+  2015.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_yield_and_mortgage_rates_month_month
+  exploreName: agg_yield_and_mortgage_rates
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007003
+        operator: equals
+        target:
+          fieldId: agg_yield_and_mortgage_rates_area_name
+        values:
+        - England and Wales
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007004
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+  sorts:
+  - descending: true
+    fieldId: agg_yield_and_mortgage_rates_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Five-year fixed mortgage rate, latest month
+slug: investing-mortgage-rate-headline
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_yield_and_mortgage_rates_month_month
+  - agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+tableName: agg_yield_and_mortgage_rates
+verification: null
+version: 1

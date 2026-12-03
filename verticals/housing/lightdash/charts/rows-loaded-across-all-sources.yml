@@ -1,0 +1,33 @@
+chartConfig:
+  config:
+    label: Rows loaded
+    selectedField: data_sources_rows_loaded
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+dashboardSlug: about-the-data
+description: >-
+  Total rows in the raw tables this project is built from. Most of them are
+  individual home sales.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: data_sources
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - data_sources_rows_loaded
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Rows loaded across all sources
+slug: rows-loaded-across-all-sources
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - data_sources_rows_loaded
+tableName: data_sources
+verification: null
+version: 1

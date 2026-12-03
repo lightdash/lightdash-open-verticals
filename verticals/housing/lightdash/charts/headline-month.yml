@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_sales_sale_date_month
+      value: fct_sales_total_sale_value
+    optionValues:
+      colorSparklineByTrend: false
+      label: Total paid so far, {fct_sales_sale_date_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sparklineColor: "#6b7280"
+      style: compact
+      valueAggregation: latest
+      valuePrefix: £
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The sum of all prices paid in sales registered so far for the latest month
+  that is no longer marked as still filling in. B means billion. It will rise as
+  more sales are registered, so no comparison with earlier months is shown. The
+  line shows every month in view; its recent dip is mostly sales not yet
+  registered.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_month
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e02
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e01
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_total_sale_value
+  sorts:
+    - descending: true
+      fieldId: fct_sales_sale_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Total paid for homes in the latest month
+slug: headline-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_month
+    - fct_sales_total_sale_value
+tableName: fct_sales
+verification: null
+version: 1

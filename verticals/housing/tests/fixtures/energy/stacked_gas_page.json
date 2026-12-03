@@ -1,0 +1,44 @@
+{
+ "base_path": "/government/statistical-data-sets/stacked-gas-consumption-statistics-data",
+ "title": "Stacked gas consumption statistics data",
+ "public_updated_at": "2026-05-05T11:09:49+01:00",
+ "details": {
+  "attachments": [
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "gas_region_stacked_2005-2024.csv",
+    "title": "Gas consumption by Region, 2005 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/694579c81a2e540ccd8a542a/gas_region_stacked_2005-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "gas_LA_stacked_2005-2024.csv",
+    "title": "Gas consumption by Local Authority (LA), 2005 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/69f9c094a40aa2232fede4af/gas_LA_stacked_2005-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "gas_domestic_LSOA_stacked_2010-2024.csv",
+    "title": "Domestic gas consumption by Lower Layer Super Output Area (LSOA), 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/69457a1372075a1d4a508995/gas_domestic_LSOA_stacked_2010-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "gas_domestic_MSOA_stacked_2010-2024.csv",
+    "title": "Domestic gas consumption by Middle Layer Super Output Area (MSOA), 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/69457a332f0261139350898e/gas_domestic_MSOA_stacked_2010-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "gas_non-domestic_MSOA_stacked_2010-2024.csv",
+    "title": "Non-domestic gas consumption by Middle Layer Super Output Area (MSOA), 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/69457a4872075a1d4a508996/gas_non-domestic_MSOA_stacked_2010-2024.csv"
+   }
+  ]
+ }
+}

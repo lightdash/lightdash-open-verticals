@@ -1,0 +1,131 @@
+models:
+  - name: fct_house_building
+    description: "Dwellings started and completed in England by local authority, from building control returns: by financial year from 1980-81 and by calendar quarter from 2005, split by tenure. England only. These counts run below net additional dwellings, which the ministry calls the fuller measure. Financial years and quarters cover the same building, so never add them together; each metric here keeps to one."
+    meta:
+      metrics:
+        starts:
+          type: sum
+          label: "Starts (financial years)"
+          description: "Dwellings started, all tenures, by financial year, adding local authority rows. In 2025-26 the authorities add to 128,590 against England's published 129,720; use England starts (published) for the national figure."
+        completions:
+          type: sum
+          label: "Completions (financial years)"
+          description: "Dwellings completed, all tenures, by financial year, adding local authority rows. In 2025-26 the authorities add to 141,100 against England's published 143,250; use England completions (published) for the national figure."
+        england_starts:
+          type: sum
+          label: "England starts (published)"
+          description: "England's own published total of dwellings started, all tenures, by financial year. Cannot be split by area."
+        quarterly_starts:
+          type: sum
+          label: "Starts (quarters)"
+          description: "Dwellings started, all tenures, by calendar quarter from 2005, adding local authority rows."
+        starts_by_tenure:
+          type: sum
+          label: "Starts by tenure (financial years)"
+          description: "Dwellings started by financial year, adding the three tenures and leaving out their published total, so it can be split by Tenure. Can differ from Starts by rounding."
+        england_completions:
+          type: sum
+          label: "England completions (published)"
+          description: "England's own published total of dwellings completed, all tenures, by financial year. Cannot be split by area."
+        completions_by_tenure:
+          type: sum
+          label: "Completions by tenure (financial years)"
+          description: "Dwellings completed by financial year, adding the three tenures and leaving out their published total, so it can be split by Tenure. Can differ from Completions by rounding."
+        quarterly_completions:
+          type: sum
+          label: "Completions (quarters)"
+          description: "Dwellings completed, all tenures, by calendar quarter from 2005, adding local authority rows."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_house_building.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: is_total
+        label: "Published total row"
+        description: "True on the published total rows (tenure all). Never add them to the tenures; the metrics here keep them apart."
+        meta:
+          dimension:
+            type: boolean
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: stage_label
+        label: "Stage"
+        description: "Starts (building work began) or Completions (ready to live in)."
+        meta:
+          dimension:
+            type: string
+      - name: period_label
+        label: "Period"
+        description: "The financial year, such as 2025-26, or the quarter, written like 2026-Q2."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Period start"
+        description: "First day of the financial year (1 April) or of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: tenure_label
+        label: "Tenure"
+        description: "Who is building: Private enterprise, Housing associations, Local authorities, or All tenures for the published total of the three."
+        meta:
+          dimension:
+            type: string
+      - name: inferred_share
+        label: "Share resting on inference"
+        description: "Share of the row's figure that comes from rows placed by inference (see Mapping status). 0 on almost every row. On Shropshire's rows before 2010 it runs from 0.26 to 0.81, so more than half of Shropshire's published completions before 2009 rest on the inference."
+        meta:
+          dimension:
+            type: number
+      - name: publisher_code
+        label: "Ministry code"
+        description: "The ministry's own code for the area, where it has one. On a row added up from several, every code that went in."
+        meta:
+          dimension:
+            type: string
+      - name: area_level_label
+        label: "Area level"
+        description: "Local authority, County, Country (England) or Other (new-town development bodies, the Greater London Council and the ministry's group rows). The levels overlap, so the metrics here add one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Period start year"
+        description: "First day of the financial year (1 April) or of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: period_type_label
+        label: "Period type"
+        description: "Financial year (table 253, from 1980-81) or Quarter (table 253a, from 2005). The two cover the same building: filter to one."
+        meta:
+          dimension:
+            type: string
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code as the publisher gave it. Where rows for abolished authorities were added into today's authority, every code that went in, separated by commas."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority. Counts published for abolished authorities are added into the authority that replaced them. Empty for rows that cannot be matched, such as councils abolished before codes existed, which stay as published."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code, Matched from an abolished authority (includes figures published for an abolished authority, added into its successor), Placed by inference (includes rows placed by reconciliation, not by code: to 2009-10 and 2010 Q1 the ministry lists Sedgemoor and South Somerset twice and gives West Somerset's code to South Shropshire too; the extra rows sit among Shropshire's and are placed in Shropshire because only then do Shropshire and Somerset match the ministry's own county totals, which the ministry does not itself say), Split authority, not placed, Old code, not placed, or No code, not placed (such as councils abolished before codes existed). Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Period start quarter"
+        description: "First day of the financial year (1 April) or of the calendar quarter."
+        meta:
+          dimension:
+            type: date

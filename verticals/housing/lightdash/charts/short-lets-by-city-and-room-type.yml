@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: fct_short_lets_active_listings
+      splitBy: fct_short_lets_room_type
+      x: fct_short_lets_city_name
+    optionValues:
+      legendPosition: top
+      m1Name: Active listings
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Entire home/apt=Entire home/apt=#1f6f8b; Private room=Private room=#9cc5d4; Hotel
+        room=Hotel room=#c8553d; Shared room=Shared room=#e0b04a
+      stack: normal
+      xAxisType: category
+      xName: ''
+      yName: Active listings
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: Airbnb listings reviewed in the year before the newest scrape, by city and room type. In
+  every city most are whole homes, not spare rooms. Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped
+  source, newest scrape of each city.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_short_lets_city_name
+  - fct_short_lets_room_type
+  exploreName: fct_short_lets
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000001
+        operator: equals
+        target:
+          fieldId: fct_short_lets_is_in_city_area
+        values:
+        - true
+      id: 5e7a1c00-0000-4000-8000-000000000006
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_short_lets_active_listings
+  sorts:
+  - descending: true
+    fieldId: fct_short_lets_active_listings
+  tableCalculations: []
+  timezone: project_timezone
+name: Active Airbnb listings by city and room type
+slug: short-lets-by-city-and-room-type
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_short_lets_city_name
+  - fct_short_lets_room_type
+  - fct_short_lets_active_listings
+tableName: fct_short_lets
+verification: null
+version: 1

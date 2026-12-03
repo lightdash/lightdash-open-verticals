@@ -1,0 +1,124 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher files loaded as they arrive by the loaders in this repo.
+    database: lightdash-analytics
+    # the weekly job (target ci) reads the live raw dataset; every other target reads the dev copy
+    schema: "{{ 'lightdash_demo_housing_raw' if target.name == 'ci' else 'lightdash_demo_housing_dev_raw' }}"
+    tables:
+      - name: price_paid
+        description: HM Land Registry Price Paid Data, one row per sale.
+        # Checked on the raw codes, because staging turns any unknown code into
+        # "Other" or "Unknown" and a new publisher code would otherwise pass unseen.
+        columns:
+          - name: property_type
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [D, S, T, F, O]
+          - name: duration
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [F, L, U]
+          - name: ppd_category_type
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [A, B]
+          - name: old_new
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [Y, N]
+      - name: nspl
+        description: ONS National Statistics Postcode Lookup, one row per postcode.
+      - name: local_authority_names
+      - name: region_names
+      - name: lsoa_names
+      - name: msoa_names
+      - name: uk_hpi
+        description: UK House Price Index full file, one row per area and month.
+      - name: ons_rents
+        description: ONS private rental prices, one row per month and area (Price Index of Private Rents).
+      - name: ons_rent_quartiles
+        description: ONS rent quartiles by bedroom count, a 12-month snapshot that is not a trend.
+      - name: local_authority_changes
+        description: ONS Code History Database links from old local authority codes to their successors.
+      - name: ons_affordability
+        description: ONS house price to workplace earnings ratios by area and price year ending September.
+      - name: ashe_earnings
+        description: ONS Annual Survey of Hours and Earnings, gross annual pay by workplace area and year.
+      - name: moj_possessions
+        description: Ministry of Justice mortgage and landlord possession statistics by local authority and quarter.
+      - name: hpi_repossessions
+        description: HM Land Registry UK HPI repossession sales by region and month.
+      - name: voa_council_tax_stock_band
+        description: VOA council tax stock of properties by band, every geography level.
+      - name: voa_council_tax_stock_property_type
+        description: VOA council tax stock of properties by property type and band, every geography level.
+      - name: voa_council_tax_stock_build_period
+        description: VOA council tax stock of properties by build period and band, every geography level.
+      - name: council_tax_levels
+        description: MHCLG council tax levels set by local authorities in England, by authority and financial year.
+      - name: net_additional_dwellings
+        description: MHCLG net additional dwellings by authority and financial year, England only.
+      - name: net_additional_dwellings_components
+        description: MHCLG net additional dwellings by component, authority and financial year, England only.
+      - name: ros_house_prices
+        description: Registers of Scotland residential sales and lower quartile, mean, median and upper quartile price, by council area and Scotland and calendar year, long by measure.
+      - name: scot_new_build
+        description: Scottish Government new build starts, completions and housing association approvals by council area and Scotland, quarter, sector and stage.
+      - name: ni_house_prices
+        description: Land & Property Services verified residential sales and price spread by Northern Irish council and calendar year.
+      - name: ni_new_dwellings
+        description: Department of Finance new dwelling starts and completions by Northern Irish council and quarter, from Q2 2015.
+      - name: wales_new_dwellings
+        description: Welsh Government (StatsWales) new dwellings started and completed by Welsh council and Wales, calendar quarter, sector and stage, councils from April 1996.
+      - name: inside_airbnb_listings
+        description: Inside Airbnb's newest scrape of Airbnb listings in London, Bristol, Greater Manchester and Edinburgh, one row per city and listing, with titles and host details removed.
+      - name: vacant_dwellings
+        description: MHCLG empty homes on the council tax list (all and long-term) by authority and October count, England only.
+      - name: house_building
+        description: MHCLG house building starts and completions by tenure, authority and period, England only.
+      - name: planning_decisions
+        description: MHCLG planning application statistics (PS1) by authority and quarter, England only.
+      - name: planning_decisions_by_type
+        description: MHCLG planning decisions by development type (PS2) by authority and quarter, England only.
+      - name: boe_rates
+        description: Bank of England Bank Rate (daily) and mortgage rate series (monthly).
+      - name: census_2021
+        description: ONS Census 2021 topic summaries (tenure, household composition, age, occupation, bedrooms) by 2021 neighbourhood, long.
+      - name: english_deprivation
+        description: MHCLG English indices of deprivation 2025, File 7, one row per English 2021 neighbourhood.
+      - name: welsh_deprivation
+        description: Welsh Government Welsh Index of Multiple Deprivation 2025 ranks, one row per Welsh 2021 neighbourhood.
+      - name: ofsted_inspections
+        description: Ofsted latest inspection per open state-funded school in England, monthly snapshot, every column as text.
+      - name: schools_register
+        description: DfE Get Information about Schools, every establishment ever registered, a chosen set of columns as text.
+      - name: ofcom_broadband_coverage
+        description: Ofcom Connected Nations fixed broadband coverage by output area, all premises.
+      - name: energy_consumption_lsoa
+        description: DESNZ domestic electricity and gas consumption by neighbourhood and year, long by fuel.
+      - name: transport_connectivity
+        description: DfT transport connectivity metric 2025, one score per neighbourhood, journey purpose and mode.
+      - name: naptan_stops
+        description: DfT NaPTAN, every stop point in Great Britain, active or not.
+      - name: police_crime
+        description: data.police.uk street-level crime counted by month, force, neighbourhood and crime type.
+      - name: police_force_months
+        description: One row per force and month with a data.police.uk street file, with its row count.
+      - name: onsud
+        description: ONS UPRN Directory, every address point in England and Wales with its grid reference and areas.
+      - name: flood_risk_properties
+        description: Environment Agency properties in areas at risk of flooding from rivers and sea, England only.
+      - name: energy_certificates
+        description: MHCLG domestic energy performance certificates, England and Wales, every certificate lodged since 2008, seventeen columns as text. The address and postcode fields are never loaded.
+      - name: population_local_authority
+        description: ONS mid-year population estimates for every UK area by year (sheet MYE4).
+      - name: population_lsoa
+        description: ONS mid-year population estimates for every 2021 neighbourhood by year.
+      - name: _load_log
+        description: One row per load attempt per table.

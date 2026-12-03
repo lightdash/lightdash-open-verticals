@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: dim_neighbourhood_share_households_private_rented
+      value: dim_neighbourhood_share_households_owned
+    optionValues:
+      customValueSize: 40
+      label: Households, Census March 2021
+      labelSize: 14
+      labelTransform: none
+      secondaryLabel: rent privately
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The share of households that own their home, outright or with a mortgage, and
+  below it the share renting privately. Home ownership and renting are from
+  Census 2021, as on census day, 21 March 2021. England and Wales; with a local
+  authority chosen, its households only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_households_private_rented
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Households owning their home, Census March 2021
+slug: places-home-ownership-headline
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_households_private_rented
+tableName: dim_neighbourhood
+verification: null
+version: 1

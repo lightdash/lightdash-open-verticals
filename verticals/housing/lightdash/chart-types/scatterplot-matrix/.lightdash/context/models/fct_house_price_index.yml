@@ -1,0 +1,432 @@
+models:
+  - name: fct_house_price_index
+    description: "The official UK House Price Index by area and month, from HM Land Registry and ONS. Covers the whole UK; local figures start in 1995 for England and Wales, 2004 for Scotland and 2005 for Northern Ireland."
+    meta:
+      metrics:
+        index_value:
+          type: average
+          label: "Price index (official)"
+          description: "Official house price index. Pick one area, or it averages across areas."
+        cash_sales_total:
+          type: sum
+          label: "Cash sales (official)"
+          description: "Number of cash sales counted by the index."
+        cash_average_price:
+          type: average
+          label: "Cash buyer average price"
+          description: "Official average price paid by cash buyers."
+        flat_average_price:
+          type: average
+          label: "Flat average price"
+          description: "Official average price of flats and maisonettes."
+        index_sales_volume:
+          type: sum
+          label: "Sales volume (official)"
+          description: "Number of sales counted by the index."
+        index_annual_change:
+          type: average
+          label: "Annual price change (official, %)"
+          description: "Official change in average price over 12 months, in percent. Pick one area, or it averages across areas."
+        index_average_price:
+          type: average
+          label: "Average price (official)"
+          description: "Official mix-adjusted average price. Pick one area, or it averages across areas."
+        existing_sales_total:
+          type: sum
+          label: "Existing home sales (official)"
+          description: "Number of sales of existing homes counted by the index. Add one level of area at a time: regions, countries and the UK overlap the local authorities. Empty for the two most recent months."
+        mortgage_sales_total:
+          type: sum
+          label: "Mortgage sales (official)"
+          description: "Number of sales with a mortgage counted by the index."
+        new_build_sales_total:
+          type: sum
+          label: "New-build sales (official)"
+          description: "Number of sales of newly built homes counted by the index. Add one level of area at a time: regions, countries and the UK overlap the local authorities. Empty for the two most recent months, and far too low for the past year or so, when many areas have no figure because new builds are registered late."
+        detached_average_price:
+          type: average
+          label: "Detached average price"
+          description: "Official average price of detached homes."
+        mortgage_average_price:
+          type: average
+          label: "Mortgage buyer average price"
+          description: "Official average price paid by buyers with a mortgage."
+        terraced_average_price:
+          type: average
+          label: "Terraced average price"
+          description: "Official average price of terraced homes."
+        new_build_average_price:
+          type: average
+          label: "New-build average price"
+          description: "Official average price of newly built homes."
+        existing_home_average_price:
+          type: average
+          label: "Existing home average price"
+          description: "Official average price of existing homes."
+        semi_detached_average_price:
+          type: average
+          label: "Semi-detached average price"
+          description: "Official average price of semi-detached homes."
+        existing_owner_average_price:
+          type: average
+          label: "Existing owner average price"
+          description: "Official average price paid by buyers who already owned a home."
+        first_time_buyer_average_price:
+          type: average
+          label: "First-time buyer average price"
+          description: "Official average price paid by first-time buyers."
+    columns:
+      - name: month
+        label: "Month"
+        description: "The month the figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: area_code
+        label: "Area code"
+        description: "ONS code of the area."
+        meta:
+          dimension:
+            type: string
+      - name: area_name
+        label: "Area"
+        description: "Name of the area."
+        meta:
+          dimension:
+            type: string
+      - name: area_type
+        label: "Area type"
+        description: "Whether the area is a local authority, county, region, country or the UK."
+        meta:
+          dimension:
+            type: string
+      - name: cash_index
+        label: "Cash buyer price index"
+        description: "Official price index for homes bought with cash, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: cash_price
+        label: "Cash buyer price"
+        description: "Average price paid by cash buyers."
+        meta:
+          dimension:
+            type: number
+      - name: flat_index
+        label: "Flat price index"
+        description: "Official price index for flats and maisonettes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: flat_price
+        label: "Flat price"
+        description: "Average price of flats and maisonettes."
+        meta:
+          dimension:
+            type: number
+      - name: month_year
+        label: "Month year"
+        description: "The month the figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: month_month
+        label: "Month month"
+        description: "The month the figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: price_index
+        label: "Price index"
+        description: "Price index, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: sales_volume
+        label: "Sales volume"
+        description: "Number of sales the index counted for the area and month. Not published for the two most recent months."
+        meta:
+          dimension:
+            type: number
+      - name: average_price
+        label: "Average price"
+        description: "Official average price for the area and month, adjusted for the mix of homes sold."
+        meta:
+          dimension:
+            type: number
+      - name: month_quarter
+        label: "Month quarter"
+        description: "The month the figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: detached_index
+        label: "Detached price index"
+        description: "Official price index for detached homes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: detached_price
+        label: "Detached price"
+        description: "Average price of detached homes."
+        meta:
+          dimension:
+            type: number
+      - name: existing_index
+        label: "Existing home price index"
+        description: "Official price index for existing homes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: existing_price
+        label: "Existing home price"
+        description: "Average price of existing homes."
+        meta:
+          dimension:
+            type: number
+      - name: mortgage_index
+        label: "Mortgage buyer price index"
+        description: "Official price index for homes bought with a mortgage, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: mortgage_price
+        label: "Mortgage buyer price"
+        description: "Average price paid by buyers with a mortgage."
+        meta:
+          dimension:
+            type: number
+      - name: terraced_index
+        label: "Terraced price index"
+        description: "Official price index for terraced homes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: terraced_price
+        label: "Terraced price"
+        description: "Average price of terraced homes."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_index
+        label: "New-build price index"
+        description: "Official price index for newly built homes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_price
+        label: "New-build price"
+        description: "Average price of newly built homes."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_pct
+        label: "Annual change (%)"
+        description: "Change in average price over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: cash_sales_volume
+        label: "Cash sales"
+        description: "Number of cash sales."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_pct
+        label: "Monthly change (%)"
+        description: "Change in average price since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: semi_detached_index
+        label: "Semi-detached price index"
+        description: "Official price index for semi-detached homes, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: semi_detached_price
+        label: "Semi-detached price"
+        description: "Average price of semi-detached homes."
+        meta:
+          dimension:
+            type: number
+      - name: existing_sales_volume
+        label: "Existing home sales"
+        description: "Number of sales of existing homes the index counted for the area and month. Not published for the two most recent months."
+        meta:
+          dimension:
+            type: number
+      - name: mortgage_sales_volume
+        label: "Mortgage sales"
+        description: "Number of sales with a mortgage."
+        meta:
+          dimension:
+            type: number
+      - name: cash_annual_change_pct
+        label: "Cash buyer annual change (%)"
+        description: "Change in the official average price of homes bought with cash over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: first_time_buyer_index
+        label: "First-time buyer price index"
+        description: "Official price index for homes bought by first-time buyers, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: first_time_buyer_price
+        label: "First-time buyer price"
+        description: "Average price paid by first-time buyers."
+        meta:
+          dimension:
+            type: number
+      - name: flat_annual_change_pct
+        label: "Flat annual change (%)"
+        description: "Change in the official average price of flats and maisonettes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_sales_volume
+        label: "New-build sales"
+        description: "Number of sales of newly built homes the index counted for the area and month. Not published for the two most recent months, and because new builds are registered late, many areas have no figure for the past year or so (99 of 405 areas in July 2026, against about 370 a year earlier)."
+        meta:
+          dimension:
+            type: number
+      - name: cash_monthly_change_pct
+        label: "Cash buyer monthly change (%)"
+        description: "Change in the official average price of homes bought with cash since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: flat_monthly_change_pct
+        label: "Flat monthly change (%)"
+        description: "Change in the official average price of flats and maisonettes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: detached_annual_change_pct
+        label: "Detached annual change (%)"
+        description: "Change in the official average price of detached homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: existing_annual_change_pct
+        label: "Existing home annual change (%)"
+        description: "Change in the official average price of existing homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: mortgage_annual_change_pct
+        label: "Mortgage buyer annual change (%)"
+        description: "Change in the official average price of homes bought with a mortgage over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: terraced_annual_change_pct
+        label: "Terraced annual change (%)"
+        description: "Change in the official average price of terraced homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: detached_monthly_change_pct
+        label: "Detached monthly change (%)"
+        description: "Change in the official average price of detached homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: existing_monthly_change_pct
+        label: "Existing home monthly change (%)"
+        description: "Change in the official average price of existing homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: former_owner_occupier_index
+        label: "Existing owner price index"
+        description: "Official price index for homes bought by buyers who already owned a home, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: former_owner_occupier_price
+        label: "Existing owner price"
+        description: "Average price paid by buyers who already owned a home."
+        meta:
+          dimension:
+            type: number
+      - name: mortgage_monthly_change_pct
+        label: "Mortgage buyer monthly change (%)"
+        description: "Change in the official average price of homes bought with a mortgage since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_annual_change_pct
+        label: "New-build annual change (%)"
+        description: "Change in the official average price of newly built homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: terraced_monthly_change_pct
+        label: "Terraced monthly change (%)"
+        description: "Change in the official average price of terraced homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_monthly_change_pct
+        label: "New-build monthly change (%)"
+        description: "Change in the official average price of newly built homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: price_index_seasonally_adjusted
+        label: "Price index (seasonally adjusted)"
+        description: "Official price index adjusted for the usual pattern of the seasons, where January 2023 equals 100. Published for regions, countries, Great Britain and the UK only, not for local authorities."
+        meta:
+          dimension:
+            type: number
+      - name: semi_detached_annual_change_pct
+        label: "Semi-detached annual change (%)"
+        description: "Change in the official average price of semi-detached homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: is_england_wales_local_authority
+        label: "England and Wales local authority"
+        description: "True for local authorities in England and Wales, the areas that match the home sales data."
+        meta:
+          dimension:
+            type: boolean
+      - name: semi_detached_monthly_change_pct
+        label: "Semi-detached monthly change (%)"
+        description: "Change in the official average price of semi-detached homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: average_price_seasonally_adjusted
+        label: "Average price (seasonally adjusted)"
+        description: "Official average price adjusted for the usual pattern of the seasons. Published for regions, countries, Great Britain and the UK only, not for local authorities."
+        meta:
+          dimension:
+            type: number
+      - name: first_time_buyer_annual_change_pct
+        label: "First-time buyer annual change (%)"
+        description: "Change in the official average price of homes bought by first-time buyers over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: first_time_buyer_monthly_change_pct
+        label: "First-time buyer monthly change (%)"
+        description: "Change in the official average price of homes bought by first-time buyers since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: former_owner_occupier_annual_change_pct
+        label: "Existing owner annual change (%)"
+        description: "Change in the official average price of homes bought by buyers who already owned a home over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: former_owner_occupier_monthly_change_pct
+        label: "Existing owner monthly change (%)"
+        description: "Change in the official average price of homes bought by buyers who already owned a home since the previous month, in percent."
+        meta:
+          dimension:
+            type: number

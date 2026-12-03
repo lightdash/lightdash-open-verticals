@@ -1,0 +1,183 @@
+{
+ "base_path": "/government/statistics/council-tax-stock-of-properties-2026",
+ "title": "Council Tax: stock of properties, 2026",
+ "public_updated_at": "2026-09-24T09:30:08+01:00",
+ "details": {
+  "attachments": [
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9503981",
+    "isbn": "",
+    "title": "Council Tax: stock of properties statistical commentary",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/council-tax-stock-of-properties-2026/council-tax-stock-of-properties-statistical-commentary"
+   },
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9504019",
+    "isbn": "",
+    "title": "Background information",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/council-tax-stock-of-properties-2026/background-information"
+   },
+   {
+    "accessible": true,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6aa926a2086ce7c57b818495",
+      "filename": "2026_CT_SoP_Summary_Tables.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 1391108,
+    "filename": "2026_CT_SoP_Summary_Tables.ods",
+    "hoc_paper_number": "",
+    "id": "9503706",
+    "isbn": "",
+    "title": "Council Tax stock of properties: number of properties by Council Tax band, property type, build period, administrative area,  and Westminster Parliamentary Constituency at 31 March 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6aa926a2086ce7c57b818495/2026_CT_SoP_Summary_Tables.ods"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6aa92763f1f8d2a39605f7f7",
+      "filename": "2026_CT_SoP_Supplementary_Table.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 52584,
+    "filename": "2026_CT_SoP_Supplementary_Table.ods",
+    "hoc_paper_number": "",
+    "id": "9503707",
+    "isbn": "",
+    "title": "Council Tax stock of properties supplementary table: number of properties by Council Tax band and administrative area at 8 September 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6aa92763f1f8d2a39605f7f7/2026_CT_SoP_Supplementary_Table.ods"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6ab25147a9c3d267bcccecc1",
+      "filename": "CTSOP_1_1.zip"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/zip",
+    "file_size": 4311882,
+    "filename": "CTSOP_1_1.zip",
+    "hoc_paper_number": "",
+    "id": "9514525",
+    "isbn": "",
+    "title": "CTSOP1.1: number of properties by Council Tax band, local authority and lower and middle super output area at 31 March 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6ab25147a9c3d267bcccecc1/CTSOP_1_1.zip"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6ab2566afe72ed1e2b02ee4c",
+      "filename": "CTSOP_3_1__1_.zip"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/zip",
+    "file_size": 95521582,
+    "filename": "CTSOP_3_1__1_.zip",
+    "hoc_paper_number": "",
+    "id": "9514617",
+    "isbn": "",
+    "title": "CTSOP3.1: number of properties by Council Tax band, property type, local authority district and lower and middle layer super output area at 31 March 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6ab2566afe72ed1e2b02ee4c/CTSOP_3_1__1_.zip"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6aa93b422f29b388848184b8",
+      "filename": "CTSOP_4_1.zip"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/zip",
+    "file_size": 73430283,
+    "filename": "CTSOP_4_1.zip",
+    "hoc_paper_number": "",
+    "id": "9503937",
+    "isbn": "",
+    "title": "CTSOP4.1: number of properties by Council Tax band, property build period, local authority district and lower and middle layer super output area at 31 March 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6aa93b422f29b388848184b8/CTSOP_4_1.zip"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "different.format@hmrc.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6aaa579af1f8d2a39605f882",
+      "filename": "CSV_Metadata.xlsx"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "file_size": 27080,
+    "filename": "CSV_Metadata.xlsx",
+    "hoc_paper_number": "",
+    "id": "9504796",
+    "isbn": "",
+    "title": "CSV metadata",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6aaa579af1f8d2a39605f882/CSV_Metadata.xlsx"
+   },
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9514289",
+    "isbn": "",
+    "title": "Pre-release access list",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/council-tax-stock-of-properties-2026/pre-release-access-list--2"
+   }
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_earnings_published_median_annual_pay
+      splitBy: fct_earnings_area_name
+      x: fct_earnings_period_start_year
+    optionValues:
+      legendPosition: top
+      m1Name: Median yearly pay
+      seriesType: line
+      showLegend: true
+      splitColorGroups: England=England=#1f6f8b; Wales=Wales=#c8553d; Scotland=Scotland=#2e7d5b; Northern
+        Ireland=Northern=#9cc5d4
+      xAxisType: time
+      xName: Year
+      xTimeFormat: '{yyyy}'
+      yName: Median yearly pay
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: across-the-uk
+description: Median gross yearly pay of employees who live in each nation, full and part time, each April
+  since 2016. Pay is much closer across the nations than house prices are. The newest year is a provisional
+  first estimate. Annual Survey of Hours and Earnings, ONS.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_earnings_period_start_year
+  - fct_earnings_area_name
+  exploreName: fct_earnings
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009019
+        operator: equals
+        target:
+          fieldId: fct_earnings_area_level_label
+        values:
+        - Country
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009020
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_earnings_published_median_annual_pay
+  sorts:
+  - descending: false
+    fieldId: fct_earnings_period_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Median yearly pay of residents by nation, since 2016
+slug: uk-median-pay-by-nation
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_earnings_period_start_year
+  - fct_earnings_area_name
+  - fct_earnings_published_median_annual_pay
+tableName: fct_earnings
+verification: null
+version: 1

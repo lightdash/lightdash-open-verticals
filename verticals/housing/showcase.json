@@ -1,0 +1,13 @@
+{
+  "api_keys": [],
+  "cron": "45 10 * * 1",
+  "dataset": "lightdash_demo_housing",
+  "demo": {
+    "project_uuid": "fc32c818-78fa-469d-a9a4-5c1fa534219e"
+  },
+  "lightdash_project_uuid": "2444c93a-332f-4d46-8d54-dfb76ab502ac",
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "housing",
+  "slug": "housing",
+  "title": "Home Truths"
+}

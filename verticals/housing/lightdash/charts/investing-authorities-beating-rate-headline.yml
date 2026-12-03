@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: agg_investor_local_authority_authorities_with_a_yield
+      value: agg_investor_local_authority_authorities_yield_above_mortgage_rate
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Prices and rents, {agg_investor_local_authority_period_label}
+      labelSize: 14
+      labelTransform: none
+      secondaryLabel: local authorities with a yield
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: The number of local authorities in England and Wales whose gross rental
+  yield is above the Bank of England's newest five-year fixed mortgage rate, and under
+  it how many authorities have a yield at all. For all homes until you choose a property
+  type at the top. Yields are before every cost.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_investor_local_authority_period_label
+  exploreName: agg_investor_local_authority
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007007
+        operator: equals
+        target:
+          fieldId: agg_investor_local_authority_property_type
+        values:
+        - All homes
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007008
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_investor_local_authority_authorities_yield_above_mortgage_rate
+  - agg_investor_local_authority_authorities_with_a_yield
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Local authorities where the gross rental yield beats the mortgage rate
+slug: investing-authorities-beating-rate-headline
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_investor_local_authority_period_label
+  - agg_investor_local_authority_authorities_yield_above_mortgage_rate
+  - agg_investor_local_authority_authorities_with_a_yield
+tableName: agg_investor_local_authority
+verification: null
+version: 1

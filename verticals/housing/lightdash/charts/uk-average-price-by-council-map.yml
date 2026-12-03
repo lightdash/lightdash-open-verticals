@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    colorRange:
+    - '#eaf3f7'
+    - '#9cc5d4'
+    - '#1f6f8b'
+    - '#123f50'
+    - '#071e27'
+    customGeoJsonUrl: https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=1%3D1&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 55.0
+    defaultCenterLon: -3.6
+    defaultZoom: 6
+    fieldConfig:
+      fct_house_price_index_area_code:
+        visible: false
+      fct_house_price_index_area_name:
+        label: Council
+        visible: true
+      fct_house_price_index_index_average_price:
+        label: Average price
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: fct_house_price_index_area_code
+    locationType: area
+    mapType: custom
+    noDataColor: '#e5e7eb'
+    showLegend: true
+    tileBackground: light
+    valueFieldId: fct_house_price_index_index_average_price
+  type: map
+contentType: chart
+dashboardSlug: across-the-uk
+description: 'The official average price in every council in England, Wales, Scotland and Northern Ireland,
+  in the newest month. Darker councils are dearer. Hover over a council for its price. UK House Price
+  Index; boundaries: Office for National Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_house_price_index_area_code
+  - fct_house_price_index_area_name
+  exploreName: fct_house_price_index
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009013
+        operator: equals
+        target:
+          fieldId: fct_house_price_index_area_type
+        values:
+        - Local authority
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009014
+        operator: equals
+        target:
+          fieldId: fct_house_price_index_is_latest_month
+        values:
+        - true
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009015
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_house_price_index_index_average_price
+  sorts:
+  - descending: true
+    fieldId: fct_house_price_index_index_average_price
+  tableCalculations: []
+  timezone: project_timezone
+name: Average house price by council across the UK, latest month
+slug: uk-average-price-by-council-map
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_house_price_index_area_code
+  - fct_house_price_index_area_name
+  - fct_house_price_index_index_average_price
+tableName: fct_house_price_index
+verification: null
+version: 1

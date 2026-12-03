@@ -1,0 +1,491 @@
+version: 2
+
+# The home owner marts: where the owner of a flat stands. What a flat is worth against a year,
+# five years and ten years ago and against houses, what moving up would cost and what the flat
+# would let for. Prices, changes, yields and rates are never summed; counts of resales are.
+models:
+  - name: agg_flat_owner_local_authority
+    description: 'Where the owner of a flat stands, one row per local authority in England and Wales: the average flat price in the newest month of the official house price index, how it compares with a year, five years and ten years before and with its highest month on record, the extra needed to move up to a semi-detached house, what the flat would let for, and how often flats there resold for less than the owner paid. Prices are averages for the authority, a guide to the area and not a valuation of any one flat.'
+    config:
+      meta:
+        spotlight:
+          categories: [investing]
+        primary_key: local_authority_code
+        label: Flat owners by local authority
+        joins:
+          - join: dim_local_authority
+            sql_on: ${agg_flat_owner_local_authority.local_authority_code} = ${dim_local_authority.local_authority_code}
+            relationship: many-to-one
+            fields:
+              - local_authority_name
+              - region_name
+              - country
+    columns:
+      - name: local_authority_code
+        description: ONS code of the local authority.
+        data_tests:
+          - not_null
+          - unique
+        config:
+          meta:
+            dimension:
+              label: Local authority code
+      - name: price_month_label
+        description: The month of the newest prices, in words.
+        config:
+          meta:
+            dimension:
+              label: Month of prices
+      - name: flat_price_gbp
+        description: Average price of a flat or maisonette in the authority in the newest month, from the official house price index (HM Land Registry and ONS), in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average flat price
+              format: '[$£]#,##0'
+              groups:
+                - Flat price
+            metrics:
+              flat_owner_flat_price:
+                type: average
+                label: Average flat price
+                description: Average price of a flat or maisonette in the newest month, official house price index. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: '[$£]#,##0'
+                groups:
+                  - Flat price
+      - name: flat_price_1_year_earlier_gbp
+        description: Average flat price in the same month a year earlier, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average flat price a year earlier
+              format: '[$£]#,##0'
+              groups:
+                - Flat price
+      - name: flat_price_5_years_earlier_gbp
+        description: Average flat price in the same month five years earlier, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average flat price five years earlier
+              format: '[$£]#,##0'
+              groups:
+                - Flat price
+      - name: flat_price_10_years_earlier_gbp
+        description: Average flat price in the same month ten years earlier, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average flat price ten years earlier
+              format: '[$£]#,##0'
+              groups:
+                - Flat price
+      - name: flat_price_change_1yr
+        description: Change in the average flat price over the year to the newest month, as a fraction. Negative where it fell.
+        config:
+          meta:
+            dimension:
+              label: Flat price change, one year
+              format: 0.0%
+              groups:
+                - Flat price
+            metrics:
+              flat_owner_price_change_1yr:
+                type: average
+                label: Flat price change, one year
+                description: Change in the average flat price over the last year. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: 0.0%
+                groups:
+                  - Flat price
+      - name: flat_price_change_5yr
+        description: Change in the average flat price over the five years to the newest month, as a fraction, in total and not a year. Negative where it fell. Not adjusted for inflation.
+        config:
+          meta:
+            dimension:
+              label: Flat price change, five years
+              format: 0.0%
+              groups:
+                - Flat price
+            metrics:
+              flat_owner_price_change_5yr:
+                type: average
+                label: Flat price change, five years
+                description: Total change in the average flat price over the last five years, not adjusted for inflation. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: 0.0%
+                groups:
+                  - Flat price
+              authorities_flat_price_below_5_years_ago:
+                type: count_distinct
+                sql: if(${TABLE}.flat_price_change_5yr < 0, ${TABLE}.local_authority_code, null)
+                label: Authorities where flats cost less than five years ago
+                description: Number of local authorities in view where the average flat price is lower than in the same month five years earlier.
+                format: '#,##0'
+                groups:
+                  - Flat price
+              authorities_with_a_flat_price:
+                type: count_distinct
+                sql: if(${TABLE}.flat_price_change_5yr is not null, ${TABLE}.local_authority_code, null)
+                label: Authorities with a flat price
+                description: Number of local authorities in view with a flat price now and five years earlier.
+                format: '#,##0'
+                groups:
+                  - Flat price
+      - name: flat_price_change_10yr
+        description: Change in the average flat price over the ten years to the newest month, as a fraction, in total. Not adjusted for inflation.
+        config:
+          meta:
+            dimension:
+              label: Flat price change, ten years
+              format: 0.0%
+              groups:
+                - Flat price
+            metrics:
+              flat_owner_price_change_10yr:
+                type: average
+                label: Flat price change, ten years
+                description: Total change in the average flat price over the last ten years, not adjusted for inflation. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: 0.0%
+                groups:
+                  - Flat price
+      - name: flat_peak_price_gbp
+        description: The highest average flat price the authority has had in any month since 1995, in pounds. Equal to the newest price where flats have never been dearer.
+        config:
+          meta:
+            dimension:
+              label: Highest average flat price
+              format: '[$£]#,##0'
+              groups:
+                - Flat price
+      - name: flat_peak_month
+        description: The month the average flat price was highest. The newest month where flats have never been dearer.
+        config:
+          meta:
+            dimension:
+              label: Month flat prices were highest
+              groups:
+                - Flat price
+              type: date
+              time_intervals:
+                - MONTH
+                - YEAR
+      - name: flat_price_against_peak
+        description: The newest average flat price against its highest month on record, as a fraction. Zero where flats have never been dearer; -10% means a tenth below the high.
+        config:
+          meta:
+            dimension:
+              label: Flat price against its high
+              format: 0.0%
+              groups:
+                - Flat price
+            metrics:
+              flat_owner_price_against_peak:
+                type: average
+                label: Flat price against its high
+                description: The newest average flat price against the highest it has been in any month since 1995. Zero means flats have never been dearer. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: 0.0%
+                groups:
+                  - Flat price
+      - name: semi_detached_price_gbp
+        description: Average price of a semi-detached house in the authority in the newest month, official house price index, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average semi-detached price
+              format: '[$£]#,##0'
+              groups:
+                - Moving up
+            metrics:
+              flat_owner_semi_detached_price:
+                type: average
+                label: Average semi-detached price
+                description: Average price of a semi-detached house in the newest month, official house price index. For one authority it is that figure; over several it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+                groups:
+                  - Moving up
+      - name: semi_detached_price_change_5yr
+        description: Change in the average semi-detached price over the five years to the newest month, as a fraction, in total. Not adjusted for inflation.
+        config:
+          meta:
+            dimension:
+              label: Semi-detached price change, five years
+              format: 0.0%
+              groups:
+                - Moving up
+            metrics:
+              flat_owner_semi_detached_price_change_5yr:
+                type: average
+                label: Semi-detached price change, five years
+                description: Total change in the average semi-detached price over the last five years, to set beside the change for flats. For one authority it is that figure; over several it is their simple average, not weighted by the number of homes.
+                format: 0.0%
+                groups:
+                  - Moving up
+      - name: step_up_to_semi_detached_gbp
+        description: 'The average semi-detached price less the average flat price in the newest month, in pounds: the extra the owner of an average flat would need for an average semi-detached house in the same authority, before the costs of moving.'
+        config:
+          meta:
+            dimension:
+              label: Step up to a semi-detached house
+              format: '[$£]#,##0'
+              groups:
+                - Moving up
+            metrics:
+              flat_owner_step_up_to_semi_detached:
+                type: average
+                label: Step up to a semi-detached house
+                description: The average semi-detached price less the average flat price, before the costs of moving. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: '[$£]#,##0'
+                groups:
+                  - Moving up
+      - name: step_up_to_semi_detached_5_years_earlier_gbp
+        description: The same step up five years earlier, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Step up to a semi-detached house five years earlier
+              format: '[$£]#,##0'
+              groups:
+                - Moving up
+            metrics:
+              flat_owner_step_up_to_semi_detached_5_years_earlier:
+                type: average
+                label: Step up to a semi-detached house five years earlier
+                description: The average semi-detached price less the average flat price in the same month five years earlier. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: '[$£]#,##0'
+                groups:
+                  - Moving up
+      - name: average_monthly_rent_gbp
+        description: Average monthly private rent for a flat or maisonette in the authority over the newest 12 months the ONS publishes, in pounds. It covers every rented flat, not only new lets. Empty where the ONS publishes no rent.
+        config:
+          meta:
+            dimension:
+              label: Average monthly rent of a flat
+              format: '[$£]#,##0'
+              groups:
+                - Letting it
+            metrics:
+              flat_owner_monthly_rent:
+                type: average
+                label: Average monthly rent of a flat
+                description: Average monthly private rent for a flat or maisonette over the newest 12 months, ONS. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: '[$£]#,##0'
+                groups:
+                  - Letting it
+      - name: gross_rental_yield
+        description: 'Gross rental yield of a flat: a year of the average flat rent divided by the average flat price over the same 12 months, as a fraction. Before every cost (mortgage interest, service charge, repairs, letting fees, empty months, tax). A guide to the area, not the return on one flat.'
+        config:
+          meta:
+            dimension:
+              label: Gross rental yield of a flat
+              format: 0.0%
+              groups:
+                - Letting it
+            metrics:
+              flat_owner_gross_rental_yield:
+                type: average
+                label: Gross rental yield of a flat
+                description: A year of the average flat rent as a share of the average flat price, before costs. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                format: 0.0%
+                groups:
+                  - Letting it
+      - name: rent_period_label
+        description: The 12 months the rent and the yield cover, in words.
+        config:
+          meta:
+            dimension:
+              label: Period of rent and yield
+              groups:
+                - Letting it
+      - name: mortgage_rate_5yr_fixed_pct
+        description: The Bank of England's newest quoted rate for a five-year fixed mortgage at 75% loan to value, in percent. A home buyer's rate for the whole UK; landlord mortgages usually cost more. The same on every row.
+        config:
+          meta:
+            dimension:
+              label: Five-year fixed mortgage rate (%)
+              round: 2
+              groups:
+                - Letting it
+            metrics:
+              flat_owner_mortgage_rate_5yr_fixed:
+                type: average
+                label: Five-year fixed mortgage rate (%)
+                description: The Bank of England's newest quoted five-year fixed rate at 75% loan to value, in percent. UK-wide, the same for every authority.
+                round: 2
+                groups:
+                  - Letting it
+      - name: mortgage_rate_month_label
+        description: The month of the mortgage rate, in words.
+        config:
+          meta:
+            dimension:
+              label: Month of the mortgage rate
+              groups:
+                - Letting it
+      - name: yield_minus_mortgage_rate_points
+        description: The gross rental yield of a flat less the five-year fixed mortgage rate, in percentage points. Above zero, a year of rent is a bigger share of the price than a year of interest on borrowing all of it.
+        config:
+          meta:
+            dimension:
+              label: Flat yield above mortgage rate (points)
+              round: 2
+              groups:
+                - Letting it
+            metrics:
+              flat_owner_yield_minus_mortgage_rate:
+                type: average
+                label: Flat yield above mortgage rate (points)
+                description: Gross rental yield of a flat less the five-year fixed mortgage rate, in percentage points. For one authority it is that figure; over several it is their simple average, not weighted by the number of flats.
+                round: 2
+                groups:
+                  - Letting it
+      - name: resales
+        description: Standard sales of flats in the authority over 36 months where the flat's earlier sale is also on record (the sale file starts in 1995).
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              flat_owner_resales:
+                type: sum
+                label: Flat resales
+                description: Number of flats sold in the latest 36 months whose earlier sale price is also on record. Standard sales only.
+                format: '#,##0'
+                groups:
+                  - Selling it
+      - name: resales_at_a_loss
+        description: The flat resales that sold for less than the owner paid, in pounds as paid, not adjusted for inflation or for improvements and selling costs.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              flat_owner_resales_at_a_loss:
+                type: sum
+                label: Flat resales at a loss
+                description: Number of flat resales in the latest 36 months that sold for less than the owner paid, before inflation and costs.
+                format: '#,##0'
+                groups:
+                  - Selling it
+              flat_owner_share_of_resales_at_a_loss:
+                type: number
+                label: Share of flat resales at a loss
+                description: Of the flats resold in the latest 36 months, the share that sold for less than the owner paid, worked out from the totals in view. Prices as paid, not adjusted for inflation or costs, so the true share that lost money is higher.
+                sql: safe_divide(${flat_owner_resales_at_a_loss}, ${flat_owner_resales})
+                format: 0.0%
+                groups:
+                  - Selling it
+      - name: resale_period_label
+        description: The 36 months the resales cover, in words.
+        config:
+          meta:
+            dimension:
+              label: Period of resales
+              groups:
+                - Selling it
+  - name: agg_flat_and_house_prices
+    description: The average price of a flat, a terraced house and a semi-detached house by local authority and month, England and Wales, from January 2005, and the extra a flat owner would need to move up to each. From the official house price index (HM Land Registry and ONS). Prices are averages for the authority, so the step up is a guide to the area, not the gap between any two homes.
+    config:
+      meta:
+        spotlight:
+          categories: [prices]
+        label: Flat and house prices by month
+        joins:
+          - join: dim_local_authority
+            sql_on: ${agg_flat_and_house_prices.local_authority_code} = ${dim_local_authority.local_authority_code}
+            relationship: many-to-one
+            fields:
+              - local_authority_name
+              - region_name
+              - country
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - local_authority_code
+              - month
+    columns:
+      - name: local_authority_code
+        description: ONS code of the local authority.
+        data_tests:
+          - not_null
+        config:
+          meta:
+            dimension:
+              label: Local authority code
+      - name: month
+        description: The month.
+        data_tests:
+          - not_null
+        config:
+          meta:
+            dimension:
+              label: Month
+              type: date
+              time_intervals:
+                - MONTH
+                - QUARTER
+                - YEAR
+      - name: flat_price_gbp
+        description: Average price of a flat or maisonette in the authority that month, official house price index, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average flat price
+              format: '[$£]#,##0'
+            metrics:
+              monthly_flat_price:
+                type: average
+                label: Average flat price
+                description: Average price of a flat or maisonette, official house price index. For one authority and one month it is that figure; over several authorities it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+      - name: terraced_price_gbp
+        description: Average price of a terraced house in the authority that month, official house price index, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average terraced price
+              format: '[$£]#,##0'
+            metrics:
+              monthly_terraced_price:
+                type: average
+                label: Average terraced price
+                description: Average price of a terraced house, official house price index. For one authority and one month it is that figure; over several authorities it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+      - name: semi_detached_price_gbp
+        description: Average price of a semi-detached house in the authority that month, official house price index, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average semi-detached price
+              format: '[$£]#,##0'
+            metrics:
+              monthly_semi_detached_price:
+                type: average
+                label: Average semi-detached price
+                description: Average price of a semi-detached house, official house price index. For one authority and one month it is that figure; over several authorities it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+      - name: step_up_to_terraced_gbp
+        description: The average terraced price less the average flat price that month, in pounds. Below zero where flats cost more than terraced houses.
+        config:
+          meta:
+            dimension:
+              label: Step up to a terraced house
+              format: '[$£]#,##0'
+            metrics:
+              monthly_step_up_to_terraced:
+                type: average
+                label: Step up to a terraced house
+                description: The average terraced price less the average flat price, before the costs of moving. For one authority and one month it is that figure; over several authorities it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+      - name: step_up_to_semi_detached_gbp
+        description: The average semi-detached price less the average flat price that month, in pounds. Below zero where flats cost more than semi-detached houses.
+        config:
+          meta:
+            dimension:
+              label: Step up to a semi-detached house
+              format: '[$£]#,##0'
+            metrics:
+              monthly_step_up_to_semi_detached:
+                type: average
+                label: Step up to a semi-detached house
+                description: The average semi-detached price less the average flat price, before the costs of moving. For one authority and one month it is that figure; over several authorities it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'

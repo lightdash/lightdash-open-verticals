@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_house_price_index_index_average_price
+      splitBy: fct_house_price_index_area_name
+      x: fct_house_price_index_month_month
+    optionValues:
+      legendPosition: top
+      m1Name: Average price
+      seriesType: line
+      showLegend: true
+      splitColorGroups: England=England=#1f6f8b; Wales=Wales=#c8553d; Scotland=Scotland=#2e7d5b; Northern
+        Ireland=Northern=#9cc5d4
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Average price
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: across-the-uk
+description: The official average price of a home in each of the four nations, every month since 2005,
+  adjusted for the mix of homes sold. England pulls away from the other three after 2013. UK House Price
+  Index, HM Land Registry and ONS.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_house_price_index_month_month
+  - fct_house_price_index_area_name
+  exploreName: fct_house_price_index
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009004
+        operator: equals
+        target:
+          fieldId: fct_house_price_index_area_type
+        values:
+        - Country
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009005
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_house_price_index_month
+        values:
+        - '2005-01-01'
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009006
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_house_price_index_index_average_price
+  sorts:
+  - descending: false
+    fieldId: fct_house_price_index_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average house price by nation, monthly since 2005
+slug: uk-average-price-by-nation
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_house_price_index_month_month
+  - fct_house_price_index_area_name
+  - fct_house_price_index_index_average_price
+tableName: fct_house_price_index
+verification: null
+version: 1

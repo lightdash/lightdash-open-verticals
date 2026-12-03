@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    colorRange:
+    - '#7a2a1a'
+    - '#c8553d'
+    - '#e59f8f'
+    - '#f3d3ca'
+    - '#fbf1ee'
+    customGeoJsonUrl: https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=LAD26CD%20LIKE%20%27E%25%27%20OR%20LAD26CD%20LIKE%20%27W%25%27&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 52.8
+    defaultCenterLon: -1.8
+    defaultZoom: 6
+    fieldConfig:
+      agg_flat_owner_local_authority_flat_owner_flat_price:
+        label: Average flat price
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_against_peak:
+        label: Flat price against its high
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_change_5yr:
+        label: Change over five years
+        visible: true
+      agg_flat_owner_local_authority_local_authority_code:
+        visible: false
+      dim_local_authority_local_authority_name:
+        label: Local authority
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: agg_flat_owner_local_authority_local_authority_code
+    locationType: area
+    mapType: custom
+    noDataColor: '#e5e7eb'
+    showLegend: true
+    tileBackground: light
+    valueFieldId: agg_flat_owner_local_authority_flat_owner_price_against_peak
+  type: map
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'How far the average flat price in each local authority in England and
+  Wales sits below the highest it has been in any month since 1995. Darker areas are
+  further below their high; the palest are at or near it. London, the South East and
+  the South West are furthest down. Hover over an area for its figures. Official house
+  price index (HM Land Registry and ONS), newest month. Boundaries: Office for National
+  Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_local_authority_code
+  - dim_local_authority_local_authority_name
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+  - agg_flat_owner_local_authority_flat_owner_flat_price
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+  sorts:
+  - descending: false
+    fieldId: agg_flat_owner_local_authority_flat_owner_price_against_peak
+  tableCalculations: []
+  timezone: project_timezone
+name: Average flat price against its highest month on record, by local authority
+slug: flat-owner-against-peak-map
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_local_authority_code
+  - dim_local_authority_local_authority_name
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+  - agg_flat_owner_local_authority_flat_owner_flat_price
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

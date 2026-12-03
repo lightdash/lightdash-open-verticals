@@ -1,0 +1,303 @@
+models:
+  - name: fct_sales
+    description: "Every home sale in England and Wales since 1995, one row per sale, from HM Land Registry Price Paid Data."
+    meta:
+      metrics:
+        sales_count:
+          type: count
+          label: "Sales"
+          description: "Number of registered sales, all sale categories and property types. Filter Sale category to Standard to leave out repossessions, buy-to-lets and transfers to non-private buyers."
+        median_price:
+          type: median
+          label: "Median price"
+          description: "The middle sale price. Half of homes sold for less and half for more. Calculated as a close estimate, so it can move by a few hundred pounds between runs."
+        average_price:
+          type: average
+          label: "Average price"
+          description: "The mean sale price. Pulled up by a small number of very expensive homes."
+        highest_price:
+          type: max
+          label: "Highest price"
+          description: "The most expensive sale."
+        new_build_share:
+          type: number
+          label: "New-build share"
+          description: "Share of sales that were newly built homes."
+        homes_sold_count:
+          type: count_distinct
+          label: "Homes sold"
+          description: "Number of different homes sold, counting a home once however many times it sold."
+        total_sale_value:
+          type: sum
+          label: "Total sale value"
+          description: "Sum of all prices paid."
+        repeat_sale_share:
+          type: number
+          label: "Repeat-sale share"
+          description: "Share of sales where the home had sold before since 1995."
+        repeat_sales_count:
+          type: count
+          label: "Repeat sales"
+          description: "Sales of a home that had already sold at least once since 1995."
+        new_build_sales_count:
+          type: count
+          label: "New-build sales"
+          description: "Number of sales of newly built homes."
+        median_years_between_sales:
+          type: median
+          label: "Median years between sales"
+          description: "The middle length of time homes were held before selling again."
+        median_price_change_since_previous_sale:
+          type: median
+          label: "Median price change since previous sale"
+          description: "The middle price change among homes that had sold before."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_sales.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: flat
+        label: "Flat"
+        description: "Flat or unit within the building, where there is one."
+        meta:
+          dimension:
+            type: string
+      - name: town
+        label: "Town"
+        description: "Post town."
+        meta:
+          dimension:
+            type: string
+      - name: county
+        label: "County (as registered)"
+        description: "County as recorded when the sale was registered."
+        meta:
+          dimension:
+            type: string
+      - name: street
+        label: "Street"
+        description: "Street name."
+        meta:
+          dimension:
+            type: string
+      - name: tenure
+        label: "Tenure"
+        description: "Freehold or leasehold."
+        meta:
+          dimension:
+            type: string
+      - name: country
+        label: "Country"
+        description: "England or Wales."
+        meta:
+          dimension:
+            type: string
+      - name: sale_id
+        label: "Sale ID"
+        description: "HM Land Registry's identifier for the sale."
+        meta:
+          dimension:
+            type: string
+      - name: district
+        label: "District (as registered)"
+        description: "District as recorded when the sale was registered. Not updated when boundaries change, so use Local authority for analysis."
+        meta:
+          dimension:
+            type: string
+      - name: latitude
+        label: "Latitude"
+        description: "Latitude of the centre of the postcode."
+        meta:
+          dimension:
+            type: number
+      - name: locality
+        label: "Locality"
+        description: "Locality, where recorded."
+        meta:
+          dimension:
+            type: string
+      - name: postcode
+        label: "Postcode"
+        description: "Postcode at the time of sale."
+        meta:
+          dimension:
+            type: string
+      - name: longitude
+        label: "Longitude"
+        description: "Longitude of the centre of the postcode."
+        meta:
+          dimension:
+            type: number
+      - name: lsoa_code
+        label: "Neighbourhood code (LSOA)"
+        description: "2021 census neighbourhood (LSOA), around 1,500 people."
+        meta:
+          dimension:
+            type: string
+      - name: msoa_code
+        label: "Wider neighbourhood code (MSOA)"
+        description: "2021 census wider neighbourhood (MSOA), around 8,000 people."
+        meta:
+          dimension:
+            type: string
+      - name: price_gbp
+        label: "Price"
+        description: "Price paid for the home, in pounds."
+        meta:
+          dimension:
+            type: number
+      - name: sale_date
+        label: "Sale date"
+        description: "Date the sale completed, as written on the transfer deed."
+        meta:
+          dimension:
+            type: date
+      - name: region_code
+        label: "Region code"
+        description: "ONS code of the English region. Empty for Wales."
+        meta:
+          dimension:
+            type: string
+      - name: is_new_build
+        label: "New build"
+        description: "True if the home was newly built when sold."
+        meta:
+          dimension:
+            type: boolean
+      - name: property_key
+        label: "Property key"
+        description: "Identifies the same home across its sales, built from postcode, house number or name, and flat."
+        meta:
+          dimension:
+            type: string
+      - name: has_geography
+        label: "Has an area"
+        description: "False where the sale has no postcode or the postcode is not in the ONS lookup, so it cannot be placed in an area."
+        meta:
+          dimension:
+            type: boolean
+      - name: property_type
+        label: "Property type"
+        description: "Detached, semi-detached, terraced, flat or other."
+        meta:
+          dimension:
+            type: string
+      - name: sale_category
+        label: "Sale category"
+        description: "Standard is an ordinary sale at full market value. Additional covers repossessions, buy-to-lets and transfers to non-private buyers."
+        meta:
+          dimension:
+            type: string
+      - name: sale_date_day
+        label: "Sale date day"
+        description: "Date the sale completed, as written on the transfer deed."
+        meta:
+          dimension:
+            type: date
+      - name: sale_sequence
+        label: "Sale number for this home"
+        description: "1 for the first sale of a home since 1995, 2 for the second, and so on."
+        meta:
+          dimension:
+            type: number
+      - name: is_provisional
+        label: "Month still filling in"
+        description: "True for the two most recent months, which are far from complete because sales take weeks to be registered."
+        meta:
+          dimension:
+            type: boolean
+      - name: sale_date_year
+        label: "Sale date year"
+        description: "Date the sale completed, as written on the transfer deed."
+        meta:
+          dimension:
+            type: date
+      - name: sale_date_month
+        label: "Sale date month"
+        description: "Date the sale completed, as written on the transfer deed."
+        meta:
+          dimension:
+            type: date
+      - name: output_area_code
+        label: "Output area code"
+        description: "2021 census output area, the smallest census area, around 300 people."
+        meta:
+          dimension:
+            type: string
+      - name: postcode_district
+        label: "Postcode district"
+        description: "First half of the postcode, such as SW1A or OX28."
+        meta:
+          dimension:
+            type: string
+      - name: sale_date_quarter
+        label: "Sale date quarter"
+        description: "Date the sale completed, as written on the transfer deed."
+        meta:
+          dimension:
+            type: date
+      - name: previous_price_gbp
+        label: "Previous price"
+        description: "Price the same home sold for last time."
+        meta:
+          dimension:
+            type: number
+      - name: previous_sale_date
+        label: "Previous sale date"
+        description: "Date the same home last sold."
+        meta:
+          dimension:
+            type: date
+      - name: house_number_or_name
+        label: "House number or name"
+        description: "House number or name."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the current local authority the postcode falls in."
+        meta:
+          dimension:
+            type: string
+      - name: is_subject_to_revision
+        label: "Counts still rising (last 12 months)"
+        description: "True for the twelve most recent months. Sales counts for these months keep rising as late registrations arrive, and newly built homes arrive latest of all, so compare counts with care. Prices are much less affected."
+        meta:
+          dimension:
+            type: boolean
+      - name: previous_sale_date_day
+        label: "Previous sale date day"
+        description: "Date the same home last sold."
+        meta:
+          dimension:
+            type: date
+      - name: previous_sale_date_year
+        label: "Previous sale date year"
+        description: "Date the same home last sold."
+        meta:
+          dimension:
+            type: date
+      - name: years_since_previous_sale
+        label: "Years since previous sale"
+        description: "Years between this sale and the same home's previous sale."
+        meta:
+          dimension:
+            type: number
+      - name: postcode_district_latitude
+        label: "Postcode district latitude"
+        description: "Latitude of the middle of the postcode district, for maps with one point per district."
+        meta:
+          dimension:
+            type: number
+      - name: postcode_district_longitude
+        label: "Postcode district longitude"
+        description: "Longitude of the middle of the postcode district, for maps with one point per district."
+        meta:
+          dimension:
+            type: number
+      - name: price_change_since_previous_sale
+        label: "Price change since previous sale"
+        description: "Change in price since the same home last sold, as a share of the previous price."
+        meta:
+          dimension:
+            type: number

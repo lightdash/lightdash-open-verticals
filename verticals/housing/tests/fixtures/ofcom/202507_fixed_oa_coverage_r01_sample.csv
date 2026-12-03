@@ -1,0 +1,20 @@
+output_area,All Premises,All Matched Premises,SFBB availability (% premises),UFBB (100Mbit/s) availability (% premises),UFBB availability (% premises),Gigabit availability (% premises),% of premises unable to receive 2Mbit/s,% of premises unable to receive 5Mbit/s,% of premises unable to receive 10Mbit/s,% of premises unable to receive 30Mbit/s,% of premises below the USO,% of premises with NGA,% of premises able to receive decent broadband from FWA,Number of premises with SFBB availability,Number of premises with UFBB (100Mbit/s) availability,Number of premises with UFBB availability,Number of premises with Gigabit availability,Number of premises unable to receive 2Mbit/s,Number of premises unable to receive 5Mbit/s,Number of premises unable to receive 10Mbit/s,Number of premises unable to receive 30Mbit/s,Number of premises below the USO,Number of premises with NGA,Number of premises able to receive decent broadband from FWA,% of premises with 30<300Mbit/s download speed,% of premises with >=300Mbit/s download speed,% of premises with 0<2Mbit/s download speed,% of premises with 2<5Mbit/s download speed,% of premises with 5<10Mbit/s download speed,% of premises with 10<30Mbit/s download speed,Number of premises with 30<300Mbit/s download speed,Number of premises with >=300Mbit/s download speed,Number of premises with 0<2Mbit/s download speed,Number of premises with 2<5Mbit/s download speed,Number of premises with 5<10Mbit/s download speed,Number of premises with 10<30Mbit/s download speed
+E00000001,119,119,100,100,100,100,0,0,0,0,0,100,0,119,119,119,119,0,0,0,0,0,119,0,0,100,0,0,0,0,0,119,0,0,0,0
+E00000003,127,127,100,100,100,100,0,0,0,0,0,100,0,127,127,127,127,0,0,0,0,0,127,0,0,100,0,0,0,0,0,127,0,0,0,0
+E00000005,78,78,100,100,100,100,0,0,0,0,0,100,0,78,78,78,78,0,0,0,0,0,78,0,0,100,0,0,0,0,0,78,0,0,0,0
+E00000007,149,149,91.3,91.3,91.3,91.3,0,0,0,8.7,0,91.3,0,136,136,136,136,0,0,0,13,0,136,0,0,91.3,0,0,0,8.7,0,136,0,0,0,13
+E00000010,160,160,100,100,100,100,0,0,0,0,0,100,0,160,160,160,160,0,0,0,0,0,160,0,0,100,0,0,0,0,0,160,0,0,0,0
+E00000013,200,200,100,100,100,100,0,0,0,0,0,100,0,200,200,200,200,0,0,0,0,0,200,0,0,100,0,0,0,0,0,200,0,0,0,0
+E00000018,158,158,100,99.4,99.4,99.4,0,0,0,0,0,100,0,158,157,157,157,0,0,0,0,0,158,0,0.6,99.4,0,0,0,0,1,157,0,0,0,0
+E00000019,402,402,100,100,100,100,0,0,0,0,0,100,0,402,402,402,402,0,0,0,0,0,402,0,0,100,0,0,0,0,0,402,0,0,0,0
+E00000020,150,150,100,100,100,100,0,0,0,0,0,100,0,150,150,150,150,0,0,0,0,0,150,0,0,100,0,0,0,0,0,150,0,0,0,0
+E00000021,367,367,97.5,97.3,97.3,97.3,0,0,0,2.5,0,97.5,0,358,357,357,357,0,0,0,9,0,358,0,0.3,97.3,0,0,0,2.5,1,357,0,0,0,9
+W00000001,208,207,64.9,61.5,61.5,61.5,7.7,17.8,23.6,34.6,1.9,99.5,0,135,128,128,128,16,37,49,72,4,207,0,3.4,61.5,7.7,10.1,5.8,11.1,7,128,16,21,12,23
+W00000002,162,162,100,99.4,99.4,99.4,0,0,0,0,0,100,0,162,161,161,161,0,0,0,0,0,162,0,0.6,99.4,0,0,0,0,1,161,0,0,0,0
+W00000003,204,204,89.2,26,26,26,0.5,2.5,2.9,10.8,0.5,100,0,182,53,53,53,1,5,6,22,1,204,0,63.2,26,0.5,2,0.5,7.8,129,53,1,4,1,16
+S00135307,74,74,79.7,71.6,71.6,71.6,0,0,1.4,20.3,0,100,0,59,53,53,53,0,0,1,15,0,74,0,8.1,71.6,0,0,1.4,18.9,6,53,0,0,1,14
+S00135308,33,33,97,97,97,97,0,0,0,3,0,100,0,32,32,32,32,0,0,0,1,0,33,0,0,97,0,0,0,3,0,32,0,0,0,1
+S00135309,524,524,88.4,76.1,76.1,76.1,0,1.1,2.7,11.6,0,94.8,0,463,399,399,399,0,6,14,61,0,497,0,12.2,76.1,0,1.1,1.5,9,64,399,0,6,8,47
+N20000001,262,262,98.1,94.3,94.3,94.3,0.8,1.1,1.1,1.9,1.1,100,0,257,247,247,247,2,3,3,5,3,262,0,3.8,94.3,0.8,0.4,0,0.8,10,247,2,1,0,2
+N20000002,118,117,99.2,99.2,99.2,99.2,0,0,0,0,0.8,99.2,0,117,117,117,117,0,0,0,0,1,117,0,0,99.2,0,0,0,0,0,117,0,0,0,0
+N20000003,168,168,98.8,98.2,98.2,98.2,0,0.6,1.2,1.2,0,100,0,166,165,165,165,0,1,2,2,0,168,0,0.6,98.2,0,0.6,0.6,0,1,165,0,1,1,0

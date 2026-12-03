@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_planning_by_development_type_major_dwellings_decisions
+      m2: fct_planning_by_development_type_major_dwellings_share_granted
+      x: dim_local_authority_year_year_start_year
+    optionValues:
+      barBorderRadius: 0
+      dualAxis: true
+      legendPosition: top
+      m1Color: "#9cc5d4"
+      m1Name: Applications decided
+      m2Color: "#1f6f8b"
+      m2Name: Share granted
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showLegend: true
+      xAxisType: time
+      xName: Year
+      xTimeFormat: "{yyyy}"
+      yIntegerTicks: true
+      yName: Applications decided
+      yRightName: Share granted
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Planning applications for 10 or more homes that councils decided each
+  calendar year (bars, left scale) and the share of them granted (line, right
+  scale). England only, 1995 onwards; the current year is left out until all
+  four quarters are published. With no local authority chosen it counts every
+  English council, which falls slightly short of England's published totals.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_year_start_year
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000905
+          operator: equals
+          target:
+            fieldId: dim_local_authority_country
+          values:
+            - England
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000902
+          operator: equals
+          target:
+            fieldId: fct_planning_by_development_type_quarters_published_in_year
+          values:
+            - 4
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000901
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_planning_by_development_type_major_dwellings_decisions
+    - fct_planning_by_development_type_major_dwellings_share_granted
+  sorts:
+    - descending: false
+      fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Planning applications for 10 or more homes, by year, England only
+slug: major-housing-applications-by-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_year_start_year
+    - fct_planning_by_development_type_major_dwellings_decisions
+    - fct_planning_by_development_type_major_dwellings_share_granted
+tableName: dim_local_authority_year
+verification: null
+version: 1

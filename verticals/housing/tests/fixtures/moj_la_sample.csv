@@ -1,0 +1,390 @@
+year,quarter,possession_type,possession_action,la_code,local_authority,county_ua,region,value
+2025,Q1,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,56
+2025,Q1,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,10
+2025,Q1,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,11
+2025,Q1,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,113
+2025,Q1,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,21
+2025,Q1,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,24
+2025,Q1,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,58
+2025,Q1,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,15
+2025,Q1,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q1,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,23
+2025,Q1,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,15
+2025,Q1,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,51
+2025,Q1,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,60
+2025,Q1,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,4
+2025,Q1,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,6
+2025,Q1,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,74
+2025,Q1,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,14
+2025,Q1,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,13
+2025,Q1,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,41
+2025,Q1,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q1,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,12
+2025,Q1,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,26
+2025,Q1,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q1,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q1,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,24
+2025,Q1,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,2
+2025,Q1,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,22
+2025,Q1,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,11
+2025,Q1,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q1,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,8
+2025,Q1,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q1,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q1,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,7
+2025,Q1,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,11
+2025,Q1,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q1,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,13
+2025,Q1,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,1
+2025,Q1,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,7
+2025,Q1,Private_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,3
+2025,Q1,Private_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,1
+2025,Q1,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,2
+2025,Q1,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q1,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q1,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,33
+2025,Q1,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q1,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,1
+2025,Q1,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,45
+2025,Q1,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,17
+2025,Q1,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,15
+2025,Q1,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,17
+2025,Q1,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,9
+2025,Q1,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q1,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,10
+2025,Q1,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,12
+2025,Q1,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,16
+2025,Q2,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,56
+2025,Q2,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q2,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,6
+2025,Q2,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,97
+2025,Q2,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,25
+2025,Q2,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,23
+2025,Q2,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,65
+2025,Q2,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,16
+2025,Q2,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,24
+2025,Q2,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,28
+2025,Q2,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q2,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,29
+2025,Q2,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,54
+2025,Q2,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q2,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,5
+2025,Q2,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,67
+2025,Q2,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,11
+2025,Q2,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,15
+2025,Q2,Other,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2025,Q2,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,51
+2025,Q2,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,14
+2025,Q2,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q2,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,16
+2025,Q2,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q2,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q2,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,19
+2025,Q2,Accelerated_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q2,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,2
+2025,Q2,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,26
+2025,Q2,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q2,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q2,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,13
+2025,Q2,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q2,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,6
+2025,Q2,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,6
+2025,Q2,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,4
+2025,Q2,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,11
+2025,Q2,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,11
+2025,Q2,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q2,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,4
+2025,Q2,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2025,Q2,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q2,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,18
+2025,Q2,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,31
+2025,Q2,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q2,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,3
+2025,Q2,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,52
+2025,Q2,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q2,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,26
+2025,Q2,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,16
+2025,Q2,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,7
+2025,Q2,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,7
+2025,Q2,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,12
+2025,Q2,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q2,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,17
+2025,Q3,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,74
+2025,Q3,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q3,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q3,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,134
+2025,Q3,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,9
+2025,Q3,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,33
+2025,Q3,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,56
+2025,Q3,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,17
+2025,Q3,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,16
+2025,Q3,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,27
+2025,Q3,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,11
+2025,Q3,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,27
+2025,Q3,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,54
+2025,Q3,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q3,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,4
+2025,Q3,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,74
+2025,Q3,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,14
+2025,Q3,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,17
+2025,Q3,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,47
+2025,Q3,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,10
+2025,Q3,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q3,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,20
+2025,Q3,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q3,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q3,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,30
+2025,Q3,Accelerated_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,2
+2025,Q3,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,1
+2025,Q3,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,34
+2025,Q3,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,2
+2025,Q3,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,4
+2025,Q3,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,21
+2025,Q3,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q3,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2025,Q3,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,12
+2025,Q3,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q3,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,4
+2025,Q3,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,14
+2025,Q3,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q3,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q3,Private_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2025,Q3,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,2
+2025,Q3,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,16
+2025,Q3,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,29
+2025,Q3,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q3,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,1
+2025,Q3,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,55
+2025,Q3,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,12
+2025,Q3,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,19
+2025,Q3,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,29
+2025,Q3,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,12
+2025,Q3,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,6
+2025,Q3,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,15
+2025,Q3,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q3,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,15
+2025,Q4,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,70
+2025,Q4,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q4,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,9
+2025,Q4,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,82
+2025,Q4,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,10
+2025,Q4,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q4,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,64
+2025,Q4,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,18
+2025,Q4,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,12
+2025,Q4,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,25
+2025,Q4,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,10
+2025,Q4,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,31
+2025,Q4,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,58
+2025,Q4,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q4,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q4,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,82
+2025,Q4,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q4,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,8
+2025,Q4,Other,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2025,Q4,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,46
+2025,Q4,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q4,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,11
+2025,Q4,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,14
+2025,Q4,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q4,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,11
+2025,Q4,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,23
+2025,Q4,Accelerated_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,1
+2025,Q4,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,5
+2025,Q4,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,27
+2025,Q4,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q4,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q4,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,14
+2025,Q4,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,13
+2025,Q4,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,11
+2025,Q4,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,7
+2025,Q4,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,6
+2025,Q4,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q4,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,14
+2025,Q4,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2025,Q4,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,10
+2025,Q4,Private_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,4
+2025,Q4,Private_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,5
+2025,Q4,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,2
+2025,Q4,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q4,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q4,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,31
+2025,Q4,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,2
+2025,Q4,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,8
+2025,Q4,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,46
+2025,Q4,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,8
+2025,Q4,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,14
+2025,Q4,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,19
+2025,Q4,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,10
+2025,Q4,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,6
+2025,Q4,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,9
+2025,Q4,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,5
+2025,Q4,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,13
+2026,Q1,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,58
+2026,Q1,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,5
+2026,Q1,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,13
+2026,Q1,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,125
+2026,Q1,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,10
+2026,Q1,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q1,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,61
+2026,Q1,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,15
+2026,Q1,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,22
+2026,Q1,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,24
+2026,Q1,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,20
+2026,Q1,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,32
+2026,Q1,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,44
+2026,Q1,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q1,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,6
+2026,Q1,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,58
+2026,Q1,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,6
+2026,Q1,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,8
+2026,Q1,Other,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2026,Q1,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,49
+2026,Q1,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,10
+2026,Q1,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q1,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,20
+2026,Q1,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,6
+2026,Q1,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,16
+2026,Q1,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,21
+2026,Q1,Accelerated_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q1,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q1,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,37
+2026,Q1,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,2
+2026,Q1,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,17
+2026,Q1,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,13
+2026,Q1,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,4
+2026,Q1,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q1,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,4
+2026,Q1,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q1,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q1,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,13
+2026,Q1,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q1,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,2
+2026,Q1,Private_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,4
+2026,Q1,Private_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q1,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,3
+2026,Q1,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q1,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,8
+2026,Q1,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,18
+2026,Q1,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,2
+2026,Q1,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,4
+2026,Q1,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,55
+2026,Q1,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,8
+2026,Q1,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,20
+2026,Q1,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,18
+2026,Q1,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,6
+2026,Q1,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,5
+2026,Q1,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,6
+2026,Q1,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,4
+2026,Q1,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q2,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,87
+2026,Q2,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q2,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q2,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,76
+2026,Q2,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,9
+2026,Q2,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,20
+2026,Q2,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,56
+2026,Q2,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,12
+2026,Q2,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,20
+2026,Q2,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,26
+2026,Q2,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,9
+2026,Q2,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,13
+2026,Q2,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,60
+2026,Q2,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,1
+2026,Q2,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q2,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,59
+2026,Q2,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,2
+2026,Q2,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q2,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,44
+2026,Q2,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,11
+2026,Q2,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,20
+2026,Q2,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,18
+2026,Q2,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,11
+2026,Q2,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,16
+2026,Q2,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,12
+2026,Q2,Accelerated_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,1
+2026,Q2,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q2,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,38
+2026,Q2,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,2
+2026,Q2,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q2,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,15
+2026,Q2,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,5
+2026,Q2,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q2,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,11
+2026,Q2,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,7
+2026,Q2,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q2,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,14
+2026,Q2,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,2
+2026,Q2,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,6
+2026,Q2,Private_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,1
+2026,Q2,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,2
+2026,Q2,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q2,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,6
+2026,Q2,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,27
+2026,Q2,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,1
+2026,Q2,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,4
+2026,Q2,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,46
+2026,Q2,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,5
+2026,Q2,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q2,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,17
+2026,Q2,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q2,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,13
+2026,Q2,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,15
+2026,Q2,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,12
+2026,Q2,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,17
+2026,Q3,Accelerated_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,110
+2026,Q3,Accelerated_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,11
+2026,Q3,Accelerated_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,29
+2026,Q3,Mortgage,Claims,1000,Not Identified,Not Identified,Not Identified,107
+2026,Q3,Mortgage,Claims,E06000001,Hartlepool,Hartlepool,North East,11
+2026,Q3,Mortgage,Claims,E06000002,Middlesbrough,Middlesbrough,North East,17
+2026,Q3,Private_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,62
+2026,Q3,Private_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,14
+2026,Q3,Private_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,18
+2026,Q3,Social_Landlord,Claims,1000,Not Identified,Not Identified,Not Identified,33
+2026,Q3,Social_Landlord,Claims,E06000001,Hartlepool,Hartlepool,North East,14
+2026,Q3,Social_Landlord,Claims,E06000002,Middlesbrough,Middlesbrough,North East,32
+2026,Q3,Accelerated_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,82
+2026,Q3,Accelerated_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,9
+2026,Q3,Accelerated_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,20
+2026,Q3,Mortgage,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,59
+2026,Q3,Mortgage,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,6
+2026,Q3,Mortgage,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q3,Other,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2026,Q3,Private_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,49
+2026,Q3,Private_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,12
+2026,Q3,Private_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,17
+2026,Q3,Social_Landlord,Outright_Orders,1000,Not Identified,Not Identified,Not Identified,18
+2026,Q3,Social_Landlord,Outright_Orders,E06000001,Hartlepool,Hartlepool,North East,9
+2026,Q3,Social_Landlord,Outright_Orders,E06000002,Middlesbrough,Middlesbrough,North East,13
+2026,Q3,Accelerated_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,17
+2026,Q3,Accelerated_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,5
+2026,Q3,Mortgage,Repossessions,1000,Not Identified,Not Identified,Not Identified,30
+2026,Q3,Mortgage,Repossessions,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q3,Mortgage,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q3,Private_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,11
+2026,Q3,Private_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,6
+2026,Q3,Private_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,3
+2026,Q3,Social_Landlord,Repossessions,1000,Not Identified,Not Identified,Not Identified,6
+2026,Q3,Social_Landlord,Repossessions,E06000001,Hartlepool,Hartlepool,North East,4
+2026,Q3,Social_Landlord,Repossessions,E06000002,Middlesbrough,Middlesbrough,North East,9
+2026,Q3,Mortgage,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,11
+2026,Q3,Mortgage,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q3,Mortgage,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,7
+2026,Q3,Private_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,2
+2026,Q3,Private_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,1
+2026,Q3,Social_Landlord,Suspended_Orders,1000,Not Identified,Not Identified,Not Identified,1
+2026,Q3,Social_Landlord,Suspended_Orders,E06000001,Hartlepool,Hartlepool,North East,5
+2026,Q3,Social_Landlord,Suspended_Orders,E06000002,Middlesbrough,Middlesbrough,North East,7
+2026,Q3,Accelerated_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,29
+2026,Q3,Accelerated_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,7
+2026,Q3,Accelerated_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q3,Mortgage,Warrants,1000,Not Identified,Not Identified,Not Identified,42
+2026,Q3,Mortgage,Warrants,E06000001,Hartlepool,Hartlepool,North East,13
+2026,Q3,Mortgage,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,12
+2026,Q3,Private_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,18
+2026,Q3,Private_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,9
+2026,Q3,Private_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,10
+2026,Q3,Social_Landlord,Warrants,1000,Not Identified,Not Identified,Not Identified,3
+2026,Q3,Social_Landlord,Warrants,E06000001,Hartlepool,Hartlepool,North East,3
+2026,Q3,Social_Landlord,Warrants,E06000002,Middlesbrough,Middlesbrough,North East,12

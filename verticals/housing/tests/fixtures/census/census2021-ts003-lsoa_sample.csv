@@ -1,0 +1,21 @@
+"date","geography","geography code","Household composition: Total; measures: Value","Household composition: One person household; measures: Value","Household composition: One person household: Aged 66 years and over; measures: Value","Household composition: One person household: Other; measures: Value","Household composition: Single family household; measures: Value","Household composition: Single family household: All aged 66 years and over; measures: Value","Household composition: Single family household: Married or civil partnership couple; measures: Value","Household composition: Single family household: Married or civil partnership couple: No children; measures: Value","Household composition: Single family household: Married or civil partnership couple: Dependent children; measures: Value","Household composition: Single family household: Married or civil partnership couple: All children non-dependent; measures: Value","Household composition: Single family household: Cohabiting couple family; measures: Value","Household composition: Single family household: Cohabiting couple family: No children; measures: Value","Household composition: Single family household: Cohabiting couple family: With dependent children; measures: Value","Household composition: Single family household: Cohabiting couple family: All children non-dependent; measures: Value","Household composition: Single family household: Lone parent family; measures: Value","Household composition: Single family household: Lone parent family: With dependent children; measures: Value","Household composition: Single family household: Lone parent family: All children non-dependent; measures: Value","Household composition: Single family household: Other single family household; measures: Value","Household composition: Single family household: Other single family household: Other family composition; measures: Value","Household composition: Other household types; measures: Value","Household composition: Other household types: With dependent children; measures: Value","Household composition: Other household types: Other, including all full-time students and all aged 66 years and over; measures: Value"
+"2021","Hartlepool 001A","E01011954",965,266,103,163,671,69,260,100,100,60,152,50,89,13,188,135,53,2,2,28,13,15
+"2021","Hartlepool 001B","E01011969",599,157,92,65,431,116,189,78,61,50,70,27,36,7,56,33,23,0,0,11,7,4
+"2021","Hartlepool 001C","E01011970",488,122,65,57,349,83,174,79,44,51,50,24,23,3,39,25,14,3,3,17,9,8
+"2021","Hartlepool 001D","E01011971",521,104,32,72,406,42,235,77,102,56,68,33,30,5,61,37,24,0,0,11,6,5
+"2021","Hartlepool 001F","E01033465",741,151,42,109,566,46,317,87,175,55,126,59,63,4,73,59,14,4,4,24,9,15
+"2021","Hartlepool 001G","E01033467",1021,383,234,149,622,56,288,78,165,45,183,81,93,9,93,66,27,2,2,16,9,7
+"2021","Hartlepool 002A","E01011952",669,225,108,117,422,34,165,75,60,30,72,28,38,6,147,109,38,4,4,22,7,15
+"2021","Hartlepool 002B","E01011953",826,265,91,174,527,37,169,70,62,37,106,30,63,13,205,164,41,10,10,34,17,17
+"2021","Hartlepool 002C","E01011991",754,271,123,148,448,71,195,88,55,52,96,49,37,10,79,52,27,7,7,35,15,20
+"2021","Hartlepool 002D","E01011992",850,273,75,198,556,35,213,102,81,30,146,72,63,11,159,122,37,3,3,21,9,12
+"2021","Hartlepool 002E","E01011993",852,368,130,238,456,57,171,61,56,54,92,47,38,7,133,84,49,3,3,28,13,15
+"2021","Hartlepool 002F","E01011994",646,253,85,168,374,24,144,66,55,23,82,29,46,7,117,80,37,7,7,19,7,12
+"2021","Hartlepool 003A","E01011955",582,220,73,147,338,30,115,46,43,26,80,33,41,6,110,77,33,3,3,24,16,8
+"2021","Hartlepool 003C","E01011957",542,164,63,101,361,47,137,55,50,32,84,34,43,7,89,65,24,4,4,17,12,5
+"2021","Hartlepool 003G","E01032540",452,143,60,83,297,35,152,78,54,20,42,20,18,4,65,46,19,3,3,12,7,5
+"2021","Hartlepool 003H","E01032541",976,370,200,170,576,69,225,73,74,78,102,41,48,13,173,113,60,7,7,30,12,18
+"2021","Hartlepool 003I","E01033466",984,304,120,184,643,44,209,73,82,54,136,56,69,11,247,197,50,7,7,37,17,20
+"2021","Hartlepool 007A","E01011951",638,323,78,245,294,20,106,44,34,28,59,32,24,3,99,66,33,10,10,21,10,11
+"2021","Isle of Anglesey 001A","W01000003",1142,434,190,244,670,103,276,128,95,53,142,50,77,15,147,98,49,2,2,38,22,16
+"2021","Isle of Anglesey 001B","W01000004",584,166,98,68,389,107,167,96,43,28,44,24,19,1,66,45,21,5,5,29,12,17

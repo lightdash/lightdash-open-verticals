@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_flat_and_house_prices_monthly_step_up_to_semi_detached
+      m2: agg_flat_and_house_prices_monthly_step_up_to_terraced
+      x: agg_flat_and_house_prices_month_month
+    optionValues:
+      legendPosition: top
+      m1Color: '#1f6f8b'
+      m1Name: Flat to semi-detached house
+      m2Color: '#8a8f98'
+      m2Name: Flat to terraced house
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Extra needed, pounds
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'The average price of a terraced house and of a semi-detached house,
+  each less the average price of a flat in the same local authority: what the owner
+  of an average flat would need to find to move up, before the costs of moving. Across
+  England and Wales the step to a semi-detached house has grown from about £67,000
+  in 2005 to £164,000 in 2021 and £200,000 now, and it widens every year flats stand
+  still. Official house price index. Each line is the simple average of the local
+  authorities in view: England and Wales, or the region or authority chosen at the
+  top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_and_house_prices_month_month
+  exploreName: agg_flat_and_house_prices
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - agg_flat_and_house_prices_monthly_step_up_to_semi_detached
+  - agg_flat_and_house_prices_monthly_step_up_to_terraced
+  sorts:
+  - descending: false
+    fieldId: agg_flat_and_house_prices_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Extra needed to move from a flat to a terraced or semi-detached house, by month
+  since 2005
+slug: flat-owner-step-up-by-month
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_and_house_prices_month_month
+  - agg_flat_and_house_prices_monthly_step_up_to_semi_detached
+  - agg_flat_and_house_prices_monthly_step_up_to_terraced
+tableName: agg_flat_and_house_prices
+verification: null
+version: 1

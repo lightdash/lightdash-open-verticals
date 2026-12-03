@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_sales_sale_date_month
+      value: fct_sales_sales_count
+    optionValues:
+      colorSparklineByTrend: false
+      label: Sales registered so far, {fct_sales_sale_date_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sparklineColor: "#c8553d"
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  All sales registered so far for the latest month that is no longer marked as
+  still filling in, including repossessions, buy-to-lets and other non-standard
+  sales. Sales keep being added for about a year afterwards, newly built homes
+  most of all, so this number will rise. No comparison with earlier months is
+  shown for that reason. The line shows every month in view; its recent dip is
+  mostly sales not yet registered.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_month
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e08
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e07
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_sales_count
+  sorts:
+    - descending: true
+      fieldId: fct_sales_sale_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Sales registered so far in the latest month
+slug: sales-registered-headline-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_month
+    - fct_sales_sales_count
+tableName: fct_sales
+verification: null
+version: 1

@@ -1,0 +1,242 @@
+{
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2022revisednov2025tomid2024": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2022revisednov2025tomid2024",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2025-11-07T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sapelsoasyoa20222024.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2019tomid2022": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2019tomid2022",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2024-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sapelsoasyoa20192022.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015tomid2018": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015tomid2018",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2024-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sapelsoasyoa20152018.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2011tomid2014": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2011tomid2014",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2024-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sapelsoasyoa20112014.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2021andmid2022": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2021andmid2022",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2024-03-19T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sapelsoasyoatablefinal.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2020sape23dt2": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2020sape23dt2",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2021-09-15T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape23dt2mid2020lsoasyoaestimatesunformatted.xlsx"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2019sape22dt2": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2019sape22dt2",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2020-09-08T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape22dt2mid2019lsoasyoaestimatesunformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2018sape21dt1a": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2018sape21dt1a",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2019-10-24T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape21dt1amid2018on2019lalsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2017": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2017",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2018-10-24T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2017lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2016": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2016",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2018-10-24T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2016lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2016sape19dt1": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2016sape19dt1",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2016-10-25T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape19dt1mid2016lsoasyoaestimates.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2018-10-24T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2015lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015sape18dt1": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2015sape18dt1",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2016-10-25T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape18dt1mid2015lsoasyoaestimates.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2014": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2014",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2013-11-26T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2014lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2013": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2013",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2015-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2013lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2012": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2012",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2015-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "sape20dt1mid2012lsoasyoaestimatesformatted.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2011": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2011",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2015-11-25T00:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "rftmid2011lsoatable.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011persons": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011persons",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2017-10-25T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "rftlsoaunformattedtablepersons.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011females": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011females",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2017-10-25T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "rftlsoaunformattedtablefemales.zip"
+   }
+  ]
+ },
+ "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011males": {
+  "uri": "/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates/mid2002tomid2011males",
+  "type": "dataset",
+  "description": {
+   "releaseDate": "2017-10-25T23:00:00.000Z"
+  },
+  "downloads": [
+   {
+    "file": "rftlsoaunformattedtablemales.zip"
+   }
+  ]
+ }
+}

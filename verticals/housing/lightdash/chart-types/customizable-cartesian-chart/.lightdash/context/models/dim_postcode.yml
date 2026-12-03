@@ -1,0 +1,148 @@
+models:
+  - name: dim_postcode
+    description: "Every England and Wales postcode, live or terminated, with the areas it belongs to and its centre point."
+    meta:
+      metrics:
+        postcodes_count:
+          type: count
+          label: "Postcodes"
+          description: "Number of postcodes."
+    columns:
+      - name: country
+        label: "Country"
+        description: "England or Wales."
+        meta:
+          dimension:
+            type: string
+      - name: is_live
+        label: "Is live"
+        description: "True if the postcode is still in use."
+        meta:
+          dimension:
+            type: boolean
+      - name: latitude
+        label: "Latitude"
+        description: "Latitude of the centre of the postcode."
+        meta:
+          dimension:
+            type: number
+      - name: postcode
+        label: "Postcode"
+        description: "The postcode."
+        meta:
+          dimension:
+            type: string
+      - name: longitude
+        label: "Longitude"
+        description: "Longitude of the centre of the postcode."
+        meta:
+          dimension:
+            type: number
+      - name: lsoa_code
+        label: "Lsoa code"
+        description: "2021 census neighbourhood (LSOA)."
+        meta:
+          dimension:
+            type: string
+      - name: msoa_code
+        label: "Msoa code"
+        description: "2021 census wider neighbourhood (MSOA)."
+        meta:
+          dimension:
+            type: string
+      - name: region_code
+        label: "Region code"
+        description: "ONS code of the English region. Empty for Wales."
+        meta:
+          dimension:
+            type: string
+      - name: introduced_month
+        label: "Introduced month"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: output_area_code
+        label: "Output area code"
+        description: "2021 census output area."
+        meta:
+          dimension:
+            type: string
+      - name: terminated_month
+        label: "Terminated month"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date
+      - name: postcode_district
+        label: "Postcode district"
+        description: "First half of the postcode, such as SW1A."
+        meta:
+          dimension:
+            type: string
+      - name: introduced_month_day
+        label: "Introduced month day"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the local authority."
+        meta:
+          dimension:
+            type: string
+      - name: terminated_month_day
+        label: "Terminated month day"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date
+      - name: introduced_month_week
+        label: "Introduced month week"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: introduced_month_year
+        label: "Introduced month year"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: terminated_month_week
+        label: "Terminated month week"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date
+      - name: terminated_month_year
+        label: "Terminated month year"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date
+      - name: introduced_month_month
+        label: "Introduced month month"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: terminated_month_month
+        label: "Terminated month month"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date
+      - name: introduced_month_quarter
+        label: "Introduced month quarter"
+        description: "Month the postcode was introduced."
+        meta:
+          dimension:
+            type: date
+      - name: terminated_month_quarter
+        label: "Terminated month quarter"
+        description: "Month the postcode was withdrawn, if it has been."
+        meta:
+          dimension:
+            type: date

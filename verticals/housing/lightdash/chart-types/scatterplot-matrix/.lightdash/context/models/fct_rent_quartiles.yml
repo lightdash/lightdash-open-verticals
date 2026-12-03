@@ -1,0 +1,253 @@
+models:
+  - name: fct_rent_quartiles
+    description: "ONS lower quartile, median and upper quartile monthly private rents by local authority and month, overall and by bedrooms, for England and Wales. A 12-month snapshot, October 2025 to September 2026: the ONS says each month's figures must not be compared with another month's, so never chart them as a trend. Not comparable with the average rents in the private rents table."
+    meta:
+      metrics:
+        median_rent:
+          type: average
+          label: "Median monthly rent"
+          description: "Simple average of the ONS median monthly rent across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month; months must not be compared, so never chart this as a trend."
+        median_rent_studio:
+          type: average
+          label: "Median monthly rent (Studio)"
+          description: "Simple average of the ONS median monthly rent for studios across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month: months must not be compared, so never chart this as a trend."
+        lower_quartile_rent:
+          type: average
+          label: "Lower quartile monthly rent"
+          description: "Simple average of the ONS lower quartile monthly rent across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month; months must not be compared, so never chart this as a trend."
+        upper_quartile_rent:
+          type: average
+          label: "Upper quartile monthly rent"
+          description: "Simple average of the ONS upper quartile monthly rent across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month; months must not be compared, so never chart this as a trend."
+        published_median_rent:
+          type: max
+          label: "Published median monthly rent (one area and month)"
+          description: "The ONS median monthly rent exactly as published, for any area including England and Wales. Right only when each row of the chart is one area and one month; otherwise it shows the highest in view. One month of a snapshot, so never chart it as a trend."
+        median_rent_one_bedroom:
+          type: average
+          label: "Median monthly rent (1 bedroom)"
+          description: "Simple average of the ONS median monthly rent for 1-bedroom homes across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month: months must not be compared, so never chart this as a trend."
+        median_rent_two_bedrooms:
+          type: average
+          label: "Median monthly rent (2 bedrooms)"
+          description: "Simple average of the ONS median monthly rent for 2-bedroom homes across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month: months must not be compared, so never chart this as a trend."
+        median_rent_three_bedrooms:
+          type: average
+          label: "Median monthly rent (3 bedrooms)"
+          description: "Simple average of the ONS median monthly rent for 3-bedroom homes across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month: months must not be compared, so never chart this as a trend."
+        published_lower_quartile_rent:
+          type: max
+          label: "Published lower quartile monthly rent (one area and month)"
+          description: "The ONS lower quartile monthly rent exactly as published, for any area including England and Wales. Right only when each row of the chart is one area and one month; otherwise it shows the highest in view. One month of a snapshot, so never chart it as a trend."
+        median_rent_four_or_more_bedrooms:
+          type: average
+          label: "Median monthly rent (4 or more bedrooms)"
+          description: "Simple average of the ONS median monthly rent for homes with 4 or more bedrooms across the current local authorities in view, not weighted. For one authority it is the published figure. Filter to one month: months must not be compared, so never chart this as a trend."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_rent_quartiles.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Month"
+        description: "The month the figures cover. One month of a 12-month snapshot whose months must not be compared with each other; pick one month."
+        meta:
+          dimension:
+            type: date
+      - name: rents_counted
+        label: "Rents counted"
+        description: "Number of rents the ONS figures for the area and month rest on, all homes. One month of a 12-month snapshot whose months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: median_rent_gbp
+        label: "Median rent"
+        description: "ONS median monthly rent for all homes in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot whose months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: area_level_label
+        label: "Area level"
+        description: "Kind of area: Local authority, County, Region, Country (England, Wales, Scotland or Northern Ireland on its own), National (a union of countries, such as the UK or England and Wales) or Other. The levels overlap, so compare areas of one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_month
+        label: "Month month"
+        description: "The month the figures cover. One month of a 12-month snapshot whose months must not be compared with each other; pick one month."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code exactly as the publisher gave it. An abolished authority keeps its old code."
+        meta:
+          dimension:
+            type: string
+      - name: is_predecessor_area
+        label: "Abolished area"
+        description: "True for a row published for an authority since abolished and matched to the one that replaced it. Its figures describe the old area, not today's, so the average metrics here leave these rows out; group by Area to see them."
+        meta:
+          dimension:
+            type: boolean
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority the row belongs to; for an abolished authority, the one that replaced it. Empty for counties, regions, countries and old codes that cannot be matched."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (through the ONS code history), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: rents_counted_studio
+        label: "Rents counted (Studio)"
+        description: "Number of rents for studios the ONS figures for the area and month rest on. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: is_snapshot_not_trend
+        label: "Snapshot (not a trend)"
+        description: "Always true. A reminder that these months form a snapshot, not a time series, and must not be compared with each other."
+        meta:
+          dimension:
+            type: boolean
+      - name: median_rent_studio_gbp
+        label: "Median rent (Studio)"
+        description: "ONS median rent per month for studios in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: region_or_country_name
+        label: "Region or country (as published)"
+        description: "Region or country the area sits in, as published."
+        meta:
+          dimension:
+            type: string
+      - name: lower_quartile_rent_gbp
+        label: "Lower quartile rent"
+        description: "ONS lower quartile monthly rent for all homes in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot whose months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_gbp
+        label: "Upper quartile rent"
+        description: "ONS upper quartile monthly rent for all homes in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot whose months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: rents_counted_one_bedroom
+        label: "Rents counted (1 bedroom)"
+        description: "Number of rents for 1-bedroom homes the ONS figures for the area and month rest on. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: rents_counted_two_bedrooms
+        label: "Rents counted (2 bedrooms)"
+        description: "Number of rents for 2-bedroom homes the ONS figures for the area and month rest on. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: median_rent_one_bedroom_gbp
+        label: "Median rent (1 bedroom)"
+        description: "ONS median rent per month for 1-bedroom homes in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: median_rent_two_bedrooms_gbp
+        label: "Median rent (2 bedrooms)"
+        description: "ONS median rent per month for 2-bedroom homes in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: rents_counted_three_bedrooms
+        label: "Rents counted (3 bedrooms)"
+        description: "Number of rents for 3-bedroom homes the ONS figures for the area and month rest on. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_rent_studio_gbp
+        label: "Lower quartile rent (Studio)"
+        description: "ONS lower quartile rent per month for studios in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: median_rent_three_bedrooms_gbp
+        label: "Median rent (3 bedrooms)"
+        description: "ONS median rent per month for 3-bedroom homes in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_studio_gbp
+        label: "Upper quartile rent (Studio)"
+        description: "ONS upper quartile rent per month for studios in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_rent_one_bedroom_gbp
+        label: "Lower quartile rent (1 bedroom)"
+        description: "ONS lower quartile rent per month for 1-bedroom homes in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: rents_counted_four_or_more_bedrooms
+        label: "Rents counted (4 or more bedrooms)"
+        description: "Number of rents for homes with 4 or more bedrooms the ONS figures for the area and month rest on. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_one_bedroom_gbp
+        label: "Upper quartile rent (1 bedroom)"
+        description: "ONS upper quartile rent per month for 1-bedroom homes in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_rent_two_bedrooms_gbp
+        label: "Lower quartile rent (2 bedrooms)"
+        description: "ONS lower quartile rent per month for 2-bedroom homes in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_two_bedrooms_gbp
+        label: "Upper quartile rent (2 bedrooms)"
+        description: "ONS upper quartile rent per month for 2-bedroom homes in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: median_rent_four_or_more_bedrooms_gbp
+        label: "Median rent (4 or more bedrooms)"
+        description: "ONS median rent per month for homes with 4 or more bedrooms in the area and month, in pounds. Half of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_rent_three_bedrooms_gbp
+        label: "Lower quartile rent (3 bedrooms)"
+        description: "ONS lower quartile rent per month for 3-bedroom homes in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_three_bedrooms_gbp
+        label: "Upper quartile rent (3 bedrooms)"
+        description: "ONS upper quartile rent per month for 3-bedroom homes in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_rent_four_or_more_bedrooms_gbp
+        label: "Lower quartile rent (4 or more bedrooms)"
+        description: "ONS lower quartile rent per month for homes with 4 or more bedrooms in the area and month, in pounds. A quarter of rents are below it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number
+      - name: upper_quartile_rent_four_or_more_bedrooms_gbp
+        label: "Upper quartile rent (4 or more bedrooms)"
+        description: "ONS upper quartile rent per month for homes with 4 or more bedrooms in the area and month, in pounds. A quarter of rents are above it. One month of a 12-month snapshot: the ONS says its months must not be compared with each other."
+        meta:
+          dimension:
+            type: number

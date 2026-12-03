@@ -1,0 +1,96 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_sales_sales_settled
+      m2: fct_sales_sales_still_rising
+      x: fct_sales_sale_date_month
+    optionValues:
+      barBorderRadius: 0
+      dataZoom: slider
+      legendPosition: top
+      m1Color: "#c8553d"
+      m1Name: Sales
+      m2Color: "#e8b4a6"
+      m2Name: Sales so far, count still rising (latest twelve months)
+      seriesType: bar
+      showLegend: true
+      stack: normal
+      xAxisType: time
+      xName: Month of sale
+      yIntegerTicks: true
+      yName: Sales
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  All registered home sales each month, including repossessions, buy-to-lets and
+  other non-standard sales. The paler bars are the latest twelve months, where
+  counts are still rising as sales reach the register, so they understate the
+  final figure. The two newest months are left out altogether because they are
+  still filling in. Drag the slider under the chart to zoom in.
+metricQuery:
+  additionalMetrics:
+    - baseDimensionName: sale_id
+      description: Sales in months older than the latest twelve.
+      filters:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e30
+          operator: equals
+          target:
+            fieldRef: fct_sales.is_subject_to_revision
+          values:
+            - false
+      label: Sales
+      name: sales_settled
+      sql: ${TABLE}.sale_id
+      table: fct_sales
+      type: count
+    - baseDimensionName: sale_id
+      description: Sales registered so far in the latest twelve months.
+      filters:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e31
+          operator: equals
+          target:
+            fieldRef: fct_sales.is_subject_to_revision
+          values:
+            - true
+      label: Sales so far, count still rising
+      name: sales_still_rising
+      sql: ${TABLE}.sale_id
+      table: fct_sales
+      type: count
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_month
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e0c
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e0b
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_sales_settled
+    - fct_sales_sales_still_rising
+  sorts:
+    - descending: false
+      fieldId: fct_sales_sale_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Sales by month since 1995
+slug: sales-by-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_month
+    - fct_sales_sales_settled
+    - fct_sales_sales_still_rising
+tableName: fct_sales
+verification: null
+version: 1

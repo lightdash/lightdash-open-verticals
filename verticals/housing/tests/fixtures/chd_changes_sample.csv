@@ -1,0 +1,20 @@
+GEOGCD,GEOGNM,GEOGNMW,GEOGCD_P,GEOGNM_P,GEOGNMW_P,SI_ID,SI_TITLE,OPER_DATE,ENTITYCD,YEAR
+E05006654,Albrighton South,,39UBFX,Albrighton South,,1111/1001,GSS re-coding strategy,01/01/2009 00:00,E05,2009
+E05006664,Donington and Albrighton North,,39UBGH,Donington and Albrighton North,,1111/1001,GSS re-coding strategy,01/01/2009 00:00,E05,2009
+E06000057,Northumberland,,E08000020,Gateshead,,595/2013,The Gateshead and Northumberland (Boundary Change) Order 2013,01/04/2013 00:00,E06,2013
+E06000058,"Bournemouth, Christchurch and Poole",,E06000028,Bournemouth,,648/2018,"The Bournemouth, Dorset and Poole (Structural Changes) Order 2018",01/04/2019 00:00,E06,2019
+E06000059,Dorset,,E07000049,East Dorset,,648/2018,"The Bournemouth, Dorset and Poole (Structural Changes) Order 2018",01/04/2019 00:00,E06,2019
+E06000066,Somerset,,E07000246,Somerset West and Taunton,,329/2022,The Somerset (Structural Changes) Order 2022,01/04/2023 00:00,E06,2023
+E07000083,Tewkesbury,,23UG,Tewkesbury,,1111/1001,GSS re-coding strategy,01/01/2009 00:00,E07,2009
+E07000083,North Gloucestershire,,E07000083,Tewkesbury,,6001/2025,Name Change,01/01/2025 00:00,E07,2025
+E07000083,Tewkesbury,,E07000083,North Gloucestershire,,,Name Change revoked,03/01/2025 00:00,E07,2025
+E07000112,Shepway,,29UL,Shepway,,1111/1001,GSS re-coding strategy,01/01/2009 00:00,E07,2009
+E07000112,Folkestone and Hythe,,E07000112,Shepway,,6001/2018,Name Change,01/04/2018 00:00,E07,2018
+E07000246,Somerset West and Taunton,,E07000190,Taunton Deane,,649/2018,The Somerset West and Taunton (Local Government Changes) Order 2018,01/04/2019 00:00,E07,2019
+E08000037,Gateshead,,E08000020,Gateshead,,595/2013,The Gateshead and Northumberland (Boundary Change) Order 2013,01/04/2013 00:00,E08,2013
+E08000039,Sheffield,,E08000016,Barnsley,,1328/2024,The Barnsley and Sheffield (Boundary Changes) Order 2024,01/04/2025 00:00,E08,2025
+E08000039,Sheffield,,E08000019,Sheffield,,1328/2024,The Barnsley and Sheffield (Boundary Changes) Order 2024,01/04/2025 00:00,E08,2025
+W06000016,Rhondda Cynon Taf,Rhondda Cynon Taf,00PF,"Rhondda, Cynon, Taff",Rhondda Cynon Taf,1111/1001,GSS re-coding strategy,01/01/2009 00:00,W06,2009
+W06000016,Rhondda Cynon Taf,Rhondda Cynon Taf,00PF,"Rhondda, Cynon, Taff",Rhondda Cynon Taf,6003/2010,Name Change,01/01/2010 00:00,W06,2010
+W06000016,"Rhondda, Cynon, Taff",Rhondda Cynon Taf,,,,1111/1001,GSS re-coding strategy,01/01/2009 00:00,W06,2009
+,,,E10000002,Buckinghamshire,,957/2019,The Buckinghamshire (Structural Changes) Order 2019,01/04/2020 00:00,E06,2020

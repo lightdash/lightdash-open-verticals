@@ -1,0 +1,330 @@
+version: 2
+
+models:
+  - name: int_sale_geography
+    description: One row per sale with the area codes its postcode resolves to.
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: local_authority_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_local_authority')
+                field: local_authority_code
+
+  - name: int_local_authority_current
+    description: >
+      Maps every published local authority code to today's authority by following
+      local_authority_changes to the end of each chain. Rolling an abolished code forward is
+      right for every historical period, so fact models do not compare dates. Links that
+      take effect after today (planned reorganisations) are ignored. first_link_date and
+      last_link_date are for information only. A code that splits into two or more cannot
+      be mapped by code alone.
+    columns:
+      - name: published_code
+        data_tests: [unique, not_null]
+      - name: current_code
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_local_authorities')
+                field: local_authority_code
+      - name: mapping_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [current, mapped, split, unmapped]
+      - name: steps
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 10
+
+  - name: int_neighbourhood_spine
+    description: >
+      One row per 2021 neighbourhood (LSOA) in England and Wales, from the ONS names list, with the
+      wider neighbourhood, local authority, region, country and police force area that most of its
+      postcodes carry, and its centre point: the mean position of its live postcodes.
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [unique, not_null]
+      - name: lsoa_name
+        description: Neighbourhood name as ONS publishes it.
+        data_tests: [not_null]
+      - name: msoa_code
+        description: 2021 wider neighbourhood (MSOA) code that most of its postcodes carry.
+        data_tests: [not_null]
+      - name: msoa_name
+        description: Wider neighbourhood name as ONS publishes it.
+        data_tests: [not_null]
+      - name: local_authority_code
+        description: Current local authority code that most of its postcodes carry.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_local_authorities')
+                field: local_authority_code
+      - name: region_code
+        description: English region code that most of its postcodes carry. Empty for Wales.
+      - name: country
+        description: England or Wales.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [England, Wales]
+      - name: police_force_area_code
+        description: Police force area code that most of its postcodes carry.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('police_force_areas')
+                field: police_force_area_code
+      - name: latitude
+        description: Latitude of the centre point, the mean of its live postcodes. Empty if it has no live postcode with a position.
+      - name: longitude
+        description: Longitude of the centre point, the mean of its live postcodes. Empty if it has no live postcode with a position.
+
+  - name: int_output_area_neighbourhood
+    description: One row per 2021 output area in England and Wales with the neighbourhood it sits in, from the postcode lookup.
+    columns:
+      - name: output_area_code
+        description: 2021 output area code.
+        data_tests: [unique, not_null]
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code the output area sits in.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_neighbourhood_spine')
+                field: lsoa_code
+
+  - name: int_police_force_coverage
+    description: >
+      One row per territorial police force area (the 43 in the police_force_areas seed) and month of the
+      data.police.uk archive's 36-month window, saying whether the force published a street file that month,
+      how many rows it held, and whether the month looks partial. British Transport Police is not a force area;
+      whether it published each month is in is_transport_police_published.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [police_force_area_code, month]
+    columns:
+      - name: police_force_area_code
+        description: ONS code of the police force area.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('police_force_areas')
+                field: police_force_area_code
+      - name: police_force_area_name
+        description: Name of the police force area.
+        data_tests: [not_null]
+      - name: force_slug
+        description: The force's name in the data.police.uk archive.
+        data_tests: [not_null]
+      - name: month
+        description: First day of the month.
+        data_tests: [not_null]
+      - name: is_published
+        description: True when the force published a street file for the month. False means not published, never zero crimes.
+        data_tests: [not_null]
+      - name: street_rows
+        description: Number of data rows in the force's street file for the month. Empty when it published none.
+      - name: is_possibly_partial
+        description: True when the force published fewer than half the street rows of its median published month, so the month is likely incomplete. False when it did not publish.
+        data_tests: [not_null]
+      - name: is_transport_police_published
+        description: True when British Transport Police published a street file for the month. The same on every force's row for a month.
+        data_tests: [not_null]
+
+  - name: int_neighbourhood_census
+    description: >
+      One row per 2021 neighbourhood with the Census 2021 counts dim_neighbourhood shows, pivoted from stg_census_2021:
+      tenure (TS054), household composition (TS003), age (TS007A), occupation (TS063) and bedrooms (TS050), each
+      group with its own table's total. Groups come from the census_groups macro.
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [unique, not_null]
+
+  - name: int_neighbourhood_broadband
+    description: >
+      One row per 2021 neighbourhood with Ofcom's fixed broadband premises counts (the edition loaded is in data_sources)
+      summed over its output areas, through int_output_area_neighbourhood. Counts only: shares are worked out from
+      the sums in dim_neighbourhood, with All Premises as the denominator.
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [unique, not_null]
+      - name: output_areas
+        description: Number of the neighbourhood's output areas in Ofcom's file.
+      - name: premises
+        description: Ofcom's All Premises summed over the output areas.
+      - name: premises_gigabit
+        description: Premises with gigabit-capable availability, summed.
+      - name: premises_superfast
+        description: Premises with superfast (30 Mbit/s or more) availability, summed.
+      - name: premises_ultrafast_300
+        description: Premises with ultrafast (300 Mbit/s or more) availability, summed.
+      - name: premises_without_decent_broadband
+        description: Premises unable to get decent broadband from a fixed line or fixed wireless, summed.
+
+  - name: int_neighbourhood_energy_certificates
+    description: >
+      Each home's (UPRN's) newest energy performance certificate, counted by the 2021 neighbourhood the ONS UPRN
+      Directory places it in: the number of homes with a certificate, the exact median floor area, and counts and
+      shares by energy rating and property age group, each summary empty when its own base (homes with a floor area, a
+      rating or an age) is under 10. Two more rows with
+      an empty lsoa_code count the newest certificates whose UPRN the directory does not hold (not_in_directory)
+      and every certificate with no UPRN (no_uprn). A table: it joins the 38 million row directory.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, placement_status]
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code. Empty on the two rows of certificates that cannot be placed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_neighbourhood_spine')
+                field: lsoa_code
+      - name: placement_status
+        description: placed, not_in_directory or no_uprn.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [placed, not_in_directory, no_uprn]
+      - name: energy_certificates_count
+        description: Homes counted (newest certificate per UPRN); on the no_uprn row, certificates with no UPRN.
+        data_tests: [not_null]
+  - name: int_neighbourhood_flood
+    description: >
+      Residential properties in the Environment Agency's Risk of Flooding from Rivers and Sea file (England only), counted
+      by the 2021 neighbourhood the ONS UPRN Directory places their UPRN in and by risk band. Rows that cannot be placed
+      (no UPRN, or a UPRN not in the directory) are kept with an empty lsoa_code, so band totals match the publisher.
+      A table: it joins the 38 million row directory.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, risk_band, placement_status]
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code. Empty for properties that cannot be placed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_neighbourhood_spine')
+                field: lsoa_code
+      - name: risk_band
+        description: High, Medium, Low or Very low, as published.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [High, Medium, Low, Very low]
+      - name: placement_status
+        description: "placed (UPRN found in the directory), no_uprn (the file gives none) or not_in_directory (the UPRN is not in the ONS UPRN Directory)."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [placed, no_uprn, not_in_directory]
+      - name: properties
+        description: Number of residential properties.
+        data_tests: [not_null]
+
+  - name: int_neighbourhood_schools
+    description: One row per 2021 neighbourhood with at least one open school in dim_school, with the school counts dim_neighbourhood shows.
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [unique, not_null]
+      - name: schools_count
+        description: Open schools in the neighbourhood.
+      - name: schools_with_overall_grade_count
+        description: Schools whose last overall grade under Ofsted's old framework is 1 to 4 (has_overall_grade); it may predate a later report card inspection.
+      - name: schools_good_or_outstanding_count
+        description: Schools whose last overall grade under Ofsted's old framework is 1 (Outstanding) or 2 (Good); it may predate a later report card inspection.
+
+  - name: int_stop_neighbourhood
+    description: >
+      One row per active NaPTAN stop with the nearest postcode point in stg_postcode_points by straight-line grid
+      distance, and the 2021 neighbourhood that postcode is in. The search runs through 1 km grid cells: first the
+      stop's own cell and the 8 around it (every postcode outside them is at least 1 km away), then, for a stop with
+      nothing nearer than 1 km, the 5 by 5 block (at least 2 km). A stop is unplaced when it has no grid reference, when
+      its nearest postcode is over 2 km away, or when its nearest postcode is in Scotland. An approximation with no
+      boundaries: a stop near a neighbourhood edge can land in the next one. A table: the search is the heaviest
+      join in the project.
+    columns:
+      - name: atco_code
+        description: NaPTAN stop identifier.
+        data_tests: [unique, not_null]
+      - name: stop_type
+        description: NaPTAN stop type code, such as BCT (on-street bus stop) or RLY (railway station).
+        data_tests: [not_null]
+      - name: easting
+        description: British National Grid easting of the stop, in metres.
+      - name: northing
+        description: British National Grid northing of the stop, in metres.
+      - name: nearest_postcode_key
+        description: The nearest postcode point, upper case with no spaces. Empty when none is within 2 km.
+      - name: nearest_postcode_country_code
+        description: ONS country code of the nearest postcode (E92000001, W92000004 or S92000003).
+      - name: distance_to_nearest_postcode_m
+        description: Straight-line grid distance to the nearest postcode point, in metres. Empty when none is within 2 km.
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) the stop is placed in. Empty unless placement_status is placed.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_neighbourhood_spine')
+                field: lsoa_code
+      - name: placement_status
+        description: "placed, no_grid_reference, nearest_postcode_over_2km or nearest_postcode_in_scotland."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [placed, no_grid_reference, nearest_postcode_over_2km, nearest_postcode_in_scotland]
+
+  - name: int_neighbourhood_stops
+    description: One row per 2021 neighbourhood with at least one placed stop, counting one NaPTAN stop type per kind of place, so a station counts once, not once per entrance or platform.
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [unique, not_null]
+      - name: bus_stops_count
+        description: On-street bus, coach and trolley stops (BCT).
+      - name: rail_stations_count
+        description: Railway stations (RLY).
+      - name: metro_and_tram_stops_count
+        description: Underground, metro and tram stations (MET).
+      - name: ferry_terminals_count
+        description: Ferry terminals and ports (FER).
+      - name: airports_count
+        description: Airports (GAT).
+      - name: taxi_ranks_count
+        description: Taxi ranks (TXR).
+
+  - name: int_short_let_place
+    description: One row per Inside Airbnb listing with its nearest live postcode to the published point and that postcode's council and neighbourhood (England and Wales) or data zone (Scotland).
+    columns:
+      - name: short_let_id
+        description: City and listing id.
+        data_tests: [unique, not_null]
+      - name: local_authority_code
+        description: Council of the nearest live postcode.
+        data_tests: [not_null]
+      - name: distance_to_nearest_postcode_m
+        description: Metres to the nearest live postcode. Every listing is in a city, so this is short.

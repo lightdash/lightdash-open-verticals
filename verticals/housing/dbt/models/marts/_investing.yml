@@ -1,0 +1,516 @@
+version: 2
+
+# The investor marts: what a landlord pays, what the rent brings in, how prices have moved and
+# how owners who sold have done. Yields, growth rates, prices, rents and mortgage rates are
+# never summed; counts of resales and the pounds paid are.
+models:
+  - name: agg_investor_local_authority
+    description: "One row per local authority and property type (flat or maisonette, terraced, semi-detached, detached, and all homes together) in England and Wales: the average price, the average private rent, the gross rental yield between them, how prices and rents have grown over five years, the yield against the cost of a five-year fixed mortgage, and how often owners who sold got less than they paid. Prices are the official house price index's, rents the ONS's, each averaged over the newest 12 months both publish. A guide to an area, not the return on any one home: yields are before every cost (mortgage interest, repairs, letting fees, empty months, tax)."
+    config:
+      meta:
+        spotlight:
+          categories: [investing]
+        primary_key: [local_authority_code, property_type]
+        label: Investing by local authority
+        joins:
+          - join: dim_local_authority
+            sql_on: ${agg_investor_local_authority.local_authority_code} = ${dim_local_authority.local_authority_code}
+            relationship: many-to-one
+            fields: [local_authority_name, region_name, country]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [local_authority_code, property_type]
+    columns:
+      - name: local_authority_code
+        description: ONS code of the local authority.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Local authority code
+      - name: property_type
+        description: "The kind of home: Flat or maisonette, Terraced, Semi-detached, Detached, or All homes for every kind together."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['All homes', 'Flat or maisonette', 'Terraced', 'Semi-detached', 'Detached']
+        config:
+          meta:
+            dimension:
+              label: Property type
+      - name: property_type_order
+        description: A number that sorts the property types, All homes first, then from flats to detached homes.
+        config:
+          meta:
+            dimension:
+              label: Property type order
+              hidden: true
+      - name: period_label
+        description: The 12 months the prices, rents and yields cover, in words. Five-year growth compares them with the same 12 months five years earlier.
+        config:
+          meta:
+            dimension:
+              label: Period of prices and rents
+      - name: average_price_gbp
+        description: Average price of the property type in the authority over the 12 months, from the official house price index (HM Land Registry and ONS), in pounds. Empty unless all 12 months are published.
+        config:
+          meta:
+            dimension:
+              label: Average price
+              format: '[$£]#,##0'
+              groups: [Price and rent]
+            metrics:
+              investor_average_price:
+                type: average
+                label: Average price
+                description: Average price over the 12 months, official house price index. For one authority and one property type it is that figure; over several it is their simple average, not weighted by the number of homes.
+                format: '[$£]#,##0'
+                groups: [Price and rent]
+      - name: average_monthly_rent_gbp
+        description: Average monthly private rent for the property type in the authority over the 12 months, from the ONS Price Index of Private Rents, in pounds. It covers every rented home, not only new lets. Empty unless all 12 months are published.
+        config:
+          meta:
+            dimension:
+              label: Average monthly rent
+              format: '[$£]#,##0'
+              groups: [Price and rent]
+            metrics:
+              investor_average_monthly_rent:
+                type: average
+                label: Average monthly rent
+                description: Average monthly private rent over the 12 months, ONS. For one authority and one property type it is that figure; over several it is their simple average, not weighted.
+                format: '[$£]#,##0'
+                groups: [Price and rent]
+      - name: gross_rental_yield
+        description: Gross rental yield, a year of the average rent divided by the average price, as a fraction. Before every cost (mortgage interest, repairs, letting fees, empty months, tax), and it sets the rent of all rented homes against the price of all homes of that type, so it is a guide to the area, not the return on any one home.
+        config:
+          meta:
+            dimension:
+              label: Gross rental yield
+              format: '0.0%'
+              groups: [Returns]
+            metrics:
+              investor_gross_rental_yield:
+                type: average
+                label: Gross rental yield
+                description: A year of rent as a share of the price, before costs. For one authority and one property type it is that yield; over several it is their simple average, not weighted.
+                format: '0.0%'
+                groups: [Returns]
+      - name: average_price_5_years_earlier_gbp
+        description: Average price over the same 12 months five years earlier, official house price index, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average price five years earlier
+              format: '[$£]#,##0'
+              groups: [Price and rent]
+      - name: average_monthly_rent_5_years_earlier_gbp
+        description: Average monthly private rent over the same 12 months five years earlier, ONS, in pounds.
+        config:
+          meta:
+            dimension:
+              label: Average monthly rent five years earlier
+              format: '[$£]#,##0'
+              groups: [Price and rent]
+      - name: annual_price_growth_5yr
+        description: How fast the average price grew each year over the five years to the period, compounded, as a fraction. Negative where prices fell. The past five years, not a forecast.
+        config:
+          meta:
+            dimension:
+              label: Price growth a year, five years
+              format: '0.0%'
+              groups: [Returns]
+            metrics:
+              investor_annual_price_growth_5yr:
+                type: average
+                label: Price growth a year, five years
+                description: Yearly price growth over the last five years, compounded. For one authority and one property type it is that figure; over several it is their simple average, not weighted.
+                format: '0.0%'
+                groups: [Returns]
+      - name: annual_rent_growth_5yr
+        description: How fast the average rent grew each year over the five years to the period, compounded, as a fraction.
+        config:
+          meta:
+            dimension:
+              label: Rent growth a year, five years
+              format: '0.0%'
+              groups: [Returns]
+            metrics:
+              investor_annual_rent_growth_5yr:
+                type: average
+                label: Rent growth a year, five years
+                description: Yearly rent growth over the last five years, compounded. For one authority and one property type it is that figure; over several it is their simple average, not weighted.
+                format: '0.0%'
+                groups: [Returns]
+      - name: yield_plus_price_growth
+        description: The gross rental yield plus the yearly price growth of the last five years, as a fraction. A rough measure of what the area has returned a year before costs, from rent and from the rising price together.
+        config:
+          meta:
+            dimension:
+              label: Yield plus price growth
+              format: '0.0%'
+              groups: [Returns]
+            metrics:
+              investor_yield_plus_price_growth:
+                type: average
+                label: Yield plus price growth
+                description: Gross rental yield plus yearly price growth over five years, before costs. For one authority and one property type it is that figure; over several it is their simple average, not weighted.
+                format: '0.0%'
+                groups: [Returns]
+      - name: mortgage_rate_5yr_fixed_pct
+        description: The Bank of England's newest quoted rate for a five-year fixed mortgage at 75% loan to value, in percent. A home buyer's rate for the whole UK, used as a marker for the cost of borrowing; landlord mortgages usually cost more. The same on every row.
+        config:
+          meta:
+            dimension:
+              label: Five-year fixed mortgage rate (%)
+              round: 2
+              groups: [Borrowing]
+            metrics:
+              investor_mortgage_rate_5yr_fixed:
+                type: average
+                label: Five-year fixed mortgage rate (%)
+                description: The Bank of England's newest quoted five-year fixed rate at 75% loan to value, in percent. UK-wide, the same for every authority and property type.
+                round: 2
+                groups: [Borrowing]
+      - name: mortgage_rate_month_label
+        description: The month of the mortgage rate, in words.
+        config:
+          meta:
+            dimension:
+              label: Month of the mortgage rate
+              groups: [Borrowing]
+      - name: yield_minus_mortgage_rate_points
+        description: The gross rental yield less the five-year fixed mortgage rate, in percentage points. Above zero, a year's rent is a bigger share of the price than a year's interest on borrowing all of it; below zero, borrowing costs more than the rent brings in before any other cost.
+        config:
+          meta:
+            dimension:
+              label: Yield above mortgage rate (points)
+              round: 2
+              groups: [Borrowing]
+            metrics:
+              investor_yield_minus_mortgage_rate:
+                type: average
+                label: Yield above mortgage rate (points)
+                description: Gross rental yield less the five-year fixed mortgage rate, in percentage points. For one authority and one property type it is that gap; over several it is their simple average, not weighted.
+                round: 2
+                groups: [Borrowing]
+              authorities_yield_above_mortgage_rate:
+                type: count_distinct
+                sql: if(${TABLE}.yield_minus_mortgage_rate_points > 0, ${TABLE}.local_authority_code, null)
+                label: Authorities where yield beats the mortgage rate
+                description: Number of local authorities in view whose gross rental yield is above the five-year fixed mortgage rate. Choose one property type first, or an authority is counted if any of its types clears the rate.
+                format: '#,##0'
+                groups: [Borrowing]
+              authorities_with_a_yield:
+                type: count_distinct
+                sql: if(${TABLE}.gross_rental_yield is not null, ${TABLE}.local_authority_code, null)
+                label: Authorities with a yield
+                description: Number of local authorities in view with a gross rental yield.
+                format: '#,##0'
+                groups: [Borrowing]
+      - name: resales
+        description: Standard sales of the property type in the authority over the 36 months to the end of the period where the home's earlier sale is also on record (the sale file starts in 1995). All homes adds the four types together.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              investor_resales:
+                type: sum
+                label: Resales
+                description: Number of homes sold in the latest 36 months whose earlier sale price is also on record. Standard sales only.
+                format: '#,##0'
+                groups: [Risk]
+      - name: resales_at_a_loss
+        description: The resales that sold for less than the owner paid, in pounds as paid, not adjusted for inflation or for improvements and selling costs.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              investor_resales_at_a_loss:
+                type: sum
+                label: Resales at a loss
+                description: Number of resales in the latest 36 months that sold for less than the owner paid, before inflation and costs.
+                format: '#,##0'
+                groups: [Risk]
+              investor_share_of_resales_at_a_loss:
+                type: number
+                label: Share of resales at a loss
+                description: Of the homes resold in the latest 36 months, the share that sold for less than the owner paid, worked out from the totals in view. Prices as paid, not adjusted for inflation or costs, so the true share that lost money is higher.
+                sql: safe_divide(${investor_resales_at_a_loss}, ${investor_resales})
+                format: '0.0%'
+                groups: [Risk]
+      - name: resale_period_label
+        description: The 36 months the resales cover, in words.
+        config:
+          meta:
+            dimension:
+              label: Period of resales
+              groups: [Risk]
+
+  - name: agg_resale_outcomes
+    description: "How owners who sold did against what they paid, in England and Wales: one row per local authority, property type, year sold, year bought and number of whole years the home was held. A resale is a standard sale of a flat, terraced, semi-detached or detached home whose earlier sale is also in the HM Land Registry sale file (1995 onwards) and was at least a year before. Prices are as paid, not adjusted for inflation, and take no account of improvements, buying and selling costs or rent received."
+    config:
+      meta:
+        spotlight:
+          categories: [investing]
+        primary_key: [local_authority_code, property_type, year_sold, year_bought, years_held]
+        label: Resale outcomes
+        joins:
+          - join: dim_local_authority
+            sql_on: ${agg_resale_outcomes.local_authority_code} = ${dim_local_authority.local_authority_code}
+            relationship: many-to-one
+            fields: [local_authority_name, region_name, country]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [local_authority_code, property_type, year_sold, year_bought, years_held]
+    columns:
+      - name: local_authority_code
+        description: ONS code of the local authority.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Local authority code
+      - name: property_type
+        description: "The kind of home: Flat or maisonette, Terraced, Semi-detached or Detached."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Flat or maisonette', 'Terraced', 'Semi-detached', 'Detached']
+        config:
+          meta:
+            dimension:
+              label: Property type
+            additional_dimensions:
+              flat_or_house:
+                type: string
+                label: Flat or house
+                description: Flats and maisonettes against houses (terraced, semi-detached and detached together).
+                sql: if(${TABLE}.property_type = 'Flat or maisonette', 'Flats and maisonettes', 'Houses')
+      - name: year_sold
+        description: The calendar year of the resale. The newest year is part of a year, and its sales are still being registered.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Year sold
+              format: '0'
+            additional_dimensions:
+              year_sold_start:
+                type: date
+                label: Year sold (as a date)
+                description: The year of the resale as a date, 1 January of the year, for charts that need a date to draw a trend.
+                sql: date(${TABLE}.year_sold, 1, 1)
+                time_intervals: [YEAR]
+      - name: year_bought
+        description: The calendar year the owner bought the home, the year of its earlier sale. 1995 at the earliest, where the sale file starts.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Year bought
+              format: '0'
+      - name: years_held
+        description: Whole years between the owner's purchase and the resale, rounded down. At least 1.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Years held
+              format: '0'
+      - name: resales
+        description: Number of resales.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              resales_count:
+                type: sum
+                label: Resales
+                description: Number of homes sold whose earlier sale price is also on record, held at least a year. Standard sales only.
+                format: '#,##0'
+      - name: resales_at_a_loss
+        description: The resales that sold for less than the owner paid, in pounds as paid.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              resales_at_a_loss_count:
+                type: sum
+                label: Resales at a loss
+                description: Number of resales that sold for less than the owner paid, before inflation and costs.
+                format: '#,##0'
+              share_of_resales_at_a_loss:
+                type: number
+                label: Share of resales at a loss
+                description: Of the homes resold, the share that sold for less than the owner paid, worked out from the totals in view. Prices as paid, not adjusted for inflation or costs, so the true share that lost money is higher.
+                sql: safe_divide(${resales_at_a_loss_count}, ${resales_count})
+                format: '0.0%'
+      - name: total_sold_for_gbp
+        description: Sum of the prices the resales sold for, in pounds.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              total_sold_for:
+                type: sum
+                label: Total sold for
+                description: Sum of the prices the resold homes sold for.
+                format: '[$£]#,##0'
+              combined_price_gain:
+                type: number
+                label: Price gain on what owners paid
+                description: What the resold homes sold for, all together, against what their owners paid, all together, as a gain. 25% means the homes sold for a quarter more than they were bought for. Before inflation and costs.
+                sql: safe_divide(${total_sold_for}, ${total_bought_for}) - 1
+                format: '0.0%'
+              average_price_gain:
+                type: number
+                label: Average gain a home
+                description: What the resold homes sold for less what their owners paid, shared equally over the homes, in pounds. Below zero where the homes sold for less in total than they cost. Before inflation, improvements and the costs of buying and selling.
+                sql: safe_divide(${total_sold_for} - ${total_bought_for}, ${resales_count})
+                format: '[$£]#,##0'
+      - name: total_bought_for_gbp
+        description: Sum of the prices the owners paid when they bought, in pounds.
+        config:
+          meta:
+            dimension:
+              hidden: true
+            metrics:
+              total_bought_for:
+                type: sum
+                label: Total bought for
+                description: Sum of the prices the owners of the resold homes paid when they bought.
+                format: '[$£]#,##0'
+
+  - name: agg_yield_and_mortgage_rates
+    description: "Gross rental yield beside the cost of borrowing, by month from January 2015, for England and Wales together, each country and the nine English regions. The yield is worked out for each local authority (a year of the ONS average private rent as a share of the official house price index's average price) and the area's figure is the middle authority's, so a few large rental markets do not pull it. Beside it, the Bank of England's quoted mortgage rates and Bank Rate: UK-wide home buyer rates, the same for every area; landlord mortgages usually cost more. Yields are before every cost."
+    config:
+      meta:
+        spotlight:
+          categories: [investing]
+        primary_key: [area_name, month]
+        label: Yield and mortgage rates by month
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_name, month]
+    columns:
+      - name: area_name
+        description: "The area: England and Wales, England, Wales or one of the nine English regions."
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              label: Area
+      - name: area_type
+        description: Whether the area is a country (England, Wales or the two together) or an English region.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Country', 'Region']
+        config:
+          meta:
+            dimension:
+              label: Country or region
+      - name: month
+        description: The month.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension:
+              type: date
+              label: Month
+              time_intervals: [MONTH, QUARTER, YEAR]
+      - name: local_authorities
+        description: Number of local authorities in the area with both a rent and a price that month, the ones the middle yield is taken from.
+        config:
+          meta:
+            dimension:
+              label: Local authorities counted
+      - name: gross_rental_yield
+        description: The gross rental yield of the area's middle local authority that month, as a fraction, half its authorities are higher and half lower. Each authority's yield is twelve times its average rent divided by its average price. Before every cost.
+        config:
+          meta:
+            dimension:
+              label: Gross rental yield
+              format: '0.0%'
+            metrics:
+              monthly_gross_rental_yield:
+                type: average
+                label: Gross rental yield
+                description: A year of rent as a share of the price in the area's middle local authority, before costs, averaged over the areas and months in view. For one area and one month it is that month's figure.
+                format: '0.0%'
+      - name: gross_rental_yield_pct
+        description: The gross rental yield in percent, so it can share an axis with the mortgage rates, which are published in percent.
+        config:
+          meta:
+            dimension:
+              label: Gross rental yield (%)
+              round: 2
+            metrics:
+              monthly_gross_rental_yield_pct:
+                type: average
+                label: Gross rental yield (%)
+                description: A year of rent as a share of the price in the area's middle local authority, in percent, before costs, averaged over the areas and months in view. In percent so it reads against the mortgage rates.
+                round: 2
+      - name: fixed_2yr_75ltv
+        description: Bank of England quoted rate for a two-year fixed mortgage at 75% loan to value, for the month, in percent. UK-wide, the same on every area's row.
+        config:
+          meta:
+            dimension:
+              label: Two-year fixed mortgage rate (%)
+              round: 2
+            metrics:
+              monthly_fixed_2yr_rate:
+                type: average
+                label: Two-year fixed mortgage rate (%)
+                description: UK-wide quoted two-year fixed rate at 75% loan to value, in percent, averaged over the months in view. The same for every area.
+                round: 2
+      - name: fixed_5yr_75ltv
+        description: Bank of England quoted rate for a five-year fixed mortgage at 75% loan to value, for the month, in percent. UK-wide, the same on every area's row.
+        config:
+          meta:
+            dimension:
+              label: Five-year fixed mortgage rate (%)
+              round: 2
+            metrics:
+              monthly_fixed_5yr_rate:
+                type: average
+                label: Five-year fixed mortgage rate (%)
+                description: UK-wide quoted five-year fixed rate at 75% loan to value, in percent, averaged over the months in view. The same for every area.
+                round: 2
+      - name: bank_rate
+        description: Bank of England Bank Rate at the end of the month, in percent. UK-wide, the same on every area's row.
+        config:
+          meta:
+            dimension:
+              label: Bank Rate (%)
+              round: 2
+            metrics:
+              monthly_bank_rate:
+                type: average
+                label: Bank Rate (%)
+                description: UK-wide month-end Bank Rate, in percent, averaged over the months in view. The same for every area.
+                round: 2
+      - name: yield_minus_mortgage_rate_points
+        description: The gross rental yield less the five-year fixed mortgage rate, in percentage points. Below zero, borrowing costs more than the rent brings in before any other cost. Empty for a month with no mortgage rate yet.
+        config:
+          meta:
+            dimension:
+              label: Yield above mortgage rate (points)
+              round: 2
+            metrics:
+              monthly_yield_minus_mortgage_rate:
+                type: average
+                label: Yield above mortgage rate (points)
+                description: Gross rental yield less the five-year fixed mortgage rate, in percentage points, averaged over the areas and months in view.
+                round: 2

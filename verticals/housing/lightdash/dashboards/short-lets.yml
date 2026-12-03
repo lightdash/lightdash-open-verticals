@@ -1,0 +1,158 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Whole homes let to visitors on Airbnb in London, Bristol, Greater Manchester and Edinburgh,
+  against residents, homes sold, empty homes and rents.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Homes on Airbnb
+verified: true
+ownerEmail: josh@lightdash.com
+slug: short-lets
+spaceSlug: home-truths
+tabs: []
+tiles:
+- h: 6
+  properties:
+    content: 'Airbnb lists tens of thousands of whole homes in London alone, homes that a few years ago
+      might have been let to people who live there. This page counts the ones that are really being let
+      (reviewed at least once in the past year), places each at its nearest postcode, and sets them against
+      the people, sales, empty homes and rents of the council it is in.
+
+
+
+      **Where the figures come from.** Listings are from Inside Airbnb (insideairbnb.com), an independent
+      project that scrapes Airbnb a few times a year and publishes the results under CC BY 4.0; it is
+      not Airbnb''s own data and Airbnb disputes some of it. It covers London, Bristol, Greater Manchester
+      and Edinburgh. Each city is the newest scrape, so the counts are a snapshot, not a trend. Airbnb
+      moves each point up to about 150 metres, so council totals are sound but neighbourhood counts near
+      a boundary are approximate. Listing titles and host names are not loaded. Rates use ONS population
+      (all four cities), the Valuation Office Agency''s dwelling count, HM Land Registry sales and MHCLG
+      empty homes (England, or England and Wales). [Across the UK](../across-the-uk/view) · [About the
+      data: sources and licences](../about-the-data/view)'
+    hideFrame: false
+    title: Homes on Airbnb
+  tabSlug: null
+  type: markdown
+  w: 18
+  x: 0
+  y: 0
+- h: 6
+  properties:
+    chartName: Whole homes let on Airbnb in four UK cities
+    chartSlug: short-lets-whole-homes-headline
+    hideTitle: false
+    title: Whole homes on Airbnb
+  tabSlug: null
+  tileSlug: short-lets-whole-homes-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 0
+- h: 6
+  properties:
+    chartName: London whole homes on Airbnb open for more than 90 nights
+    chartSlug: short-lets-london-over-90-nights-headline
+    hideTitle: false
+    title: 'London: open over 90 nights'
+  tabSlug: null
+  tileSlug: short-lets-london-over-90-nights-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: How many homes are on Airbnb, and where?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 6
+- h: 9
+  properties:
+    chartName: Active Airbnb listings by city and room type
+    chartSlug: short-lets-by-city-and-room-type
+    hideTitle: false
+    title: Active listings by city
+  tabSlug: null
+  tileSlug: short-lets-by-city-and-room-type
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 7
+- h: 9
+  properties:
+    chartName: Whole homes on Airbnb per 1,000 people, the 20 highest councils
+    chartSlug: short-lets-per-1000-people-by-council
+    hideTitle: false
+    title: Per 1,000 people, by council
+  tabSlug: null
+  tileSlug: short-lets-per-1000-people-by-council
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 7
+- h: 1
+  properties:
+    showDivider: false
+    text: What does it take away from people who live there?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 16
+- h: 10
+  properties:
+    chartName: Whole homes on Airbnb for every home sold in a year, the 20 highest councils
+    chartSlug: short-lets-per-home-sold-by-council
+    hideTitle: false
+    title: Against homes sold
+  tabSlug: null
+  tileSlug: short-lets-per-home-sold-by-council
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 17
+- h: 10
+  properties:
+    chartName: Whole homes on Airbnb for every long-term empty home, the 20 highest councils
+    chartSlug: short-lets-per-empty-home-by-borough
+    hideTitle: false
+    title: Against long-term empty homes
+  tabSlug: null
+  tileSlug: short-lets-per-empty-home-by-borough
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 17
+- h: 10
+  properties:
+    chartName: Average rent against whole homes on Airbnb per 1,000 dwellings, by council
+    chartSlug: short-lets-against-rent
+    hideTitle: false
+    title: Against rents
+  tabSlug: null
+  tileSlug: short-lets-against-rent
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 27
+- h: 10
+  properties:
+    chartName: Share of Airbnb listings from hosts with more than one
+    chartSlug: short-lets-multi-listing-hosts-by-city
+    hideTitle: false
+    title: Hosts with several listings
+  tabSlug: null
+  tileSlug: short-lets-multi-listing-hosts-by-city
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 27
+verification: null
+version: 1

@@ -1,0 +1,92 @@
+chartConfig:
+  config:
+    colorRange:
+    - '#eef6f8'
+    - '#a9d2dd'
+    - '#5fa8ba'
+    - '#1f6f8b'
+    - '#0d3b4c'
+    customGeoJsonUrl: https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=LAD26CD%20LIKE%20%27E%25%27%20OR%20LAD26CD%20LIKE%20%27W%25%27&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 52.8
+    defaultCenterLon: -1.8
+    defaultZoom: 6
+    fieldConfig:
+      agg_investor_local_authority_investor_average_monthly_rent:
+        label: Average monthly rent
+        visible: true
+      agg_investor_local_authority_investor_average_price:
+        label: Average price
+        visible: true
+      agg_investor_local_authority_investor_gross_rental_yield:
+        label: Gross rental yield
+        visible: true
+      agg_investor_local_authority_local_authority_code:
+        visible: false
+      dim_local_authority_local_authority_name:
+        label: Local authority
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: agg_investor_local_authority_local_authority_code
+    locationType: area
+    mapType: custom
+    noDataColor: '#e5e7eb'
+    showLegend: true
+    tileBackground: light
+    valueFieldId: agg_investor_local_authority_investor_gross_rental_yield
+  type: map
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'A year of the average private rent as a share of the average price,
+  before costs, in each local authority in England and Wales, over the newest 12 months
+  both sources publish. Darker areas pay more rent for the money; the North East and
+  the North West lead. For all homes until you choose a property type at the top.
+  Hover over an area for its yield, price and rent. Grey areas have no published rent.
+  Rents: ONS. Prices: official house price index. Boundaries: Office for National
+  Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_investor_local_authority_local_authority_code
+  - dim_local_authority_local_authority_name
+  exploreName: agg_investor_local_authority
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007018
+        operator: equals
+        target:
+          fieldId: agg_investor_local_authority_property_type
+        values:
+        - All homes
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007019
+        operator: notNull
+        target:
+          fieldId: agg_investor_local_authority_gross_rental_yield
+        values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007020
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_average_monthly_rent
+  sorts:
+  - descending: true
+    fieldId: agg_investor_local_authority_investor_gross_rental_yield
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield by local authority
+slug: investing-yield-map
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_investor_local_authority_local_authority_code
+  - dim_local_authority_local_authority_name
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_average_monthly_rent
+tableName: agg_investor_local_authority
+verification: null
+version: 1

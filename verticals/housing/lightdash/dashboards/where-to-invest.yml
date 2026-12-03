@@ -1,0 +1,306 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'What a landlord needs to know before buying in England and Wales: whether
+  the rent covers the borrowing, which kind of home pays, how often owners lose money
+  when they sell, and where the numbers are best.'
+filters:
+  dimensions:
+  - label: Region
+    operator: equals
+    target:
+      fieldId: dim_local_authority_region_name
+      tableName: dim_local_authority
+    tileTargets:
+      investing-authorities-beating-rate-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-authorities-compared:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-local-authority-table:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-loss-share-by-year-sold:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-loss-share-by-years-held:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-mortgage-rate-headline: false
+      investing-returns-by-property-type:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      investing-yield-and-mortgage-rates-by-month: false
+      investing-yield-gap-headline: false
+      investing-yield-headline: false
+      investing-yield-map:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+    values: []
+  - label: Local authority
+    operator: equals
+    target:
+      fieldId: dim_local_authority_local_authority_name
+      tableName: dim_local_authority
+    tileTargets:
+      investing-authorities-beating-rate-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      investing-authorities-compared: false
+      investing-local-authority-table:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      investing-loss-share-by-year-sold:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      investing-loss-share-by-years-held:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      investing-mortgage-rate-headline: false
+      investing-returns-by-property-type:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      investing-yield-and-mortgage-rates-by-month: false
+      investing-yield-gap-headline: false
+      investing-yield-headline: false
+      investing-yield-map:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+    values: []
+  - label: Property type
+    operator: equals
+    target:
+      fieldId: agg_investor_local_authority_property_type
+      tableName: agg_investor_local_authority
+    tileTargets:
+      investing-authorities-beating-rate-headline:
+        fieldId: agg_investor_local_authority_property_type
+        tableName: agg_investor_local_authority
+      investing-authorities-compared:
+        fieldId: agg_investor_local_authority_property_type
+        tableName: agg_investor_local_authority
+      investing-local-authority-table:
+        fieldId: agg_investor_local_authority_property_type
+        tableName: agg_investor_local_authority
+      investing-loss-share-by-year-sold: false
+      investing-loss-share-by-years-held: false
+      investing-mortgage-rate-headline: false
+      investing-returns-by-property-type: false
+      investing-yield-and-mortgage-rates-by-month: false
+      investing-yield-gap-headline: false
+      investing-yield-headline: false
+      investing-yield-map:
+        fieldId: agg_investor_local_authority_property_type
+        tableName: agg_investor_local_authority
+    values:
+    - All homes
+  metrics: []
+  tableCalculations: []
+name: Where to invest
+ownerEmail: josh@lightdash.com
+slug: where-to-invest
+spaceSlug: property-investing
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'What does a landlord need to know before buying? Four things, in order
+      down this page: whether the rent covers the borrowing, which kind of home pays,
+      how often owners lose money when they sell, and where the numbers are best.
+      Every figure is real, public data, and each tile says which period it covers.
+
+
+
+      **Read every yield as a guide to an area, not the return on one home.** Yields
+      here are gross: a year of the area''s average private rent (ONS, all rented
+      homes) as a share of its average price (official house price index), before
+      mortgage interest, repairs, letting fees, empty months and tax. Price growth
+      is the last five years, not a forecast. Losses on resale compare the two prices
+      paid, with no allowance for inflation or costs. Choose a region or a local authority
+      at the top to narrow the tiles that say they follow it, and a property type
+      to change the map, the comparison and the table, which show all homes until
+      you do. [Prices and sales: what homes sold for](../prices-and-sales/view) ·
+      [Market health: affordability, new homes and possession claims](../market-health/view)
+      · [What makes a place expensive: neighbourhoods and what they have in common](../what-makes-a-place-expensive/view)
+      · [About the data: sources and licences](../about-the-data/view)'
+    hideFrame: false
+    title: Where to invest in homes to let, England and Wales
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: Does the rent cover the borrowing?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Gross rental yield of the middle local authority, latest month
+    chartSlug: investing-yield-headline
+    hideTitle: false
+    title: Gross rental yield
+  tabSlug: null
+  tileSlug: investing-yield-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 5
+- h: 5
+  properties:
+    chartName: Five-year fixed mortgage rate, latest month
+    chartSlug: investing-mortgage-rate-headline
+    hideTitle: false
+    title: Five-year fixed mortgage rate
+  tabSlug: null
+  tileSlug: investing-mortgage-rate-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 5
+- h: 5
+  properties:
+    chartName: Gross rental yield less the five-year fixed mortgage rate, latest month
+    chartSlug: investing-yield-gap-headline
+    hideTitle: false
+    title: Yield less mortgage rate
+  tabSlug: null
+  tileSlug: investing-yield-gap-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 5
+- h: 5
+  properties:
+    chartName: Local authorities where the gross rental yield beats the mortgage rate
+    chartSlug: investing-authorities-beating-rate-headline
+    hideTitle: false
+    title: Authorities where yield beats the rate
+  tabSlug: null
+  tileSlug: investing-authorities-beating-rate-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 5
+- h: 10
+  properties:
+    chartName: Gross rental yield against mortgage rates, by month since 2015
+    chartSlug: investing-yield-and-mortgage-rates-by-month
+    hideTitle: false
+    title: Gross rental yield against mortgage rates, since 2015
+  tabSlug: null
+  tileSlug: investing-yield-and-mortgage-rates-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: Which kind of home pays?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 20
+- h: 10
+  properties:
+    chartName: Yield, price growth and resales at a loss, by property type
+    chartSlug: investing-returns-by-property-type
+    hideTitle: false
+    title: Yield, price growth and resales at a loss, by property type
+  tabSlug: null
+  tileSlug: investing-returns-by-property-type
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 21
+- h: 1
+  properties:
+    showDivider: false
+    text: How often do owners lose money when they sell?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 31
+- h: 10
+  properties:
+    chartName: Share of resales at a loss by years held, flats and houses, sold since
+      2015
+    chartSlug: investing-loss-share-by-years-held
+    hideTitle: false
+    title: Resales at a loss by years held, sold since 2015
+  tabSlug: null
+  tileSlug: investing-loss-share-by-years-held
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 32
+- h: 10
+  properties:
+    chartName: Share of resales at a loss by year sold, flats and houses, since 2005
+    chartSlug: investing-loss-share-by-year-sold
+    hideTitle: false
+    title: Resales at a loss by year sold, since 2005
+  tabSlug: null
+  tileSlug: investing-loss-share-by-year-sold
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 32
+- h: 1
+  properties:
+    showDivider: false
+    text: Where are the numbers best?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 42
+- h: 13
+  properties:
+    chartName: Gross rental yield by local authority
+    chartSlug: investing-yield-map
+    hideTitle: false
+    title: Gross rental yield by local authority
+  tabSlug: null
+  tileSlug: investing-yield-map
+  type: saved_chart
+  w: 16
+  x: 0
+  y: 43
+- h: 13
+  properties:
+    chartName: Yield, price growth, price and resales at a loss, by local authority
+    chartSlug: investing-authorities-compared
+    hideTitle: false
+    title: Local authorities compared
+  tabSlug: null
+  tileSlug: investing-authorities-compared
+  type: saved_chart
+  w: 20
+  x: 16
+  y: 43
+- h: 11
+  properties:
+    chartName: 'Every local authority: price, rent, yield, growth and resales at a
+      loss'
+    chartSlug: investing-local-authority-table
+    hideTitle: false
+    title: Every local authority, highest yield plus price growth first
+  tabSlug: null
+  tileSlug: investing-local-authority-table
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 56
+verification: null
+version: 1

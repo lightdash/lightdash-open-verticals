@@ -1,0 +1,119 @@
+chartConfig:
+  config:
+    columns:
+      agg_investor_local_authority_investor_annual_price_growth_5yr:
+        name: Price growth a year
+        visible: true
+      agg_investor_local_authority_investor_annual_rent_growth_5yr:
+        name: Rent growth a year
+        visible: true
+      agg_investor_local_authority_investor_average_monthly_rent:
+        name: Monthly rent
+        visible: true
+      agg_investor_local_authority_investor_average_price:
+        name: Average price
+        visible: true
+      agg_investor_local_authority_investor_gross_rental_yield:
+        name: Gross yield
+        visible: true
+      agg_investor_local_authority_investor_resales:
+        name: Resales
+        visible: true
+      agg_investor_local_authority_investor_share_of_resales_at_a_loss:
+        name: Resales at a loss
+        visible: true
+      agg_investor_local_authority_investor_yield_minus_mortgage_rate:
+        name: Yield above mortgage rate, points
+        visible: true
+      agg_investor_local_authority_investor_yield_plus_price_growth:
+        name: Yield plus price growth
+        visible: true
+      agg_investor_local_authority_property_type:
+        name: Property type
+        visible: true
+      dim_local_authority_local_authority_name:
+        frozen: true
+        name: Local authority
+        visible: true
+      dim_local_authority_region_name:
+        name: Region
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'One row per local authority and property type in England and Wales,
+  highest yield plus price growth first; click a column heading to sort by it. Price
+  and rent are averages over the newest 12 months both sources publish. Gross yield
+  is a year of rent as a share of the price, before costs. Growth is a year, compounded,
+  over the last five years, not a forecast. Yield above mortgage rate is in percentage
+  points against the Bank of England''s newest five-year fixed rate. Resales at a
+  loss is the share of homes resold in the last 36 months for less than the owner
+  paid, with the number of resales it rests on beside it: treat a share from a few
+  dozen resales with care. For all homes until you choose a property type at the top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  - agg_investor_local_authority_property_type
+  exploreName: agg_investor_local_authority
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007025
+        operator: equals
+        target:
+          fieldId: agg_investor_local_authority_property_type
+        values:
+        - All homes
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007027
+    metrics:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007026
+        operator: notNull
+        target:
+          fieldId: agg_investor_local_authority_investor_gross_rental_yield
+        values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007028
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_average_monthly_rent
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_annual_rent_growth_5yr
+  - agg_investor_local_authority_investor_yield_plus_price_growth
+  - agg_investor_local_authority_investor_yield_minus_mortgage_rate
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+  - agg_investor_local_authority_investor_resales
+  sorts:
+  - descending: true
+    fieldId: agg_investor_local_authority_investor_yield_plus_price_growth
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Every local authority: price, rent, yield, growth and resales at a loss'
+slug: investing-local-authority-table
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  - agg_investor_local_authority_property_type
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_average_monthly_rent
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_annual_rent_growth_5yr
+  - agg_investor_local_authority_investor_yield_plus_price_growth
+  - agg_investor_local_authority_investor_yield_minus_mortgage_rate
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+  - agg_investor_local_authority_investor_resales
+tableName: agg_investor_local_authority
+verification: null
+version: 1

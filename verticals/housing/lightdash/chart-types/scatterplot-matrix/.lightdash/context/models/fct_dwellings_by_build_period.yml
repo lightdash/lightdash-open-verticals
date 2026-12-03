@@ -1,0 +1,83 @@
+models:
+  - name: fct_dwellings_by_build_period
+    description: "Valuation Office count of dwellings at 31 March 2026 by council tax band and the period the dwelling was built, for every level of area in England and Wales. A very large table (10 million rows): use Dwellings by council tax band unless you need the build period. A single snapshot. Counts are rounded to 10, and more are suppressed here than in the other two tables. The Valuation Office warns that figures from 2025 onwards may not compare with earlier editions, because it changed its systems."
+    meta:
+      metrics:
+        all_dwellings:
+          type: sum
+          label: "All dwellings (published total)"
+          description: "The Valuation Office's own total of dwellings at the snapshot (every band and build period), added over local authorities. Cannot be split by band or build period."
+        dwelling_count:
+          type: sum
+          label: "Dwellings"
+          description: "Dwellings at the snapshot, adding local authorities and leaving out every published total row, so it can be split by band and build period. Each cell is rounded to 10 and suppressed cells are left out, so it differs from All dwellings; over England and Wales it is 27,455,450 against 27,429,300 (0.1% more), and for one authority between 80 below and 240 above."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_dwellings_by_build_period.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: band
+        label: "Council tax band"
+        description: "Council tax band, A to H in England and A to I in Wales, or All for the published total of every band."
+        meta:
+          dimension:
+            type: string
+      - name: is_total
+        label: "Published total row"
+        description: "True on the published total rows (band or build period All). Never add them to the rows they total; the metrics here keep them apart."
+        meta:
+          dimension:
+            type: boolean
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: build_period
+        label: "Build period"
+        description: "When the dwelling was built. Ranges to 2008 (Before 1900, 1900 to 1918 and so on; there is no 1940 to 1944 range), then single years from 2009 to the year of the snapshot, Unknown, or All for the published total."
+        meta:
+          dimension:
+            type: string
+      - name: snapshot_date
+        label: "Snapshot date"
+        description: "The date the count was taken, 31 March of the edition's year."
+        meta:
+          dimension:
+            type: date
+      - name: area_level_label
+        label: "Area level"
+        description: "Neighbourhood (a 2021 census lower layer super output area, or LSOA, of about 1,500 people), Wider neighbourhood (a middle layer super output area, or MSOA, of about 8,000 people), Local authority, County, Region, Country (England, Wales), National (England and Wales) or Other (properties not placed in an area). Every level is the same dwellings again, so add up one level at a time; the metrics here do."
+        meta:
+          dimension:
+            type: string
+      - name: snapshot_date_day
+        label: "Snapshot date day"
+        description: "The date the count was taken, 31 March of the edition's year."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "ONS code of the area as the Valuation Office gave it. UNMATCHED for properties it could not place in an area."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the local authority, for local authority rows only (neighbourhoods and other levels are not linked to one)."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "Current code for every local authority row (the Valuation Office uses today's codes). Not a local authority for every other level."
+        meta:
+          dimension:
+            type: string
+      - name: billing_authority_code
+        label: "Billing authority code"
+        description: "The Valuation Office's billing authority code, given for local authorities only."
+        meta:
+          dimension:
+            type: string

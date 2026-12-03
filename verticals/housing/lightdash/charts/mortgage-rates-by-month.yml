@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_interest_rates_bank_rate_average
+      m2: fct_interest_rates_fixed_2yr_mortgage_rate
+      m3: fct_interest_rates_fixed_5yr_mortgage_rate
+      x: fct_interest_rates_period_start_month
+    optionValues:
+      dataZoom: slider
+      legendPosition: top
+      m1Color: "#8a8f98"
+      m1LineStyle: dashed
+      m1Name: Bank Rate
+      m2Color: "#1f6f8b"
+      m2Name: Two-year fixed mortgage
+      m3Color: "#c8553d"
+      m3Name: Five-year fixed mortgage
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month
+      xTimeFormat: "{yyyy}"
+      yName: Rate (%)
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Bank Rate at the end of each month and the Bank of England's quoted rates
+  for two-year and five-year fixed mortgages at 75% loan to value, in percent.
+  The same for the whole UK, so the local authority filter does not change
+  it. January 1995 onwards. Drag the slider under the chart to zoom in.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_interest_rates_period_start_month
+  exploreName: fct_interest_rates
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000001302
+          operator: notNull
+          target:
+            fieldId: fct_interest_rates_fixed_2yr_75ltv
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000001301
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_interest_rates_bank_rate_average
+    - fct_interest_rates_fixed_2yr_mortgage_rate
+    - fct_interest_rates_fixed_5yr_mortgage_rate
+  sorts:
+    - descending: false
+      fieldId: fct_interest_rates_period_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Bank Rate and fixed mortgage rates, by month since 1995
+slug: mortgage-rates-by-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_interest_rates_period_start_month
+    - fct_interest_rates_bank_rate_average
+    - fct_interest_rates_fixed_2yr_mortgage_rate
+    - fct_interest_rates_fixed_5yr_mortgage_rate
+tableName: fct_interest_rates
+verification: null
+version: 1

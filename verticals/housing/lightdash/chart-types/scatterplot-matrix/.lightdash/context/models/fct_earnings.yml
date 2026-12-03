@@ -1,0 +1,87 @@
+models:
+  - name: fct_earnings
+    description: "ONS Annual Survey of Hours and Earnings: median and lower quartile gross annual pay of the people who live in each area (by where they live, not where they work), by calendar year from 2002, surveyed in April. Each year uses that year's councils, and years before 2012 use old council codes that cannot be matched to today's authorities. The newest year is a provisional first estimate."
+    meta:
+      metrics:
+        median_annual_pay:
+          type: average
+          label: "Median annual pay"
+          description: "Simple average of the ONS median annual pay of residents across the current local authorities and years in view, not weighted by the number of employees. For one authority and one year it is the published figure. Leaves out regions, countries, abolished areas and every year before 2012 (old council codes); for England, a region or a country use Published median annual pay."
+        lower_quartile_annual_pay:
+          type: average
+          label: "Lower quartile annual pay"
+          description: "Simple average of the ONS lower quartile annual pay of residents across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure."
+        published_median_annual_pay:
+          type: max
+          label: "Published median annual pay (one area and year)"
+          description: "The ONS median annual pay of residents exactly as published, for any area including England, regions and countries. Right only when each row of the chart is one area and one year (group by Area and Year); otherwise it shows the highest pay in view."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_earnings.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Year"
+        description: "First day of the calendar year the pay figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: is_provisional
+        label: "Provisional"
+        description: "True for the newest year, a provisional first estimate that the ONS revises a year later."
+        meta:
+          dimension:
+            type: boolean
+      - name: area_level_label
+        label: "Area level"
+        description: "Kind of area: Local authority, County, Region, Country (England, Wales, Scotland or Northern Ireland on its own), National (a union of countries, such as the UK or England and Wales) or Other. The levels overlap, so compare areas of one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Year year"
+        description: "First day of the calendar year the pay figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code exactly as the publisher gave it. An abolished authority keeps its old code."
+        meta:
+          dimension:
+            type: string
+      - name: is_predecessor_area
+        label: "Abolished area"
+        description: "True for a row published for an authority since abolished and matched to the one that replaced it. Its figures describe the old area, not today's, so the average metrics here leave these rows out; group by Area to see them."
+        meta:
+          dimension:
+            type: boolean
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority the row belongs to; for an abolished authority, the one that replaced it. Empty for counties, regions, countries and old codes that cannot be matched."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (through the ONS code history), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: median_annual_pay_gbp
+        label: "Median annual pay"
+        description: "ONS median gross annual pay of employees who live in the area, all employee jobs, full and part time, in pounds. Empty where the ONS suppresses an unreliable estimate."
+        meta:
+          dimension:
+            type: number
+      - name: lower_quartile_annual_pay_gbp
+        label: "Lower quartile annual pay"
+        description: "ONS lower quartile (25th percentile) gross annual pay of employees who live in the area, all employee jobs, full and part time, in pounds. A quarter earn less. Empty where suppressed."
+        meta:
+          dimension:
+            type: number

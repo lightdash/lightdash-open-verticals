@@ -1,0 +1,126 @@
+contentType: homepage
+version: 1
+name: housing
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # What is happening to Britain's housing market?
+
+              Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK. All public data from HM Land Registry, the ONS and the Bank of England, refreshed every week.
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: next-steps
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: numbers
+      blocks:
+        - id: headline-numbers
+          type: metrics
+          config:
+            title: The numbers right now
+            items:
+              - tableName: fct_house_price_index
+                metricName: uk_average_price
+                label: UK average house price
+              - tableName: fct_rents
+                metricName: uk_average_rent
+                label: UK average monthly rent
+              - tableName: fct_interest_rates
+                metricName: bank_rate_average
+                label: Bank of England Bank Rate (%)
+              - tableName: fct_house_price_index
+                metricName: council_price_gap_times
+                label: Dearest council against the cheapest
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Start with the story
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: prices-and-sales
+              - contentType: dashboard
+                slug: market-health
+              - contentType: dashboard
+                slug: across-the-uk
+              - contentType: dashboard
+                slug: short-lets
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: HM Land Registry Price Paid Data
+                description: Every residential sale in England and Wales since 1995.
+                url: https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads
+              - kind: link
+                title: UK House Price Index
+                description: Official average prices for every council in the UK.
+                url: https://landregistry.data.gov.uk/app/ukhpi
+              - kind: link
+                title: ONS private rents
+                description: Average monthly rents by council, every month from 2015.
+                url: https://www.ons.gov.uk/economy/inflationandpriceindices/bulletins/privaterentandhousepricesuk/latest
+              - kind: link
+                title: Bank of England mortgage rates
+                description: Quoted two-year and five-year fixed rates and Bank Rate.
+                url: https://www.bankofengland.co.uk/boeapps/database/
+    - id: questions
+      blocks:
+        - id: decisions
+          type: collection
+          config:
+            title: Answer a real question
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: should-i-sell-my-flat
+              - contentType: dashboard
+                slug: where-to-invest
+              - contentType: dashboard
+                slug: what-makes-a-place-expensive
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: dark
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []

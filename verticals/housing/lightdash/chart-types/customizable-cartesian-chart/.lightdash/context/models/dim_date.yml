@@ -1,0 +1,136 @@
+models:
+  - name: dim_date
+    description: "One row per day since 1995 with month, quarter, financial year and the year ending September that ONS uses for affordability."
+    columns:
+      - name: date_day
+        label: "Date"
+        description: "The day."
+        meta:
+          dimension:
+            type: date
+      - name: month_name
+        label: "Month name"
+        description: "Month name."
+        meta:
+          dimension:
+            type: string
+      - name: month_start
+        label: "Month start"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: date_day_day
+        label: "Date day"
+        description: "The day."
+        meta:
+          dimension:
+            type: date
+      - name: calendar_year
+        label: "Calendar year"
+        description: "Calendar year."
+        meta:
+          dimension:
+            type: number
+      - name: date_day_year
+        label: "Date year"
+        description: "The day."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start
+        label: "Quarter start"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: date_day_month
+        label: "Date month"
+        description: "The day."
+        meta:
+          dimension:
+            type: date
+      - name: financial_year
+        label: "Financial year"
+        description: "UK financial year, April to March, written like 2025-26."
+        meta:
+          dimension:
+            type: string
+      - name: month_start_day
+        label: "Month start day"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: calendar_quarter
+        label: "Calendar quarter"
+        description: "Quarter of the calendar year, 1 to 4."
+        meta:
+          dimension:
+            type: number
+      - name: date_day_quarter
+        label: "Date quarter"
+        description: "The day."
+        meta:
+          dimension:
+            type: date
+      - name: month_start_week
+        label: "Month start week"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: month_start_year
+        label: "Month start year"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: month_start_month
+        label: "Month start month"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start_day
+        label: "Quarter start day"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start_week
+        label: "Quarter start week"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start_year
+        label: "Quarter start year"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: month_start_quarter
+        label: "Month start quarter"
+        description: "First day of the month."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start_month
+        label: "Quarter start month"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: quarter_start_quarter
+        label: "Quarter start quarter"
+        description: "First day of the quarter."
+        meta:
+          dimension:
+            type: date
+      - name: year_ending_september
+        label: "Year ending september"
+        description: "The year ending 30 September that the day falls in."
+        meta:
+          dimension:
+            type: number

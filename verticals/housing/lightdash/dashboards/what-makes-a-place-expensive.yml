@@ -1,0 +1,286 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: >-
+  Where homes are expensive in England and Wales, what expensive places have in
+  common, and what one neighbourhood looks like next to its neighbours.
+filters:
+  dimensions:
+    - label: Local authority
+      operator: equals
+      target:
+        fieldId: dim_neighbourhood_local_authority_name
+        tableName: dim_neighbourhood
+      tileTargets:
+        crime-rate-by-local-authority-map: false
+        price-and-area-measures-by-local-authority: false
+        price-by-english-deprivation-decile: false
+        price-by-welsh-deprivation-decile: false
+      values: []
+  metrics: []
+  tableCalculations: []
+name: What makes a place expensive
+ownerEmail: josh@lightdash.com
+slug: what-makes-a-place-expensive
+spaceSlug: home-truths
+tabs: []
+tiles:
+  - h: 4
+    properties:
+      content: >-
+        Where are homes expensive, what do expensive places have in common, and
+        what does one neighbourhood look like next to its neighbours? The 35,672
+        neighbourhoods of England and Wales (census areas of about 1,500 people)
+        set beside what is known about them: the census of March 2021,
+        deprivation, broadband, crime, flood risk, schools, transport stops,
+        energy use and energy certificates. Every figure is real, public data,
+        and each tile says which period and nations it covers.
+
+
+        **England only:** flood risk (no comparable figure is published for
+        Wales), school inspection grades and the English deprivation index.
+        Wales has its own deprivation index, so price against deprivation is one
+        tile per nation and the two are never compared. Crime is not published
+        for Greater Manchester, and British Transport Police has published none
+        since February 2025, so railway crimes are not in these figures. Choose
+        a local authority at the top to narrow the headline figures, the price
+        band charts, the energy certificate tiles and the map and table of
+        neighbourhoods, which show Bristol until you do. The two deprivation
+        tiles and the two tiles that compare every council always show all
+        areas. [Prices and sales: what
+        homes sold for](../prices-and-sales/view) · [Market health:
+        affordability, new homes and possession claims](../market-health/view) ·
+        [About the data: sources and licences](../about-the-data/view)
+      hideFrame: false
+      title: What makes a place expensive, England and Wales
+    tabSlug: null
+    type: markdown
+    w: 36
+    x: 0
+    "y": 0
+  - h: 5
+    properties:
+      chartName: Median price of the middle neighbourhood, latest 36 months
+      chartSlug: places-median-price-headline
+      hideTitle: false
+      title: Middle neighbourhood price
+    tabSlug: null
+    tileSlug: places-median-price-headline
+    type: saved_chart
+    w: 9
+    x: 0
+    "y": 4
+  - h: 5
+    properties:
+      chartName: Households owning their home, Census March 2021
+      chartSlug: places-home-ownership-headline
+      hideTitle: false
+      title: Home ownership, March 2021
+    tabSlug: null
+    tileSlug: places-home-ownership-headline
+    type: saved_chart
+    w: 9
+    x: 9
+    "y": 4
+  - h: 5
+    properties:
+      chartName: Premises that can get gigabit broadband, latest Ofcom snapshot
+      chartSlug: places-gigabit-headline
+      hideTitle: false
+      title: Gigabit broadband
+    tabSlug: null
+    tileSlug: places-gigabit-headline
+    type: saved_chart
+    w: 9
+    x: 18
+    "y": 4
+  - h: 5
+    properties:
+      chartName: Crimes per 1,000 residents, latest 12 months
+      chartSlug: places-crime-rate-headline
+      hideTitle: false
+      title: Crime per 1,000 residents
+    tabSlug: null
+    tileSlug: places-crime-rate-headline
+    type: saved_chart
+    w: 9
+    x: 27
+    "y": 4
+  - h: 1
+    properties:
+      showDivider: false
+      text: What do expensive places have in common?
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 9
+  - h: 10
+    properties:
+      chartName: >-
+        Ownership, broadband, crime and electricity use by neighbourhood price
+        band, England and Wales
+      chartSlug: area-measures-by-price-band
+      hideTitle: false
+      title: As neighbourhoods get dearer, England and Wales
+    tabSlug: null
+    tileSlug: area-measures-by-price-band
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 10
+  - h: 10
+    properties:
+      chartName: Flood risk and school grades by neighbourhood price band, England only
+      chartSlug: flood-and-schools-by-price-band
+      hideTitle: false
+      title: Flood risk and school grades as neighbourhoods get dearer, England only
+    tabSlug: null
+    tileSlug: flood-and-schools-by-price-band
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 10
+  - h: 1
+    properties:
+      showDivider: false
+      text: What the homes are like, from their energy certificates
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 20
+  - h: 9
+    properties:
+      chartName: Median floor area of homes, energy certificate snapshot
+      chartSlug: places-floor-area-headline
+      hideTitle: false
+      title: Median floor area of homes
+    tabSlug: null
+    tileSlug: places-floor-area-headline
+    type: saved_chart
+    w: 8
+    x: 0
+    "y": 21
+  - h: 9
+    properties:
+      chartName: Homes by energy rating, energy certificate snapshot
+      chartSlug: energy-rating-mix
+      hideTitle: false
+      title: Homes by energy rating
+    tabSlug: null
+    tileSlug: energy-rating-mix
+    type: saved_chart
+    w: 14
+    x: 8
+    "y": 21
+  - h: 9
+    properties:
+      chartName: Homes by when they were built, energy certificate snapshot
+      chartSlug: property-age-mix
+      hideTitle: false
+      title: Homes by when they were built
+    tabSlug: null
+    tileSlug: property-age-mix
+    type: saved_chart
+    w: 14
+    x: 22
+    "y": 21
+  - h: 9
+    properties:
+      chartName: Neighbourhood prices by English deprivation decile, England only
+      chartSlug: price-by-english-deprivation-decile
+      hideTitle: false
+      title: Prices by English deprivation decile, England only, latest 36 months
+    tabSlug: null
+    tileSlug: price-by-english-deprivation-decile
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 30
+  - h: 9
+    properties:
+      chartName: Neighbourhood prices by Welsh deprivation decile, Wales only
+      chartSlug: price-by-welsh-deprivation-decile
+      hideTitle: false
+      title: Prices by Welsh deprivation decile, Wales only, latest 36 months
+    tabSlug: null
+    tileSlug: price-by-welsh-deprivation-decile
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 30
+  - h: 11
+    properties:
+      chartName: >-
+        Price against home ownership, gigabit broadband and crime, by local
+        authority with a crime figure, England and Wales
+      chartSlug: price-and-area-measures-by-local-authority
+      hideTitle: false
+      title: Price, ownership, broadband and crime, every council with a crime figure
+    tabSlug: null
+    tileSlug: price-and-area-measures-by-local-authority
+    type: saved_chart
+    w: 20
+    x: 0
+    "y": 39
+  - h: 11
+    properties:
+      chartName: >-
+        Crimes per 1,000 residents by local authority, latest 12 months, England
+        and Wales
+      chartSlug: crime-rate-by-local-authority-map
+      hideTitle: false
+      title: Crime per 1,000 residents, latest 12 months, England and Wales
+    tabSlug: null
+    tileSlug: crime-rate-by-local-authority-map
+    type: saved_chart
+    w: 16
+    x: 20
+    "y": 39
+  - h: 1
+    properties:
+      showDivider: false
+      text: >-
+        One neighbourhood next to its neighbours (Bristol until you choose a
+        local authority)
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 50
+  - h: 13
+    properties:
+      chartName: >-
+        Neighbourhood prices in one local authority (Bristol until you choose),
+        latest 36 months
+      chartSlug: neighbourhood-prices-map
+      hideTitle: false
+      title: >-
+        Neighbourhood prices in one local authority (Bristol until you choose),
+        latest 36 months
+    tabSlug: null
+    tileSlug: neighbourhood-prices-map
+    type: saved_chart
+    w: 36
+    x: 0
+    "y": 51
+  - h: 13
+    properties:
+      chartName: >-
+        Neighbourhoods in one local authority (Bristol until you choose),
+        dearest first
+      chartSlug: neighbourhoods-in-one-local-authority
+      hideTitle: false
+      title: >-
+        Neighbourhoods in one local authority (Bristol until you choose),
+        dearest first
+    tabSlug: null
+    tileSlug: neighbourhoods-in-one-local-authority
+    type: saved_chart
+    w: 36
+    x: 0
+    "y": 64
+verification: null
+version: 1

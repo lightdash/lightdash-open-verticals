@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_english_deprivation_decile_prices_decile_upper_quartile_price
+      m2: agg_english_deprivation_decile_prices_decile_median_price
+      m3: agg_english_deprivation_decile_prices_decile_lower_quartile_price
+      x: agg_english_deprivation_decile_prices_english_deprivation_decile
+    optionValues:
+      legendPosition: top
+      lineWidth: 3
+      m1Color: "#7fb3c6"
+      m1LineStyle: dashed
+      m1Name: Upper quartile
+      m2Color: "#1f6f8b"
+      m2Name: Median
+      m3Color: "#7fb3c6"
+      m3LineStyle: dashed
+      m3Name: Lower quartile
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      xAxisType: category
+      xName: English decile, 1 most deprived
+      yName: Neighbourhood median price, £
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The spread of neighbourhood prices in each decile of the English Index of
+  Multiple Deprivation 2025, from 1, the most deprived tenth of English
+  neighbourhoods, to 10, the least deprived. The dark solid line is the median
+  (the middle neighbourhood); the pale dashed lines are the upper quartile (a
+  quarter of the decile's neighbourhoods are dearer) and the lower quartile (a
+  quarter are cheaper), so half of each decile's neighbourhoods sit between
+  them. Worked out exactly from every English neighbourhood with a price.
+  England only: each index ranks one nation's neighbourhoods against each other,
+  so Wales has its own tile and the two are never compared. Prices are each
+  neighbourhood's median for standard sales (ordinary sales at full market
+  value, the basis the ONS uses) over the latest 36 months, HM Land Registry;
+  neighbourhoods with fewer than 10 such sales have no price and are left out.
+  It covers every English neighbourhood: the local authority filter does not
+  apply to this tile.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - agg_english_deprivation_decile_prices_english_deprivation_decile
+  exploreName: agg_english_deprivation_decile_prices
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - agg_english_deprivation_decile_prices_decile_upper_quartile_price
+    - agg_english_deprivation_decile_prices_decile_median_price
+    - agg_english_deprivation_decile_prices_decile_lower_quartile_price
+  sorts:
+    - descending: false
+      fieldId: agg_english_deprivation_decile_prices_english_deprivation_decile
+  tableCalculations: []
+  timezone: project_timezone
+name: Neighbourhood prices by English deprivation decile, England only
+slug: price-by-english-deprivation-decile
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - agg_english_deprivation_decile_prices_english_deprivation_decile
+    - agg_english_deprivation_decile_prices_decile_upper_quartile_price
+    - agg_english_deprivation_decile_prices_decile_median_price
+    - agg_english_deprivation_decile_prices_decile_lower_quartile_price
+tableName: agg_english_deprivation_decile_prices
+verification: null
+version: 1

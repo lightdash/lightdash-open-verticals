@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_rents_published_average_rent
+      splitBy: fct_rents_area_name
+      x: fct_rents_period_start_month
+    optionValues:
+      legendPosition: top
+      m1Name: Average monthly rent
+      seriesType: line
+      showLegend: true
+      splitColorGroups: England=England=#1f6f8b; Wales=Wales=#c8553d; Scotland=Scotland=#2e7d5b; Northern
+        Ireland=Northern=#9cc5d4
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Average monthly rent
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: across-the-uk
+description: The ONS average monthly private rent in each nation, every month since January 2015. Northern
+  Ireland's figures come from its own housing executive and arrive a few months later, so its line stops
+  sooner. Rents are not published by council in Scotland or Northern Ireland. Price Index of Private Rents,
+  ONS.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_rents_period_start_month
+  - fct_rents_area_name
+  exploreName: fct_rents
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009016
+        operator: equals
+        target:
+          fieldId: fct_rents_area_level_label
+        values:
+        - Country
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009017
+        operator: notNull
+        target:
+          fieldId: fct_rents_average_rent_gbp
+        values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009018
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_rents_published_average_rent
+  sorts:
+  - descending: false
+    fieldId: fct_rents_period_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average private rent by nation, monthly since 2015
+slug: uk-average-rent-by-nation
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_rents_period_start_month
+  - fct_rents_area_name
+  - fct_rents_published_average_rent
+tableName: fct_rents
+verification: null
+version: 1

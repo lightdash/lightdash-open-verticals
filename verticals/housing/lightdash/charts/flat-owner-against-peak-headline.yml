@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: agg_flat_owner_local_authority_flat_owner_price_against_peak
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Against the highest month since 1995, {agg_flat_owner_local_authority_price_month_label}
+      labelSize: 14
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: '#e03131'
+      rule1Operator: <
+      rule1Threshold: '0'
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'The newest average flat price against the highest it has been in any
+  month since 1995. Zero would mean flats have never been dearer; -7% means they are
+  7% below their high. Official house price index, the simple average of the local
+  authorities in view: England and Wales, or the region or authority chosen at the
+  top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_price_month_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Average flat price against its highest month on record
+slug: flat-owner-against-peak-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_price_month_label
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

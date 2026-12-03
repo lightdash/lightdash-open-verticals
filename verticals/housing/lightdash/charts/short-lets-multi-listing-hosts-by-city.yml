@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: fct_short_lets_share_multi_listing_hosts
+      x: fct_short_lets_city_name
+    optionValues:
+      m1Color: '#1f6f8b'
+      m1Name: Share
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Share of listings
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: 'Listings whose host has more than one listing in the same city: a sign of a letting business
+  rather than someone letting their own home now and then. All listings in the newest scrape. Inside Airbnb
+  (insideairbnb.com, CC BY 4.0), a scraped source, newest scrape of each city.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_short_lets_city_name
+  exploreName: fct_short_lets
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000001
+        operator: equals
+        target:
+          fieldId: fct_short_lets_is_in_city_area
+        values:
+        - true
+      id: 5e7a1c00-0000-4000-8000-000000000014
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_short_lets_share_multi_listing_hosts
+  sorts:
+  - descending: true
+    fieldId: fct_short_lets_share_multi_listing_hosts
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of Airbnb listings from hosts with more than one
+slug: short-lets-multi-listing-hosts-by-city
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - fct_short_lets_city_name
+  - fct_short_lets_share_multi_listing_hosts
+tableName: fct_short_lets
+verification: null
+version: 1

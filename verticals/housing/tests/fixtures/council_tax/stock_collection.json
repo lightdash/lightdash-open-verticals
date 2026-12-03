@@ -1,0 +1,56 @@
+{
+ "base_path": "/government/collections/valuation-office-council-tax-statistics",
+ "title": "Valuation Office: Council Tax statistics",
+ "links": {
+  "documents": [
+   {
+    "api_path": "/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2026",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2026",
+    "base_path": "/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2026",
+    "public_updated_at": "2026-10-29T09:30:00Z",
+    "title": "Council Tax: challenges and changes in England and Wales, March 2026",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/council-tax-stock-of-properties-2026",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-stock-of-properties-2026",
+    "base_path": "/government/statistics/council-tax-stock-of-properties-2026",
+    "public_updated_at": "2026-09-24T08:30:08Z",
+    "title": "Council Tax: stock of properties, 2026",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2025",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2025",
+    "base_path": "/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2025",
+    "public_updated_at": "2026-10-29T09:30:00Z",
+    "title": "Council Tax: challenges and changes in England and Wales, March 2025",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/council-tax-stock-of-properties-2025",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-stock-of-properties-2025",
+    "base_path": "/government/statistics/council-tax-stock-of-properties-2025",
+    "public_updated_at": "2026-05-22T09:00:05Z",
+    "title": "Council Tax: stock of properties, 2025",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2024",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2024",
+    "base_path": "/government/statistics/council-tax-challenges-and-changes-in-england-and-wales-march-2024",
+    "public_updated_at": "2024-08-29T08:30:05Z",
+    "title": "Council Tax: challenges and changes in England and Wales, March 2024",
+    "withdrawn": false
+   },
+   {
+    "api_path": "/api/content/government/statistics/council-tax-stock-of-properties-2024",
+    "api_url": "https://www.gov.uk/api/content/government/statistics/council-tax-stock-of-properties-2024",
+    "base_path": "/government/statistics/council-tax-stock-of-properties-2024",
+    "public_updated_at": "2024-10-07T13:06:12Z",
+    "title": "Council Tax: stock of properties, 2024",
+    "withdrawn": false
+   }
+  ]
+ }
+}

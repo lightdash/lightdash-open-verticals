@@ -1,0 +1,149 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      grid:
+        containLabel: true
+      legend:
+        show: true
+      series:
+        - color: "#1b6b3a"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_a
+          label:
+            position: right
+            show: true
+          name: Rated A
+          type: bar
+        - color: "#2e7d5b"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_b
+          label:
+            position: right
+            show: true
+          name: Rated B
+          type: bar
+        - color: "#7fb069"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_c
+          label:
+            position: right
+            show: true
+          name: Rated C
+          type: bar
+        - color: "#e0c341"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_d
+          label:
+            position: right
+            show: true
+          name: Rated D
+          type: bar
+        - color: "#e39b3b"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_e
+          label:
+            position: right
+            show: true
+          name: Rated E
+          type: bar
+        - color: "#c8553d"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_f
+          label:
+            position: right
+            show: true
+          name: Rated F
+          type: bar
+        - color: "#9b2d20"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_energy_rating_g
+          label:
+            position: right
+            show: true
+          name: Rated G
+          type: bar
+      xAxis:
+        - name: Certificates lodged up to
+      yAxis:
+        - name: Share of homes with a rating
+    layout:
+      flipAxes: true
+      showIncompletePeriod: false
+      xField: dim_neighbourhood_energy_certificates_snapshot_label
+      yField:
+        - dim_neighbourhood_share_energy_rating_a
+        - dim_neighbourhood_share_energy_rating_b
+        - dim_neighbourhood_share_energy_rating_c
+        - dim_neighbourhood_share_energy_rating_d
+        - dim_neighbourhood_share_energy_rating_e
+        - dim_neighbourhood_share_energy_rating_f
+        - dim_neighbourhood_share_energy_rating_g
+  type: cartesian
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The share of homes rated A (most efficient) to G (least), from the newest
+  certificate of every home with an energy performance certificate in the
+  register snapshot named on the bar (MHCLG, placed by the home's property
+  reference number), worked out from the totals of the neighbourhoods in view;
+  neighbourhoods where fewer than 10 homes have a rating are left out. Not every
+  home has a certificate: one not sold, let or built since 2008 may have none,
+  so these are about three quarters of homes. Shows England and Wales until a
+  local authority is chosen, then its neighbourhoods only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_energy_rating_a
+    - dim_neighbourhood_share_energy_rating_b
+    - dim_neighbourhood_share_energy_rating_c
+    - dim_neighbourhood_share_energy_rating_d
+    - dim_neighbourhood_share_energy_rating_e
+    - dim_neighbourhood_share_energy_rating_f
+    - dim_neighbourhood_share_energy_rating_g
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Homes by energy rating, energy certificate snapshot
+slug: energy-rating-mix
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+    - dim_neighbourhood_share_energy_rating_a
+    - dim_neighbourhood_share_energy_rating_b
+    - dim_neighbourhood_share_energy_rating_c
+    - dim_neighbourhood_share_energy_rating_d
+    - dim_neighbourhood_share_energy_rating_e
+    - dim_neighbourhood_share_energy_rating_f
+    - dim_neighbourhood_share_energy_rating_g
+tableName: dim_neighbourhood
+verification: null
+version: 1

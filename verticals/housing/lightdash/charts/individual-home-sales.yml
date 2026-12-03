@@ -1,0 +1,103 @@
+chartConfig:
+  config:
+    columns:
+      dim_local_authority_local_authority_name:
+        name: Local authority
+        visible: true
+      fct_sales_flat:
+        name: Flat
+        visible: true
+      fct_sales_house_number_or_name:
+        name: House number or name
+        visible: true
+      fct_sales_is_new_build:
+        name: Newly built
+        visible: true
+      fct_sales_postcode:
+        name: Postcode
+        visible: true
+      fct_sales_price_gbp:
+        name: Price
+        visible: true
+      fct_sales_property_type:
+        name: Property type
+        visible: true
+      fct_sales_sale_date_day:
+        frozen: true
+        name: Sale date
+        visible: true
+      fct_sales_street:
+        name: Street
+        visible: true
+      fct_sales_town:
+        name: Town
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  One row per registered sale, newest first, showing up to 500 rows. Covers the
+  last 12 months unless you set the sale date filter. This includes the two
+  newest months, which are still filling in, so more sales will appear for those
+  dates. Use the filters at the top of the page to narrow to a region, local
+  authority, postcode district or property type.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_day
+    - fct_sales_price_gbp
+    - fct_sales_house_number_or_name
+    - fct_sales_flat
+    - fct_sales_street
+    - fct_sales_town
+    - fct_sales_postcode
+    - dim_local_authority_local_authority_name
+    - fct_sales_property_type
+    - fct_sales_is_new_build
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e1c
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: fct_sales_sale_date_month
+          values:
+            - 12
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e1b
+  limit: 500
+  metricOverrides: {}
+  metrics: []
+  sorts:
+    - descending: true
+      fieldId: fct_sales_sale_date_day
+    - descending: true
+      fieldId: fct_sales_price_gbp
+  tableCalculations: []
+  timezone: project_timezone
+name: Individual home sales
+slug: individual-home-sales
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_day
+    - fct_sales_price_gbp
+    - fct_sales_house_number_or_name
+    - fct_sales_flat
+    - fct_sales_street
+    - fct_sales_town
+    - fct_sales_postcode
+    - dim_local_authority_local_authority_name
+    - fct_sales_property_type
+    - fct_sales_is_new_build
+tableName: fct_sales
+verification: null
+version: 1

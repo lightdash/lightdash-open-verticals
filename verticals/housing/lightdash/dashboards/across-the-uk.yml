@@ -1,0 +1,177 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: House prices, rents, pay, affordability and new homes compared across England, Wales, Scotland
+  and Northern Ireland.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Across the UK
+verified: true
+ownerEmail: josh@lightdash.com
+slug: across-the-uk
+spaceSlug: home-truths
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'A home in the UK''s dearest council costs about ten times one in its cheapest, and the gap
+      runs from Kensington and Chelsea in London to the west of Scotland. This page sets the four nations
+      side by side: prices, rents, pay, how many years of pay a home costs, and how many new homes are
+      being built.
+
+
+
+      **Each nation publishes its own figures, on its own timetable.** Prices and the price gap come from
+      the UK House Price Index, which covers every council in all four nations. Sale prices behind the
+      years-of-pay line come from HM Land Registry (England and Wales) and Registers of Scotland, which
+      runs about two years behind. Rents and pay are published by nation, not by council, outside England
+      and Wales. New homes cover all four nations; Wales published no quarterly figures from April 2020
+      to March 2022. [Market health: England and Wales in depth](../market-health/view) · [About the data:
+      sources and licences](../about-the-data/view)'
+    hideFrame: false
+    title: Across the UK
+  tabSlug: null
+  type: markdown
+  w: 24
+  x: 0
+  y: 0
+- h: 4
+  properties:
+    chartName: How many times the cheapest council's price the dearest council's is, latest month
+    chartSlug: uk-price-gap-headline
+    hideTitle: false
+    title: The UK's price gap
+  tabSlug: null
+  tileSlug: uk-price-gap-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: What does a home cost in each nation?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 4
+- h: 8
+  properties:
+    chartName: Average house price by nation, monthly since 2005
+    chartSlug: uk-average-price-by-nation
+    hideTitle: false
+    title: Average price by nation
+  tabSlug: null
+  tileSlug: uk-average-price-by-nation
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 5
+- h: 16
+  properties:
+    chartName: Average house price by council across the UK, latest month
+    chartSlug: uk-average-price-by-council-map
+    hideTitle: false
+    title: Average price by council
+  tabSlug: null
+  tileSlug: uk-average-price-by-council-map
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 5
+- h: 8
+  properties:
+    chartName: The UK's 15 dearest councils, latest month
+    chartSlug: uk-dearest-councils
+    hideTitle: false
+    title: Dearest councils
+  tabSlug: null
+  tileSlug: uk-dearest-councils
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 13
+- h: 8
+  properties:
+    chartName: The UK's 15 cheapest councils, latest month
+    chartSlug: uk-cheapest-councils
+    hideTitle: false
+    title: Cheapest councils
+  tabSlug: null
+  tileSlug: uk-cheapest-councils
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 13
+- h: 1
+  properties:
+    showDivider: false
+    text: Can people afford it?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 21
+- h: 8
+  properties:
+    chartName: Median yearly pay of residents by nation, since 2016
+    chartSlug: uk-median-pay-by-nation
+    hideTitle: false
+    title: Median pay by nation
+  tabSlug: null
+  tileSlug: uk-median-pay-by-nation
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 22
+- h: 8
+  properties:
+    chartName: Years of pay to buy a home in the typical council, by nation
+    chartSlug: uk-price-to-pay-by-nation
+    hideTitle: false
+    title: Years of pay to buy, typical council
+  tabSlug: null
+  tileSlug: uk-price-to-pay-by-nation
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 22
+- h: 8
+  properties:
+    chartName: Average private rent by nation, monthly since 2015
+    chartSlug: uk-average-rent-by-nation
+    hideTitle: false
+    title: Average private rent by nation
+  tabSlug: null
+  tileSlug: uk-average-rent-by-nation
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 22
+- h: 1
+  properties:
+    showDivider: false
+    text: Are enough homes being built?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 30
+- h: 8
+  properties:
+    chartName: New homes completed per 1,000 people, by nation and year
+    chartSlug: uk-new-homes-per-1000-people-by-nation
+    hideTitle: false
+    title: New homes per 1,000 people
+  tabSlug: null
+  tileSlug: uk-new-homes-per-1000-people-by-nation
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 31
+verification: null
+version: 1

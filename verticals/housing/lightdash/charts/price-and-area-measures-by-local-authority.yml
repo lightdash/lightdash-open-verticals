@@ -1,0 +1,92 @@
+chartConfig:
+  config:
+    dataAppVizSlug: scatterplot-matrix
+    fieldMapping:
+      color: dim_neighbourhood_country
+      detail: dim_neighbourhood_local_authority_name
+      m1: median_price
+      m2: own_their_home_pct
+      m3: gigabit_broadband_pct
+      m4: crime_rate
+    optionValues:
+      maxPoints: 1000
+      pointOpacity: 70
+      pointSize: 4
+      showLegend: true
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  Each dot is a local authority in England and Wales, coloured by country; every
+  pair of measures has its own panel. Drag across a panel to pick out councils
+  and see where they sit in the others. Price is the median of the council's
+  middle neighbourhood, standard sales over the latest 36 months, HM Land
+  Registry. Home ownership is from Census 2021, as on census day, 21 March 2021.
+  Gigabit broadband: the latest Ofcom coverage snapshot (edition on About the
+  data). Crime is per 1,000 residents over the latest 12 months, data.police.uk.
+  Greater Manchester is not published: its police force has published none of
+  these months. A force with a month missing is left out too, so its councils
+  show no figure, never zero. British Transport Police has published none since
+  February 2025, so railway crimes are not in these figures. Councils with no
+  crime figure are left out of this tile. Shares are shown as percentages. The
+  local authority filter does not apply to this tile.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_local_authority_name
+    - dim_neighbourhood_country
+  exploreName: dim_neighbourhood
+  filters:
+    metrics:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003013
+          operator: notNull
+          target:
+            fieldId: agg_neighbourhood_crimes_per_1000_residents
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000003014
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - agg_neighbourhood_median_of_neighbourhood_median_prices
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+  sorts:
+    - descending: true
+      fieldId: agg_neighbourhood_median_of_neighbourhood_median_prices
+  tableCalculations:
+    - displayName: Median price
+      name: median_price
+      sql: ${agg_neighbourhood.median_of_neighbourhood_median_prices}
+    - displayName: Own home, %
+      name: own_their_home_pct
+      sql: round(100 * ${dim_neighbourhood.share_households_owned}, 1)
+    - displayName: Gigabit, %
+      name: gigabit_broadband_pct
+      sql: round(100 * ${dim_neighbourhood.share_premises_gigabit}, 1)
+    - displayName: Crime rate
+      name: crime_rate
+      sql: round(${agg_neighbourhood.crimes_per_1000_residents}, 1)
+  timezone: project_timezone
+name: >-
+  Price against home ownership, gigabit broadband and crime, by local authority
+  with a crime figure, England and Wales
+slug: price-and-area-measures-by-local-authority
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_local_authority_name
+    - dim_neighbourhood_country
+    - agg_neighbourhood_median_of_neighbourhood_median_prices
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+    - median_price
+    - own_their_home_pct
+    - gigabit_broadband_pct
+    - crime_rate
+tableName: dim_neighbourhood
+verification: null
+version: 1

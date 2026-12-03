@@ -1,0 +1,219 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: >-
+  Where the data comes from, its licences, which edition of each source is
+  loaded and when it was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: home-truths
+tabs: []
+tiles:
+  - h: 18
+    properties:
+      content: >-
+        Home Truths is a demonstration project built on real, public data about
+        homes in England and Wales, with council-level prices, new homes,
+        population and pay for Scotland and Northern Ireland so the four nations
+        can be compared on the Across the UK dashboard. Nothing here is made up
+        or sampled.
+
+
+        - **Home sales**: every sale registered with HM Land Registry since January 1995, one row per sale.
+
+        - **UK House Price Index**: the official monthly index of prices by area, covering the whole UK.
+
+        - **Scotland, Northern Ireland and Welsh new homes**: house prices by council from Registers of Scotland and Land & Property Services, and new homes started and completed by council from the Scottish Government and the Department of Finance (Northern Ireland), and new homes in Wales from the Welsh Government (StatsWales). Open data only, a year or two behind England and Wales.
+
+        - **Homes on Airbnb**: every Airbnb listing in London, Bristol, Greater Manchester and Edinburgh on the day of the newest scrape by Inside Airbnb, an independent project that scrapes Airbnb and publishes the results under CC BY 4.0. It is a scraped source, not Airbnb's own data, and was included at Josh's decision on 3 December 2026 (Inside Airbnb's terms: https://insideairbnb.com/data-policies/). Listing titles and host names are never loaded, and each listing is placed at its nearest postcode.
+
+        - **Postcode lookup**: places each sale in a local authority, region and neighbourhood.
+
+        - **Rents, pay and affordability**: private rents by month, pay by year and years of pay to buy a home, from the Office for National Statistics.
+
+        - **New homes and planning**: homes added, homes started and completed, and planning decisions, for England.
+
+        - **Council tax**: homes by band, type and age, and the bill each English council sets.
+
+        - **Possessions and interest rates**: court possession claims and repossessions by council, and Bank Rate and mortgage rates for the UK.
+
+        - **Places**: what each of the 35,672 neighbourhoods is like: Census 2021 tenure, households, age, jobs and bedrooms; English and Welsh deprivation (never compared); broadband; transport connectivity; flood risk (England only); schools and their Ofsted grades (England only); public transport stops; street crime; population; household energy use; and the energy ratings, floor areas and ages of homes from their energy performance certificates. The certificates' address and postcode fields are never loaded: each certificate is placed by its property reference number (UPRN), and only neighbourhood totals are shown.
+
+
+        **How fresh the data is.** The numbers beside this text and the table
+        below show what is loaded, which edition of each source, and when it was
+        last loaded. Publishers release new figures monthly or quarterly.
+
+
+        **Reading recent figures.** Sales take weeks or months to reach the
+        register. The two newest months are marked as still filling in, and
+        counts for the latest twelve months keep rising, most of all for newly
+        built homes. Prices and sales shows standard sales, ordinary sales at full
+        market value, unless you change its Sale category filter to include
+        repossessions, buy-to-lets and transfers to non-private buyers.
+
+
+        **Watched by hand.** The Welsh Index of Multiple Deprivation is loaded
+        every week from a fixed address, but a new edition will be a new page,
+        which no loader can find, so a person checks the Welsh Government's site
+        for one.
+
+
+        **Loaded by hand.** Ofcom's website refuses the automated weekly job,
+        so the weekly run skips broadband coverage and a person loads each new
+        edition. Ofcom publishes two a year. The register of energy performance
+        certificates is a large monthly snapshot behind a personal sign-in, so a
+        person loads it too, and each energy certificate tile names the snapshot
+        it shows. The table below marks both in the Loaded by hand only column.
+
+
+        **Attribution.** The publishers ask for these statements to be shown.
+
+
+        - Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0. (Price Paid Data)
+
+        - Contains OS data © Crown copyright and database right 2026 (National Statistics Postcode Lookup; ONS UPRN Directory)
+
+        - Contains Royal Mail data © Royal Mail copyright and database right 2026 (National Statistics Postcode Lookup)
+
+        - Source: Office for National Statistics licensed under the Open Government Licence v.3.0 (National Statistics Postcode Lookup; Code History Database; ONS UPRN Directory)
+
+        - Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0. (UK House Price Index; UK House Price Index repossession sales)
+
+        - Crown copyright © 2026 (Price Index of Private Rents; Private rent price median and quartiles, England and Wales)
+
+        - Source: Office for National Statistics (Price Index of Private Rents; Private rent price median and quartiles, England and Wales; House price to workplace-based earnings ratio; Census 2021 topic summaries; Mid-year population estimates)
+
+        - These statistics were adapted from data from the Land Registry licensed under the Open Government Licence v.3.0. (House price to workplace-based earnings ratio)
+
+        - Source: Annual Survey of Hours and Earnings, Office for National Statistics. (Annual Survey of Hours and Earnings, Table 8)
+
+        - Contains public sector information licensed under the Open Government Licence v3.0. (Mortgage and landlord possession statistics; Council Tax stock of properties; Council tax levels set by local authorities in England; Net additional dwellings by local authority district, England; House building, permanent dwellings started and completed by tenure and district, England; Planning application statistics for district planning authorities, England; Census 2021 topic summaries; Mid-year population estimates; English indices of deprivation 2025; Welsh Index of Multiple Deprivation 2025; State-funded school inspections and outcomes; Get Information about Schools; Subnational electricity and gas consumption by neighbourhood; Transport connectivity metric 2025; NaPTAN; Police recorded crime, street level; Domestic energy performance certificates; Scottish new build housing; Northern Ireland house price statistics; Northern Ireland new dwellings; Welsh new dwellings)
+
+        - Source: Ministry of Housing, Communities and Local Government (English indices of deprivation 2025; Domestic energy performance certificates)
+
+        - Source: Welsh Government (Welsh Index of Multiple Deprivation 2025)
+
+        - Source: Ofsted (State-funded school inspections and outcomes)
+
+        - Source: Department for Education, Get Information about Schools
+
+        - Source: Department for Energy Security and Net Zero (Subnational electricity and gas consumption by neighbourhood)
+
+        - Source: Department for Transport, transport connectivity metric 2025 (published on GOV.UK; the file's own metadata says "license: TBA", so the GOV.UK default, the Open Government Licence v3.0, is used)
+
+        - Source: Department for Transport, NaPTAN
+
+        - Source: data.police.uk (Police recorded crime, street level)
+
+        - Contains Royal Mail data © Royal Mail copyright and Database right 2026 (ONS UPRN Directory)
+
+        - Contains GeoPlace data © Local Government Information House Limited copyright and database right 2026 (ONS UPRN Directory)
+
+        - © Environment Agency copyright and/or database right 2025. All rights reserved. (Risk of Flooding from Rivers and Sea, properties in areas at risk)
+
+        - Some of the data in the database has been produced using data licensed from the Centre for Ecology and Hydrology, © NERC. © Crown Copyright and Database Rights 2025 OS AC0000807064. (Risk of Flooding from Rivers and Sea, properties in areas at risk)
+
+        - © Ofcom copyright 2026. Source: Ofcom, Connected Nations. Licensed under the Open Government Licence. (Fixed broadband coverage; the edition loaded is in the sources table below)
+
+        - Source: Bank of England. Contains public sector information licensed under the Open Government Licence v3.0. (Bank Rate and quoted mortgage interest rates)
+
+        - Contains Registers of Scotland data © Crown copyright and database right. This data is licensed under the Open Government Licence v3.0. (Residential properties sales and price, Scotland)
+
+        - Source: Scottish Government, Housing Statistics (New build housing starts and completions, Scotland)
+
+        - Source: Land & Property Services, Department of Finance (Northern Ireland) (Northern Ireland house price statistics)
+
+        - Source: Department of Finance (Northern Ireland), Building Control (Northern Ireland new dwelling starts and completions)
+
+        - Source: Welsh Government, StatsWales, new house building (New dwellings started and completed, Wales)
+
+        - Source: Inside Airbnb (insideairbnb.com), licensed under CC BY 4.0. Listing titles and host details removed. (Airbnb listings in London, Bristol, Greater Manchester and Edinburgh, each placed at its nearest postcode)
+
+
+        The local authority boundaries on the price map also come from the
+        Office for National Statistics, under the same licence.
+
+
+        This project is independent. The publishers are not connected with it
+        and do not endorse it.
+
+
+        [Go to Prices and sales](../prices-and-sales/view) · [Go to Market
+        health](../market-health/view) · [Go to What makes a place
+        expensive](../what-makes-a-place-expensive/view)
+      hideFrame: false
+      title: About this project
+    tabSlug: null
+    type: markdown
+    w: 24
+    x: 0
+    "y": 0
+  - h: 4
+    properties:
+      chartName: Days since the most recent successful load
+      chartSlug: days-since-most-recent-successful-load
+      hideTitle: false
+      title: Days since the most recent successful load
+    tabSlug: null
+    tileSlug: days-since-most-recent-successful-load
+    type: saved_chart
+    w: 12
+    x: 24
+    "y": 0
+  - h: 5
+    properties:
+      chartName: Most recent successful load
+      chartSlug: most-recent-successful-load
+      hideTitle: false
+      title: Most recent successful load
+    tabSlug: null
+    tileSlug: most-recent-successful-load
+    type: saved_chart
+    w: 12
+    x: 24
+    "y": 4
+  - h: 4
+    properties:
+      chartName: Sources whose latest load failed
+      chartSlug: sources-whose-latest-load-failed
+      hideTitle: false
+      title: Sources whose latest load failed
+    tabSlug: null
+    tileSlug: sources-whose-latest-load-failed
+    type: saved_chart
+    w: 12
+    x: 24
+    "y": 9
+  - h: 5
+    properties:
+      chartName: Rows loaded across all sources
+      chartSlug: rows-loaded-across-all-sources
+      hideTitle: false
+      title: Rows loaded across all sources
+    tabSlug: null
+    tileSlug: rows-loaded-across-all-sources
+    type: saved_chart
+    w: 12
+    x: 24
+    "y": 13
+  - h: 14
+    properties:
+      chartName: Data sources and when they were last loaded
+      chartSlug: data-sources-and-loads
+      hideTitle: false
+      title: Data sources and when they were last loaded
+    tabSlug: null
+    tileSlug: data-sources-and-loads
+    type: saved_chart
+    w: 36
+    x: 0
+    "y": 18
+verification: null
+version: 1

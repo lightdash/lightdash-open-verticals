@@ -1,0 +1,88 @@
+models:
+  - name: data_sources
+    description: "Where each table comes from, its licence and attribution, and when it was last loaded."
+    meta:
+      metrics:
+        rows_loaded:
+          type: sum
+          label: "Rows loaded"
+          description: "Total rows across the tables in view."
+    columns:
+      - name: url
+        label: "Link"
+        description: "Where the publisher describes and offers the data."
+        meta:
+          dimension:
+            type: string
+      - name: cadence
+        label: "Updated"
+        description: "How often the publisher updates it."
+        meta:
+          dimension:
+            type: string
+      - name: edition
+        label: "Edition loaded"
+        description: "Edition of the publisher's file that is currently loaded."
+        meta:
+          dimension:
+            type: string
+      - name: licence
+        label: "Licence"
+        description: "Licence the data is used under."
+        meta:
+          dimension:
+            type: string
+      - name: publisher
+        label: "Publisher"
+        description: "Organisation that publishes the data."
+        meta:
+          dimension:
+            type: string
+      - name: row_count
+        label: "Rows"
+        description: "Rows in the loaded table."
+        meta:
+          dimension:
+            type: number
+      - name: table_name
+        label: "Table"
+        description: "Raw table the data lands in."
+        meta:
+          dimension:
+            type: string
+      - name: attribution
+        label: "Attribution"
+        description: "Attribution statement the publisher asks for."
+        meta:
+          dimension:
+            type: string
+      - name: source_name
+        label: "Source"
+        description: "Name of the dataset."
+        meta:
+          dimension:
+            type: string
+      - name: last_loaded_at
+        label: "Last loaded"
+        description: "When the table was last loaded successfully. Empty if the table has never loaded."
+        meta:
+          dimension:
+            type: timestamp
+      - name: last_loaded_at_day
+        label: "Last loaded day"
+        description: "When the table was last loaded successfully. Empty if the table has never loaded."
+        meta:
+          dimension:
+            type: date
+      - name: last_loaded_at_raw
+        label: "Last loaded raw"
+        description: "When the table was last loaded successfully. Empty if the table has never loaded."
+        meta:
+          dimension:
+            type: timestamp
+      - name: last_attempt_failed
+        label: "Latest load failed"
+        description: "True if the most recent load attempt for this source failed, so the data shown is from an earlier load."
+        meta:
+          dimension:
+            type: boolean

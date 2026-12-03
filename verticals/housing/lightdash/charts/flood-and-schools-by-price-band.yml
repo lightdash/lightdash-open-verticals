@@ -1,0 +1,107 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_neighbourhood_share_properties_at_flood_risk_any
+      m2: dim_neighbourhood_share_properties_at_flood_risk_high_or_medium
+      m3: dim_neighbourhood_share_schools_good_or_outstanding
+      x: neighbourhood_price_band
+    optionValues:
+      layout: panels
+      m1Color: "#1f6f8b"
+      m1Name: Any flood risk
+      m2Color: "#1f6f8b"
+      m2Name: High or medium flood risk
+      m3Color: "#2e7d5b"
+      m3Name: Schools good or outstanding
+      panelArrangement: grid
+      panelColumns: "3"
+      seriesType: bar
+      sharedY: false
+      showAxisTitles: false
+      showLegend: false
+      xAxisType: category
+      xCustomOrder: >-
+        Under £150k,£150k to £250k,£250k to £400k,£400k to £600k,£600k to
+        £1m,£1m and over
+      xLabelRotate: 45
+      xName: Neighbourhood median price, latest 36 months
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  English neighbourhoods grouped by their median price, one panel per measure,
+  each worked out from the totals of the neighbourhoods in the band. Prices are
+  each neighbourhood's median for standard sales (ordinary sales at full market
+  value, the basis the ONS uses) over the latest 36 months, HM Land Registry;
+  neighbourhoods with fewer than 10 such sales have no price. Those
+  neighbourhoods are left out of this tile. Flood risk: England only: no
+  comparable figure is published for Wales. Homes in areas at risk of flooding
+  from rivers and the sea, Environment Agency, over dwellings on the council tax
+  list; the share can exceed 100% in neighbourhoods with holiday and caravan
+  parks, whose homes are not on the council tax list. Schools: England only,
+  schools with an overall grade under the old framework: the school's last
+  overall Ofsted grade before 9 November 2025, which may predate a later report
+  card inspection. The school panel is the share of graded schools in the band
+  that were good or outstanding. With a local authority chosen, its
+  neighbourhoods only, so this tile is empty for a Welsh council.
+metricQuery:
+  additionalMetrics: []
+  customDimensions:
+    - dimensionType: string
+      id: neighbourhood_price_band
+      name: Neighbourhood price band
+      sql: >-
+        CASE WHEN ${agg_neighbourhood.median_price_last_36_months_gbp} < 150000
+        THEN 'Under £150k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 250000 THEN
+        '£150k to £250k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 400000 THEN
+        '£250k to £400k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 600000 THEN
+        '£400k to £600k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 1000000 THEN
+        '£600k to £1m' ELSE '£1m and over' END
+      table: dim_neighbourhood
+      type: sql
+  dimensions:
+    - neighbourhood_price_band
+  exploreName: dim_neighbourhood
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003010
+          operator: notNull
+          target:
+            fieldId: agg_neighbourhood_median_price_last_36_months_gbp
+          values: []
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003011
+          operator: equals
+          target:
+            fieldId: dim_neighbourhood_country
+          values:
+            - England
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000003012
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_properties_at_flood_risk_any
+    - dim_neighbourhood_share_properties_at_flood_risk_high_or_medium
+    - dim_neighbourhood_share_schools_good_or_outstanding
+  sorts:
+    - descending: false
+      fieldId: neighbourhood_price_band
+  tableCalculations: []
+  timezone: project_timezone
+name: Flood risk and school grades by neighbourhood price band, England only
+slug: flood-and-schools-by-price-band
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - neighbourhood_price_band
+    - dim_neighbourhood_share_properties_at_flood_risk_any
+    - dim_neighbourhood_share_properties_at_flood_risk_high_or_medium
+    - dim_neighbourhood_share_schools_good_or_outstanding
+tableName: dim_neighbourhood
+verification: null
+version: 1

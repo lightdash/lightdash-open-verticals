@@ -1,0 +1,51 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: dim_neighbourhood_share_premises_without_decent_broadband
+      value: dim_neighbourhood_share_premises_gigabit
+    optionValues:
+      customValueSize: 40
+      label: Premises, latest Ofcom snapshot
+      labelSize: 14
+      labelTransform: none
+      secondaryLabel: no decent broadband
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The share of homes and businesses that can get a gigabit-capable fixed
+  connection, and below it the share with no decent broadband (10 Mbit/s down, 1
+  Mbit/s up). Ofcom Connected Nations, fixed coverage in the latest coverage
+  snapshot (edition on About the data). England and Wales; with a local
+  authority chosen, its premises only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_premises_gigabit
+    - dim_neighbourhood_share_premises_without_decent_broadband
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Premises that can get gigabit broadband, latest Ofcom snapshot
+slug: places-gigabit-headline
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_share_premises_gigabit
+    - dim_neighbourhood_share_premises_without_decent_broadband
+tableName: dim_neighbourhood
+verification: null
+version: 1

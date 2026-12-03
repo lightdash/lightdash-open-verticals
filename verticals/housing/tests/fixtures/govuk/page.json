@@ -1,0 +1,114 @@
+{
+ "base_path": "/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026",
+ "title": "Mortgage and landlord possession statistics: July to September 2026",
+ "public_updated_at": "2026-11-12T14:11:31+00:00",
+ "details": {
+  "attachments": [
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9609733",
+    "isbn": "",
+    "title": "Mortgage and landlord possession statistics: July to September 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026/mortgage-and-landlord-possession-statistics-july-to-september-2026"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "web.comments@justice.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6af44b43a4004bdbe54e54c1",
+      "filename": "Mortgage_and_Landlord_Possession_Tables_Q3_July_to_September_2026.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 302142,
+    "filename": "Mortgage_and_Landlord_Possession_Tables_Q3_July_to_September_2026.ods",
+    "hoc_paper_number": "",
+    "id": "9609734",
+    "isbn": "",
+    "title": "Mortgage and landlord possession statistical tables: July to September 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6af44b43a4004bdbe54e54c1/Mortgage_and_Landlord_Possession_Tables_Q3_July_to_September_2026.ods"
+   },
+   {
+    "accessible": true,
+    "alternative_format_contact_email": "web.comments@justice.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6af5b5d0cc0dbfec767a50aa",
+      "filename": "Mortgage_and_Landlord_Possession_Accessible_Tables_Q3_Jul_to_Sep_2026.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 241416,
+    "filename": "Mortgage_and_Landlord_Possession_Accessible_Tables_Q3_Jul_to_Sep_2026.ods",
+    "hoc_paper_number": "",
+    "id": "9610521",
+    "isbn": "",
+    "title": "Mortgage and landlord possession accessible statistical tables: July to September 2026",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6af5b5d0cc0dbfec767a50aa/Mortgage_and_Landlord_Possession_Accessible_Tables_Q3_Jul_to_Sep_2026.ods"
+   },
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9609735",
+    "isbn": "",
+    "title": "Mortgage and landlord possession statistics: July to September 2026, supporting document",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026/mortgage-and-landlord-possession-statistics-july-to-september-2026-supporting-document"
+   },
+   {
+    "accessible": false,
+    "alternative_format_contact_email": "web.comments@justice.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "6af44be38041fe64414e54c3",
+      "filename": "Main_CSVs.zip"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/zip",
+    "file_size": 5482231,
+    "filename": "Main_CSVs.zip",
+    "hoc_paper_number": "",
+    "id": "9609736",
+    "isbn": "",
+    "title": "Mortgage and landlord possession statistical data",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/6af44be38041fe64414e54c3/Main_CSVs.zip"
+   },
+   {
+    "attachment_type": "html",
+    "command_paper_number": "",
+    "hoc_paper_number": "",
+    "id": "9609737",
+    "isbn": "",
+    "title": "Pre-release list",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "/government/statistics/mortgage-and-landlord-possession-statistics-july-to-september-2026/pre-release-list"
+   }
+  ]
+ }
+}

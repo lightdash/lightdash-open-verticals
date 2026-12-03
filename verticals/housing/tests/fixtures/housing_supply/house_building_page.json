@@ -1,0 +1,96 @@
+{
+  "title": "Live tables on housing supply: indicators of new supply",
+  "public_updated_at": "2026-09-24T09:30:20+01:00",
+  "details": {
+    "attachments": [
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6ab3e2a1fceb6fb3a65010cd",
+            "filename": "LiveTable254.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 64285,
+        "filename": "LiveTable254.ods",
+        "id": "9518637",
+        "isbn": "",
+        "title": "Table 254: permanent dwellings completed, by house and flat, number of bedroom and tenure, England",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6ab3e2a1fceb6fb3a65010cd/LiveTable254.ods"
+      },
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6ab3e288734e2435f202ef4e",
+            "filename": "LiveTable253.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 1238042,
+        "filename": "LiveTable253.ods",
+        "id": "9518652",
+        "isbn": "",
+        "title": "Table 253: permanent dwellings started and completed, by tenure and district",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6ab3e288734e2435f202ef4e/LiveTable253.ods"
+      },
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6ab3e296fe72ed1e2b02ef82",
+            "filename": "LiveTable253a.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 2074791,
+        "filename": "LiveTable253a.ods",
+        "id": "9518653",
+        "isbn": "",
+        "title": "Table 253a: permanent dwellings started and completed, by tenure and district (quarterly)",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6ab3e296fe72ed1e2b02ef82/LiveTable253a.ods"
+      }
+    ],
+    "change_history": [
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2026-09-24T08:30:20Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2026-06-19T08:30:02Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2026-03-19T09:30:11Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2026-01-15T09:30:08Z"
+      },
+      {
+        "note": "Tables updated.",
+        "public_timestamp": "2025-09-19T08:30:02Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,85 @@
+chartConfig:
+  config:
+    colorRange:
+      - "#fdf0ea"
+      - "#e9896a"
+      - "#c8553d"
+      - "#8a2f1f"
+      - "#4a140b"
+    customGeoJsonUrl: >-
+      https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=LAD26CD%20LIKE%20%27E%25%27%20OR%20LAD26CD%20LIKE%20%27W%25%27&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 52.8
+    defaultCenterLon: -1.8
+    defaultZoom: 6
+    fieldConfig:
+      dim_local_authority_year_local_authority_code:
+        visible: false
+      dim_local_authority_year_possession_claims_per_1000_dwellings_rate:
+        label: Possession claims per 1,000 homes
+        visible: true
+      dim_local_authority_local_authority_name:
+        label: Local authority
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: dim_local_authority_year_local_authority_code
+    locationType: area
+    mapType: custom
+    noDataColor: "#e5e7eb"
+    showLegend: true
+    tileBackground: light
+    valueFieldId: dim_local_authority_year_possession_claims_per_1000_dwellings_rate
+  type: map
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Court claims by mortgage lenders and landlords to take back a home, per
+  1,000 homes, in each local authority in England and Wales, for the newest
+  calendar year with all four quarters published. Darker areas had more claims for their size. Hover
+  over an area for its figure. Grey areas have no published figure. Outer
+  London boroughs have the highest rates, so the colours run up to them.
+  The Ministry of Justice publishes counts, not rates: each rate here is that
+  authority's claims divided by its homes. Boundaries: Office for National
+  Statistics.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_local_authority_code
+    - dim_local_authority_local_authority_name
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000001102
+          operator: equals
+          target:
+            fieldId: dim_local_authority_year_is_latest_possession_rate_year
+          values:
+            - true
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000001103
+          operator: notNull
+          target:
+            fieldId: dim_local_authority_year_possession_claims_per_1000_dwellings
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000001101
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_local_authority_year_possession_claims_per_1000_dwellings_rate
+  sorts:
+    - descending: true
+      fieldId: dim_local_authority_year_possession_claims_per_1000_dwellings_rate
+  tableCalculations: []
+  timezone: project_timezone
+name: Possession claims per 1,000 homes by local authority, latest year
+slug: possession-claims-rate-map
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_local_authority_code
+    - dim_local_authority_local_authority_name
+    - dim_local_authority_year_possession_claims_per_1000_dwellings_rate
+tableName: dim_local_authority_year
+verification: null
+version: 1

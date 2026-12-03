@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_resale_outcomes_share_of_resales_at_a_loss
+      splitBy: agg_resale_outcomes_flat_or_house
+      x: agg_resale_outcomes_year_sold_start_year
+    optionValues:
+      legendPosition: top
+      m1Name: Share of resales at a loss
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: Flats and maisonettes=Flats=#c8553d; Houses=Houses=#1f6f8b
+      xAxisType: time
+      xName: Year sold
+      xTimeFormat: '{yyyy}'
+      yName: Share of resales sold for less than was paid
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: Of the homes resold each year, the share that sold for less than the
+  owner paid. Across England and Wales, by 2012 about one house in five and more than
+  one flat in four sold at a loss; houses then fell back to a few in a hundred, while
+  flats never did and have been rising since 2018. England and Wales, or the region
+  or authority chosen at the top. The newest year is part of a year. HM Land Registry
+  standard sales where the earlier sale is also on record and at least a year before.
+  Prices as paid, not adjusted for inflation or costs.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_resale_outcomes_year_sold_start_year
+  - agg_resale_outcomes_flat_or_house
+  exploreName: agg_resale_outcomes
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007016
+        operator: greaterThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_year_sold
+        values:
+        - 2005
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007017
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+  sorts:
+  - descending: false
+    fieldId: agg_resale_outcomes_year_sold_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of resales at a loss by year sold, flats and houses, since 2005
+slug: investing-loss-share-by-year-sold
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_resale_outcomes_year_sold_start_year
+  - agg_resale_outcomes_flat_or_house
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+tableName: agg_resale_outcomes
+verification: null
+version: 1

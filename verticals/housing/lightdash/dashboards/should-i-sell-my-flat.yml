@@ -1,0 +1,347 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'For the owner of a flat in England and Wales deciding whether to sell:
+  what flats are worth now, how owners who bought in each year have fared, what moving
+  up to a house would cost, what the flat would earn if let, and how each area compares.'
+filters:
+  dimensions:
+  - label: Region
+    operator: equals
+    target:
+      fieldId: dim_local_authority_region_name
+      tableName: dim_local_authority
+    tileTargets:
+      flat-owner-against-peak-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-against-peak-map:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-below-five-years-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-gain-by-year-bought:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-local-authority-table:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-loss-share-by-year-bought:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-price-change-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-price-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-prices-by-month:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-rent-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-step-up-by-month:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-yield-gap-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      flat-owner-yield-headline:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+    values: []
+  - label: Local authority
+    operator: equals
+    target:
+      fieldId: dim_local_authority_local_authority_name
+      tableName: dim_local_authority
+    tileTargets:
+      flat-owner-against-peak-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-against-peak-map:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-below-five-years-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-gain-by-year-bought:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-local-authority-table:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-loss-share-by-year-bought:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-price-change-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-price-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-prices-by-month:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-rent-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-step-up-by-month:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-yield-gap-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      flat-owner-yield-headline:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+    values: []
+  metrics: []
+  tableCalculations: []
+name: Should I sell my flat?
+ownerEmail: josh@lightdash.com
+slug: should-i-sell-my-flat
+spaceSlug: home-owners
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'You own a flat and wonder whether to sell. Five questions, in order
+      down this page: what flats are worth now, how owners who bought when you did
+      have fared, what moving up to a house would cost, what the flat would earn if
+      you let it instead, and how your area compares. Choose your region or local
+      authority at the top and every tile follows it.
+
+
+
+      **What the figures say.** Flats are the weak part of the market: across England
+      and Wales the average flat costs about what it did five years ago while houses
+      have risen, so waiting has not closed the gap to a house, it has widened it.
+      Whether selling makes sense turns mostly on when you bought (a flat bought before
+      2014 has usually gained well; one bought since 2016 often sells for little more
+      than it cost, or less) and on what you would do next. **Read every figure as
+      a guide to an area, not a valuation of your flat.** Prices are averages from
+      the official house price index; gains and losses compare the two prices paid,
+      with no allowance for inflation, improvements, service charges or the costs
+      of selling. Nothing here knows your lease, your building or your mortgage. [Where
+      to invest: yields and returns for landlords](../where-to-invest/view) · [Prices
+      and sales: what homes sold for](../prices-and-sales/view) · [About the data:
+      sources and licences](../about-the-data/view)'
+    hideFrame: false
+    title: Should I sell my flat? England and Wales
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 1
+  properties:
+    showDivider: false
+    text: What is a flat worth now?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Average flat price, newest month
+    chartSlug: flat-owner-price-headline
+    hideTitle: false
+    title: Average flat price
+  tabSlug: null
+  tileSlug: flat-owner-price-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 5
+- h: 5
+  properties:
+    chartName: Change in the average flat price over one year and five years
+    chartSlug: flat-owner-price-change-headline
+    hideTitle: false
+    title: Change over one year
+  tabSlug: null
+  tileSlug: flat-owner-price-change-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 5
+- h: 5
+  properties:
+    chartName: Average flat price against its highest month on record
+    chartSlug: flat-owner-against-peak-headline
+    hideTitle: false
+    title: Against its highest month
+  tabSlug: null
+  tileSlug: flat-owner-against-peak-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 5
+- h: 5
+  properties:
+    chartName: Local authorities where flats cost less than five years ago
+    chartSlug: flat-owner-below-five-years-headline
+    hideTitle: false
+    title: Authorities where flats cost less than five years ago
+  tabSlug: null
+  tileSlug: flat-owner-below-five-years-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 5
+- h: 10
+  properties:
+    chartName: Average price of a flat, a terraced house and a semi-detached house,
+      by month since 2005
+    chartSlug: flat-owner-prices-by-month
+    hideTitle: false
+    title: Flat, terraced and semi-detached prices, since 2005
+  tabSlug: null
+  tileSlug: flat-owner-prices-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: How have owners who bought when you did fared?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 20
+- h: 10
+  properties:
+    chartName: Share of homes sold at a loss by the year the owner bought, flats and
+      houses, sold since January 2025
+    chartSlug: flat-owner-loss-share-by-year-bought
+    hideTitle: false
+    title: Sold at a loss, by year bought
+  tabSlug: null
+  tileSlug: flat-owner-loss-share-by-year-bought
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 21
+- h: 10
+  properties:
+    chartName: Average gain on a home by the year the owner bought, flats and houses,
+      sold since January 2025
+    chartSlug: flat-owner-gain-by-year-bought
+    hideTitle: false
+    title: Average gain a home, by year bought
+  tabSlug: null
+  tileSlug: flat-owner-gain-by-year-bought
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 21
+- h: 1
+  properties:
+    showDivider: false
+    text: What would moving up to a house cost?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 31
+- h: 10
+  properties:
+    chartName: Extra needed to move from a flat to a terraced or semi-detached house,
+      by month since 2005
+    chartSlug: flat-owner-step-up-by-month
+    hideTitle: false
+    title: Extra needed to move from a flat to a house, since 2005
+  tabSlug: null
+  tileSlug: flat-owner-step-up-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 32
+- h: 1
+  properties:
+    showDivider: false
+    text: What would it earn if you let it instead?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 42
+- h: 5
+  properties:
+    chartName: Average monthly rent of a flat
+    chartSlug: flat-owner-rent-headline
+    hideTitle: false
+    title: Average monthly rent of a flat
+  tabSlug: null
+  tileSlug: flat-owner-rent-headline
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 43
+- h: 5
+  properties:
+    chartName: Gross rental yield of a flat
+    chartSlug: flat-owner-yield-headline
+    hideTitle: false
+    title: Gross rental yield of a flat
+  tabSlug: null
+  tileSlug: flat-owner-yield-headline
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 43
+- h: 5
+  properties:
+    chartName: Gross rental yield of a flat less the five-year fixed mortgage rate
+    chartSlug: flat-owner-yield-gap-headline
+    hideTitle: false
+    title: Flat yield less mortgage rate
+  tabSlug: null
+  tileSlug: flat-owner-yield-gap-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 43
+- h: 1
+  properties:
+    showDivider: false
+    text: How does your area compare?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 48
+- h: 13
+  properties:
+    chartName: Average flat price against its highest month on record, by local authority
+    chartSlug: flat-owner-against-peak-map
+    hideTitle: false
+    title: Flat price against its high, by local authority
+  tabSlug: null
+  tileSlug: flat-owner-against-peak-map
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 49
+- h: 13
+  properties:
+    chartName: 'Every local authority: flat price, change, step up, rent and resales
+      at a loss'
+    chartSlug: flat-owner-local-authority-table
+    hideTitle: false
+    title: Every local authority, biggest five-year fall first
+  tabSlug: null
+  tileSlug: flat-owner-local-authority-table
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 49
+verification: null
+version: 1

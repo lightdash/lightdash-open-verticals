@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_local_authority_year_new_homes_per_1000_people
+      splitBy: dim_local_authority_country
+      x: dim_local_authority_year_year_start_year
+    optionValues:
+      legendPosition: top
+      m1Name: New homes per 1,000 people
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: England=England=#1f6f8b; Wales=Wales=#c8553d; Scotland=Scotland=#2e7d5b; Northern
+        Ireland=Northern=#9cc5d4
+      xAxisType: category
+      xName: Year
+      xTimeFormat: '{yyyy}'
+      yName: New homes per 1,000 people
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: across-the-uk
+description: Homes finished in the calendar year for every 1,000 residents, in all four nations, for years
+  with all four quarters published (Wales has no quarters from April 2020 to March 2022, so 2020 to 2022
+  are missing there). Ministry of Housing, Welsh Government (StatsWales), Scottish Government and Department
+  of Finance (NI) counts, over ONS mid-year population.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_year_year_start_year
+  - dim_local_authority_country
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009024
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_new_homes_completed_per_1000_people
+        values: []
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009025
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_local_authority_year_year
+        values:
+        - 2012
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009026
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - dim_local_authority_year_new_homes_per_1000_people
+  sorts:
+  - descending: false
+    fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: New homes completed per 1,000 people, by nation and year
+slug: uk-new-homes-per-1000-people-by-nation
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_year_year_start_year
+  - dim_local_authority_country
+  - dim_local_authority_year_new_homes_per_1000_people
+tableName: dim_local_authority_year
+verification: null
+version: 1

@@ -1,0 +1,339 @@
+models:
+  - name: fct_rents
+    description: "ONS private rents by area and month from January 2015, as published: the average monthly rent and the rent index, overall, by bedrooms and by property type. Covers local authorities in England and Wales, English regions, the four countries, Great Britain and the UK, and some Scottish and Northern Irish areas (level other, not linked to a local authority here). These are official statistics in development."
+    meta:
+      metrics:
+        average_rent:
+          type: average
+          label: "Average monthly rent"
+          description: "Simple average of the ONS average monthly rent across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas; for England, a region or a country use Published average rent."
+        rent_index_average:
+          type: average
+          label: "Rent index"
+          description: "Simple average of the ONS rent index across the current local authorities and months in view, where January 2023 equals 100. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_one_bed:
+          type: average
+          label: "Average monthly rent (1 bedroom)"
+          description: "Simple average of the ONS average monthly rent for 1-bedroom homes across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_two_bed:
+          type: average
+          label: "Average monthly rent (2 bedrooms)"
+          description: "Simple average of the ONS average monthly rent for 2-bedroom homes across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_detached:
+          type: average
+          label: "Average monthly rent (Detached)"
+          description: "Simple average of the ONS average monthly rent for detached houses across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_terraced:
+          type: average
+          label: "Average monthly rent (Terraced)"
+          description: "Simple average of the ONS average monthly rent for terraced houses across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_three_bed:
+          type: average
+          label: "Average monthly rent (3 bedrooms)"
+          description: "Simple average of the ONS average monthly rent for 3-bedroom homes across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        published_average_rent:
+          type: max
+          label: "Published average rent (one area and month)"
+          description: "The ONS average monthly rent exactly as published, for any area including England, regions and countries. Right only when each row of the chart is one area and one month (group by Area and Month); otherwise it shows the highest rent in view."
+        annual_rent_change_average:
+          type: average
+          label: "Annual rent change (%)"
+          description: "Simple average of the ONS 12-month change in rents, in percent, across the current local authorities and months in view. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_semi_detached:
+          type: average
+          label: "Average monthly rent (Semi-detached)"
+          description: "Simple average of the ONS average monthly rent for semi-detached houses across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_four_or_more_bed:
+          type: average
+          label: "Average monthly rent (4 or more bedrooms)"
+          description: "Simple average of the ONS average monthly rent for homes with 4 or more bedrooms across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+        average_rent_flat_or_maisonette:
+          type: average
+          label: "Average monthly rent (Flat or maisonette)"
+          description: "Simple average of the ONS average monthly rent for flats and maisonettes across the current local authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure. Leaves out regions, countries and abolished areas."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_rents.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published."
+        meta:
+          dimension:
+            type: string
+      - name: rent_index
+        label: "Rent index"
+        description: "ONS private rent index for all homes, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: period_start
+        label: "Month"
+        description: "The month the rent figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: area_level_label
+        label: "Area level"
+        description: "Kind of area: Local authority, County, Region, Country (England, Wales, Scotland or Northern Ireland on its own), National (a union of countries, such as the UK or England and Wales) or Other. The levels overlap, so compare areas of one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: average_rent_gbp
+        label: "Average rent"
+        description: "ONS average monthly private rent for all homes in the area and month, in pounds. Not comparable with the median in the rent quartiles table, which is worked out differently. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_pct
+        label: "Annual change (%)"
+        description: "Change in the average rent for all homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: period_start_year
+        label: "Month year"
+        description: "The month the rent figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: monthly_change_pct
+        label: "Monthly change (%)"
+        description: "Change in the average rent for all homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: period_start_month
+        label: "Month month"
+        description: "The month the rent figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: rent_index_one_bed
+        label: "Rent index (1 bedroom)"
+        description: "ONS private rent index for 1-bedroom homes, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: rent_index_two_bed
+        label: "Rent index (2 bedrooms)"
+        description: "ONS private rent index for 2-bedroom homes, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code exactly as the publisher gave it. An abolished authority keeps its old code."
+        meta:
+          dimension:
+            type: string
+      - name: is_predecessor_area
+        label: "Abolished area"
+        description: "True for a row published for an authority since abolished and matched to the one that replaced it. Its figures describe the old area, not today's, so the average metrics here leave these rows out; group by Area to see them."
+        meta:
+          dimension:
+            type: boolean
+      - name: rent_index_detached
+        label: "Rent index (Detached)"
+        description: "ONS private rent index for detached houses, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: rent_index_terraced
+        label: "Rent index (Terraced)"
+        description: "ONS private rent index for terraced houses, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority the row belongs to; for an abolished authority, the one that replaced it. Empty for counties, regions, countries and old codes that cannot be matched."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (through the ONS code history), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Month quarter"
+        description: "The month the rent figures cover."
+        meta:
+          dimension:
+            type: date
+      - name: rent_index_three_bed
+        label: "Rent index (3 bedrooms)"
+        description: "ONS private rent index for 3-bedroom homes, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: region_or_country_name
+        label: "Region or country (as published)"
+        description: "Region or country the area sits in, as published."
+        meta:
+          dimension:
+            type: string
+      - name: average_rent_one_bed_gbp
+        label: "Average rent (1 bedroom)"
+        description: "ONS average monthly private rent for 1-bedroom homes in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_two_bed_gbp
+        label: "Average rent (2 bedrooms)"
+        description: "ONS average monthly private rent for 2-bedroom homes in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: rent_index_semi_detached
+        label: "Rent index (Semi-detached)"
+        description: "ONS private rent index for semi-detached houses, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_one_bed_pct
+        label: "Annual change (%) (1 bedroom)"
+        description: "Change in the average rent for 1-bedroom homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_two_bed_pct
+        label: "Annual change (%) (2 bedrooms)"
+        description: "Change in the average rent for 2-bedroom homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_detached_gbp
+        label: "Average rent (Detached)"
+        description: "ONS average monthly private rent for detached houses in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_terraced_gbp
+        label: "Average rent (Terraced)"
+        description: "ONS average monthly private rent for terraced houses in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_detached_pct
+        label: "Annual change (%) (Detached)"
+        description: "Change in the average rent for detached houses over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_terraced_pct
+        label: "Annual change (%) (Terraced)"
+        description: "Change in the average rent for terraced houses over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_three_bed_gbp
+        label: "Average rent (3 bedrooms)"
+        description: "ONS average monthly private rent for 3-bedroom homes in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_one_bed_pct
+        label: "Monthly change (%) (1 bedroom)"
+        description: "Change in the average rent for 1-bedroom homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_two_bed_pct
+        label: "Monthly change (%) (2 bedrooms)"
+        description: "Change in the average rent for 2-bedroom homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_three_bed_pct
+        label: "Annual change (%) (3 bedrooms)"
+        description: "Change in the average rent for 3-bedroom homes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_detached_pct
+        label: "Monthly change (%) (Detached)"
+        description: "Change in the average rent for detached houses since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_terraced_pct
+        label: "Monthly change (%) (Terraced)"
+        description: "Change in the average rent for terraced houses since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: rent_index_four_or_more_bed
+        label: "Rent index (4 or more bedrooms)"
+        description: "ONS private rent index for homes with 4 or more bedrooms, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_three_bed_pct
+        label: "Monthly change (%) (3 bedrooms)"
+        description: "Change in the average rent for 3-bedroom homes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: rent_index_flat_or_maisonette
+        label: "Rent index (Flat or maisonette)"
+        description: "ONS private rent index for flats and maisonettes, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_semi_detached_gbp
+        label: "Average rent (Semi-detached)"
+        description: "ONS average monthly private rent for semi-detached houses in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_semi_detached_pct
+        label: "Annual change (%) (Semi-detached)"
+        description: "Change in the average rent for semi-detached houses over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_semi_detached_pct
+        label: "Monthly change (%) (Semi-detached)"
+        description: "Change in the average rent for semi-detached houses since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_four_or_more_bed_gbp
+        label: "Average rent (4 or more bedrooms)"
+        description: "ONS average monthly private rent for homes with 4 or more bedrooms in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_four_or_more_bed_pct
+        label: "Annual change (%) (4 or more bedrooms)"
+        description: "Change in the average rent for homes with 4 or more bedrooms over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_flat_or_maisonette_gbp
+        label: "Average rent (Flat or maisonette)"
+        description: "ONS average monthly private rent for flats and maisonettes in the area and month, in pounds. Empty where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_four_or_more_bed_pct
+        label: "Monthly change (%) (4 or more bedrooms)"
+        description: "Change in the average rent for homes with 4 or more bedrooms since the previous month, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: annual_change_flat_or_maisonette_pct
+        label: "Annual change (%) (Flat or maisonette)"
+        description: "Change in the average rent for flats and maisonettes over the previous 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: monthly_change_flat_or_maisonette_pct
+        label: "Monthly change (%) (Flat or maisonette)"
+        description: "Change in the average rent for flats and maisonettes since the previous month, in percent."
+        meta:
+          dimension:
+            type: number

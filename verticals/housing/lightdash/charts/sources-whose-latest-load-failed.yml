@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    conditionalFormattings:
+      - color: "#e03131"
+        darkColor: "#ff6b6b"
+        rules:
+          - id: some-failed
+            operator: greaterThan
+            values:
+              - 0
+        target:
+          fieldId: data_sources_failed_source_count
+    label: Sources whose latest load failed
+    selectedField: data_sources_failed_source_count
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+dashboardSlug: about-the-data
+description: >-
+  Number of data sources whose most recent load attempt ended in failure. Zero
+  only means no attempt has failed: it does not show that a load has run lately,
+  so read it with the days since the most recent successful load. If it is above
+  zero, the table below shows which source, and the figures for that source come
+  from an earlier load.
+metricQuery:
+  additionalMetrics:
+    - baseDimensionName: source_name
+      description: Number of sources where the most recent load attempt failed.
+      filters:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e20
+          operator: equals
+          target:
+            fieldRef: data_sources.last_attempt_failed
+          values:
+            - true
+      label: Sources whose latest load failed
+      name: failed_source_count
+      sql: ${TABLE}.source_name
+      table: data_sources
+      type: count_distinct
+  customDimensions: []
+  dimensions: []
+  exploreName: data_sources
+  filters: {}
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - data_sources_failed_source_count
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Sources whose latest load failed
+slug: sources-whose-latest-load-failed
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - data_sources_failed_source_count
+tableName: data_sources
+verification: null
+version: 1

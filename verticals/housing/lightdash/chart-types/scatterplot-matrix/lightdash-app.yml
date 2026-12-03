@@ -1,0 +1,498 @@
+codeVersion: 1
+slug: scatterplot-matrix
+version: 1
+name: Scatterplot Matrix
+description: Brushable scatterplot matrix (SPLOM) — up to four measures
+  pairwise, brush any cell to highlight the same points everywhere, with color
+  grouping and drill-down.
+template: data_app_viz
+icon: chart-grid-dots
+vizSchema:
+  fields:
+    - name: detail
+      type: dimension
+      label: Detail (one point per value)
+      required: true
+    - name: color
+      type: dimension
+      label: Color by
+      required: false
+    - name: m1
+      type: metric
+      label: Measure 1
+      required: true
+    - name: m2
+      type: metric
+      label: Measure 2
+      required: true
+    - name: m3
+      type: metric
+      label: Measure 3
+      required: false
+    - name: m4
+      type: metric
+      label: Measure 4
+      required: false
+  colorPalette: {}
+  configOptions:
+    - max: 12
+      min: 1
+      name: pointSize
+      type: number
+      group: Style
+      label: Point size (px)
+      default: 4
+    - max: 100
+      min: 10
+      name: pointOpacity
+      type: number
+      group: Style
+      label: Point opacity (%)
+      default: 70
+    - max: 50
+      min: 0
+      name: dimOpacity
+      type: number
+      group: Style
+      label: Unbrushed point opacity (%)
+      default: 8
+    - max: 5000
+      min: 50
+      name: maxPoints
+      type: number
+      group: Style
+      label: Max points
+      default: 1000
+    - name: showTicks
+      type: boolean
+      group: Labels
+      label: Show axis ticks
+      default: true
+    - name: showGrid
+      type: boolean
+      group: Labels
+      label: Show gridlines
+      default: true
+    - name: showLegend
+      type: boolean
+      group: Labels
+      label: Show legend
+      default: true
+preview:
+  rows:
+    - m1: 64
+      m2: 98
+      color: Enterprise
+      detail: acct-Enterprise-0
+    - m1: 273
+      m2: 542
+      color: Enterprise
+      detail: acct-Enterprise-1
+    - m1: 213
+      m2: 398
+      color: Enterprise
+      detail: acct-Enterprise-2
+    - m1: 242
+      m2: 385
+      color: Enterprise
+      detail: acct-Enterprise-3
+    - m1: 171
+      m2: 352
+      color: Enterprise
+      detail: acct-Enterprise-4
+    - m1: 106
+      m2: 180
+      color: Enterprise
+      detail: acct-Enterprise-5
+    - m1: 210
+      m2: 404
+      color: Enterprise
+      detail: acct-Enterprise-6
+    - m1: 242
+      m2: 495
+      color: Enterprise
+      detail: acct-Enterprise-7
+    - m1: 165
+      m2: 382
+      color: Enterprise
+      detail: acct-Enterprise-8
+    - m1: 177
+      m2: 347
+      color: Enterprise
+      detail: acct-Enterprise-9
+    - m1: 285
+      m2: 552
+      color: Enterprise
+      detail: acct-Enterprise-10
+    - m1: 242
+      m2: 457
+      color: Enterprise
+      detail: acct-Enterprise-11
+    - m1: 248
+      m2: 471
+      color: Enterprise
+      detail: acct-Enterprise-12
+    - m1: 100
+      m2: 157
+      color: Enterprise
+      detail: acct-Enterprise-13
+    - m1: 266
+      m2: 587
+      color: Enterprise
+      detail: acct-Enterprise-14
+    - m1: 108
+      m2: 194
+      color: Enterprise
+      detail: acct-Enterprise-15
+    - m1: 67
+      m2: 140
+      color: Enterprise
+      detail: acct-Enterprise-16
+    - m1: 100
+      m2: 168
+      color: Enterprise
+      detail: acct-Enterprise-17
+    - m1: 309
+      m2: 463
+      color: Enterprise
+      detail: acct-Enterprise-18
+    - m1: 244
+      m2: 398
+      color: Enterprise
+      detail: acct-Enterprise-19
+    - m1: 300
+      m2: 604
+      color: Enterprise
+      detail: acct-Enterprise-20
+    - m1: 267
+      m2: 630
+      color: Enterprise
+      detail: acct-Enterprise-21
+    - m1: 167
+      m2: 245
+      color: Enterprise
+      detail: acct-Enterprise-22
+    - m1: 302
+      m2: 572
+      color: Enterprise
+      detail: acct-Enterprise-23
+    - m1: 296
+      m2: 463
+      color: Enterprise
+      detail: acct-Enterprise-24
+    - m1: 87
+      m2: 154
+      color: Enterprise
+      detail: acct-Enterprise-25
+    - m1: 68
+      m2: 131
+      color: Enterprise
+      detail: acct-Enterprise-26
+    - m1: 220
+      m2: 331
+      color: Enterprise
+      detail: acct-Enterprise-27
+    - m1: 244
+      m2: 430
+      color: Enterprise
+      detail: acct-Enterprise-28
+    - m1: 273
+      m2: 622
+      color: Enterprise
+      detail: acct-Enterprise-29
+    - m1: 192
+      m2: 297
+      color: Enterprise
+      detail: acct-Enterprise-30
+    - m1: 85
+      m2: 150
+      color: Enterprise
+      detail: acct-Enterprise-31
+    - m1: 301
+      m2: 712
+      color: Enterprise
+      detail: acct-Enterprise-32
+    - m1: 237
+      m2: 398
+      color: Enterprise
+      detail: acct-Enterprise-33
+    - m1: 143
+      m2: 213
+      color: Mid-market
+      detail: acct-Mid-market-0
+    - m1: 116
+      m2: 137
+      color: Mid-market
+      detail: acct-Mid-market-1
+    - m1: 112
+      m2: 190
+      color: Mid-market
+      detail: acct-Mid-market-2
+    - m1: 67
+      m2: 119
+      color: Mid-market
+      detail: acct-Mid-market-3
+    - m1: 155
+      m2: 182
+      color: Mid-market
+      detail: acct-Mid-market-4
+    - m1: 105
+      m2: 130
+      color: Mid-market
+      detail: acct-Mid-market-5
+    - m1: 102
+      m2: 182
+      color: Mid-market
+      detail: acct-Mid-market-6
+    - m1: 105
+      m2: 143
+      color: Mid-market
+      detail: acct-Mid-market-7
+    - m1: 49
+      m2: 82
+      color: Mid-market
+      detail: acct-Mid-market-8
+    - m1: 177
+      m2: 284
+      color: Mid-market
+      detail: acct-Mid-market-9
+    - m1: 174
+      m2: 237
+      color: Mid-market
+      detail: acct-Mid-market-10
+    - m1: 92
+      m2: 152
+      color: Mid-market
+      detail: acct-Mid-market-11
+    - m1: 131
+      m2: 200
+      color: Mid-market
+      detail: acct-Mid-market-12
+    - m1: 119
+      m2: 180
+      color: Mid-market
+      detail: acct-Mid-market-13
+    - m1: 58
+      m2: 76
+      color: Mid-market
+      detail: acct-Mid-market-14
+    - m1: 97
+      m2: 125
+      color: Mid-market
+      detail: acct-Mid-market-15
+    - m1: 126
+      m2: 233
+      color: Mid-market
+      detail: acct-Mid-market-16
+    - m1: 58
+      m2: 80
+      color: Mid-market
+      detail: acct-Mid-market-17
+    - m1: 40
+      m2: 62
+      color: Mid-market
+      detail: acct-Mid-market-18
+    - m1: 58
+      m2: 89
+      color: Mid-market
+      detail: acct-Mid-market-19
+    - m1: 79
+      m2: 92
+      color: Mid-market
+      detail: acct-Mid-market-20
+    - m1: 50
+      m2: 90
+      color: Mid-market
+      detail: acct-Mid-market-21
+    - m1: 134
+      m2: 194
+      color: Mid-market
+      detail: acct-Mid-market-22
+    - m1: 107
+      m2: 189
+      color: Mid-market
+      detail: acct-Mid-market-23
+    - m1: 66
+      m2: 78
+      color: Mid-market
+      detail: acct-Mid-market-24
+    - m1: 61
+      m2: 98
+      color: Mid-market
+      detail: acct-Mid-market-25
+    - m1: 113
+      m2: 149
+      color: Mid-market
+      detail: acct-Mid-market-26
+    - m1: 145
+      m2: 247
+      color: Mid-market
+      detail: acct-Mid-market-27
+    - m1: 52
+      m2: 87
+      color: Mid-market
+      detail: acct-Mid-market-28
+    - m1: 83
+      m2: 143
+      color: Mid-market
+      detail: acct-Mid-market-29
+    - m1: 37
+      m2: 46
+      color: Mid-market
+      detail: acct-Mid-market-30
+    - m1: 147
+      m2: 267
+      color: Mid-market
+      detail: acct-Mid-market-31
+    - m1: 57
+      m2: 103
+      color: Mid-market
+      detail: acct-Mid-market-32
+    - m1: 124
+      m2: 168
+      color: Mid-market
+      detail: acct-Mid-market-33
+    - m1: 40
+      m2: 52
+      color: SMB
+      detail: acct-SMB-0
+    - m1: 28
+      m2: 28
+      color: SMB
+      detail: acct-SMB-1
+    - m1: 44
+      m2: 39
+      color: SMB
+      detail: acct-SMB-2
+    - m1: 79
+      m2: 93
+      color: SMB
+      detail: acct-SMB-3
+    - m1: 73
+      m2: 94
+      color: SMB
+      detail: acct-SMB-4
+    - m1: 68
+      m2: 67
+      color: SMB
+      detail: acct-SMB-5
+    - m1: 17
+      m2: 19
+      color: SMB
+      detail: acct-SMB-6
+    - m1: 70
+      m2: 59
+      color: SMB
+      detail: acct-SMB-7
+    - m1: 36
+      m2: 45
+      color: SMB
+      detail: acct-SMB-8
+    - m1: 69
+      m2: 77
+      color: SMB
+      detail: acct-SMB-9
+    - m1: 73
+      m2: 94
+      color: SMB
+      detail: acct-SMB-10
+    - m1: 79
+      m2: 106
+      color: SMB
+      detail: acct-SMB-11
+    - m1: 75
+      m2: 92
+      color: SMB
+      detail: acct-SMB-12
+    - m1: 20
+      m2: 21
+      color: SMB
+      detail: acct-SMB-13
+    - m1: 59
+      m2: 74
+      color: SMB
+      detail: acct-SMB-14
+    - m1: 79
+      m2: 94
+      color: SMB
+      detail: acct-SMB-15
+    - m1: 76
+      m2: 68
+      color: SMB
+      detail: acct-SMB-16
+    - m1: 27
+      m2: 28
+      color: SMB
+      detail: acct-SMB-17
+    - m1: 38
+      m2: 51
+      color: SMB
+      detail: acct-SMB-18
+    - m1: 37
+      m2: 46
+      color: SMB
+      detail: acct-SMB-19
+    - m1: 71
+      m2: 70
+      color: SMB
+      detail: acct-SMB-20
+    - m1: 62
+      m2: 56
+      color: SMB
+      detail: acct-SMB-21
+    - m1: 28
+      m2: 34
+      color: SMB
+      detail: acct-SMB-22
+    - m1: 57
+      m2: 64
+      color: SMB
+      detail: acct-SMB-23
+    - m1: 61
+      m2: 64
+      color: SMB
+      detail: acct-SMB-24
+    - m1: 44
+      m2: 52
+      color: SMB
+      detail: acct-SMB-25
+    - m1: 44
+      m2: 47
+      color: SMB
+      detail: acct-SMB-26
+    - m1: 65
+      m2: 82
+      color: SMB
+      detail: acct-SMB-27
+    - m1: 73
+      m2: 82
+      color: SMB
+      detail: acct-SMB-28
+    - m1: 51
+      m2: 63
+      color: SMB
+      detail: acct-SMB-29
+    - m1: 80
+      m2: 107
+      color: SMB
+      detail: acct-SMB-30
+    - m1: 55
+      m2: 54
+      color: SMB
+      detail: acct-SMB-31
+    - m1: 29
+      m2: 25
+      color: SMB
+      detail: acct-SMB-32
+    - m1: 66
+      m2: 84
+      color: SMB
+      detail: acct-SMB-33
+  optionValues:
+    showLegend: false
+registry:
+  slug: scatterplot-matrix
+  version: 0.4.1
+  url: https://lightdash.github.io/lightdash-library
+downloadedAt: 2026-11-29T01:10:58.209Z
+scaffoldingVersion: 3.159.2

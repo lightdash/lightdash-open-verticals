@@ -1,0 +1,123 @@
+models:
+  - name: fct_planning_by_development_type
+    description: "Planning decisions in England by development type and calendar quarter from 1979, with the number decided and the number granted: dwellings, offices, retail, householder developments, changes of use and more. England only. The publisher's totals sit beside the types; the metrics here keep them apart. The types add up to the totals only from 2000: use the all-types metrics for earlier years."
+    meta:
+      metrics:
+        share_granted:
+          type: number
+          label: "Share granted (all types)"
+          description: "Applications granted divided by applications decided, all development types, worked out from the two totals in view."
+        granted_by_type:
+          type: sum
+          label: "Planning applications granted by type"
+          description: "Planning applications granted, adding the specific development types and leaving out the publisher's totals and the types counted twice, so it can be split by Development type."
+        granted_by_group:
+          type: sum
+          label: "Planning applications granted by group (major, minor, other)"
+          description: "Planning applications granted, from the publisher's three group totals, so it can be split into the three groups by Development type."
+        planning_granted:
+          type: sum
+          label: "Planning applications granted (all types)"
+          description: "Planning applications granted, all development types, from the publisher's grand total."
+        decisions_by_type:
+          type: sum
+          label: "Planning decisions by type"
+          description: "Planning applications decided, adding the specific development types and leaving out the publisher's totals and the types counted twice, so it can be split by Development type. Matches Planning decisions (all types) from 2000; before 2000 the types do not add up to it."
+        decisions_by_group:
+          type: sum
+          label: "Planning decisions by group (major, minor, other)"
+          description: "Planning applications decided, from the publisher's three group totals (Major, Minor and Other, all types), so it can be split into the three groups by Development type for every year."
+        planning_decisions:
+          type: sum
+          label: "Planning decisions (all types)"
+          description: "Planning applications decided, all development types, from the publisher's grand total. Over every row it is England's total; rows for national parks and development corporations are not linked to a local authority."
+        share_granted_by_type:
+          type: number
+          label: "Share granted by type"
+          description: "Applications granted divided by applications decided for the development types in view, worked out from the two totals."
+        share_granted_by_group:
+          type: number
+          label: "Share granted by group (major, minor, other)"
+          description: "Applications granted divided by applications decided for the major, minor and other groups, worked out from the two totals."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_planning_by_development_type.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: is_total
+        label: "Published total row"
+        description: "True on the publisher's total rows (grand_total, major_total, minor_total, other_total). Never add them to the types; the metrics here keep them apart."
+        meta:
+          dimension:
+            type: boolean
+      - name: row_part
+        label: "Row part"
+        description: "1 on almost every row. Where the publisher gives two different rows for one area and quarter under the code \"-\" (Birmingham before its development corporation, South Lakeland inside two national parks), 1 or 2 in file order; the publisher does not say which part is which."
+        meta:
+          dimension:
+            type: number
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: area_level_label
+        label: "Area level"
+        description: "Local authority, or Other for national parks, development corporations, parts of a district (such as the part inside a national park) and old ministry codes. The two levels do not overlap: together they make England's total."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Quarter year"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code as the publisher gave it. Where rows for abolished authorities were added into today's authority, every code that went in, separated by commas."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority. Counts published for abolished authorities are added into the authority that replaced them. Empty for rows that cannot be matched, which stay as published so totals still add up."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (the row includes figures published for an abolished authority, added into its successor), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Quarter quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: development_type_label
+        label: "Development type"
+        description: "The development type in words, such as Major: dwellings (10 or more homes) or Householder developments. The four ending in (published total) are the publisher's totals of the other types. Technical details consent and permission in principle (from 2018) are also counted in the ordinary types."
+        meta:
+          dimension:
+            type: string
+      - name: is_also_in_other_types
+        label: "Also counted in other types"
+        description: "True for the technical details consent and permission in principle types, whose decisions are also counted in the ordinary types. The by-type metrics leave them out."
+        meta:
+          dimension:
+            type: boolean
+      - name: types_add_up_to_totals
+        label: "Types add up to totals"
+        description: "True from 2000 Q1, when the types add up exactly to the publisher's totals. Before 2000 they do not, so use the all-types metrics for those years."
+        meta:
+          dimension:
+            type: boolean

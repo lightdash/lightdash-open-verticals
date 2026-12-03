@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: agg_yield_and_mortgage_rates_month_month
+      value: agg_yield_and_mortgage_rates_monthly_yield_minus_mortgage_rate
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Percentage points, {agg_yield_and_mortgage_rates_month_month}
+      labelSize: 14
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: '#e03131'
+      rule1Operator: <
+      rule1Threshold: '0'
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#8a8f98'
+      valueAggregation: latest
+      valueSuffix: ' pts'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'The yield of the middle local authority less the five-year fixed mortgage
+  rate, in percentage points. Below zero, a year of interest on the full price costs
+  more than a year of rent brings in, before repairs, fees, empty months and tax.
+  The line under it is every month since January 2015: rent was one to two and a half
+  points ahead until 2022.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_yield_and_mortgage_rates_month_month
+  exploreName: agg_yield_and_mortgage_rates
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007005
+        operator: equals
+        target:
+          fieldId: agg_yield_and_mortgage_rates_area_name
+        values:
+        - England and Wales
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007006
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_yield_and_mortgage_rates_monthly_yield_minus_mortgage_rate
+  sorts:
+  - descending: true
+    fieldId: agg_yield_and_mortgage_rates_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield less the five-year fixed mortgage rate, latest month
+slug: investing-yield-gap-headline
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_yield_and_mortgage_rates_month_month
+  - agg_yield_and_mortgage_rates_monthly_yield_minus_mortgage_rate
+tableName: agg_yield_and_mortgage_rates
+verification: null
+version: 1
