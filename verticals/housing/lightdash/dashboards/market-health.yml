@@ -37,7 +37,6 @@ filters:
   tableCalculations: []
 name: Market health
 verified: true
-ownerEmail: josh@lightdash.com
 slug: market-health
 spaceSlug: home-truths
 tabs:

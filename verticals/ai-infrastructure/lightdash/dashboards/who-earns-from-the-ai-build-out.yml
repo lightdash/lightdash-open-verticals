@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Who earns from the AI build-out
-ownerEmail: josh@lightdash.com
 slug: who-earns-from-the-ai-build-out
 spaceSlug: ai-build-out
 tabs: []

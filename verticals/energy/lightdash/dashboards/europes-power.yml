@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Europe's power
-ownerEmail: josh@lightdash.com
 slug: europes-power
 spaceSlug: uk-energy-suppliers
 tabs: []

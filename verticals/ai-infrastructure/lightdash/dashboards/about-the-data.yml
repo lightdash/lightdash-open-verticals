@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: About the data
-ownerEmail: josh@lightdash.com
 slug: about-the-data
 spaceSlug: ai-hardware-imports
 tabs: []
@@ -83,9 +82,8 @@ tiles:
 
 
       **TOP500.** The 500 fastest public supercomputers on each list from June 2012, with country, maker,
-      accelerator, LINPACK speed and power. TOP500 states no open licence (Copyright TOP500.org); no open
-      source covers the same systems, so it is included at Josh''s decision of 3 December 2026. Source:
-      TOP500.org.
+      accelerator, LINPACK speed and power. TOP500 states no open licence (Copyright TOP500.org) and gives
+      the lists as free downloads; no open source covers the same systems. Source: TOP500.org.
 
 
       **How the sources join.** The joins are in the semantic layer. AI build-out by quarter joins company

@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: fct_top500_systems
-    description: The 500 fastest public supercomputers on each TOP500 list, June and November from June 2012, one row per list and rank. Computing power is the LINPACK benchmark speed (Rmax). Accelerators are the GPUs or other co-processors next to a system's CPUs, which is how AI chips show up in supercomputers. TOP500.org, no open licence stated; included at Josh's decision, 2026-12-03.
+    description: The 500 fastest public supercomputers on each TOP500 list, June and November from June 2012, one row per list and rank. Computing power is the LINPACK benchmark speed (Rmax). Accelerators are the GPUs or other co-processors next to a system's CPUs, which is how AI chips show up in supercomputers. TOP500.org, no open licence stated; every chart cites TOP500.org.
     config:
       meta:
         spotlight:

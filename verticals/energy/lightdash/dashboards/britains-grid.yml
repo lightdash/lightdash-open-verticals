@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Britain's grid
-ownerEmail: josh@lightdash.com
 slug: britains-grid
 spaceSlug: uk-energy-suppliers
 tabs: []

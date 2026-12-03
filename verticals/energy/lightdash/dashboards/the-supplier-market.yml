@@ -36,7 +36,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: The supplier market
-ownerEmail: josh@lightdash.com
 slug: the-supplier-market
 spaceSlug: uk-energy-suppliers
 tabs: []

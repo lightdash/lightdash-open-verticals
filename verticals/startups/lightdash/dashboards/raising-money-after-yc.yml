@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Raising money after YC
-ownerEmail: josh@lightdash.com
 slug: raising-money-after-yc
 spaceSlug: y-combinator
 tabs: []

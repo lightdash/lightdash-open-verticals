@@ -414,7 +414,7 @@ chart("uk-co2-two-ways", "Two ways to count the UK's CO2: Ember against NESO, ea
 
 # ---------- Space ----------
 (OUT / "spaces" / f"{SPACE}.space.yml").write_text(yaml.safe_dump({
-    "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": [{"email": "josh@lightdash.com", "role": "admin"}]},
+    "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": []},
     "contentType": "space", "slug": SPACE, "spaceName": "Energy", "version": 1}))
 
 # ---------- Dashboards ----------
@@ -431,7 +431,7 @@ class Dash:
     def app(self, slug, title, h): self.tiles.append({"h": h, "properties": {"appSlug": slug, "hideTitle": False, "title": title}, "tabSlug": None, "type": "data_app", "w": 36, "x": 0, "y": self.y}); self.y += h
     def save(self, slug, name, desc, filters, space=None):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
-               "filters": {"dimensions": filters, "metrics": [], "tableCalculations": []}, "name": name, "ownerEmail": "josh@lightdash.com", "slug": slug, "spaceSlug": space or SPACE,
+               "filters": {"dimensions": filters, "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": space or SPACE,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
         # Always written, so upload also takes the badge off a dashboard that drops out of the story (undefined is a no-op).
         doc["verified"] = slug in VERIFIED
@@ -539,7 +539,7 @@ d.save(D7, "Europe's power", "How Europe makes its electricity, how clean it is 
 # ---------- French grid (its own space) ----------
 FR_SPACE, D4 = "french-grid", "french-grid"
 (OUT / "spaces" / f"{FR_SPACE}.space.yml").write_text(yaml.safe_dump({
-    "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": [{"email": "josh@lightdash.com", "role": "admin"}]},
+    "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None, "users": []},
     "contentType": "space", "slug": FR_SPACE, "spaceName": "French grid", "version": 1}))
 FG = "fct_fr_grid_"
 chart("fr-co2-by-half-hour", "CO2 per kWh through the latest day, France",

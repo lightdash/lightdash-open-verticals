@@ -24,7 +24,7 @@ description: The combined speed of the 500 fastest public supercomputers on each
   The United States holds the most computing power, about 7,400 petaflops of nearly 20,000 in November
   2026. China has the number one system, LineShine, but lists only 18 systems, down from 173 in 2021,
   since Chinese sites stopped submitting most of their systems. From the TOP500 lists of the world's fastest
-  public supercomputers (TOP500.org, no open licence stated, included at Josh's decision), June and November
+  public supercomputers (TOP500.org, no open licence stated, cited on every chart), June and November
   since 2012. Computing power is the LINPACK benchmark speed in petaflops. Accelerators are the GPUs or
   other co-processors next to the CPUs. The big AI companies' clusters are mostly not on the list.
 metricQuery:

@@ -35,10 +35,10 @@ dashboardSlug: who-earns-from-the-ai-build-out
 description: The top ten of the newest TOP500 list, with where they are, who built them, their accelerators,
   their speed on the LINPACK benchmark and the power they drew running it. Eight of the ten use GPU accelerators
   from AMD, Nvidia or Intel. LineShine, the new number one in China, and Japan's Fugaku list none. From
-  the TOP500 lists of the world's fastest public supercomputers (TOP500.org, no open licence stated, included
-  at Josh's decision), June and November since 2012. Computing power is the LINPACK benchmark speed in
-  petaflops. Accelerators are the GPUs or other co-processors next to the CPUs. The big AI companies'
-  clusters are mostly not on the list.
+  the TOP500 lists of the world's fastest public supercomputers (TOP500.org, no open licence stated, cited
+  on every chart), June and November since 2012. Computing power is the LINPACK benchmark speed in petaflops.
+  Accelerators are the GPUs or other co-processors next to the CPUs. The big AI companies' clusters are
+  mostly not on the list.
 metricQuery:
   additionalMetrics: []
   customDimensions: []

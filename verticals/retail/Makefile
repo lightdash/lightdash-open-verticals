@@ -1,18 +1,8 @@
 .DEFAULT_GOAL := help
 
-# Lightdash credentials, loaded only by the recipes that call Lightdash. CI sets LIGHTDASH_URL and LIGHTDASH_API_KEY
-# as secrets. Locally the key is this showcase's own service account token (written by showcase.py) and the URL
-# comes from the factory's env file, so no recipe holds the factory's personal token.
-LIGHTDASH_ENV := $(HOME)/.config/lightdash-showcases/env
-LIGHTDASH_TOKEN := $(HOME)/.config/lightdash-demo-retail/lightdash-token
-LIGHTDASH_CHART_TYPES_TOKEN := $(HOME)/.config/lightdash-demo-retail/chart-types-token
-LD_AUTH = if [ -z "$$LIGHTDASH_API_KEY" ]; then \
-	  [ -f $(LIGHTDASH_TOKEN) ] || { echo "no Lightdash token: run showcase.py github retail" >&2; exit 1; }; \
-	  LIGHTDASH_API_KEY="$$(cat $(LIGHTDASH_TOKEN))"; export LIGHTDASH_API_KEY; \
-	  LIGHTDASH_URL="$${LIGHTDASH_URL:-$$(sed -n 's/^LIGHTDASH_URL=//p' $(LIGHTDASH_ENV) 2>/dev/null)}"; \
-	  export LIGHTDASH_URL="$${LIGHTDASH_URL:-https://analytics.lightdash.cloud}"; \
-	fi;
-LD_AUTH_CHART_TYPES = $(subst $(LIGHTDASH_TOKEN),$(LIGHTDASH_CHART_TYPES_TOKEN),$(subst github retail,token retail --chart-types,$(LD_AUTH)))
+# Lightdash credentials, checked only by the recipes that call Lightdash. The weekly refresh sets LIGHTDASH_URL and
+# LIGHTDASH_API_KEY from the environment's secrets; locally, export them yourself (see the README).
+LD_AUTH = $(if $(LIGHTDASH_URL),,$(error Set LIGHTDASH_URL to the address of your Lightdash instance (see the README)))$(if $(LIGHTDASH_API_KEY),,$(error Set LIGHTDASH_API_KEY to a Lightdash personal access token (see the README)))
 # Lightdash CLI uploads need Node 24: use the newest fnm Node 24 if there is one.
 NODE24 := $(lastword $(sort $(wildcard $(HOME)/.local/share/fnm/node-versions/v24*/installation/bin)))
 # The Lightdash CLI calls a bare `dbt`, which only exists in the uv environment.
@@ -98,18 +88,18 @@ upload: ## Upload charts and dashboards to Lightdash, then pin the lead dashboar
 	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR) \
 	  && LIGHTDASH_PROJECT=$(LIGHTDASH_PROJECT) python3 lightdash/pin_home.py $(PINNED); else echo "no Lightdash content yet"; fi
 
-# Homepages need Admin on the project too, so they use the chart types token (the workflow publishes them on main).
+# Homepages need Admin on the project too, so LIGHTDASH_API_KEY must have it (the workflow publishes them on main).
 .PHONY: upload-homepages
 upload-homepages: ## Upload and publish the homepages in lightdash/homepages (CI does this on main)
-	@$(LD_AUTH_CHART_TYPES) if [ -z "$$(python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names)" ]; then \
+	@$(LD_AUTH) if [ -z "$$(python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names)" ]; then \
 	  echo "no homepages"; else python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names | tr '\n' '\0' | \
 	  xargs -0 sh -c '$(LD) upload --homepages "$$@" --publish --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)' _; fi
 
-# Chart type uploads need Admin on the project, so they use the separate chart types token (the chart-types workflow
+# Chart type uploads need Admin on the project, so LIGHTDASH_API_KEY must have it (the chart-types workflow
 # does this on every change on main; run it by hand only to try a chart type before merging).
 .PHONY: upload-chart-types
 upload-chart-types: ## Upload the custom chart types, then wait for each build (CI does this on main)
-	@$(LD_AUTH_CHART_TYPES) $(LD) upload --chart-types-only --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR) \
+	@$(LD_AUTH) $(LD) upload --chart-types-only --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR) \
 	  && python3 $(LIGHTDASH_DIR)/check_chart_types.py $(LIGHTDASH_PROJECT)
 
 .PHONY: validate

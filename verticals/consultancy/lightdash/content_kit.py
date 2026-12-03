@@ -16,7 +16,6 @@ import yaml
 OUT = pathlib.Path(__file__).resolve().parent
 ROOT = OUT.parent
 SLUG = "consultancy"
-OWNER = "josh@lightdash.com"
 # Brand-neutral default palette; a showcase may set its own.
 PALETTE = ["#3b6fb6", "#1a9e8f", "#d4a017", "#7b4fa8", "#e07b39", "#c0392b", "#76b900", "#9aa5b1"]
 INK, GREY = "#2c3e50", "#9aa5b1"
@@ -84,7 +83,7 @@ def table_config(names: dict[str, str]):
 def space(slug, name):
     (OUT / "spaces" / f"{slug}.space.yml").write_text(yaml.safe_dump({
         "access": {"groups": [], "inheritParentPermissions": True, "projectMemberAccessRole": None,
-                   "users": [{"email": OWNER, "role": "admin"}]},
+                   "users": []},
         "contentType": "space", "slug": slug, "spaceName": name, "version": 1}))
 
 
@@ -118,7 +117,7 @@ class Dash:
     def save(self, slug, name, desc, space_slug):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard",
                "description": desc, "filters": {"dimensions": [], "metrics": [], "tableCalculations": []},
-               "name": name, "ownerEmail": OWNER, "slug": slug, "spaceSlug": space_slug, "tabs": [],
+               "name": name, "slug": slug, "spaceSlug": space_slug, "tabs": [],
                "tiles": self.tiles, "verification": None, "version": 1}
         (OUT / "dashboards" / f"{slug}.yml").write_text(
             yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))

@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: The consulting market
-ownerEmail: josh@lightdash.com
 slug: the-consulting-market
 spaceSlug: consultancy-about
 tabs: []

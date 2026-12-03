@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: About the data
-ownerEmail: josh@lightdash.com
 slug: about-the-data
 spaceSlug: consultancy-about
 tabs: []

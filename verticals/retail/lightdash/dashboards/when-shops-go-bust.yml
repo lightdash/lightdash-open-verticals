@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: When shops go bust
-ownerEmail: josh@lightdash.com
 slug: when-shops-go-bust
 spaceSlug: how-britain-shops-at-christmas
 tabs: []

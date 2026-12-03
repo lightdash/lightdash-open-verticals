@@ -29,8 +29,8 @@ parse and no supplier may appear twice in a quarter.
 
 Licence: not an open licence. The Citizens Advice website terms
 (https://www.citizensadvice.org.uk/about-us/information/terms-and-conditions/) reserve copyright and forbid copying for
-a commercial purpose without written permission. Josh Elston-Green decided on 2026-12-03 to include the ratings in this
-showcase, credited to Citizens Advice on every chart and on "About the data".
+a commercial purpose without written permission. The ratings are included in this showcase, credited to Citizens Advice on
+every chart and on "About the data".
 """
 
 from __future__ import annotations

@@ -465,7 +465,7 @@ sources:
     publisher: Inside Airbnb
     url: https://insideairbnb.com/get-the-data/
     cadence: about four scrapes a year per city
-    licence: "Creative Commons Attribution 4.0 International (CC BY 4.0). A scraped, independent source, not Airbnb's own data; included at Josh's decision, 2026-12-03 (https://insideairbnb.com/data-policies/)"
+    licence: "Creative Commons Attribution 4.0 International (CC BY 4.0). A scraped, independent source, not Airbnb's own data; attribution: Inside Airbnb (https://insideairbnb.com/data-policies/)"
     attribution:
       - "Source: Inside Airbnb (insideairbnb.com), licensed under CC BY 4.0. Listing titles and host details removed."
     tables: [inside_airbnb_listings]

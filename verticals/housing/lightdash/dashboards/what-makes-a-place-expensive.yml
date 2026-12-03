@@ -21,7 +21,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: What makes a place expensive
-ownerEmail: josh@lightdash.com
 slug: what-makes-a-place-expensive
 spaceSlug: home-truths
 tabs: []

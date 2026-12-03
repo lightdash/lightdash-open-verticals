@@ -2,7 +2,7 @@
 
 Calls made while building this showcase, newest last, each with its reason, so they can be checked later.
 
-- 2026-12-03. Built overnight as the pilot of the showcase factory; Josh said "consultancy" as the example industry.
+- 2026-12-03. Built as the first showcase scaffolded from the shared template, with consultancy as the example industry.
 - US data only. Every source is US federal public domain, they share NAICS codes and periods, and they are current to Q3 / October 2026. UK alternatives were weaker: Companies House bulk data has no clear licence statement, and the UK tender feeds (Find a Tender, Contracts Finder, OGL) need heavy OCDS paging and rate-limit handling for a first build. Good second-phase candidates; the gender pay gap service (OGL, company number, SIC) is the best UK add.
 - Four industries (NAICS 5412, 5413, 5415, 5416) rather than management consulting alone, so the market view compares the kinds of consulting. BLS has no producer price index for 5415, so prices cover three of the four.
 - BLS through the keyless v1 API (25 queries a day per IP, 10 years per query): a load makes three queries. A free v2 key would lift the limit if GitHub's shared runner IPs hit it; the loader reads BLS_API_KEY if present.

@@ -9,7 +9,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Consulting for the US government
-ownerEmail: josh@lightdash.com
 slug: consulting-for-the-us-government
 spaceSlug: consultancy-about
 tabs: []

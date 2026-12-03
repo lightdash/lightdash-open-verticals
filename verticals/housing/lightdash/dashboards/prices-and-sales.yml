@@ -67,7 +67,6 @@ filters:
   tableCalculations: []
 name: Prices and sales
 verified: true
-ownerEmail: josh@lightdash.com
 slug: prices-and-sales
 spaceSlug: home-truths
 tabs: []

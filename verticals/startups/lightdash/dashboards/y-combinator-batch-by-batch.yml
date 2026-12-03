@@ -10,7 +10,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Y Combinator, batch by batch
-ownerEmail: josh@lightdash.com
 slug: y-combinator-batch-by-batch
 spaceSlug: y-combinator
 tabs: []

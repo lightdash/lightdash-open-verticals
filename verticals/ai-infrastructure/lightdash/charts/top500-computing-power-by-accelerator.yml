@@ -24,10 +24,9 @@ description: The combined speed of the 500 fastest public supercomputers on each
   maker of their accelerators. Accelerators ran about a quarter of the list's computing power in 2012
   and about four fifths by 2024. AMD caught up with Nvidia from 2022 as its chips went into the largest
   US systems; on the November 2026 list Nvidia has 44% and AMD 29%. From the TOP500 lists of the world's
-  fastest public supercomputers (TOP500.org, no open licence stated, included at Josh's decision), June
-  and November since 2012. Computing power is the LINPACK benchmark speed in petaflops. Accelerators are
-  the GPUs or other co-processors next to the CPUs. The big AI companies' clusters are mostly not on the
-  list.
+  fastest public supercomputers (TOP500.org, no open licence stated, cited on every chart), June and November
+  since 2012. Computing power is the LINPACK benchmark speed in petaflops. Accelerators are the GPUs or
+  other co-processors next to the CPUs. The big AI companies' clusters are mostly not on the list.
 metricQuery:
   additionalMetrics: []
   customDimensions: []

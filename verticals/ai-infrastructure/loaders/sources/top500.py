@@ -18,8 +18,7 @@ Guards: each list must hold ranks 1 to 500 once each, every June and November li
 must be there, the columns the models use must be in every file, and every figure must be a number.
 
 Licence: TOP500 states no open licence; the site says "Copyright 1993-2026 TOP500.org" (https://top500.org/imprint/)
-and gives the lists as free downloads. No open source covers the same systems, so it is included at Josh's
-decision, 2026-12-03. Cite TOP500.org.
+and gives the lists as free downloads. No open source covers the same systems. Cite TOP500.org.
 """
 
 from __future__ import annotations

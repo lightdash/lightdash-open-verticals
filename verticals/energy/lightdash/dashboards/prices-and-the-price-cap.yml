@@ -27,7 +27,6 @@ filters:
   metrics: []
   tableCalculations: []
 name: Prices and the price cap
-ownerEmail: josh@lightdash.com
 slug: prices-and-the-price-cap
 spaceSlug: uk-energy-suppliers
 tabs: []
