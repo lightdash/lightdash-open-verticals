@@ -184,3 +184,20 @@ def test_public_state_keeps_only_the_allowlist():
     full = {"slug": "a", "cron": "0 13 * * 1", "api_keys": ["K"], "pending": {"x": 1}, "gcp": {"key": "/Users/x"},
             "demo": {"project_uuid": "p", "url": "https://x", "service_account": {"uuid": "u"}}, "github": "o/r"}
     assert v.public_state(full) == {"slug": "a", "cron": "0 13 * * 1", "api_keys": ["K"], "demo": {"project_uuid": "p"}}
+
+
+def test_check_skips_git_ignored_files_but_not_untracked_ones(root, capsys):
+    import subprocess
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    (root / ".gitignore").write_text(".venv/\n")
+    folder = vertical(root, "a")
+    (folder / ".venv").mkdir()
+    (folder / ".venv" / "pyvenv.cfg").write_text("home = /Users/someone/.local/bin\n")
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 0
+    (folder / "notes.md").write_text("see /Users/someone/key.json\n")
+    assert v.main(["--root", str(root), "check"]) == 1
+    out = capsys.readouterr().out
+    assert "notes.md" in out and ".venv" not in out

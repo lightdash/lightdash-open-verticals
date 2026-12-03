@@ -6,6 +6,13 @@ Industry showcases built on public data with [Lightdash](https://www.lightdash.c
 
 | Vertical | Folder | Refresh (UTC) |
 |---|---|---|
+| AI Infrastructure | [`verticals/ai-infrastructure`](verticals/ai-infrastructure) | Mondays 13:00 |
+| Consultancy | [`verticals/consultancy`](verticals/consultancy) | Mondays 17:45 |
+| Energy | [`verticals/energy`](verticals/energy) | Mondays 14:15 |
+| Home Truths (housing) | [`verticals/housing`](verticals/housing) | Mondays 10:45 |
+| UK Retail | [`verticals/retail`](verticals/retail) | Mondays 15:15 |
+| Startups | [`verticals/startups`](verticals/startups) | Mondays 14:30 |
+| US Hospitals (healthcare) | [`verticals/healthcare`](verticals/healthcare) | Mondays 07:00 |
 <!-- one row per vertical, added as each one moves here -->
 
 ## Run one locally
@@ -24,6 +31,8 @@ Each vertical's README lists its sources, their licences and the credentials a l
 - `Admin` uploads custom chart types, data app thumbnails and homepages after each refresh.
 - `Validate` runs on every pull request with no secrets: unit tests, dbt parse and Lightdash lint for the verticals a change touches, plus a secret scan.
 
-Healthcare and esports keep their own workflows (`.github/workflows/healthcare-*.yml`, `esports-*.yml`).
+Healthcare keeps its own workflows (`.github/workflows/healthcare-*.yml`).
+
+Working on this with a coding agent? Point it at [`AGENTS.md`](AGENTS.md).
 
 After editing a `cron` or `api_keys` in a `showcase.json`, run `python3 scripts/verticals.py render-schedules && python3 scripts/verticals.py render-secrets`.

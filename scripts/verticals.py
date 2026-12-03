@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def public_state(full: dict) -> dict:
 
 
 def private_findings(root: Path) -> list[str]:
-    """Machine-local state in showcase.json files, and local paths or private hosts in any text file."""
+    """Machine-local state in showcase.json files, and local paths or private hosts in any committable text file."""
     found = []
     for name in verticals(root):
         full = state(root, name)
@@ -49,8 +50,7 @@ def private_findings(root: Path) -> list[str]:
             found.append(f"verticals/{name}/showcase.json: {key} is machine-local, leave it out")
         for key in sorted(set(full.get("demo") or {}) - PUBLIC_DEMO_KEYS):
             found.append(f"verticals/{name}/showcase.json: demo.{key} is machine-local, leave it out")
-    folder = root / "verticals"
-    for path in sorted(folder.rglob("*")) if folder.exists() else []:
+    for path in candidate_files(root):
         if not path.is_file() or path.stat().st_size > 5_000_000:
             continue
         try:
@@ -61,6 +61,19 @@ def private_findings(root: Path) -> list[str]:
             if LOCAL_ONLY.search(line):
                 found.append(f"{path.relative_to(root)}:{number}: a local path or private host")
     return found
+
+
+def candidate_files(root: Path) -> list[Path]:
+    """Every file under verticals/ that could be committed: tracked or untracked, never git-ignored (.venv, build
+    output). Outside a git checkout, every file."""
+    folder = root / "verticals"
+    if not folder.exists():
+        return []
+    listed = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                             "--", "verticals"], capture_output=True, text=True)
+    if listed.returncode != 0:
+        return sorted(folder.rglob("*"))
+    return sorted(root / name for name in listed.stdout.split("\0") if name)
 
 
 def state(root: Path, name: str) -> dict:
