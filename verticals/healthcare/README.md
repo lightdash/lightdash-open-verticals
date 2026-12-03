@@ -21,7 +21,7 @@ Loaders pull each CMS file and replace a raw table in BigQuery. `.github/workflo
 
 ## Readmissions: setup
 
-You need `uv`, Node 24, the Google Cloud CLI and access to the `lightdash-analytics` BigQuery project.
+You need `uv`, Node 24, the Google Cloud CLI and a Google Cloud project with BigQuery, named in `GCP_PROJECT`. The loaders, `profiles/profiles.yml` and the dbt sources read it; without it they use the maintainers' project, `lightdash-analytics`, which you cannot write to.
 
 ```bash
 make install
@@ -49,8 +49,8 @@ make upload                                  # upload charts and dashboards
 | Target | Needs |
 |---|---|
 | `make install`, `make test`, `make validate` | Nothing: no credentials, no network beyond package installs. This is what a pull request runs. |
-| `make load` | Google credentials with write access to `lightdash-analytics.lightdash_demo_hospitals_raw`. There is no dev raw dataset: `loaders/bq.py` fixes the project and raw dataset, so every load writes the live raw tables. To run against your own project, change `PROJECT` and `RAW_DATASET` there first. |
-| `make build`, `make parse` | Google credentials (`make auth`, or `GOOGLE_APPLICATION_CREDENTIALS`). The project and datasets come from `profiles/profiles.yml`: the `dev` target by default, the live datasets with `DBT_TARGET=ci`. This vertical does not read `GCP_PROJECT`; to use your own project, edit `profiles/profiles.yml`. |
+| `make load` | `GCP_PROJECT`, and Google credentials with write access to `$GCP_PROJECT.lightdash_demo_hospitals_raw`. There is no dev raw dataset: `loaders/bq.py` fixes the raw dataset, so every load writes the raw tables in that project. |
+| `make build`, `make parse` | Google credentials (`make auth`, or `GOOGLE_APPLICATION_CREDENTIALS`). The project is `GCP_PROJECT`, and the datasets come from `profiles/profiles.yml`: the `dev` target by default, the live datasets with `DBT_TARGET=ci`. |
 | `make deploy`, `make upload` | `LIGHTDASH_URL`, `LIGHTDASH_API_KEY` and `LIGHTDASH_PROJECT` (the Makefile defaults it to the US Hospitals project, so always set your own if you are not Lightdash staff). `make upload` also pins the lead dashboard to the project home page. Without `LIGHTDASH_API_KEY` the Makefile looks for the factory's token file, which only Lightdash staff have. |
 
 There is no `make check`, `freshness` or `catalog` target here.

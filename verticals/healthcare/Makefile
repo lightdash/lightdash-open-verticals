@@ -23,6 +23,9 @@ LD := lightdash
 LIGHTDASH_DIR := lightdash
 # Always name the project, so a deploy never lands in whichever project the CLI last used.
 LIGHTDASH_PROJECT ?= adfffac7-5cb1-48fe-bda1-3520df5a581c
+# The Google Cloud project that holds the BigQuery datasets. Also read by loaders/bq.py, profiles/ and _sources.yml.
+GCP_PROJECT ?= lightdash-analytics
+export GCP_PROJECT
 SOURCE ?=
 FORCE ?=
 

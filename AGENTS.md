@@ -13,7 +13,7 @@ Ask the person you are working for, if you cannot tell. The answer decides which
 - the private `lightdash/lightdash-verticals` factory.
 
 So:
-- set `GCP_PROJECT`, `LIGHTDASH_URL`, `LIGHTDASH_PROJECT` and `LIGHTDASH_API_KEY` to your own before any target that reads or writes. Where a vertical's README does not mention `GCP_PROJECT`, its datasets are fixed to `lightdash-analytics`; change `profiles/` and `loaders/bq.py` to your project first.
+- set `GCP_PROJECT`, `LIGHTDASH_URL`, `LIGHTDASH_PROJECT` and `LIGHTDASH_API_KEY` to your own before any target that reads or writes. Every vertical reads `GCP_PROJECT` except esports, whose project is still fixed to `lightdash-analytics` (see `verticals/esports/README.md`).
 - skip `make sync-dev-raw`, which copies between Lightdash's datasets;
 - skip `make upload-theme`, which changes a whole Lightdash organization;
 - pull requests are welcome. Lightdash runs the refresh after merging.
@@ -24,7 +24,7 @@ So:
 
 1. `cd verticals/<name>` and read its `README.md` (sources, licences, what each dashboard answers) and `make help` (every command).
 2. `make install`, then `make test` and `make validate`. These three are exactly what a pull request's CI runs, with no credentials, so green here means green there.
-3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs credentials (see above for whose): Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT` where the README lists it) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
+3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs credentials (see above for whose): Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT`) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
 4. Before committing, run `python3 scripts/verticals.py check` from the repository root. It fails on any file you could commit under `verticals/` that holds a local path or private host, and on `showcase.json` fields that are not public.
 
 ## Add data and content
