@@ -1,0 +1,27 @@
+# Each vertical keeps its own .gitignore in verticals/<name>/; these apply everywhere.
+.DS_Store
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+.vscode/
+.superpowers/
+docs/superpowers/
+node_modules/
+target/
+dbt_packages/
+logs/
+*.key
+*.pem
+*.p12
+*.token
+key.json
+*key*.json
+*credentials*.json
+service-account-*.json
+gha-creds-*.json
+lightdash-token
+.user.yml
