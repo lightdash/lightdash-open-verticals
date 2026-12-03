@@ -123,8 +123,6 @@ config:
                 slug: where-to-invest
               - contentType: dashboard
                 slug: what-makes-a-place-expensive
-    - id: talk
-      blocks:
         - id: own-data
           type: cta
           config:
