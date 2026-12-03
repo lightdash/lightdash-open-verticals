@@ -12,7 +12,16 @@ config:
             content: |-
               # What is happening to Britain's housing market?
 
+              **The average home in Kensington and Chelsea costs £1,170,938. In Inverclyde it costs £119,681.**
+
               Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK. All public data from HM Land Registry, the ONS and the Bank of England, refreshed every week.
+
+              The map shows the average price in every council in September 2026. The darker the council, the dearer its homes.
+        - id: map
+          type: markdown
+          config:
+            content: |-
+              ![Average house price in every UK council, September 2026. Darker councils cost more, with the darkest around London.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/housing/assets/homepage-uk-price-map.png)
     - id: hero
       blocks:
         - id: ask
@@ -29,6 +38,9 @@ config:
             actions:
               - type: ask-ai
                 primary: true
+              - type: dashboard
+                dashboardSlug: market-health
+                label: Find your area
               - type: browse-dashboards
               - type: dashboard
                 dashboardSlug: about-the-data
@@ -118,7 +130,8 @@ config:
             target:
               type: link
               url: https://www.lightdash.com/start
-            theme: dark
+            theme: custom
+            customColor: "#A4472F"
             background: theme
 publication:
   isDefault: true
