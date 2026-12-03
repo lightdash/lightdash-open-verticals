@@ -16,7 +16,11 @@ config:
 
               Every home sold in England and Wales since 1995, plus rents, pay, mortgage rates, empty homes and short lets for every council in the UK. All public data from HM Land Registry, the ONS and the Bank of England, refreshed every week.
 
-              The map shows the average price in every council in September 2026. The darker the council, the dearer its homes.
+              **Reading the map:** the average price in every council in September 2026.
+
+              - The darker the council, the dearer its homes.
+              - London and the South East are the darkest.
+              - The cheapest councils are in Scotland and the north of England.
         - id: map
           type: markdown
           config:
