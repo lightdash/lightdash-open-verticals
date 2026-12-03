@@ -71,4 +71,5 @@ tiles:
   x: 0
   y: 8
 verification: null
+verified: false
 version: 1

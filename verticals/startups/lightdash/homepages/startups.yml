@@ -1,0 +1,120 @@
+contentType: homepage
+version: 1
+name: startups
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # What happens to a Y Combinator startup?
+
+              **204 of the 238 companies in the Fall 2026 batch work on AI. In 2020 it was one in four.**
+
+              Every company Y Combinator has funded and launched publicly since 2005, class by class: what became of it, how it launched on Hacker News and what it raised, from YC's company directory, Hacker News and SEC filings, refreshed every week.
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: next-steps
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: dashboard
+                dashboardSlug: y-combinator-batch-by-batch
+                label: Look up a batch
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: yearbook
+      blocks:
+        - id: class-of-2016
+          type: markdown
+          config:
+            content: |-
+              ### The class of 2016, ten years on
+
+              | 224 companies | |
+              |---|---|
+              | Still running | **100** (45%) |
+              | Sold or listed | **48** (21%) |
+              | Shut down | **76** (34%) |
+
+              Their median team is now 12 people.
+        - id: class-of-2026
+          type: markdown
+          config:
+            content: |-
+              ### The class of 2026, just starting
+
+              | 852 companies | |
+              |---|---|
+              | Working on AI | **653** (77%) |
+              | Launched on Hacker News | **58** (7%) |
+              | Shut down already | **8** (1%) |
+
+              Their median team is 3 people.
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Follow a class from batch to exit
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: y-combinator-batch-by-batch
+              - contentType: dashboard
+                slug: launching-on-hacker-news
+              - contentType: dashboard
+                slug: raising-money-after-yc
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: Y Combinator's company directory
+                description: Every company with a public page, via the yc-oss copy.
+                url: https://www.ycombinator.com/companies
+              - kind: link
+                title: Hacker News
+                description: Every Launch HN post, with points and comments.
+                url: https://hn.algolia.com/api
+              - kind: link
+                title: SEC Form D filings
+                description: Private raises filed with the SEC since 2008.
+                url: https://www.sec.gov/dera/data/form-d
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: custom
+            customColor: "#9A3412"
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []

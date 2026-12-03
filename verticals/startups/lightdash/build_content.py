@@ -11,6 +11,8 @@ import yaml
 OUT = pathlib.Path(__file__).resolve().parent
 SPACE = "y-combinator"
 D_BATCHES, D_LAUNCHES, D_RAISES, D_ABOUT = "y-combinator-batch-by-batch", "launching-on-hacker-news", "raising-money-after-yc", "about-the-data"
+# The one place that says which dashboards carry the verified badge: the three story dashboards, not About the data.
+VERIFIED = {D_BATCHES, D_LAUNCHES, D_RAISES}
 
 ORANGE, TEAL, GOLD, INK, GREY, RED, BLUE, PURPLE, GREEN = "#f26522", "#1a9e8f", "#d4a017", "#2c3e50", "#9aa5b1", "#c0392b", "#3b6fb6", "#7b4fa8", "#2b8a3e"
 STATUS_COLOURS = f"Active=active={TEAL}; Acquired=acquired={BLUE}; Public=public={PURPLE}; Inactive=inactive={GREY}"
@@ -106,6 +108,8 @@ class Dash:
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
                "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": SPACE,
                "tabs": [], "tiles": self.tiles, "verification": None, "version": 1}
+        # Always written, so upload also takes the badge off a dashboard that drops out of the story.
+        doc["verified"] = slug in VERIFIED
         (OUT / "dashboards" / f"{slug}.yml").write_text(yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))
 
 
