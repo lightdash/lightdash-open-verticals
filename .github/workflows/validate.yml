@@ -101,3 +101,18 @@ jobs:
         run: make test
       - name: Validate
         run: make validate
+
+  # The one required check: fails when the repository checks or any vertical's checks failed or were cancelled.
+  all-checks:
+    needs: [validate, vertical]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every check passed
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success|skipped) ;; *) echo "a check did not pass" >&2; exit 1 ;; esac
+          done
