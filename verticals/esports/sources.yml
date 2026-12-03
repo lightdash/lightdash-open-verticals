@@ -1,0 +1,75 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: counterstrike_1k
+    name: CounterStrike-1K
+    publisher: Anirudhh Ramesh
+    url: https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset
+    cadence: one-off
+    licence: CC BY-NC 4.0, to the extent of the authors' rights
+    attribution:
+      - "Source: CounterStrike-1K by Anirudhh Ramesh, https://arnieramesh.com/counterstrike/dataset/. Released for non-commercial research under CC BY-NC 4.0."
+      - "Counter-Strike 2, its maps, models, and game assets remain Valve's property."
+    tables: [cs_matches, cs_rounds, cs_events, cs_states, cs_actions]
+    module: loaders.sources.counterstrike_1k
+    stage: 1
+  - id: counterstrike_1k_poses_thin
+    name: CounterStrike-1K body poses, thinned
+    publisher: Anirudhh Ramesh
+    url: https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset
+    cadence: one-off
+    licence: CC BY-NC 4.0, to the extent of the authors' rights
+    attribution:
+      - "Source: CounterStrike-1K by Anirudhh Ramesh, https://arnieramesh.com/counterstrike/dataset/. Released for non-commercial research under CC BY-NC 4.0."
+      - "Counter-Strike 2, its maps, models, and game assets remain Valve's property."
+    tables: [cs_poses_thin]
+    module: loaders.sources.counterstrike_1k_poses_thin
+    stage: 1
+  - id: counterstrike_1k_poses
+    name: CounterStrike-1K body poses, five showcase matches in full
+    publisher: Anirudhh Ramesh
+    url: https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset
+    cadence: one-off
+    licence: CC BY-NC 4.0, to the extent of the authors' rights
+    attribution:
+      - "Source: CounterStrike-1K by Anirudhh Ramesh, https://arnieramesh.com/counterstrike/dataset/. Released for non-commercial research under CC BY-NC 4.0."
+      - "Counter-Strike 2, its maps, models, and game assets remain Valve's property."
+    tables: [cs_poses]
+    module: loaders.sources.counterstrike_1k_poses
+    stage: 1
+  - id: cs2_weapon_stats
+    name: Counter-Strike 2 weapon settings
+    publisher: Valve, from the game files as tracked by SteamDatabase
+    url: https://github.com/SteamDatabase/GameTracking-CS2/blob/master/game/csgo/pak01_dir/scripts/weapons.vdata
+    cadence: when the game updates
+    licence: Facts read from Valve's game files; the files remain Valve's property
+    attribution:
+      - "Weapon prices, kill rewards and handling: Counter-Strike 2's weapons.vdata, read from SteamDatabase's GameTracking-CS2 copy of the game files."
+      - "Counter-Strike 2, its maps, models, and game assets remain Valve's property."
+    tables: [cs2_weapon_stats]
+    module: loaders.sources.cs2_weapon_stats
+    stage: 1
+  - id: valve_standings
+    name: Counter-Strike regional standings (team rankings, the matches behind them and prize winnings)
+    publisher: Valve, with event data from HLTV.org
+    url: https://github.com/ValveSoftware/counter-strike_regional_standings
+    cadence: about monthly
+    licence: "No licence stated; published openly by Valve. Included at Lightdash's discretion, 2026-12-03 (terms: https://github.com/ValveSoftware/counter-strike_regional_standings)"
+    attribution:
+      - "Team rankings, matches and prize winnings: Counter-Strike regional standings by Valve, https://github.com/ValveSoftware/counter-strike_regional_standings."
+      - "Event data for the regional standings provided by HLTV.org."
+    tables: [valve_standings, valve_standings_matches, valve_standings_winnings]
+    module: loaders.sources.valve_standings
+    stage: 2
+  - id: esta
+    name: ESTA (Esports Trajectories and Actions), parsed professional CS:GO matches 2021 to 2022
+    publisher: Peter Xenopoulos and contributors
+    url: https://github.com/pnxenopoulos/esta
+    cadence: one-off
+    licence: "CC BY-SA 4.0 (ShareAlike: tables and charts adapted from it are offered under the same licence). Included at Lightdash's discretion, 2026-12-03"
+    attribution:
+      - "ESTA (Esports Trajectories and Actions) by Peter Xenopoulos and contributors, https://github.com/pnxenopoulos/esta, CC BY-SA 4.0. Charts built from it are shared under CC BY-SA 4.0."
+      - "Matches listed from HLTV.org. Counter-Strike: Global Offensive remains Valve's property."
+    tables: [esta_matches, esta_rounds, esta_kills]
+    module: loaders.sources.esta
+    stage: 2

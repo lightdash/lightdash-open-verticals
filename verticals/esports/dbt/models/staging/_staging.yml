@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_load_log
+    description: One row per load attempt.
+  - name: stg_matches
+    description: One row per match in the 1k release, with a readable map name.
+    columns:
+      - name: match_id
+        description: The dataset's id for the match, the start of the recording file's hash.
+        data_tests: [unique, not_null]
+  - name: stg_rounds
+    description: One row per round the dataset kept.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, round_idx]
+  - name: stg_events
+    description: Game events as published, with bomb sites shortened to A and B.
+  - name: stg_states
+    description: Player states as published, 64 a second, with the side named and players numbered from 1.
+  - name: int_round_ticks
+    description: One row per kept round with the moment buy time ended, the moment the round was decided, the winning side and how it ended.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, round_idx]
+    columns:
+      - name: buy_end_tick
+        description: The tick when buy time ended and players could move. Seconds into the round are counted from here.
+        data_tests: [not_null]
+      - name: end_tick
+        description: The tick when the round was decided.
+        data_tests: [not_null]
+      - name: winner_side
+        description: T (attackers) or CT (defenders).
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [T, CT]
+  - name: int_round_players
+    description: One row per player per round with their side, their team, the money they had left and whether they held a main weapon as buy time ended, and whether they were alive when the round was decided.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, round_idx, player_id]
+    columns:
+      - name: side
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [T, CT]
+  - name: int_round_numbers
+    description: Each kept round's real number in the match, worked out from the score when it began.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, round_idx]
+  - name: stg_poses_thin
+    description: Thinned body poses as loaded, with the character model's short name.
+  - name: int_pose_players
+    description: Which player number each pose's seat number belongs to in each round, matched by position.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [match_id, round_idx, player_slot]
+  - name: stg_weapon_stats
+    description: One row per Counter-Strike 2 weapon code with its price, kill reward and, for guns, handling.
+    columns:
+      - name: weapon_code
+        data_tests: [unique, not_null]

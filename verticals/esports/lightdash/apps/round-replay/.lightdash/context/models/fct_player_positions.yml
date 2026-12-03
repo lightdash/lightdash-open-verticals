@@ -1,0 +1,94 @@
+models:
+  - name: fct_player_positions
+    description: "Where each player was, twice a second, through every round. Used by the round replay."
+    columns:
+      - name: yaw
+        label: "Facing (degrees)"
+        description: "The direction the player faces, in degrees."
+        meta:
+          dimension:
+            type: number
+      - name: area
+        label: "Area"
+        description: "The map's name for the place."
+        meta:
+          dimension:
+            type: string
+      - name: side
+        label: "Side"
+        description: "T (attackers) or CT (defenders)."
+        meta:
+          dimension:
+            type: string
+      - name: money
+        label: "Money"
+        description: "Money the player holds."
+        meta:
+          dimension:
+            type: number
+      - name: pos_x
+        label: "X"
+        description: "Position east-west in game units."
+        meta:
+          dimension:
+            type: number
+      - name: pos_y
+        label: "Y"
+        description: "Position north-south."
+        meta:
+          dimension:
+            type: number
+      - name: health
+        label: "Health"
+        description: "0 to 100."
+        meta:
+          dimension:
+            type: number
+      - name: has_bomb
+        label: "Has the bomb"
+        description: "True while the player carries the bomb."
+        meta:
+          dimension:
+            type: boolean
+      - name: is_alive
+        label: "Is alive"
+        description: "True while the player is alive."
+        meta:
+          dimension:
+            type: boolean
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match."
+        meta:
+          dimension:
+            type: string
+      - name: round_idx
+        label: "Round index"
+        description: "Round counted from 0."
+        meta:
+          dimension:
+            type: number
+      - name: half_second
+        label: "Half second"
+        description: "Half seconds since buy time ended."
+        meta:
+          dimension:
+            type: number
+      - name: weapon_name
+        label: "Weapon in hand"
+        description: "The weapon in the player's hands."
+        meta:
+          dimension:
+            type: string
+      - name: player_number
+        label: "Player number"
+        description: "1 to 10 within the match."
+        meta:
+          dimension:
+            type: number
+      - name: seconds_into_round
+        label: "Seconds into the round"
+        description: "Seconds after buy time ended."
+        meta:
+          dimension:
+            type: number

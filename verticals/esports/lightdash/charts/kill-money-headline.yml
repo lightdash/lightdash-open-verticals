@@ -1,0 +1,41 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_kills_kill_reward_money
+    optionValues:
+      label: Money earned from kills
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      style: compact
+      valueColor: '#2e8b57'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Money paid to killers' teams for every kill in the dataset. A kill pays the killer the weapon's
+  kill reward, from $100 for an AWP to $1,500 for a knife. Prices and kill rewards come from Counter-Strike
+  2's own weapon file and are today's figures, joined to the kills in the semantic layer on the weapon.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_kills
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kill_reward_money
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Money earned from kills
+slug: kill-money-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_kill_reward_money
+tableName: fct_kills
+verification: null
+version: 1

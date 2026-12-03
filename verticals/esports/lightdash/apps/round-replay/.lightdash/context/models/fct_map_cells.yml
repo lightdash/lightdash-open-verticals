@@ -1,0 +1,58 @@
+models:
+  - name: fct_map_cells
+    description: "Each map cut into squares seen from above, with how long each side's players stood in a square and the kills and deaths there. A square is about 1.2 metres across. Maps with two floors (Nuke) are drawn as one layer."
+    meta:
+      metrics:
+        y_position:
+          type: max
+          label: "North-south position"
+          description: "The square's position north-south, as a number a chart can plot."
+        total_kills:
+          type: sum
+          label: "Kills made from here"
+          description: "Kills made by players standing in the square."
+        total_deaths:
+          type: sum
+          label: "Deaths here"
+          description: "Players killed in the square."
+        total_seconds_spent:
+          type: sum
+          label: "Seconds spent"
+          description: "Seconds living players spent in the square, across all rounds."
+    columns:
+      - name: x
+        label: "X"
+        description: "Centre of the square, east-west, in game units."
+        meta:
+          dimension:
+            type: number
+      - name: y
+        label: "Y"
+        description: "Centre of the square, north-south."
+        meta:
+          dimension:
+            type: number
+      - name: kills
+        label: "Kills made from the square"
+        description: "Kills made by players standing in the square."
+        meta:
+          dimension:
+            type: number
+      - name: plot_x
+        label: "X for scatter charts"
+        description: "The square's east-west position, nudged by a hair so that every square has an x of its own. Use it as the x axis of a scatter chart, which draws one point per x value."
+        meta:
+          dimension:
+            type: number
+      - name: map_name
+        label: "Map"
+        description: "The map."
+        meta:
+          dimension:
+            type: string
+      - name: side_label
+        label: "Side"
+        description: "Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time."
+        meta:
+          dimension:
+            type: string

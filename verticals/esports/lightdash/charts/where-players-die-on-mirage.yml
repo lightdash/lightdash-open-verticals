@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_kills_kills
+      x: fct_kills_victim_area
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#d1495b'
+      m1Name: Deaths
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Players killed there
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: Kills counted by the map's own name for the place where the victim died. Bombsite A and Bombsite
+  B are the two places the bomb can be planted. This tile does not change with the map filter.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_kills_victim_area
+  exploreName: fct_kills
+  filters:
+    dimensions:
+      and:
+      - id: 732ef27b-b294-58f4-950d-604fd53f7108
+        operator: equals
+        target:
+          fieldId: fct_kills_map_name
+        values:
+        - Mirage
+      - id: 74e3a2b8-2300-5ac8-b815-4074ade57b2f
+        operator: notNull
+        target:
+          fieldId: fct_kills_victim_area
+        values: []
+      id: e9f151c8-d320-50e7-99d2-8ac0916ba86f
+  limit: 12
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kills
+  sorts:
+  - descending: true
+    fieldId: fct_kills_kills
+  tableCalculations: []
+  timezone: project_timezone
+name: The most dangerous places on Mirage
+slug: where-players-die-on-mirage
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_victim_area
+  - fct_kills_kills
+tableName: fct_kills
+verification: null
+version: 1

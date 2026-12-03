@@ -1,0 +1,243 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Which side wins Counter-Strike rounds, how rounds end, what the first kill is worth and where
+  the fights happen, across 318 professional matches.
+filters:
+  dimensions:
+  - disabled: false
+    label: Map
+    operator: equals
+    target: &id001
+      fieldId: fct_rounds_map_name
+      tableName: fct_rounds
+    tileTargets:
+      defenders-win-rate-headline:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      first-kill-win-rate-headline:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      how-rounds-end:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      players-left-for-the-winners:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      round-length-by-ending:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      round-length-headline:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      rounds-headline: *id001
+      where-kills-happen-on-mirage: false
+      where-players-die-on-mirage: false
+      win-rate-by-side-and-map:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+      win-rate-with-first-kill:
+        fieldId: fct_round_sides_map_name
+        tableName: fct_round_sides
+    values: []
+  metrics: []
+  tableCalculations: []
+name: How rounds are won
+slug: how-rounds-are-won
+spaceSlug: esports
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Counter-Strike is played five against five. In each round the attackers (T) try to plant
+      a bomb at one of two sites and the defenders (CT) try to stop them; a round is also won by wiping
+      out the other side. The first team to 13 rounds wins, and teams swap sides after 12. This page looks
+      at 6,508 rounds from 318 professional matches: which side wins, how rounds end and what the first
+      kill is worth. The matches are anonymous, so there are no team or player names.
+
+
+      **Choose a map at the top** to see one map on its own.
+
+
+      [How rounds are won](../how-rounds-are-won/view) · [Economy and buys](../economy-and-buys/view)
+      · [Weapons and utility](../weapons-and-utility/view) · [Teams and the older game](../teams-and-the-older-game/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: How Counter-Strike rounds are won
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Rounds in the dataset
+    chartSlug: rounds-headline
+    hideTitle: false
+    title: Rounds in the dataset
+  tabSlug: null
+  tileSlug: rounds-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Share of rounds won by the defenders
+    chartSlug: defenders-win-rate-headline
+    hideTitle: false
+    title: Rounds won by the defenders
+  tabSlug: null
+  tileSlug: defenders-win-rate-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 4
+- h: 5
+  properties:
+    chartName: Win rate of the side that gets the first kill
+    chartSlug: first-kill-win-rate-headline
+    hideTitle: false
+    title: Rounds won by the side with the first kill
+  tabSlug: null
+  tileSlug: first-kill-win-rate-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 4
+- h: 5
+  properties:
+    chartName: Average round length
+    chartSlug: round-length-headline
+    hideTitle: false
+    title: Average round length
+  tabSlug: null
+  tileSlug: round-length-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: Which side wins?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Which side each map favours
+    chartSlug: win-rate-by-side-and-map
+    hideTitle: false
+    title: Which side each map favours
+  tabSlug: null
+  tileSlug: win-rate-by-side-and-map
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: How do rounds end?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 19
+- h: 8
+  properties:
+    chartName: How rounds end
+    chartSlug: how-rounds-end
+    hideTitle: false
+    title: How rounds end
+  tabSlug: null
+  tileSlug: how-rounds-end
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 20
+- h: 8
+  properties:
+    chartName: How long rounds last, by how they end
+    chartSlug: round-length-by-ending
+    hideTitle: false
+    title: How long rounds last, by how they end
+  tabSlug: null
+  tileSlug: round-length-by-ending
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 20
+- h: 1
+  properties:
+    showDivider: false
+    text: What is the first kill worth?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 28
+- h: 8
+  properties:
+    chartName: How much the first kill is worth, by side
+    chartSlug: win-rate-with-first-kill
+    hideTitle: false
+    title: How much the first kill is worth, by side
+  tabSlug: null
+  tileSlug: win-rate-with-first-kill
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 29
+- h: 8
+  properties:
+    chartName: How many players the winning side has left
+    chartSlug: players-left-for-the-winners
+    hideTitle: false
+    title: How many players the winning side has left
+  tabSlug: null
+  tileSlug: players-left-for-the-winners
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 29
+- h: 1
+  properties:
+    showDivider: false
+    text: Where do the fights happen?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 37
+- h: 13
+  properties:
+    chartName: Where kills are made on Mirage, seen from above
+    chartSlug: where-kills-happen-on-mirage
+    hideTitle: false
+    title: Where kills are made on Mirage, seen from above
+  tabSlug: null
+  tileSlug: where-kills-happen-on-mirage
+  type: saved_chart
+  w: 20
+  x: 0
+  y: 38
+- h: 13
+  properties:
+    chartName: The most dangerous places on Mirage
+    chartSlug: where-players-die-on-mirage
+    hideTitle: false
+    title: The most dangerous places on Mirage
+  tabSlug: null
+  tileSlug: where-players-die-on-mirage
+  type: saved_chart
+  w: 16
+  x: 20
+  y: 38
+verification: null
+verified: true
+version: 1

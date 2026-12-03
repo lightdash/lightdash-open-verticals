@@ -1,0 +1,28 @@
+models:
+  - name: dim_weapons
+    description: "One row per weapon id, with a readable name and type."
+    columns:
+      - name: weapon_id
+        label: "Weapon id"
+        description: "The dataset's number for the weapon."
+        meta:
+          dimension:
+            type: number
+      - name: weapon_name
+        label: "Weapon"
+        description: "The weapon's name. All knife skins are called Knife."
+        meta:
+          dimension:
+            type: string
+      - name: weapon_type
+        label: "Weapon type"
+        description: "Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife or Equipment."
+        meta:
+          dimension:
+            type: string
+      - name: is_primary_weapon
+        label: "Is a main weapon"
+        description: "True for rifles, sniper rifles, SMGs, shotguns and machine guns: the main weapons a player pays the most for."
+        meta:
+          dimension:
+            type: boolean

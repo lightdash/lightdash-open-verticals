@@ -1,0 +1,158 @@
+models:
+  - name: fct_round_sides
+    description: "Two rows per round, one for each side: what the side bought, whether it got the first kill and whether it won. Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time."
+    meta:
+      metrics:
+        win_rate:
+          type: average
+          label: "Win rate"
+          description: "Share of rounds won."
+        side_rounds:
+          type: count
+          label: "Rounds played"
+          description: "Number of rounds played by a side. Each round counts once for each side."
+        average_money_left:
+          type: average
+          label: "Average money left after buying"
+          description: "Average money a side had left between its players once buy time ended."
+        average_money_spent:
+          type: average
+          label: "Average money spent"
+          description: "Average money a side spent on weapons, armour and grenades before the round."
+        average_money_at_start:
+          type: average
+          label: "Average money before buying"
+          description: "Average money a side's five players had between them as the round began, before buying."
+    columns:
+      - name: team
+        label: "Team"
+        description: "Team A or Team B. Teams have no names: Team A is whichever team has the match's lowest-numbered player."
+        meta:
+          dimension:
+            type: string
+      - name: players
+        label: "Players"
+        description: "Players on the side in this round."
+        meta:
+          dimension:
+            type: number
+      - name: buy_type
+        label: "Buy type"
+        description: "What the side bought. Pistol round: the first round of each half, when nobody can afford more. Saving: at most one player has a main weapon, the rest keep their money for later. Partial buy: two or three do. Full buy: four or five do."
+        meta:
+          dimension:
+            type: string
+      - name: map_name
+        label: "Map"
+        description: "The map the match was played on."
+        meta:
+          dimension:
+            type: string
+      - name: match_id
+        label: "Match id"
+        description: "The dataset's id for the match. Matches have no names or dates."
+        meta:
+          dimension:
+            type: string
+      - name: won_round
+        label: "Won the round"
+        description: "True when this side won the round."
+        meta:
+          dimension:
+            type: boolean
+      - name: end_reason
+        label: "How the round ended"
+        description: "How the round ended."
+        meta:
+          dimension:
+            type: string
+      - name: money_left
+        label: "Money left after buying"
+        description: "Money the side's players had left between them once buy time ended."
+        meta:
+          dimension:
+            type: number
+      - name: side_label
+        label: "Side"
+        description: "Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time."
+        meta:
+          dimension:
+            type: string
+      - name: is_overtime
+        label: "Is overtime"
+        description: "True for rounds played after a 12-12 tie."
+        meta:
+          dimension:
+            type: boolean
+      - name: money_spent
+        label: "Money spent"
+        description: "Money the side spent in buy time. Money handed to a team-mate cancels out within the side."
+        meta:
+          dimension:
+            type: number
+      - name: round_number
+        label: "Round number"
+        description: "Round of the match, counted from 1."
+        meta:
+          dimension:
+            type: number
+      - name: score_before
+        label: "Score before the round"
+        description: "Rounds the side's team had won before this round."
+        meta:
+          dimension:
+            type: number
+      - name: money_at_start
+        label: "Money before buying"
+        description: "Money the side's players had between them as the round began, before buying."
+        meta:
+          dimension:
+            type: number
+      - name: got_opening_kill
+        label: "Got the first kill"
+        description: "True when this side got the round's first kill."
+        meta:
+          dimension:
+            type: boolean
+      - name: round_had_a_kill
+        label: "Round had a kill"
+        description: "True when anyone was killed in the round."
+        meta:
+          dimension:
+            type: boolean
+      - name: opponent_buy_type
+        label: "Opponent's buy type"
+        description: "What the other side bought in the same round."
+        meta:
+          dimension:
+            type: string
+      - name: won_previous_round
+        label: "Won the round before"
+        description: "True when the same team won the round before. Empty when that round is not in the dataset."
+        meta:
+          dimension:
+            type: boolean
+      - name: players_alive_at_end
+        label: "Players alive at the end"
+        description: "Players of the side alive when the round was decided."
+        meta:
+          dimension:
+            type: number
+      - name: opponent_score_before
+        label: "Opponent's score before the round"
+        description: "Rounds the other team had won before this round."
+        meta:
+          dimension:
+            type: number
+      - name: previous_round_result
+        label: "Result of the round before"
+        description: "Whether the same team won or lost the round before."
+        meta:
+          dimension:
+            type: string
+      - name: players_with_primary_weapon
+        label: "Players with a main weapon"
+        description: "How many of the side's players held a rifle, sniper rifle, SMG, shotgun or machine gun as buy time ended."
+        meta:
+          dimension:
+            type: number

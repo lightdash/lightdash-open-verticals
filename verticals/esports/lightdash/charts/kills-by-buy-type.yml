@@ -1,0 +1,57 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_kills_kills
+      splitBy: fct_kills_weapon_type
+      x: killer_team_buy_type
+    optionValues:
+      legendPosition: top
+      m1Name: Kills
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Pistol=pistol=#9aa0a6; SMG=smg=#edae49; Rifle=rifle=#2e8b57; Sniper rifle=sniper=#6a4ce2;
+        Shotgun=shotgun=#8fb8e8; Grenade=grenade=#d1495b; Knife=knife=#2b2d42; Other=other=#c9d6e8; Equipment=equipment=#f0cf8e
+      stack: percent
+      tooltipStackPercent: true
+      xAxisType: category
+      xCustomOrder: Pistol round,Saving (pistols only),Partial buy,Full buy
+      xName: Killer's team bought
+      yName: Share of the team's kills
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: 'Share of a team''s kills made with each kind of weapon, by what the team bought that round.
+  A team on a full buy makes four kills in five with rifles. A saving team buys at most one main weapon,
+  yet still makes about a quarter of its kills with rifles, sniper rifles and SMGs, from that one player
+  or from weapons picked up during the round. Each kill is joined in the semantic layer to the killer''s
+  team''s buy that round. Players earn money each round and spend it on weapons before the round starts.
+  A full buy means four or five of the side''s players hold a main weapon (a rifle, sniper rifle or SMG).
+  Saving means at most one does: the side keeps its money for a later round. A pistol round is the first
+  round of each half, when nobody can afford more.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - killer_team_buy_type
+  - fct_kills_weapon_type
+  exploreName: fct_kills
+  filters: {}
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_kills_kills
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: What each kind of buy kills with
+slug: kills-by-buy-type
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - killer_team_buy_type
+  - fct_kills_weapon_type
+  - fct_kills_kills
+tableName: fct_kills
+verification: null
+version: 1

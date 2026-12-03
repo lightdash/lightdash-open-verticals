@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_grenades_grenades_per_round
+      splitBy: fct_grenades_side_label
+      x: fct_grenades_grenade_type
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Name: Grenades per round
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      xAxisType: category
+      xName: ''
+      yName: Grenades per round
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Smokes block sight, flashbangs blind, fire grenades burn an area and HE grenades explode.
+  Counted per round in which the side threw at least one of that kind.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_grenades_grenade_type
+  - fct_grenades_side_label
+  exploreName: fct_grenades
+  filters:
+    dimensions:
+      and:
+      - id: afff3ec0-65af-5dec-9b6b-e3db948a8bff
+        operator: notEquals
+        target:
+          fieldId: fct_grenades_grenade_type
+        values:
+        - Decoy
+        - Other
+      id: f25aef51-413e-5851-bf56-e6caed622d43
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_grenades_grenades_per_round
+  sorts:
+  - descending: true
+    fieldId: fct_grenades_grenades_per_round
+  tableCalculations: []
+  timezone: project_timezone
+name: Grenades thrown per round, by side
+slug: grenades-per-round
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_grenades_grenade_type
+  - fct_grenades_side_label
+  - fct_grenades_grenades_per_round
+tableName: fct_grenades
+verification: null
+version: 1

@@ -1,0 +1,1674 @@
+version: 2
+models:
+- name: dim_matches
+  description: 'One row per match. Matches are anonymous: no teams, players, dates or tournaments. Each gets a label such as "Mirage match 3".'
+  config:
+    meta:
+      spotlight:
+        categories: [rounds]
+      label: Matches
+      primary_key: match_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+  columns:
+  - name: match_id
+    description: The dataset's id for the match.
+    data_tests:
+    - not_null
+    - relationships:
+        arguments:
+          to: ref('stg_matches')
+          field: match_id
+    config:
+      meta:
+        dimension:
+          label: Match id
+        metrics:
+          matches:
+            type: count_distinct
+            label: Matches
+            description: Number of matches.
+  - name: map
+    description: The map's file name.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: match_label
+    description: 'A readable name for the match: its map and a number. The number has no meaning beyond telling matches apart.'
+    config:
+      meta:
+        dimension:
+          label: Match
+  - name: rounds_kept
+    description: Rounds of the match that are in the dataset. Some matches have rounds missing.
+    config:
+      meta:
+        dimension:
+          label: Rounds in the dataset
+  - name: t_rounds_won
+    description: Kept rounds won by whichever team was attacking.
+    config:
+      meta:
+        dimension:
+          label: Rounds won by attackers
+  - name: ct_rounds_won
+    description: Kept rounds won by whichever team was defending.
+    config:
+      meta:
+        dimension:
+          label: Rounds won by defenders
+  - name: split
+    description: The dataset author's train, val or test group for machine learning.
+    config:
+      meta:
+        dimension:
+          label: Dataset split
+  - name: pose_detail
+    description: Whether the match has players' body poses loaded for the replay's 3D figures, and how detailed. Only a few matches do.
+    config:
+      meta:
+        dimension:
+          label: Body poses
+- name: dim_weapons
+  description: One row per weapon id, with a readable name and type.
+  config:
+    meta:
+      spotlight:
+        categories: [fights]
+      label: Weapons
+      primary_key: weapon_id
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - weapon_id
+  columns:
+  - name: weapon_id
+    description: The dataset's number for the weapon.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Weapon id
+  - name: weapon_name
+    description: The weapon's name. All knife skins are called Knife.
+    config:
+      meta:
+        dimension:
+          label: Weapon
+  - name: weapon_type
+    description: Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife or Equipment.
+    config:
+      meta:
+        dimension:
+          label: Weapon type
+  - name: is_primary_weapon
+    description: 'True for rifles, sniper rifles, SMGs, shotguns and machine guns: the main weapons a player pays the most for.'
+    config:
+      meta:
+        dimension:
+          label: Is a main weapon
+- name: fct_rounds
+  description: 'One row per round in the dataset: who won, how it ended, how long it took and whether the bomb went down. Attackers (T) plant the bomb; Defenders
+    (CT) stop them. Teams swap sides at half time.'
+  config:
+    meta:
+      spotlight:
+        categories: [rounds]
+      label: Rounds
+      primary_key: [match_id, round_idx]
+      joins:
+      - join: dim_matches
+        label: Match
+        sql_on: ${fct_rounds.match_id} = ${dim_matches.match_id}
+        relationship: many-to-one
+        fields: [match_label, rounds_kept, split]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: winner_side
+    description: T or CT.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - T
+          - CT
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: winner_side_label
+    description: The side that won the round. Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Winning side
+        metrics:
+          rounds:
+            type: count
+            label: Rounds
+            description: Number of rounds.
+          ct_win_rate:
+            type: average
+            label: Defenders' win rate
+            description: Share of rounds won by the defending side (CT).
+            format: 0.0%
+            sql: if(${TABLE}.winner_side = 'CT', 1, 0)
+          t_win_rate:
+            type: average
+            label: Attackers' win rate
+            description: Share of rounds won by the attacking side (T).
+            format: 0.0%
+            sql: if(${TABLE}.winner_side = 'T', 1, 0)
+  - name: winner_team
+    description: 'Team A or Team B. Teams have no names: Team A is whichever team has the match''s lowest-numbered player.'
+    config:
+      meta:
+        dimension:
+          label: Winning team
+  - name: end_reason
+    description: 'How the round ended: one side eliminated, the bomb exploded, the bomb was defused, or time ran out.'
+    config:
+      meta:
+        dimension:
+          label: How the round ended
+  - name: round_seconds
+    description: Seconds from the end of buy time to the moment the round was decided.
+    config:
+      meta:
+        dimension:
+          label: Round length (seconds)
+        metrics:
+          average_round_seconds:
+            type: average
+            label: Average round length (seconds)
+            description: Average seconds from the end of buy time to the round being decided.
+            format: '0'
+  - name: round_seconds_band
+    description: 'Round length in ten-second bands: 30 means 30 to 39 seconds.'
+    config:
+      meta:
+        dimension:
+          label: Round length (ten-second band)
+  - name: bomb_planted
+    description: True when the attackers planted the bomb.
+    config:
+      meta:
+        dimension:
+          label: Bomb was planted
+        metrics:
+          bomb_plant_rate:
+            type: average
+            label: Share of rounds with a bomb plant
+            description: Share of rounds in which the attackers planted the bomb.
+            format: 0.0%
+            sql: if(${TABLE}.bomb_planted, 1, 0)
+  - name: bomb_site
+    description: 'A or B: which of the map''s two bomb sites the bomb was planted at.'
+    config:
+      meta:
+        dimension:
+          label: Bomb site
+  - name: bomb_planted_at_seconds
+    description: Seconds into the round when the bomb was planted.
+    config:
+      meta:
+        dimension:
+          label: Bomb planted at (seconds)
+  - name: t_buy_type
+    description: What the attackers bought. See buy type on Round sides.
+    config:
+      meta:
+        dimension:
+          label: Attackers' buy type
+  - name: ct_buy_type
+    description: What the defenders bought. See buy type on Round sides.
+    config:
+      meta:
+        dimension:
+          label: Defenders' buy type
+  - name: t_money_left
+    description: Money the five attackers had left between them once buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Attackers' money left
+  - name: ct_money_left
+    description: Money the five defenders had left between them once buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Defenders' money left
+  - name: t_alive_at_end
+    description: Attackers alive when the round was decided.
+    config:
+      meta:
+        dimension:
+          label: Attackers alive at the end
+  - name: ct_alive_at_end
+    description: Defenders alive when the round was decided.
+    config:
+      meta:
+        dimension:
+          label: Defenders alive at the end
+  - name: opening_kill_side
+    description: The side that got the round's first kill. Empty if nobody was killed.
+    config:
+      meta:
+        dimension:
+          label: Side with the first kill
+  - name: opening_kill_side_won
+    description: True when the side that got the first kill went on to win the round.
+    config:
+      meta:
+        dimension:
+          label: First-kill side won
+        metrics:
+          opening_kill_side_win_rate:
+            type: average
+            label: Win rate of the side with the first kill
+            description: Share of rounds won by the side that got the first kill. Rounds with no kill are left out.
+            format: 0.0%
+            sql: case when ${TABLE}.opening_kill_side is null then null when ${TABLE}.opening_kill_side_won then 1 else 0 end
+  - name: is_overtime
+    description: True for rounds played after a 12-12 tie.
+    config:
+      meta:
+        dimension:
+          label: Is overtime
+  - name: previous_round_winner_team
+    description: The team (Team A or Team B) that won the round before. Empty when that round is not in the dataset. A team, not a side, because teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Winning team of the round before
+- name: fct_round_sides
+  description: 'Two rows per round, one for each side: what the side bought, whether it got the first kill and whether it won. Attackers (T) plant the bomb; Defenders
+    (CT) stop them. Teams swap sides at half time.'
+  config:
+    meta:
+      spotlight:
+        categories: [economy]
+      label: Round sides
+      primary_key: [match_id, round_idx, side]
+      joins:
+      - join: dim_matches
+        label: Match
+        sql_on: ${fct_round_sides.match_id} = ${dim_matches.match_id}
+        relationship: many-to-one
+        fields: [match_label, rounds_kept, split]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - side
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: side
+    description: T or CT.
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - T
+          - CT
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side_label
+    description: Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Side
+  - name: team
+    description: 'Team A or Team B. Teams have no names: Team A is whichever team has the match''s lowest-numbered player.'
+    config:
+      meta:
+        dimension:
+          label: Team
+  - name: players
+    description: Players on the side in this round.
+    config:
+      meta:
+        dimension:
+          label: Players
+  - name: players_with_primary_weapon
+    description: How many of the side's players held a rifle, sniper rifle, SMG, shotgun or machine gun as buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Players with a main weapon
+  - name: is_overtime
+    description: True for rounds played after a 12-12 tie.
+    config:
+      meta:
+        dimension:
+          label: Is overtime
+  - name: buy_type
+    description: 'What the side bought. Pistol round: the first round of each half, when nobody can afford more. Saving: at most one player has a main weapon, the
+      rest keep their money for later. Partial buy: two or three do. Full buy: four or five do.'
+    data_tests:
+    - not_null
+    - accepted_values:
+        arguments:
+          values:
+          - Pistol round
+          - Saving (pistols only)
+          - Partial buy
+          - Full buy
+    config:
+      meta:
+        dimension:
+          label: Buy type
+  - name: buy_type_order
+    description: Puts buy types in order from cheapest to dearest.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: money_at_start
+    description: Money the side's players had between them as the round began, before buying.
+    config:
+      meta:
+        dimension:
+          label: Money before buying
+        metrics:
+          average_money_at_start:
+            type: average
+            label: Average money before buying
+            description: Average money a side's five players had between them as the round began, before buying.
+            format: $#,##0
+  - name: money_spent
+    description: Money the side spent in buy time. Money handed to a team-mate cancels out within the side.
+    config:
+      meta:
+        dimension:
+          label: Money spent
+        metrics:
+          average_money_spent:
+            type: average
+            label: Average money spent
+            description: Average money a side spent on weapons, armour and grenades before the round.
+            format: $#,##0
+  - name: money_left
+    description: Money the side's players had left between them once buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Money left after buying
+        metrics:
+          average_money_left:
+            type: average
+            label: Average money left after buying
+            description: Average money a side had left between its players once buy time ended.
+            format: $#,##0
+  - name: players_alive_at_end
+    description: Players of the side alive when the round was decided.
+    config:
+      meta:
+        dimension:
+          label: Players alive at the end
+  - name: score_before
+    description: Rounds the side's team had won before this round.
+    config:
+      meta:
+        dimension:
+          label: Score before the round
+  - name: opponent_score_before
+    description: Rounds the other team had won before this round.
+    config:
+      meta:
+        dimension:
+          label: Opponent's score before the round
+  - name: got_opening_kill
+    description: True when this side got the round's first kill.
+    config:
+      meta:
+        dimension:
+          label: Got the first kill
+  - name: round_had_a_kill
+    description: True when anyone was killed in the round.
+    config:
+      meta:
+        dimension:
+          label: Round had a kill
+  - name: won_round
+    description: True when this side won the round.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Won the round
+        metrics:
+          side_rounds:
+            type: count
+            label: Rounds played
+            description: Number of rounds played by a side. Each round counts once for each side.
+          win_rate:
+            type: average
+            label: Win rate
+            description: Share of rounds won.
+            format: 0.0%
+            sql: if(${TABLE}.won_round, 1, 0)
+  - name: end_reason
+    description: How the round ended.
+    config:
+      meta:
+        dimension:
+          label: How the round ended
+  - name: won_previous_round
+    description: True when the same team won the round before. Empty when that round is not in the dataset.
+    config:
+      meta:
+        dimension:
+          label: Won the round before
+  - name: previous_round_result
+    description: Whether the same team won or lost the round before.
+    config:
+      meta:
+        dimension:
+          label: Result of the round before
+  - name: opponent_buy_type
+    description: What the other side bought in the same round.
+    config:
+      meta:
+        dimension:
+          label: Opponent's buy type
+- name: fct_player_rounds
+  description: 'One row per player per round. Players are numbers 1 to 10 within a match and have no names: Player 3 in one match is not Player 3 in another, so never
+    compare a player number across matches.'
+  config:
+    meta:
+      spotlight:
+        categories: [players]
+      label: Player rounds
+      primary_key: [match_id, round_idx, player_number]
+      joins:
+      - join: fct_round_sides
+        alias: player_team
+        label: Player's team that round
+        sql_on: ${fct_player_rounds.match_id} = ${player_team.match_id} and ${fct_player_rounds.round_idx} = ${player_team.round_idx} and ${fct_player_rounds.side} = ${player_team.side}
+        relationship: many-to-one
+        fields: [buy_type, buy_type_order, opponent_buy_type, money_spent, score_before, opponent_score_before]
+      - join: dim_matches
+        label: Match
+        sql_on: ${fct_player_rounds.match_id} = ${dim_matches.match_id}
+        relationship: many-to-one
+        fields: [match_label]
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - player_number
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: player_number
+    description: 1 to 10 within the match. Not a real person's identity.
+    config:
+      meta:
+        dimension:
+          label: Player number
+  - name: side
+    description: T or CT.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side_label
+    description: Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Side
+  - name: team
+    description: Team A or Team B within the match.
+    config:
+      meta:
+        dimension:
+          label: Team
+  - name: kills
+    description: Opponents the player killed in the round.
+    config:
+      meta:
+        dimension:
+          label: Kills
+        metrics:
+          total_kills:
+            type: sum
+            label: Kills
+            description: Opponents killed.
+  - name: deaths
+    description: 1 if the player died in the round.
+    config:
+      meta:
+        dimension:
+          label: Deaths
+        metrics:
+          total_deaths:
+            type: sum
+            label: Deaths
+            description: Player deaths.
+  - name: assists
+    description: Kills by a team-mate that the player helped with.
+    config:
+      meta:
+        dimension:
+          label: Assists
+        metrics:
+          total_assists:
+            type: sum
+            label: Assists
+            description: Assisted kills.
+  - name: damage
+    description: Health taken off opponents, counting at most 100 per opponent.
+    config:
+      meta:
+        dimension:
+          label: Damage
+        metrics:
+          average_damage_per_round:
+            type: average
+            label: Average damage per round
+            description: Average health a player takes off opponents in a round. A player has 100 health.
+            format: '0.0'
+  - name: money_at_start
+    description: Money the player had as the round began, before buying.
+    config:
+      meta:
+        dimension:
+          label: Money before buying
+  - name: money_left
+    description: Money the player had left once buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Money left after buying
+  - name: had_primary_weapon
+    description: True when the player held a rifle, sniper rifle, SMG, shotgun or machine gun as buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Had a main weapon
+  - name: survived
+    description: True when the player was alive as the round was decided.
+    config:
+      meta:
+        dimension:
+          label: Survived the round
+        metrics:
+          survival_rate:
+            type: average
+            label: Survival rate
+            description: Share of player rounds in which the player was still alive at the end.
+            format: 0.0%
+            sql: if(${TABLE}.survived, 1, 0)
+  - name: won_round
+    description: True when the player's side won.
+    config:
+      meta:
+        dimension:
+          label: Won the round
+- name: fct_kills
+  description: 'One row per kill: a death caused by a player on the other side. Deaths from the bomb, a fall or a team-mate are left out.'
+  config:
+    meta:
+      spotlight:
+        categories: [fights]
+      label: Kills
+      primary_key: [match_id, round_idx, victim_number]
+      joins:
+      - join: dim_weapon_stats
+        label: Weapon price and handling
+        sql_on: ${fct_kills.weapon_name} = ${dim_weapon_stats.weapon_name}
+        relationship: many-to-one
+      - join: fct_round_sides
+        alias: killer_team
+        label: Killer's team that round
+        sql_on: ${fct_kills.match_id} = ${killer_team.match_id} and ${fct_kills.round_idx} = ${killer_team.round_idx} and ${fct_kills.attacker_side} = ${killer_team.side}
+        relationship: many-to-one
+        fields: [buy_type, buy_type_order, opponent_buy_type, money_spent, won_round, win_rate]
+      - join: dim_matches
+        label: Match
+        sql_on: ${fct_kills.match_id} = ${dim_matches.match_id}
+        relationship: many-to-one
+        fields: [match_label]
+      metrics:
+        kill_reward_money:
+          type: sum
+          label: Money earned from kills
+          description: Money the killers' teams were paid for these kills. Each kill pays the killer the weapon's kill reward from the game's weapon file, from $100 for an AWP or Zeus kill to $1,500 for a knife kill.
+          sql: ${dim_weapon_stats.kill_award_usd}
+          format: '[$$]#,##0'
+        average_kill_reward:
+          type: average
+          label: Average kill reward
+          description: The average money one of these kills paid the killer, from each weapon's kill reward in the game's weapon file.
+          sql: ${dim_weapon_stats.kill_award_usd}
+          format: '[$$]#,##0'
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - victim_number
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: tick
+    description: The game's clock, 64 ticks a second.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: attacker_number
+    description: Player number of the killer, 1 to 10 within the match.
+    config:
+      meta:
+        dimension:
+          label: Killer's player number
+  - name: attacker_side
+    description: 'Side of the killer: T (attackers) or CT (defenders).'
+    data_tests:
+    - accepted_values:
+        arguments:
+          values:
+          - T
+          - CT
+    config:
+      meta:
+        dimension:
+          label: Killer's side
+  - name: victim_number
+    description: Player number of the player killed.
+    config:
+      meta:
+        dimension:
+          label: Victim's player number
+  - name: victim_side
+    description: Side of the player killed.
+    config:
+      meta:
+        dimension:
+          label: Victim's side
+  - name: weapon_name
+    description: The weapon used. Kills the game records with no weapon, mostly from fire grenades, show as "Other (such as fire)".
+    config:
+      meta:
+        dimension:
+          label: Weapon
+        metrics:
+          kills:
+            type: count
+            label: Kills
+            description: Number of kills.
+  - name: weapon_type
+    description: Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife, Equipment or Other.
+    config:
+      meta:
+        dimension:
+          label: Weapon type
+  - name: headshot
+    description: True when the killing shot hit the head.
+    config:
+      meta:
+        dimension:
+          label: Headshot
+        metrics:
+          headshot_rate:
+            type: average
+            label: Headshot rate
+            description: Share of kills where the killing shot hit the head.
+            format: 0.0%
+            sql: if(${TABLE}.headshot, 1, 0)
+  - name: through_smoke
+    description: True when the shot passed through a smoke grenade's cloud.
+    config:
+      meta:
+        dimension:
+          label: Through smoke
+        metrics:
+          through_smoke_rate:
+            type: average
+            label: Share of kills through smoke
+            description: Share of kills where the shot passed through smoke.
+            format: 0.0%
+            sql: if(${TABLE}.through_smoke, 1, 0)
+  - name: noscope
+    description: True when a sniper rifle was fired without looking through its scope.
+    config:
+      meta:
+        dimension:
+          label: Without the scope
+  - name: attacker_blind
+    description: True when the killer was blinded by a flashbang at the time.
+    config:
+      meta:
+        dimension:
+          label: Killer was blinded
+  - name: through_wall
+    description: True when the shot passed through a wall or object.
+    config:
+      meta:
+        dimension:
+          label: Through a wall
+  - name: distance_units
+    description: Distance between killer and victim in game units.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: distance_metres
+    description: Distance between killer and victim in metres (a game unit is 1.905 cm).
+    config:
+      meta:
+        dimension:
+          label: Distance (metres)
+        metrics:
+          average_distance_metres:
+            type: average
+            label: Average kill distance (metres)
+            description: Average distance between killer and victim.
+            format: '0.0'
+          median_distance_metres:
+            type: median
+            label: Typical kill distance (metres)
+            description: 'The middle kill distance: half of kills are closer, half further.'
+            format: '0.0'
+  - name: attacker_x
+    description: Where the killer stood, east-west, in game units.
+    config:
+      meta:
+        dimension:
+          label: Killer x
+  - name: attacker_y
+    description: Where the killer stood, north-south.
+    config:
+      meta:
+        dimension:
+          label: Killer y
+  - name: attacker_z
+    description: Height the killer stood at, in game units.
+    config:
+      meta:
+        dimension:
+          label: Killer z (height)
+  - name: victim_z
+    description: Height the victim stood at, in game units.
+    config:
+      meta:
+        dimension:
+          label: Victim z (height)
+  - name: victim_x
+    description: Where the victim stood, east-west.
+    config:
+      meta:
+        dimension:
+          label: Victim x
+  - name: victim_y
+    description: Where the victim stood, north-south.
+    config:
+      meta:
+        dimension:
+          label: Victim y
+  - name: seconds_into_round
+    description: Seconds after buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+  - name: victim_area
+    description: The map's name for the place the victim died, such as Bombsite A.
+    config:
+      meta:
+        dimension:
+          label: Area where the victim died
+  - name: is_opening_kill
+    description: True for the first kill of the round.
+    config:
+      meta:
+        dimension:
+          label: Is the round's first kill
+- name: fct_grenades
+  description: One row per grenade thrown.
+  config:
+    meta:
+      spotlight:
+        categories: [utility]
+      label: Grenades
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - tick
+        - player_number
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: tick
+    description: The game's clock, 64 ticks a second.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: player_number
+    description: Player number of the thrower.
+    config:
+      meta:
+        dimension:
+          label: Thrower's player number
+  - name: side
+    description: T or CT.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side_label
+    description: Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Side
+  - name: grenade_type
+    description: Smoke (blocks sight), Flashbang (blinds), HE grenade (explodes), Fire (molotov or incendiary, burns an area) or Decoy.
+    config:
+      meta:
+        dimension:
+          label: Grenade type
+        metrics:
+          grenades_thrown:
+            type: count
+            label: Grenades thrown
+            description: Number of grenades thrown.
+          grenades_per_round:
+            type: number
+            label: Grenades per round
+            description: Grenades thrown divided by the rounds in which at least one was thrown, for whatever is selected.
+            format: '0.0'
+            sql: count(*) / count(distinct concat(${TABLE}.match_id, '-', cast(${TABLE}.round_idx as string)))
+  - name: thrower_x
+    description: Where the thrower stood, east-west.
+    config:
+      meta:
+        dimension:
+          label: Thrower x
+  - name: thrower_y
+    description: Where the thrower stood, north-south.
+    config:
+      meta:
+        dimension:
+          label: Thrower y
+  - name: thrower_z
+    description: Height the thrower stood at, in game units.
+    config:
+      meta:
+        dimension:
+          label: Thrower z (height)
+  - name: seconds_into_round
+    description: Seconds after buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+  - name: ten_second_band
+    description: 'Time into the round in ten-second bands: 20 means 20 to 29 seconds.'
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round (ten-second band)
+- name: fct_bomb_events
+  description: One row each time the bomb is planted, defused or explodes.
+  config:
+    meta:
+      spotlight:
+        categories: [utility]
+      label: Bomb events
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - tick
+        - bomb_event
+  columns:
+  - name: match_id
+    description: The dataset's id for the match. Matches have no names or dates.
+    data_tests:
+    - not_null
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0, as in the dataset.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map
+    description: The map's file name, such as de_mirage.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: map_name
+    description: The map the match was played on.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: tick
+    description: The game's clock.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: bomb_event
+    description: Planted, Defused or Exploded.
+    config:
+      meta:
+        dimension:
+          label: Bomb event
+        metrics:
+          bomb_events:
+            type: count
+            label: Bomb events
+            description: Number of plants, defuses or explosions.
+  - name: site
+    description: A or B.
+    config:
+      meta:
+        dimension:
+          label: Bomb site
+  - name: seconds_into_round
+    description: Seconds after buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+- name: fct_player_positions
+  description: Where each player was, twice a second, through every round. Used by the round replay.
+  config:
+    meta:
+      spotlight:
+        categories: [positions]
+      label: Player positions
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - match_id
+        - round_idx
+        - player_number
+        - half_second
+  columns:
+  - name: match_id
+    description: The dataset's id for the match.
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0.
+    config:
+      meta:
+        dimension:
+          label: Round index
+  - name: player_number
+    description: 1 to 10 within the match.
+    config:
+      meta:
+        dimension:
+          label: Player number
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: half_second
+    description: Half seconds since buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Half second
+  - name: seconds_into_round
+    description: Seconds after buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+  - name: map
+    description: The map's file name.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side
+    description: T (attackers) or CT (defenders).
+    config:
+      meta:
+        dimension:
+          label: Side
+  - name: pos_x
+    description: Position east-west in game units.
+    config:
+      meta:
+        dimension:
+          label: X
+  - name: pos_y
+    description: Position north-south.
+    config:
+      meta:
+        dimension:
+          label: Y
+  - name: pos_z
+    description: Height in game units. A player is about 72 units tall.
+    config:
+      meta:
+        dimension:
+          label: Z (height)
+  - name: area
+    description: The map's name for the place.
+    config:
+      meta:
+        dimension:
+          label: Area
+  - name: health
+    description: 0 to 100.
+    config:
+      meta:
+        dimension:
+          label: Health
+  - name: money
+    description: Money the player holds.
+    config:
+      meta:
+        dimension:
+          label: Money
+  - name: is_alive
+    description: True while the player is alive.
+    config:
+      meta:
+        dimension:
+          label: Is alive
+  - name: weapon_name
+    description: The weapon in the player's hands.
+    config:
+      meta:
+        dimension:
+          label: Weapon in hand
+  - name: has_bomb
+    description: True while the player carries the bomb.
+    config:
+      meta:
+        dimension:
+          label: Has the bomb
+  - name: yaw
+    description: The direction the player faces, in degrees.
+    config:
+      meta:
+        dimension:
+          label: Facing (degrees)
+- name: fct_map_cells
+  description: Each map cut into squares seen from above, with how long each side's players stood in a square and the kills and deaths there. A square is about 1.2
+    metres across. Maps with two floors (Nuke) are drawn as one layer.
+  config:
+    meta:
+      spotlight:
+        categories: [positions]
+      label: Map squares
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns:
+        - map
+        - side
+        - cell_x
+        - cell_y
+  columns:
+  - name: map
+    description: The map's file name.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: map_name
+    description: The map.
+    config:
+      meta:
+        dimension:
+          label: Map
+  - name: side
+    description: T or CT.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: side_label
+    description: Attackers (T) plant the bomb; Defenders (CT) stop them. Teams swap sides at half time.
+    config:
+      meta:
+        dimension:
+          label: Side
+  - name: cell_x
+    description: Square number east-west.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: cell_y
+    description: Square number north-south.
+    config:
+      meta:
+        dimension:
+          hidden: true
+  - name: x
+    description: Centre of the square, east-west, in game units.
+    config:
+      meta:
+        dimension:
+          label: X
+  - name: plot_x
+    description: The square's east-west position, nudged by a hair so that every square has an x of its own. Use it as the x axis of a scatter chart, which draws one point per x value.
+    config:
+      meta:
+        dimension:
+          label: X for scatter charts
+  - name: y
+    description: Centre of the square, north-south.
+    config:
+      meta:
+        dimension:
+          label: Y
+        metrics:
+          y_position:
+            type: max
+            label: North-south position
+            description: The square's position north-south, as a number a chart can plot.
+            format: '0'
+  - name: seconds_spent
+    description: Seconds living players spent in the square across all rounds.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_seconds_spent:
+            type: sum
+            label: Seconds spent
+            description: Seconds living players spent in the square, across all rounds.
+            format: '#,##0'
+  - name: kills
+    description: Kills made by players standing in the square.
+    config:
+      meta:
+        dimension:
+          label: Kills made from the square
+        metrics:
+          total_kills:
+            type: sum
+            label: Kills made from here
+            description: Kills made by players standing in the square.
+  - name: deaths
+    description: Players killed in the square.
+    config:
+      meta:
+        dimension:
+          hidden: true
+        metrics:
+          total_deaths:
+            type: sum
+            label: Deaths here
+            description: Players killed in the square.
+- name: fct_player_poses
+  description: Each player's body pose through a round, for the round replay's 3D figures. Only a few matches have poses. A pose is the position of every joint in the player's skeleton. The dataset does not name the joints.
+  config:
+    meta:
+      spotlight:
+        visibility: hide
+      label: Player poses
+  data_tests:
+  - dbt_utils.unique_combination_of_columns:
+      arguments:
+        combination_of_columns: [match_id, round_idx, player_number, quarter_second]
+  columns:
+  - name: match_id
+    description: The dataset's id for the match.
+    config:
+      meta:
+        dimension:
+          label: Match id
+  - name: round_idx
+    description: Round counted from 0.
+    config:
+      meta:
+        dimension:
+          label: Round index
+  - name: round_number
+    description: Round of the match, counted from 1, worked out from the score when the round began.
+    config:
+      meta:
+        dimension:
+          label: Round number
+  - name: player_number
+    description: 1 to 10 within the match.
+    config:
+      meta:
+        dimension:
+          label: Player number
+  - name: quarter_second
+    description: Quarter seconds since buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Quarter second
+  - name: seconds_into_round
+    description: Seconds after buy time ended.
+    config:
+      meta:
+        dimension:
+          label: Seconds into the round
+  - name: model_name
+    description: The game's name for the player's character model.
+    config:
+      meta:
+        dimension:
+          label: Character model
+  - name: joint_count
+    description: How many joints the skeleton has.
+    config:
+      meta:
+        dimension:
+          label: Joints
+  - name: root_x
+    description: East-west position of the skeleton's first joint, in game units.
+    config:
+      meta:
+        dimension:
+          label: Root x
+  - name: root_y
+    description: North-south position of the first joint.
+    config:
+      meta:
+        dimension:
+          label: Root y
+  - name: root_z
+    description: Height of the first joint.
+    config:
+      meta:
+        dimension:
+          label: Root z (height)
+  - name: joints_text
+    description: Every joint's position as whole-number offsets from the first joint, as text (dx dy dz for each joint).
+    config:
+      meta:
+        dimension:
+          label: Joint positions
+  - name: pose_detail
+    description: How detailed the poses are for this match.
+    config:
+      meta:
+        dimension:
+          label: Body poses
+- name: data_sources
+  description: 'One row per raw table: where it comes from, its licence and attribution, and when it was last loaded.'
+  config:
+    meta:
+      spotlight:
+        visibility: hide
+      label: Data sources
+  columns:
+  - name: source_name
+    description: The dataset's name.
+    config:
+      meta:
+        dimension:
+          label: Source
+  - name: publisher
+    description: Who publishes it.
+    config:
+      meta:
+        dimension:
+          label: Publisher
+  - name: url
+    description: Where it is published.
+    config:
+      meta:
+        dimension:
+          label: Link
+  - name: licence
+    description: The licence it is released under.
+    config:
+      meta:
+        dimension:
+          label: Licence
+  - name: attribution
+    description: The credit lines the licence asks for.
+    config:
+      meta:
+        dimension:
+          label: Attribution
+  - name: table_name
+    description: The raw table.
+    config:
+      meta:
+        dimension:
+          label: Table
+  - name: edition
+    description: A short code for the version of the files that was loaded.
+    config:
+      meta:
+        dimension:
+          label: Edition
+  - name: row_count
+    description: Rows loaded.
+    config:
+      meta:
+        dimension:
+          label: Rows
+  - name: last_loaded_at
+    description: When it was last loaded.
+    config:
+      meta:
+        dimension:
+          label: Last loaded
+          type: timestamp
+          time_intervals: [DAY]
+- name: dim_weapon_stats
+  description: One row per weapon, as the kills name it, with its buy price, the money a kill with it pays, and how it handles, from Counter-Strike 2's own weapon file. Joined to kills in the semantic layer on the weapon. The figures are today's game's, so a weapon whose price changed in an update after a match shows today's price.
+  config:
+    meta:
+      spotlight:
+        categories: [fights]
+      label: Weapon price and handling
+      primary_key: weapon_name
+      joins:
+      - join: fct_kills
+        label: Counter-Strike 2 kills
+        sql_on: ${dim_weapon_stats.weapon_name} = ${fct_kills.weapon_name}
+        relationship: one-to-many
+        fields: [kills, headshot_rate]
+      - join: fct_csgo_kills
+        label: CS:GO kills (2021 to 2022)
+        sql_on: ${dim_weapon_stats.weapon_name} = ${fct_csgo_kills.weapon_name}
+        relationship: one-to-many
+        fields: [csgo_kills, csgo_headshot_rate]
+  columns:
+  - name: weapon_name
+    description: The weapon's name. All knife skins are called Knife.
+    data_tests: [unique, not_null]
+    config:
+      meta:
+        dimension:
+          label: Weapon
+  - name: weapon_type
+    description: Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife or Equipment.
+    config:
+      meta:
+        dimension:
+          label: Weapon type
+  - name: price_usd
+    description: What the weapon costs in the buy menu, in the game's dollars. Knives come free.
+    config:
+      meta:
+        dimension:
+          label: Price
+          format: '[$$]#,##0'
+        metrics:
+          average_price:
+            type: average
+            label: Average price
+            description: Average buy price of the weapons counted, in the game's dollars.
+            format: '[$$]#,##0'
+  - name: kill_award_usd
+    description: Money paid to the killer for a kill with the weapon. Most weapons pay $300; SMGs pay $600, most shotguns $900, a knife $1,500, and the AWP and Zeus only $100.
+    config:
+      meta:
+        dimension:
+          label: Kill reward
+          format: '[$$]#,##0'
+  - name: price_band
+    description: The weapon's price grouped into bands.
+    config:
+      meta:
+        dimension:
+          label: Price band
+  - name: damage
+    description: Damage one bullet does to an unarmoured body before distance and armour. A player has 100 health. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Damage per bullet
+  - name: armour_penetration
+    description: Share of a bullet's damage that still gets through body armour. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Armour penetration
+          format: 0%
+  - name: clip_size
+    description: Bullets in a full magazine. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Magazine size
+  - name: bullets_per_shot
+    description: Pellets fired with each shot. More than one only for shotguns. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Bullets per shot
+  - name: shots_per_second
+    description: How many shots the gun can fire in a second. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Shots per second
+  - name: max_speed
+    description: How fast a player carrying the gun can run, in game units a second. A knife gives 250. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Running speed
+  - name: range_modifier
+    description: Share of damage the bullet keeps for every 500 units it travels (about 9.5 metres). Guns only.
+    config:
+      meta:
+        dimension:
+          label: Damage kept over distance
+          format: 0%
+  - name: is_full_auto
+    description: True when holding the trigger keeps firing. Guns only.
+    config:
+      meta:
+        dimension:
+          label: Fully automatic

@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_team_matches_match_win_rate
+      x: fct_team_matches_points_gap_band
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#2e8b57'
+      m1Name: Higher-ranked team's win rate
+      markLineLabel: Coin toss
+      markLineType: value
+      markLineValue: 0.5
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xCustomOrder: Under 50 points,50 to 99 points,100 to 199 points,200 to 399 points,400 points or
+        more
+      xName: How far ahead the higher-ranked team was
+      yName: Matches won
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: teams-and-the-older-game
+description: 'Share of matches won by the team with more points in Valve''s standings the month before,
+  by how far ahead it was. A close gap is little better than a coin toss; a big one wins about four times
+  in five. Valve''s own test of its model, in the same repository, finds the same pattern. Source: Counter-Strike
+  regional standings by Valve (github.com/ValveSoftware/counter-strike_regional_standings), event data
+  provided by HLTV.org. Valve states no licence; included at Lightdash''s discretion.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_team_matches_points_gap_band
+  exploreName: fct_team_matches
+  filters:
+    dimensions:
+      and:
+      - id: 4201e483-2020-520f-a13b-2dc755d9c70d
+        operator: equals
+        target:
+          fieldId: fct_team_matches_is_favourite
+        values:
+        - true
+      id: e1aeb97d-a9f3-508a-804f-8d3324fbf4d3
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_team_matches_match_win_rate
+  - fct_team_matches_ranked_matches
+  sorts:
+  - descending: false
+    fieldId: fct_team_matches_points_gap_band
+  tableCalculations: []
+  timezone: project_timezone
+name: How often the higher-ranked team wins, by the gap in points
+slug: favourite-win-rate-by-gap
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_team_matches_points_gap_band
+  - fct_team_matches_match_win_rate
+  - fct_team_matches_ranked_matches
+tableName: fct_team_matches
+verification: null
+version: 1

@@ -37,12 +37,13 @@ So:
 - Staff only, from here down. Merging starts `Refresh` for the verticals the change touched (load, build, deploy, upload, chart check), then `Admin` (chart types, data app thumbnails, homepages). Watch them with `gh run list -R lightdash/lightdash-open-verticals` and read the failed step's log; the change is done when both are green.
 - To rerun one by hand: `gh workflow run refresh.yml -R lightdash/lightdash-open-verticals -f vertical=<name>`.
 - Healthcare is the exception: merging starts `Healthcare refresh`, then `Healthcare admin`. Rerun it with `gh workflow run healthcare-readmissions-refresh.yml -R lightdash/lightdash-open-verticals`. Its pull requests get no Lightdash preview project; see `verticals/healthcare/README.md`.
+- Esports is the other: merging starts `Esports refresh`, then `Esports admin`. Rerun it with `gh workflow run esports-refresh.yml -R lightdash/lightdash-open-verticals`; see `verticals/esports/README.md`.
 
 ## Shared machinery
 
 - `scripts/verticals.py` decides which verticals a run covers and generates two blocks of `.github/workflows/refresh.yml` from each `showcase.json`. After changing a `cron` or `api_keys` there, run `python3 scripts/verticals.py render-schedules && python3 scripts/verticals.py render-secrets` and commit the workflow too. Its tests: `uvx pytest scripts -q`.
 - `showcase.json` holds only public fields; `verticals.py check` rejects anything else.
-- A vertical whose `showcase.json` says `"workflows": "own"` (healthcare) runs its own `.github/workflows/<name>-*.yml` instead of the shared Refresh and Admin; Validate still covers it.
+- A vertical whose `showcase.json` says `"workflows": "own"` (healthcare, esports) runs its own `.github/workflows/<name>-*.yml` instead of the shared Refresh and Admin; Validate still covers it.
 
 ## Secrets
 

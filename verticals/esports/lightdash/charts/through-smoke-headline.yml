@@ -1,0 +1,39 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_kills_through_smoke_rate
+    optionValues:
+      label: Kills through smoke
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#6a4ce2'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: Share of kills where the shot passed through a smoke grenade's cloud, so the killer could
+  not see the victim.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_kills
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_kills_through_smoke_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of kills made through smoke
+slug: through-smoke-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_through_smoke_rate
+tableName: fct_kills
+verification: null
+version: 1

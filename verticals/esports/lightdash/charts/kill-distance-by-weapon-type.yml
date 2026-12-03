@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_kills_median_distance_metres
+      x: fct_kills_weapon_type
+    optionValues:
+      barBorderRadius: 4
+      m1Color: '#6a4ce2'
+      m1Name: Typical distance
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Metres
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: weapons-and-utility
+description: 'The middle distance between killer and victim for each kind of weapon, in metres: half of
+  kills are closer, half further.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_kills_weapon_type
+  exploreName: fct_kills
+  filters:
+    dimensions:
+      and:
+      - id: 39781263-f20d-5e86-8db3-acb7940a662f
+        operator: equals
+        target:
+          fieldId: fct_kills_weapon_type
+        values:
+        - Pistol
+        - SMG
+        - Rifle
+        - Sniper rifle
+        - Shotgun
+      id: 3da059c5-a762-5eff-b697-044305ec89bd
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_kills_median_distance_metres
+  sorts:
+  - descending: true
+    fieldId: fct_kills_median_distance_metres
+  tableCalculations: []
+  timezone: project_timezone
+name: Typical kill distance by kind of weapon
+slug: kill-distance-by-weapon-type
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_kills_weapon_type
+  - fct_kills_median_distance_metres
+tableName: fct_kills
+verification: null
+version: 1

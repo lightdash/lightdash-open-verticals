@@ -1,0 +1,292 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: The weapons that get the kills, how grenades are used and where the bomb is planted, across
+  318 professional Counter-Strike matches.
+filters:
+  dimensions:
+  - disabled: false
+    label: Map
+    operator: equals
+    target: &id001
+      fieldId: fct_kills_map_name
+      tableName: fct_kills
+    tileTargets:
+      bomb-site-choice:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+      grenades-per-round:
+        fieldId: fct_grenades_map_name
+        tableName: fct_grenades
+      headshot-rate-by-weapon-type:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      headshot-rate-headline:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kill-distance-by-weapon-type:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kill-money-by-weapon:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kill-money-headline:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kills-by-buy-type:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kills-by-weapon:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      kills-headline: *id001
+      through-smoke-headline:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      weapon-prices-and-kills:
+        fieldId: fct_kills_map_name
+        tableName: fct_kills
+      when-grenades-are-thrown:
+        fieldId: fct_grenades_map_name
+        tableName: fct_grenades
+      win-rate-after-planting:
+        fieldId: fct_rounds_map_name
+        tableName: fct_rounds
+    values: []
+  metrics: []
+  tableCalculations: []
+name: Weapons and utility
+slug: weapons-and-utility
+spaceSlug: esports
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Counter-Strike is played five against five. In each round the attackers (T) try to plant
+      a bomb at one of two sites and the defenders (CT) try to stop them; a round is also won by wiping
+      out the other side. The first team to 13 rounds wins, and teams swap sides after 12. This page covers
+      the weapons that get the kills and the grenades thrown around them. Players call grenades utility:
+      smokes to block sight, flashbangs to blind, fire to hold an area. Each weapon''s price and kill
+      reward come from the game''s own weapon file, joined to the kills in the semantic layer.
+
+
+      **Choose a map at the top** to see one map on its own.
+
+
+      [How rounds are won](../how-rounds-are-won/view) · [Economy and buys](../economy-and-buys/view)
+      · [Weapons and utility](../weapons-and-utility/view) · [Teams and the older game](../teams-and-the-older-game/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: What players fight with
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Kills in the dataset
+    chartSlug: kills-headline
+    hideTitle: false
+    title: Kills in the dataset
+  tabSlug: null
+  tileSlug: kills-headline
+  type: saved_chart
+  w: 12
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Share of kills that are headshots
+    chartSlug: headshot-rate-headline
+    hideTitle: false
+    title: Kills by headshot
+  tabSlug: null
+  tileSlug: headshot-rate-headline
+  type: saved_chart
+  w: 12
+  x: 12
+  y: 4
+- h: 5
+  properties:
+    chartName: Share of kills made through smoke
+    chartSlug: through-smoke-headline
+    hideTitle: false
+    title: Kills through smoke
+  tabSlug: null
+  tileSlug: through-smoke-headline
+  type: saved_chart
+  w: 12
+  x: 24
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: Which weapons get the kills?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 11
+  properties:
+    chartName: The weapons that get the kills
+    chartSlug: kills-by-weapon
+    hideTitle: false
+    title: The weapons that get the kills
+  tabSlug: null
+  tileSlug: kills-by-weapon
+  type: saved_chart
+  w: 16
+  x: 0
+  y: 10
+- h: 11
+  properties:
+    chartName: Headshot rate by kind of weapon
+    chartSlug: headshot-rate-by-weapon-type
+    hideTitle: false
+    title: Headshot rate by kind of weapon
+  tabSlug: null
+  tileSlug: headshot-rate-by-weapon-type
+  type: saved_chart
+  w: 10
+  x: 16
+  y: 10
+- h: 11
+  properties:
+    chartName: Typical kill distance by kind of weapon
+    chartSlug: kill-distance-by-weapon-type
+    hideTitle: false
+    title: Typical kill distance by kind of weapon
+  tabSlug: null
+  tileSlug: kill-distance-by-weapon-type
+  type: saved_chart
+  w: 10
+  x: 26
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: What does a kill pay?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 21
+- h: 9
+  properties:
+    chartName: Money earned from kills
+    chartSlug: kill-money-headline
+    hideTitle: false
+    title: Money earned from kills
+  tabSlug: null
+  tileSlug: kill-money-headline
+  type: saved_chart
+  w: 8
+  x: 0
+  y: 22
+- h: 9
+  properties:
+    chartName: What the kills paid, by weapon
+    chartSlug: kill-money-by-weapon
+    hideTitle: false
+    title: What the kills paid, by weapon
+  tabSlug: null
+  tileSlug: kill-money-by-weapon
+  type: saved_chart
+  w: 14
+  x: 8
+  y: 22
+- h: 9
+  properties:
+    chartName: What each kind of buy kills with
+    chartSlug: kills-by-buy-type
+    hideTitle: false
+    title: What each kind of buy kills with
+  tabSlug: null
+  tileSlug: kills-by-buy-type
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 22
+- h: 10
+  properties:
+    chartName: Weapon prices, kill rewards and kills
+    chartSlug: weapon-prices-and-kills
+    hideTitle: false
+    title: Weapon prices, kill rewards and kills
+  tabSlug: null
+  tileSlug: weapon-prices-and-kills
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 31
+- h: 1
+  properties:
+    showDivider: false
+    text: How are grenades used?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 41
+- h: 9
+  properties:
+    chartName: Grenades thrown per round, by side
+    chartSlug: grenades-per-round
+    hideTitle: false
+    title: Grenades thrown per round, by side
+  tabSlug: null
+  tileSlug: grenades-per-round
+  type: saved_chart
+  w: 16
+  x: 0
+  y: 42
+- h: 9
+  properties:
+    chartName: When in the round grenades are thrown
+    chartSlug: when-grenades-are-thrown
+    hideTitle: false
+    title: When in the round grenades are thrown
+  tabSlug: null
+  tileSlug: when-grenades-are-thrown
+  type: saved_chart
+  w: 20
+  x: 16
+  y: 42
+- h: 1
+  properties:
+    showDivider: false
+    text: Where does the bomb go down?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 51
+- h: 9
+  properties:
+    chartName: Which bomb site attackers choose, by map
+    chartSlug: bomb-site-choice
+    hideTitle: false
+    title: Which bomb site attackers choose, by map
+  tabSlug: null
+  tileSlug: bomb-site-choice
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 52
+- h: 9
+  properties:
+    chartName: How often attackers win once the bomb is planted
+    chartSlug: win-rate-after-planting
+    hideTitle: false
+    title: How often attackers win once the bomb is planted
+  tabSlug: null
+  tileSlug: win-rate-after-planting
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 52
+verification: null
+version: 1

@@ -1,0 +1,39 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_rounds_average_round_seconds
+    optionValues:
+      label: Seconds in an average round
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#6a4ce2'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: Average seconds from the moment players can move to the moment the round is decided. A round
+  can last at most 1 minute 55 seconds, plus 40 seconds if the bomb is planted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_rounds
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_average_round_seconds
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Average round length
+slug: round-length-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_average_round_seconds
+tableName: fct_rounds
+verification: null
+version: 1

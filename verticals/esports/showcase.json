@@ -1,0 +1,11 @@
+{
+  "api_keys": [],
+  "cron": "45 10 * * 1",
+  "dataset": "lightdash_demo_esports",
+  "lightdash_project_uuid": "8722b7a9-f2e8-4c31-af55-20252da1f5d1",
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "esports",
+  "slug": "esports",
+  "title": "Esports",
+  "workflows": "own"
+}

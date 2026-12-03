@@ -1,0 +1,24 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64
+  # Ids and codes copied from WEAPON_IDS in the dataset's own code:
+  # https://github.com/AnirudhhRamesh/CounterStrike-Dataset/blob/HEAD/src/CounterStrike/dataset/labels/events.py
+  # The names and types are ours. Every knife skin is called "Knife".
+  - name: weapons
+    description: One row per weapon id used in the dataset, with a readable name and a type.
+    config:
+      column_types:
+        weapon_id: int64
+    columns:
+      - name: weapon_id
+        data_tests: [unique, not_null]
+      - name: weapon_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Pistol, SMG, Rifle, Sniper rifle, Shotgun, Machine gun, Grenade, Knife, Equipment]

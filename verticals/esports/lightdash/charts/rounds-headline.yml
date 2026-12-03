@@ -1,0 +1,39 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: fct_rounds_rounds
+    optionValues:
+      label: Professional rounds
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      valueColor: '#2b2d42'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-rounds-are-won
+description: Every round here was played by professional teams and kept by the dataset's author. Changes
+  with the map chosen at the top.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions: []
+  exploreName: fct_rounds
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_rounds_rounds
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Rounds in the dataset
+slug: rounds-headline
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_rounds_rounds
+tableName: fct_rounds
+verification: null
+version: 1

@@ -1,0 +1,58 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_win_rate
+      splitBy: fct_round_sides_side_label
+      x: fct_round_sides_previous_round_result
+    optionValues:
+      barBorderRadius: 4
+      legendPosition: top
+      m1Name: Win rate
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      xAxisType: category
+      xName: ''
+      yName: Share of rounds won
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: Share of rounds a team wins, split by whether it won or lost the round before. Winning teams
+  keep better weapons and more money, so wins tend to follow wins.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_previous_round_result
+  - fct_round_sides_side_label
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: 90b46b4f-ea31-592d-aa79-dab37c902d4a
+        operator: notNull
+        target:
+          fieldId: fct_round_sides_previous_round_result
+        values: []
+      id: 27fe8976-292c-59e7-93a8-3c7b33525800
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_win_rate
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Win rate after winning or losing the round before
+slug: win-rate-after-winning-or-losing
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_previous_round_result
+  - fct_round_sides_side_label
+  - fct_round_sides_win_rate
+tableName: fct_round_sides
+verification: null
+version: 1

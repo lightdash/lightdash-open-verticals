@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_round_sides_average_money_left
+      splitBy: fct_round_sides_side_label
+      x: fct_round_sides_round_number
+    optionValues:
+      legendPosition: top
+      lineWidth: 2.5
+      m1Name: Money left
+      markLineLabel: none
+      markLineType: custom
+      markLineValue: '12.5'
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: Attackers (T)=attackers=#e0a030; Defenders (CT)=defenders=#4f8fd6
+      xAxisType: category
+      xName: Round
+      yName: Money left between five players ($)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: economy-and-buys
+description: Average money a side's five players have left between them once buy time ends, for each round
+  of regulation play. Money builds up through each half and resets when teams swap sides after round 12.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_round_sides_round_number
+  - fct_round_sides_side_label
+  exploreName: fct_round_sides
+  filters:
+    dimensions:
+      and:
+      - id: 22fb6d7a-9932-5516-84a8-15cfd8e61231
+        operator: equals
+        target:
+          fieldId: fct_round_sides_is_overtime
+        values:
+        - false
+      - id: d3f60a4b-52d4-54fa-ae79-fdd421f457c7
+        operator: lessThanOrEqual
+        target:
+          fieldId: fct_round_sides_round_number
+        values:
+        - 24
+      id: 06540153-c40e-5f8d-8dda-b771bf1aa297
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_round_sides_average_money_left
+  sorts:
+  - descending: false
+    fieldId: fct_round_sides_round_number
+  tableCalculations: []
+  timezone: project_timezone
+name: Money left after buying, by round
+slug: money-left-by-round
+spaceSlug: esports
+tableConfig:
+  columnOrder:
+  - fct_round_sides_round_number
+  - fct_round_sides_side_label
+  - fct_round_sides_average_money_left
+tableName: fct_round_sides
+verification: null
+version: 1
