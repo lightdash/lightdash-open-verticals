@@ -22,12 +22,26 @@ config:
               | Westminster, £861,000 | West Dunbartonshire, £132,000 |
               | Richmond upon Thames, £796,000 | Hull, £135,000 |
 
-              The map shows the average price in every council in September 2026. The darker the council, the dearer its homes.
-        - id: map
-          type: markdown
+              Average price in each council, September 2026, from the UK House Price Index.
+        - id: headline-numbers
+          type: metrics
           config:
-            content: |-
-              ![Average house price in every UK council, September 2026. Darker councils cost more, with the darkest around London.](https://raw.githubusercontent.com/lightdash/lightdash-open-verticals/main/verticals/housing/assets/homepage-uk-price-map-v2.png)
+            title: The numbers right now
+            items:
+              - tableName: fct_house_price_index
+                metricName: uk_average_price
+                label: UK average house price
+              - tableName: fct_rents
+                metricName: uk_average_rent
+                label: UK average monthly rent
+                flipColors: true
+              - tableName: fct_interest_rates
+                metricName: bank_rate_average
+                label: Bank of England Bank Rate (%)
+              - tableName: fct_house_price_index
+                metricName: council_price_gap_times
+                label: Dearest council against the cheapest
+                flipColors: true
     - id: hero
       blocks:
         - id: ask
@@ -51,27 +65,6 @@ config:
               - type: dashboard
                 dashboardSlug: about-the-data
                 label: About the data
-    - id: numbers
-      blocks:
-        - id: headline-numbers
-          type: metrics
-          config:
-            title: The numbers right now
-            items:
-              - tableName: fct_house_price_index
-                metricName: uk_average_price
-                label: UK average house price
-              - tableName: fct_rents
-                metricName: uk_average_rent
-                label: UK average monthly rent
-                flipColors: true
-              - tableName: fct_interest_rates
-                metricName: bank_rate_average
-                label: Bank of England Bank Rate (%)
-              - tableName: fct_house_price_index
-                metricName: council_price_gap_times
-                label: Dearest council against the cheapest
-                flipColors: true
     - id: story
       blocks:
         - id: start-here
