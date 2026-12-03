@@ -14,7 +14,8 @@ DBT_FLAGS := --project-dir dbt --profiles-dir profiles
 LD := lightdash
 LIGHTDASH_DIR := lightdash
 # Always name the project, so a deploy never lands in whichever project the CLI last used.
-LIGHTDASH_PROJECT ?= 15d47cff-3f24-491a-b012-33223c62a359
+# Set it to your project UUID: export LIGHTDASH_PROJECT=... (the weekly refresh sets it from the environment's secret).
+LIGHTDASH_PROJECT ?=
 SOURCE ?=
 FORCE ?=
 
@@ -72,29 +73,33 @@ content: ## Write charts and dashboards from lightdash/build_content.py
 lint: ## Lint Lightdash charts and dashboards
 	@if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) lint ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 
+.PHONY: require-project
+require-project:
+	$(if $(LIGHTDASH_PROJECT),,$(error Set LIGHTDASH_PROJECT to the UUID of your Lightdash project (see the README)))
+
 .PHONY: deploy
 .PHONY: deploy-once
-deploy-once: registry
+deploy-once: require-project registry
 	@$(LD_AUTH) cd dbt && $(LD) deploy --project $(LIGHTDASH_PROJECT) --profiles-dir ../profiles --select tag:lightdash
 
 # A deploy that cannot read the warehouse column types types every column as text and still succeeds, which
 # breaks date and boolean filters. Check the deployed types and deploy once more if they were lost.
-deploy: ## Deploy the semantic layer to Lightdash
+deploy: require-project ## Deploy the semantic layer to Lightdash
 	@$(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once
 	@$(LD_AUTH) python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)" || { echo "the deploy lost the warehouse column types; deploying again" >&2; \
 	  $(MAKE) --no-print-directory -f $(firstword $(MAKEFILE_LIST)) deploy-once && python3 $(LIGHTDASH_DIR)/check_deploy_types.py "$(LIGHTDASH_PROJECT)"; }
 
 .PHONY: upload
-upload: ## Upload charts and dashboards to Lightdash
+upload: require-project ## Upload charts and dashboards to Lightdash
 	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 
 .PHONY: check
-check: ## Run every dashboard chart with the cache cleared; fails on errors or empty charts
+check: require-project ## Run every dashboard chart with the cache cleared; fails on errors or empty charts
 	@$(LD_AUTH) cd $(LIGHTDASH_DIR) && python3 check_charts.py $(LIGHTDASH_PROJECT)
 
 # Homepages need Admin on the project too, so LIGHTDASH_API_KEY must have it (the workflow publishes them on main).
 .PHONY: upload-homepages
-upload-homepages: ## Upload and publish the homepages in lightdash/homepages (CI does this on main)
+upload-homepages: require-project ## Upload and publish the homepages in lightdash/homepages (CI does this on main)
 	@$(LD_AUTH) if [ -z "$$(python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names)" ]; then \
 	  echo "no homepages"; else python3 $(LIGHTDASH_DIR)/check_chart_types.py --homepage-names | tr '\n' '\0' | \
 	  xargs -0 sh -c '$(LD) upload --homepages "$$@" --publish --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)' _; fi
@@ -102,7 +107,7 @@ upload-homepages: ## Upload and publish the homepages in lightdash/homepages (CI
 # Chart type uploads need Admin on the project, so LIGHTDASH_API_KEY must have it (the chart-types workflow
 # does this on every change on main; run it by hand only to try a chart type before merging).
 .PHONY: upload-chart-types
-upload-chart-types: ## Upload the custom chart types, then wait for each build (CI does this on main)
+upload-chart-types: require-project ## Upload the custom chart types, then wait for each build (CI does this on main)
 	@$(LD_AUTH) $(LD) upload --chart-types-only --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR) \
 	  && python3 $(LIGHTDASH_DIR)/check_chart_types.py $(LIGHTDASH_PROJECT)
 
