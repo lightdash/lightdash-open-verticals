@@ -175,9 +175,20 @@ jobs:
         run: make deploy
 
       - name: Upload charts and dashboards
+        id: upload
         env:
           LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
         run: make upload
+
+      # A data app upload makes a new app version without a thumbnail, so post them straight away instead of waiting
+      # for Admin, which runs only after every vertical in this run has finished. The refresh token can edit apps.
+      - name: Set data app thumbnails
+        if: always() && steps.upload.outcome == 'success'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.LIGHTDASH_API_KEY }}
+        run: |
+          if ! ls lightdash/apps/*/thumbnail.png >/dev/null 2>&1 || [ ! -f lightdash/check_chart_types.py ]; then echo "no thumbnails"; exit 0; fi
+          python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
 
       # The same deploy and upload to the vertical's copy on demo.lightdash.com, through the demo's admin copy.
       # A demo-side failure must not fail the analytics refresh; demo-thyme's checks catch demo breakage.
@@ -198,6 +209,19 @@ jobs:
           LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
           LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
         run: make upload
+
+      # A data app upload makes a new app version without a thumbnail, so post them straight away instead of waiting
+      # for Admin, which runs only after every vertical in this run has finished. The refresh token can edit apps.
+      - name: Set data app thumbnails on the public demo
+        if: steps.demo.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.DEMO_LIGHTDASH_API_KEY }}
+          LIGHTDASH_URL: ${{ secrets.DEMO_LIGHTDASH_URL }}
+          LIGHTDASH_PROJECT: ${{ secrets.DEMO_LIGHTDASH_PROJECT_UUID }}
+        run: |
+          if ! ls lightdash/apps/*/thumbnail.png >/dev/null 2>&1 || [ ! -f lightdash/check_chart_types.py ]; then echo "no thumbnails"; exit 0; fi
+          python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
 
       # The checks below run only for verticals whose Makefile has the target.
       - name: Run every dashboard chart fresh
