@@ -1,0 +1,87 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: "#1f6f8b"
+          encode:
+            xRef:
+              field: fct_house_price_index_month_month
+            yRef:
+              field: fct_house_price_index_existing_owner_average_price
+          name: Existing owners
+          showSymbol: false
+          type: line
+        - color: "#e0a100"
+          encode:
+            xRef:
+              field: fct_house_price_index_month_month
+            yRef:
+              field: fct_house_price_index_first_time_buyer_average_price
+          name: First-time buyers
+          showSymbol: false
+          type: line
+      xAxis:
+        - name: Month
+      yAxis:
+        - min: "0"
+          name: Average price (official)
+    layout:
+      showGridY: true
+      showIncompletePeriod: false
+      xField: fct_house_price_index_month_month
+      yField:
+        - fct_house_price_index_first_time_buyer_average_price
+        - fct_house_price_index_existing_owner_average_price
+  type: cartesian
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  Official average prices from the UK House Price Index, which adjusts for the
+  mix of homes sold, so they differ from the median prices elsewhere on this
+  page. Figures by buyer type start in 2012. The latest months are estimates and
+  get revised. Always shows England and Wales as a whole: only the sale date
+  filter changes this chart.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_house_price_index_month_month
+  exploreName: fct_house_price_index
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e19
+          operator: equals
+          target:
+            fieldId: fct_house_price_index_area_name
+          values:
+            - England and Wales
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e1a
+          operator: notNull
+          target:
+            fieldId: fct_house_price_index_first_time_buyer_price
+          values: []
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e18
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_house_price_index_first_time_buyer_average_price
+    - fct_house_price_index_existing_owner_average_price
+  sorts:
+    - descending: false
+      fieldId: fct_house_price_index_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average price paid by first-time buyers and existing owners, England and Wales
+slug: average-price-by-buyer-type
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_house_price_index_month_month
+    - fct_house_price_index_first_time_buyer_average_price
+    - fct_house_price_index_existing_owner_average_price
+tableName: fct_house_price_index
+verification: null
+version: 1

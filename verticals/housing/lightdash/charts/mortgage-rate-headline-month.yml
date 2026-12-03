@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue2: fct_interest_rates_fixed_2yr_mortgage_rate__pop__month_12__a1m2r3
+      time: fct_interest_rates_period_start_month
+      value: fct_interest_rates_fixed_2yr_mortgage_rate
+    optionValues:
+      colorSparklineByTrend: false
+      comparison2Format: raw
+      comparison2Label: points on a year earlier
+      comparisonDecimals: 2
+      comparisonFormat: raw
+      comparisonLabel: points on last month
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Two-year fixed rate, {fct_interest_rates_period_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#1f6f8b"
+      valueAggregation: latest
+      valueSuffix: "%"
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  The Bank of England's quoted rate for a two-year fixed mortgage at 75% loan
+  to value, in the latest month it has published. The same for the whole UK,
+  so the local authority filter does not change it. The line shows every month
+  since January 1995.
+metricQuery:
+  additionalMetrics:
+    - baseMetricId: fct_interest_rates_fixed_2yr_mortgage_rate
+      generationType: periodOverPeriod
+      granularity: MONTH
+      hidden: false
+      label: Two-year fixed mortgage rate (12 months ago)
+      name: fixed_2yr_mortgage_rate__pop__month_12__a1m2r3
+      periodOffset: 12
+      round: 2
+      sql: ${TABLE}.fixed_2yr_75ltv
+      table: fct_interest_rates
+      timeDimensionId: fct_interest_rates_period_start_month
+      type: average
+  customDimensions: []
+  dimensions:
+    - fct_interest_rates_period_start_month
+  exploreName: fct_interest_rates
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000202
+          operator: notNull
+          target:
+            fieldId: fct_interest_rates_fixed_2yr_75ltv
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000201
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_interest_rates_fixed_2yr_mortgage_rate
+    - fct_interest_rates_fixed_2yr_mortgage_rate__pop__month_12__a1m2r3
+  sorts:
+    - descending: true
+      fieldId: fct_interest_rates_period_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Two-year fixed mortgage rate, latest month
+slug: mortgage-rate-headline-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_interest_rates_period_start_month
+    - fct_interest_rates_fixed_2yr_mortgage_rate
+    - fct_interest_rates_fixed_2yr_mortgage_rate__pop__month_12__a1m2r3
+tableName: fct_interest_rates
+verification: null
+version: 1

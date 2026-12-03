@@ -1,0 +1,150 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      grid:
+        containLabel: true
+      legend:
+        show: true
+      series:
+        - color: "#5b3a29"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_before_1900
+          label:
+            position: right
+            show: true
+          name: Before 1900
+          type: bar
+        - color: "#8c5a3c"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_1900_1929
+          label:
+            position: right
+            show: true
+          name: 1900 to 1929
+          type: bar
+        - color: "#c8553d"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_1930_1949
+          label:
+            position: right
+            show: true
+          name: 1930 to 1949
+          type: bar
+        - color: "#e39b3b"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_1950_1975
+          label:
+            position: right
+            show: true
+          name: 1950 to 1975
+          type: bar
+        - color: "#9cc5d4"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_1976_1990
+          label:
+            position: right
+            show: true
+          name: 1976 to 1990
+          type: bar
+        - color: "#1f6f8b"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_1991_2006
+          label:
+            position: right
+            show: true
+          name: 1991 to 2006
+          type: bar
+        - color: "#2e7d5b"
+          encode:
+            xRef:
+              field: dim_neighbourhood_energy_certificates_snapshot_label
+            yRef:
+              field: dim_neighbourhood_share_property_age_2007_onwards
+          label:
+            position: right
+            show: true
+          name: 2007 onwards
+          type: bar
+      xAxis:
+        - name: Certificates lodged up to
+      yAxis:
+        - name: Share of homes with a construction age
+    layout:
+      flipAxes: true
+      showIncompletePeriod: false
+      xField: dim_neighbourhood_energy_certificates_snapshot_label
+      yField:
+        - dim_neighbourhood_share_property_age_before_1900
+        - dim_neighbourhood_share_property_age_1900_1929
+        - dim_neighbourhood_share_property_age_1930_1949
+        - dim_neighbourhood_share_property_age_1950_1975
+        - dim_neighbourhood_share_property_age_1976_1990
+        - dim_neighbourhood_share_property_age_1991_2006
+        - dim_neighbourhood_share_property_age_2007_onwards
+  type: cartesian
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The share of homes built in each period, as the assessor recorded it (an age
+  band, or a year on newer certificates), from the newest certificate of every
+  home with an energy performance certificate in the register snapshot named on
+  the bar (MHCLG, placed by the home's property reference number), worked out
+  from the totals of the neighbourhoods in view; neighbourhoods where fewer than
+  10 homes have a construction age are left out. Not every home has a
+  certificate: one not sold, let or built since 2008 may have none, so these are
+  about three quarters of homes. Shows England and Wales until a local authority
+  is chosen, then its neighbourhoods only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_property_age_before_1900
+    - dim_neighbourhood_share_property_age_1900_1929
+    - dim_neighbourhood_share_property_age_1930_1949
+    - dim_neighbourhood_share_property_age_1950_1975
+    - dim_neighbourhood_share_property_age_1976_1990
+    - dim_neighbourhood_share_property_age_1991_2006
+    - dim_neighbourhood_share_property_age_2007_onwards
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Homes by when they were built, energy certificate snapshot
+slug: property-age-mix
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+    - dim_neighbourhood_share_property_age_before_1900
+    - dim_neighbourhood_share_property_age_1900_1929
+    - dim_neighbourhood_share_property_age_1930_1949
+    - dim_neighbourhood_share_property_age_1950_1975
+    - dim_neighbourhood_share_property_age_1976_1990
+    - dim_neighbourhood_share_property_age_1991_2006
+    - dim_neighbourhood_share_property_age_2007_onwards
+tableName: dim_neighbourhood
+verification: null
+version: 1

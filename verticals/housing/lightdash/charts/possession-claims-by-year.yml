@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_possessions_landlord_possession_claims
+      m2: fct_possessions_mortgage_possession_claims
+      x: dim_local_authority_year_year_start_year
+    optionValues:
+      legendPosition: top
+      m1Color: "#c8553d"
+      m1Name: Claims by landlords
+      m2Color: "#1f6f8b"
+      m2Name: Claims by mortgage lenders
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Year
+      xTimeFormat: "{yyyy}"
+      yIntegerTicks: true
+      yName: Possession claims
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Court claims to take back a home each calendar year, by landlords (private,
+  social and accelerated together) and by mortgage lenders. England and Wales,
+  2003 onwards; the current year is left out until all four quarters are
+  published. The low 2020 and 2021 figures follow the pause on possession
+  cases during the pandemic. With no local authority chosen it adds up every local authority,
+  about 1% short of the national totals because some court records are not
+  placed in an authority.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_year_start_year
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000001202
+          operator: equals
+          target:
+            fieldId: fct_possessions_quarters_published_in_year
+          values:
+            - 4
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000001201
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_possessions_landlord_possession_claims
+    - fct_possessions_mortgage_possession_claims
+  sorts:
+    - descending: false
+      fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Possession claims by landlords and mortgage lenders, by year since 2003
+slug: possession-claims-by-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_year_start_year
+    - fct_possessions_landlord_possession_claims
+    - fct_possessions_mortgage_possession_claims
+tableName: dim_local_authority_year
+verification: null
+version: 1

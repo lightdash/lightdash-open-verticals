@@ -1,0 +1,88 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue2: fct_sales_median_price__pop__month_12__71rmkv
+      time: fct_sales_sale_date_month
+      value: fct_sales_median_price
+    optionValues:
+      colorSparklineByTrend: false
+      comparison2Format: percentage
+      comparison2Label: on the same month a year earlier
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the previous month with sales
+      comparisonSource: previousPeriod
+      label: Median price, {fct_sales_sale_date_month}, standard sales unless the Sale category filter is changed
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#1f6f8b"
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The middle sale price of standard sales (ordinary sales at full market
+  value, the basis the ONS uses) in the latest month that is no longer marked
+  as still filling in: half of homes sold for less and half for more. Medians
+  here are close estimates, not exact. To include every sale, choose both
+  Standard and Additional in the Sale category filter. The first comparison is with the previous month
+  that had any sales, which is the month before unless filters leave months
+  empty. The second is with the same calendar month a year earlier and is left
+  out if that month had no sales. The line shows every month in view.
+metricQuery:
+  additionalMetrics:
+    - baseMetricId: fct_sales_median_price
+      format: "[$£]#,##0"
+      generationType: periodOverPeriod
+      granularity: MONTH
+      hidden: false
+      label: Median price (12 months ago)
+      name: median_price__pop__month_12__71rmkv
+      periodOffset: 12
+      sql: ${TABLE}.price_gbp
+      table: fct_sales
+      timeDimensionId: fct_sales_sale_date_month
+      type: median
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_month
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e50
+          operator: equals
+          target:
+            fieldId: fct_sales_sale_category
+          values:
+            - Standard
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e04
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e03
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_median_price
+    - fct_sales_median_price__pop__month_12__71rmkv
+  sorts:
+    - descending: true
+      fieldId: fct_sales_sale_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Median price in the latest month
+slug: median-price-headline-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_month
+    - fct_sales_median_price
+    - fct_sales_median_price__pop__month_12__71rmkv
+tableName: fct_sales
+verification: null
+version: 1

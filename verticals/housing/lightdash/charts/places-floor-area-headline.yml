@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: dim_neighbourhood_sum_energy_certificates_count
+      value: dim_neighbourhood_median_of_neighbourhood_median_floor_areas
+    optionValues:
+      customValueSize: 40
+      label: >-
+        m², the middle of the neighbourhoods' medians; certificates lodged up to
+        {dim_neighbourhood_energy_certificates_snapshot_label}
+      labelSize: 14
+      labelTransform: none
+      secondaryLabel: homes with a certificate
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  The median floor area of homes in square metres, as the middle of the
+  neighbourhoods' own medians: half the neighbourhoods in view have a larger
+  median, half smaller. Each neighbourhood's median comes from the newest
+  certificate of every home with an energy performance certificate and a floor
+  area in the register snapshot named on the tile (MHCLG, placed by the home's
+  property reference number); neighbourhoods where fewer than 10 homes have a
+  floor area have no median. Below it, the number of homes with a certificate,
+  about three quarters of homes: one not sold, let or built since 2008 may have
+  none. Shows England and Wales until a local authority is chosen, then its
+  neighbourhoods only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_median_of_neighbourhood_median_floor_areas
+    - dim_neighbourhood_sum_energy_certificates_count
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Median floor area of homes, energy certificate snapshot
+slug: places-floor-area-headline
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_energy_certificates_snapshot_label
+    - dim_neighbourhood_median_of_neighbourhood_median_floor_areas
+    - dim_neighbourhood_sum_energy_certificates_count
+tableName: dim_neighbourhood
+verification: null
+version: 1

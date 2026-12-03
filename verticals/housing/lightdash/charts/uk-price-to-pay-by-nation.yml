@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_local_authority_year_typical_price_to_pay_ratio
+      splitBy: dim_local_authority_country
+      x: dim_local_authority_year_year_start_year
+    optionValues:
+      legendPosition: top
+      m1Name: Years of pay
+      seriesType: line
+      showLegend: true
+      splitColorGroups: England=England=#1f6f8b; Wales=Wales=#c8553d; Scotland=Scotland=#2e7d5b; Northern
+        Ireland=Northern=#9cc5d4
+      xAxisType: time
+      xName: Year
+      xTimeFormat: '{yyyy}'
+      yName: Years of pay
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: across-the-uk
+description: 'For each council, the median sale price in the calendar year divided by the median yearly
+  pay of the people who live there; the line follows the middle council of each nation. England, Wales
+  and Scotland (the pay figures have no Northern Irish councils). Prices: HM Land Registry and Registers
+  of Scotland; pay: ONS. Not the ONS affordability ratio, which uses workplace pay.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_year_year_start_year
+  - dim_local_authority_country
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009021
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_price_to_pay_ratio
+        values: []
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000009022
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_local_authority_year_year
+        values:
+        - 2004
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000009023
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - dim_local_authority_year_typical_price_to_pay_ratio
+  sorts:
+  - descending: false
+    fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Years of pay to buy a home in the typical council, by nation
+slug: uk-price-to-pay-by-nation
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_year_year_start_year
+  - dim_local_authority_country
+  - dim_local_authority_year_typical_price_to_pay_ratio
+tableName: dim_local_authority_year
+verification: null
+version: 1

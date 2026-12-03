@@ -1,0 +1,99 @@
+chartConfig:
+  config:
+    colorRange:
+      - "#f6c9a8"
+      - "#e07b4f"
+      - "#c8553d"
+      - "#7a2a1a"
+    customGeoJsonUrl: >-
+      https://services1.arcgis.com/ESMARspQHYMw9BZ9/arcgis/rest/services/Local_Authority_Districts_May_2026_Boundaries_UK_BUC/FeatureServer/0/query/boundaries.geojson?where=LAD26CD%20LIKE%20%27E%25%27%20OR%20LAD26CD%20LIKE%20%27W%25%27&outFields=LAD26CD,LAD26NM&outSR=4326&geometryPrecision=4&f=geojson
+    dataLayerOpacity: 0.9
+    defaultCenterLat: 52.9
+    defaultCenterLon: -2.3
+    defaultZoom: 6
+    fieldConfig:
+      agg_neighbourhood_crimes_per_1000_residents:
+        label: Crimes per 1,000 residents
+        visible: true
+      agg_neighbourhood_sum_crimes_last_12_months:
+        label: Crimes, 12 months
+        visible: true
+      crime_rank:
+        label: Crime rate rank, 100 = highest
+        visible: true
+      dim_neighbourhood_local_authority_code:
+        visible: false
+      dim_neighbourhood_local_authority_name:
+        label: Local authority
+        visible: true
+    geoJsonPropertyKey: LAD26CD
+    locationFieldId: dim_neighbourhood_local_authority_code
+    locationType: area
+    mapType: custom
+    noDataColor: "#b8bec6"
+    showLegend: true
+    tileBackground: light
+    valueFieldId: crime_rank
+  type: map
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  Street crimes and anti-social behaviour reported to the police over the latest
+  12 months published, per 1,000 residents (ONS mid-year estimates), in each
+  local authority in England and Wales. Darker areas have more crime for their
+  population: the colour shows where a council ranks among all councils with a
+  figure, from 0 (least) to 100 (most), so the City of London and Westminster,
+  with many visitors and few residents, do not wash out the rest. Hover for the
+  rate itself. Greater Manchester is not published: its police force has
+  published none of these months. A force with a month missing is left out too,
+  so its councils show no figure, never zero. British Transport Police has
+  published none since February 2025, so railway crimes are not in these
+  figures. Grey councils have no figure. This map always shows every council:
+  the local authority filter does not apply. Boundaries: Office for National
+  Statistics.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_local_authority_code
+    - dim_neighbourhood_local_authority_name
+  exploreName: dim_neighbourhood
+  filters:
+    metrics:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003015
+          operator: notNull
+          target:
+            fieldId: agg_neighbourhood_crimes_per_1000_residents
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000003016
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_sum_crimes_last_12_months
+  sorts:
+    - descending: true
+      fieldId: agg_neighbourhood_crimes_per_1000_residents
+  tableCalculations:
+    - displayName: Crime rate rank, 100 = highest
+      name: crime_rank
+      sql: >-
+        round(100 * percent_rank() over (order by
+        ${agg_neighbourhood.crimes_per_1000_residents}))
+  timezone: project_timezone
+name: >-
+  Crimes per 1,000 residents by local authority, latest 12 months, England and
+  Wales
+slug: crime-rate-by-local-authority-map
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_local_authority_code
+    - dim_neighbourhood_local_authority_name
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_sum_crimes_last_12_months
+    - crime_rank
+tableName: dim_neighbourhood
+verification: null
+version: 1

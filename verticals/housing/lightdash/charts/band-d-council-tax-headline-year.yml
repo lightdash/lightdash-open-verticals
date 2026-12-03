@@ -1,0 +1,91 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_council_tax_levels_financial_year_start_year
+      value: fct_council_tax_levels_published_band_d_council_tax
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: "{fct_council_tax_levels_area_name_current}, year on year"
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Band D bill, England or the English council chosen. None for Welsh councils
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: var(--ld-ink, #1a1b1e)
+      rule1Operator: gte
+      rule1Threshold: "-1000000000000"
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#1f6f8b"
+      valueAggregation: latest
+      valueColor: var(--ld-gray-4, #ced4da)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  The yearly council tax bill for a Band D home, including county, police,
+  fire and parish charges, for the latest financial year (April to March), as
+  published by the housing ministry. England only: Welsh councils are not in
+  this source, so this tile shows a dash for a Welsh council. With no local
+  authority chosen it is the ministry's average for England; choose one to see
+  that council's own bill. 1995-96 onwards; the line shows every year.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_council_tax_levels_financial_year_start_year
+    - fct_council_tax_levels_period_label
+    - fct_council_tax_levels_area_name_current
+  exploreName: fct_council_tax_levels
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000402
+          operator: equals
+          target:
+            fieldId: fct_council_tax_levels_area_name_current
+          values:
+            - England
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000403
+          operator: equals
+          target:
+            fieldId: fct_council_tax_levels_area_level_label
+          values:
+            - Local authority
+            - Country
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000404
+          operator: equals
+          target:
+            fieldId: fct_council_tax_levels_is_predecessor_area
+          values:
+            - false
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000405
+          operator: notNull
+          target:
+            fieldId: fct_council_tax_levels_band_d_whole_area_gbp
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000401
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_council_tax_levels_published_band_d_council_tax
+  sorts:
+    - descending: true
+      fieldId: fct_council_tax_levels_financial_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Band D council tax, latest year, England only
+slug: band-d-council-tax-headline-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_council_tax_levels_financial_year_start_year
+    - fct_council_tax_levels_period_label
+    - fct_council_tax_levels_area_name_current
+    - fct_council_tax_levels_published_band_d_council_tax
+tableName: fct_council_tax_levels
+verification: null
+version: 1

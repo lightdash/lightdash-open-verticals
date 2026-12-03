@@ -1,0 +1,107 @@
+models:
+  - name: agg_local_authority_monthly
+    description: "One row per local authority and month. Every registered sale counted from the sale file, with the official index beside it. Faster than the full sales table for area trends."
+    meta:
+      metrics:
+        area_sales_count:
+          type: sum
+          label: "Sales"
+          description: "Number of home sales, all sale categories. Matches Sales on the home sales table."
+        area_median_price:
+          type: median
+          label: "Median of monthly median prices"
+          description: "The middle value of the monthly median prices in view. For one area and one month it is that month's median. Medians here are close estimates, not exact."
+        area_average_price:
+          type: number
+          label: "Average price"
+          description: "Total sale value divided by the number of sales."
+        area_new_build_share:
+          type: number
+          label: "New-build share"
+          description: "Share of sales that were newly built homes."
+        area_total_sale_value:
+          type: sum
+          label: "Total sale value"
+          description: "Sum of all prices paid."
+        area_index_sales_volume:
+          type: sum
+          label: "Sales (official index)"
+          description: "Number of sales counted by the official index. Compare with Standard sales to see how closely the two sources agree."
+        area_standard_sales_count:
+          type: sum
+          label: "Standard sales"
+          description: "Number of standard sales. This is what the official index counts, so compare it with Sales (official index)."
+        area_new_build_sales_count:
+          type: sum
+          label: "New-build sales"
+          description: "Number of sales of newly built homes."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${agg_local_authority_monthly.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: month
+        label: "Month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: month_year
+        label: "Month year"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: month_month
+        label: "Month month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: price_index
+        label: "Price index (official)"
+        description: "Official house price index for the area and month, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: month_quarter
+        label: "Month quarter"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: is_provisional
+        label: "Month still filling in"
+        description: "True for the two most recent months, which are far from complete."
+        meta:
+          dimension:
+            type: boolean
+      - name: median_price_gbp
+        label: "Median price"
+        description: "Median price in the area and month."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the local authority."
+        meta:
+          dimension:
+            type: string
+      - name: is_subject_to_revision
+        label: "Counts still rising (last 12 months)"
+        description: "True for the twelve most recent months, whose sales counts keep rising as late registrations arrive."
+        meta:
+          dimension:
+            type: boolean
+      - name: index_annual_change_pct
+        label: "Annual change (official, %)"
+        description: "Official change in average price over 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: index_average_price_gbp
+        label: "Average price (official)"
+        description: "Official mix-adjusted average price for the area and month."
+        meta:
+          dimension:
+            type: number

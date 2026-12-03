@@ -1,0 +1,75 @@
+{
+ "base_path": "/government/statistical-data-sets/live-tables-on-council-tax",
+ "title": "Live tables on Council Tax",
+ "public_updated_at": "2026-05-13T09:47:19+01:00",
+ "details": {
+  "attachments": [
+   {
+    "accessible": true,
+    "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "69c28618cfa346b9d4704b76",
+      "filename": "CT_per_dwelling_2026-27.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 183158,
+    "filename": "CT_per_dwelling_2026-27.ods",
+    "id": "9285673",
+    "isbn": "",
+    "title": "Average Council Tax per dwelling 1993 onwards",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/69c28618cfa346b9d4704b76/CT_per_dwelling_2026-27.ods"
+   },
+   {
+    "accessible": true,
+    "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "69e8ab2d9ca985145673b826",
+      "filename": "Band_D_2026-27.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 1175783,
+    "filename": "Band_D_2026-27.ods",
+    "id": "9285674",
+    "isbn": "",
+    "title": "Band D Council Tax figures 1993 onwards (revised)",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/69e8ab2d9ca985145673b826/Band_D_2026-27.ods"
+   },
+   {
+    "accessible": true,
+    "alternative_format_contact_email": "alternativeformats@communities.gov.uk",
+    "assets": [
+     {
+      "asset_manager_id": "69f3415cab602a88957eef37",
+      "filename": "2026-27_Local_precepting_authorities_in_England.ods"
+     }
+    ],
+    "attachment_type": "file",
+    "command_paper_number": "",
+    "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+    "file_size": 1105189,
+    "filename": "2026-27_Local_precepting_authorities_in_England.ods",
+    "id": "9285685",
+    "isbn": "",
+    "title": "Council Tax statistics for town and parish councils in England: 2026 to 2027",
+    "unique_reference": "",
+    "unnumbered_command_paper": false,
+    "unnumbered_hoc_paper": false,
+    "url": "https://assets.publishing.service.gov.uk/media/69f3415cab602a88957eef37/2026-27_Local_precepting_authorities_in_England.ods"
+   }
+  ]
+ }
+}

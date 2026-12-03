@@ -1,0 +1,111 @@
+models:
+  - name: fct_council_tax_levels
+    description: "Council tax bills set in England by financial year (April to March), 1993-94 to 2026-27: the average Band D bill and the average bill per dwelling, for billing authorities, counties, police, fire and combined authorities, and England. England only. Group by Local authority rather than by Area: twelve authorities appear under two spellings of their name in some years."
+    meta:
+      metrics:
+        band_d_council_tax:
+          type: average
+          label: "Band D council tax"
+          description: "Simple average of the whole-area Band D bill across the current billing authorities and years in view, not weighted by the number of homes, so it differs from England's published average. For one authority and one year it is the published figure. Leaves out abolished areas; for England use Published Band D council tax."
+        published_band_d_council_tax:
+          type: max
+          label: "Published Band D council tax (one area and year)"
+          description: "The whole-area Band D bill exactly as published, for any area including England. Right only when each row of the chart is one area and one financial year (group by Area and Financial year); otherwise it shows the highest bill in view."
+        average_council_tax_per_dwelling:
+          type: average
+          label: "Average council tax per dwelling"
+          description: "Simple average of the average bill per dwelling across the current billing authorities and years in view, not weighted. For one authority and one year it is the published figure."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_council_tax_levels.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published. Twelve authorities appear under two spellings in some years (each spelling carrying different measures), so grouping by this name gives a second row with an empty figure: group by Local authority (today's name, from the local authority table) instead."
+        meta:
+          dimension:
+            type: string
+      - name: period_label
+        label: "Financial year"
+        description: "The financial year, April to March, such as 2026-27."
+        meta:
+          dimension:
+            type: string
+      - name: area_level_label
+        label: "Area level"
+        description: "Kind of area: Local authority, County, Region, Country (England, Wales, Scotland or Northern Ireland on its own), National (a union of countries, such as the UK or England and Wales) or Other. The levels overlap, so compare areas of one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: area_name_current
+        label: "Area (today's name)"
+        description: "Today's name of the local authority for a row published under its current code, the same names the local authority filter offers (the publisher writes some differently, such as Hartlepool UA, and some under two spellings); the published name for every other row, such as England."
+        meta:
+          dimension:
+            type: string
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code exactly as the publisher gave it. An abolished authority keeps its old code."
+        meta:
+          dimension:
+            type: string
+      - name: is_predecessor_area
+        label: "Abolished area"
+        description: "True for a row published for an authority since abolished and matched to the one that replaced it. Its figures describe the old area, not today's, so the average metrics here leave these rows out; group by Area to see them."
+        meta:
+          dimension:
+            type: boolean
+      - name: financial_year_start
+        label: "Financial year start"
+        description: "First day of the financial year (1 April) as a date, for charts that need a date to draw a trend."
+        meta:
+          dimension:
+            type: date
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority the row belongs to; for an abolished authority, the one that replaced it. Empty for counties, regions, countries and old codes that cannot be matched."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (through the ONS code history), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: band_d_whole_area_gbp
+        label: "Band D bill (whole area)"
+        description: "Average Band D council tax for the whole area, including county, police, fire and parish precepts, in pounds. Band D is the middle band that bills are set from."
+        meta:
+          dimension:
+            type: number
+      - name: average_per_dwelling_gbp
+        label: "Average bill per dwelling"
+        description: "Total council tax charged in the area divided by its dwellings, in pounds, which reflects the mix of bands as well as the Band D rate."
+        meta:
+          dimension:
+            type: number
+      - name: financial_year_start_year
+        label: "Financial year start year"
+        description: "First day of the financial year (1 April) as a date, for charts that need a date to draw a trend."
+        meta:
+          dimension:
+            type: date
+      - name: publisher_area_level_label
+        label: "Kind of body"
+        description: "The ministry's own class of body: Local authority, County council, Police, Fire authority, Combined authority, Greater London Authority, England, or Group total (leave group totals out of comparisons). Police, fire and combined authorities set part of a bill but do not send bills, so their figures are not bills on their own."
+        meta:
+          dimension:
+            type: string
+      - name: band_d_excluding_parish_gbp
+        label: "Band D bill (authority only)"
+        description: "Band D council tax set by the authority itself, without parish precepts, in pounds. From 1996-97."
+        meta:
+          dimension:
+            type: number
+      - name: band_d_including_parish_gbp
+        label: "Band D bill (authority and parishes)"
+        description: "Band D council tax set by the authority itself, including parish precepts but not county, police or fire precepts, in pounds."
+        meta:
+          dimension:
+            type: number

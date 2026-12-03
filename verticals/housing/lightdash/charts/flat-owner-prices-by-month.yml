@@ -1,0 +1,63 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_flat_and_house_prices_monthly_flat_price
+      m2: agg_flat_and_house_prices_monthly_terraced_price
+      m3: agg_flat_and_house_prices_monthly_semi_detached_price
+      x: agg_flat_and_house_prices_month_month
+    optionValues:
+      legendPosition: top
+      m1Color: '#c8553d'
+      m1Name: Flat or maisonette
+      m2Color: '#8a8f98'
+      m2Name: Terraced house
+      m3Color: '#1f6f8b'
+      m3Name: Semi-detached house
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Average price, pounds
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'The average price of each kind of home by month, official house price
+  index (HM Land Registry and ONS). Across England and Wales the average flat costs
+  about the same as five years ago, around £182,000, while the average semi-detached
+  house has gone from about £344,000 to £381,000. Each line is the simple average
+  of the local authorities in view: England and Wales, or the region or authority
+  chosen at the top. Prices as paid, not adjusted for inflation.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_and_house_prices_month_month
+  exploreName: agg_flat_and_house_prices
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - agg_flat_and_house_prices_monthly_flat_price
+  - agg_flat_and_house_prices_monthly_terraced_price
+  - agg_flat_and_house_prices_monthly_semi_detached_price
+  sorts:
+  - descending: false
+    fieldId: agg_flat_and_house_prices_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average price of a flat, a terraced house and a semi-detached house, by month
+  since 2005
+slug: flat-owner-prices-by-month
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_and_house_prices_month_month
+  - agg_flat_and_house_prices_monthly_flat_price
+  - agg_flat_and_house_prices_monthly_terraced_price
+  - agg_flat_and_house_prices_monthly_semi_detached_price
+tableName: agg_flat_and_house_prices
+verification: null
+version: 1

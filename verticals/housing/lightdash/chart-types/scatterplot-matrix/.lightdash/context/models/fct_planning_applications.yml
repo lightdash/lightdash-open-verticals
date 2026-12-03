@@ -1,0 +1,609 @@
+models:
+  - name: fct_planning_applications
+    description: "Planning applications handled by district planning authorities in England, by calendar quarter from 1996: applications received, decided, withdrawn and delegated to officers, prior approvals for permitted development, certificates and enforcement. England only. There is no count of applications granted here; use Planning decisions by type for that. Abolished councils' counts are added into today's authorities."
+    meta:
+      metrics:
+        share_delegated:
+          type: number
+          label: "Share of decisions delegated"
+          description: "Decisions delegated to officers divided by applications decided, worked out from the two totals in view."
+        decisions_delegated:
+          type: sum
+          label: "Decisions delegated to officers"
+          description: "Decisions made by officers rather than a committee. Part of Applications decided, so never add the two."
+        total_applications_decided:
+          type: sum
+          label: "Applications decided"
+          description: "Planning applications decided, granted or refused. Over every row it is England's total; rows for national parks and development corporations are not linked to a local authority."
+        total_applications_received:
+          type: sum
+          label: "Applications received"
+          description: "Planning applications received. Over every row it is England's total; rows for national parks and development corporations are not linked to a local authority."
+        total_applications_withdrawn:
+          type: sum
+          label: "Applications withdrawn"
+          description: "Applications withdrawn, called in or turned away."
+        total_enforcement_notices_issued:
+          type: sum
+          label: "Enforcement notices issued"
+          description: "Enforcement notices issued, requiring a breach of planning control to be put right."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_planning_applications.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: notifications
+        label: "Notifications decided"
+        description: "Decisions on notifications (proposals the council must be told about but does not grant), in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: area_level_label
+        label: "Area level"
+        description: "Local authority, or Other for national parks, development corporations, parts of a district (such as the part inside a national park) and old ministry codes. The two levels do not overlap: together they make England's total."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Quarter year"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code as the publisher gave it. Where rows for abolished authorities were added into today's authority, every code that went in, separated by commas."
+        meta:
+          dimension:
+            type: string
+      - name: stop_notices_served
+        label: "Stop notices served"
+        description: "Stop notices served in the quarter, not counting temporary stop notices."
+        meta:
+          dimension:
+            type: number
+      - name: applications_decided
+        label: "Applications decided"
+        description: "Planning applications decided in the quarter, whatever the decision."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority. Counts published for abolished authorities are added into the authority that replaced them. Empty for rows that cannot be matched, which stay as published so totals still add up."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (the row includes figures published for an abolished authority, added into its successor), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Quarter quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: applications_received
+        label: "Applications received"
+        description: "Planning applications received in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: applications_withdrawn
+        label: "Applications withdrawn"
+        description: "Applications withdrawn, called in by the government or turned away in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: decisions_to_intervene
+        label: "Decisions to intervene"
+        description: "Decisions to intervene on determination applications, collected only before April 2014."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_all_others_granted
+        label: "All other permitted development types: granted"
+        description: "Prior approval applications for permitted development, all other permitted development types, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_all_others_refused
+        label: "All other permitted development types: refused"
+        description: "Prior approval applications for permitted development, all other permitted development types, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: regulation_3_applications
+        label: "Regulation 3 decisions"
+        description: "Decisions on a council's own applications under regulation 3 of the Town and Country Planning General Regulations 1992, in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: regulation_4_applications
+        label: "Regulation 4 decisions"
+        description: "Decisions under regulation 4 of the Town and Country Planning General Regulations 1992 (applications on council land by others), in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: enforcement_notices_issued
+        label: "Enforcement notices issued"
+        description: "Enforcement notices issued in the quarter, requiring a breach of planning control to be put right."
+        meta:
+          dimension:
+            type: number
+      - name: temporary_stop_notices_served
+        label: "Temporary stop notices served"
+        description: "Temporary stop notices served in the quarter, collected from July 2005."
+        meta:
+          dimension:
+            type: number
+      - name: application_decisions_delegated
+        label: "Decisions delegated to officers"
+        description: "Decisions made by council officers rather than a committee. Part of Applications decided, not in addition to it."
+        meta:
+          dimension:
+            type: number
+      - name: enforcement_injunctions_granted
+        label: "Enforcement injunctions granted"
+        description: "Applications for an enforcement injunction granted by the High Court or County Court in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: enforcement_injunctions_rejected
+        label: "Enforcement injunctions refused"
+        description: "Applications for an enforcement injunction refused by the High Court or County Court in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_to_residential_granted
+        label: "Shops to homes: granted"
+        description: "Prior approval applications for permitted development, shops to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_to_residential_refused
+        label: "Shops to homes: refused"
+        description: "Prior approval applications for permitted development, shops to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: applications_at_end_of_the_quarter
+        label: "Applications waiting at end of quarter"
+        description: "Applications waiting for a decision at the end of the quarter, not collected after March 2014. A count at a point in time, so it adds across authorities but never across quarters; no metric is offered."
+        meta:
+          dimension:
+            type: number
+      - name: breach_of_condition_notices_served
+        label: "Breach of condition notices served"
+        description: "Breach of condition notices served in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: certificates_of_lawful_development
+        label: "Certificates of lawful development"
+        description: "Certificates of lawful development (confirming an existing or proposed use is lawful) decided in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: enforcement_warning_notices_issued
+        label: "Enforcement warning notices issued"
+        description: "Enforcement warning notices issued in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_offices_to_residential_granted
+        label: "Offices to homes: granted"
+        description: "Prior approval applications for permitted development, offices to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_offices_to_residential_refused
+        label: "Offices to homes: refused"
+        description: "Prior approval applications for permitted development, offices to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: determination_applications_received
+        label: "Determination applications received"
+        description: "Applications received to decide whether prior approval was needed, collected only before April 2014."
+        meta:
+          dimension:
+            type: number
+      - name: planning_contravention_notices_served
+        label: "Planning contravention notices served"
+        description: "Planning contravention notices (requests for information about a possible breach) served in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: applications_given_an_extension_of_time
+        label: "Applications given more time"
+        description: "Applications where the applicant agreed to give the council more time to decide, in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_to_residential_granted
+        label: "Farm buildings to homes: granted"
+        description: "Prior approval applications for permitted development, farm buildings to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_to_residential_refused
+        label: "Farm buildings to homes: refused"
+        description: "Prior approval applications for permitted development, farm buildings to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_large_householder_extension_granted
+        label: "Larger home extensions: granted"
+        description: "Prior approval applications for permitted development, larger home extensions, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_large_householder_extension_refused
+        label: "Larger home extensions: refused"
+        description: "Prior approval applications for permitted development, larger home extensions, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: applications_at_beginning_of_the_quarter
+        label: "Applications waiting at start of quarter"
+        description: "Applications waiting for a decision at the start of the quarter. A count at a point in time, so it adds across authorities but never across quarters; no metric is offered."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_all_others_prior_approval_not_required
+        label: "All other permitted development types: not required"
+        description: "Prior approval applications for permitted development, all other permitted development types, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_light_industrial_to_residential_granted
+        label: "Light industrial buildings to homes: granted"
+        description: "Prior approval applications for permitted development, light industrial buildings to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_light_industrial_to_residential_refused
+        label: "Light industrial buildings to homes: refused"
+        description: "Prior approval applications for permitted development, light industrial buildings to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_and_nursery_from_various_uses_granted
+        label: "Various uses to schools and nurseries: granted"
+        description: "Prior approval applications for permitted development, various uses to schools and nurseries, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_and_nursery_from_various_uses_refused
+        label: "Various uses to schools and nurseries: refused"
+        description: "Prior approval applications for permitted development, various uses to schools and nurseries, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: applications_with_a_planning_performance_agreement
+        label: "Applications with a performance agreement"
+        description: "Applications covered by a planning performance agreement (a timetable agreed between the applicant and the council), in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: certificates_of_appropriate_alternative_development
+        label: "Certificates of alternative development"
+        description: "Certificates of appropriate alternative development (used in compulsory purchase cases) decided in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_buildings_to_flexible_uses_granted
+        label: "Farm buildings to flexible uses: granted"
+        description: "Prior approval applications for permitted development, farm buildings to flexible uses, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_buildings_to_flexible_uses_refused
+        label: "Farm buildings to flexible uses: refused"
+        description: "Prior approval applications for permitted development, farm buildings to flexible uses, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_householder_extensions_granted
+        label: "Adding a storey to a home: granted"
+        description: "Prior approval applications for permitted development, adding a storey to a home, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_householder_extensions_refused
+        label: "Adding a storey to a home: refused"
+        description: "Prior approval applications for permitted development, adding a storey to a home, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_to_residential_prior_approval_not_required
+        label: "Shops to homes: not required"
+        description: "Prior approval applications for permitted development, shops to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: applications_accompanied_by_an_environmental_statement
+        label: "Decisions with an environmental statement"
+        description: "Decisions on applications that came with an environmental statement, in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_offices_to_residential_prior_approval_not_required
+        label: "Offices to homes: not required"
+        description: "Prior approval applications for permitted development, offices to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_and_sui_generis_uses_to_residential_granted
+        label: "Shops and some other uses to homes: granted"
+        description: "Prior approval applications for permitted development, shops and some other uses to homes (redefined from 1 October 2021, so not comparable across that date), granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_and_sui_generis_uses_to_residential_refused
+        label: "Shops and some other uses to homes: refused"
+        description: "Prior approval applications for permitted development, shops and some other uses to homes (redefined from 1 October 2021, so not comparable across that date), refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_commercial_business_and_service_to_residential_granted
+        label: "Commercial, business and service buildings to homes: granted"
+        description: "Prior approval applications for permitted development, commercial, business and service buildings to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_commercial_business_and_service_to_residential_refused
+        label: "Commercial, business and service buildings to homes: refused"
+        description: "Prior approval applications for permitted development, commercial, business and service buildings to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_to_residential_granted
+        label: "Storage or distribution buildings to homes: granted"
+        description: "Prior approval applications for permitted development, storage or distribution buildings to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_to_residential_refused
+        label: "Storage or distribution buildings to homes: refused"
+        description: "Prior approval applications for permitted development, storage or distribution buildings to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_to_residential_prior_approval_not_required
+        label: "Farm buildings to homes: not required"
+        description: "Prior approval applications for permitted development, farm buildings to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_large_householder_extension_prior_approval_not_required
+        label: "Larger home extensions: not required"
+        description: "Prior approval applications for permitted development, larger home extensions, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_light_industrial_to_residential_prior_approval_not_required
+        label: "Light industrial buildings to homes: not required"
+        description: "Prior approval applications for permitted development, light industrial buildings to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: certificates_of_lawfulness_of_proposed_works_to_listed_buildings
+        label: "Certificates for listed building works"
+        description: "Certificates confirming that proposed works to a listed building are lawful, decided in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_and_nursery_from_various_uses_prior_approval_not_required
+        label: "Various uses to schools and nurseries: not required"
+        description: "Prior approval applications for permitted development, various uses to schools and nurseries, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_shops_and_some_other_specified_high_street_uses_to_office_granted
+        label: "Shops and some other high street uses to offices: granted"
+        description: "Prior approval applications for permitted development, shops and some other high street uses to offices, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_shops_and_some_other_specified_high_street_uses_to_office_refused
+        label: "Shops and some other high street uses to offices: refused"
+        description: "Prior approval applications for permitted development, shops and some other high street uses to offices, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_demolition_of_buildings_and_construction_of_dwellinghouses_granted
+        label: "Demolishing buildings and building homes in their place: granted"
+        description: "Prior approval applications for permitted development, demolishing buildings and building homes in their place, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_demolition_of_buildings_and_construction_of_dwellinghouses_refused
+        label: "Demolishing buildings and building homes in their place: refused"
+        description: "Prior approval applications for permitted development, demolishing buildings and building homes in their place, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_buildings_to_flexible_uses_prior_approval_not_required
+        label: "Farm buildings to flexible uses: not required"
+        description: "Prior approval applications for permitted development, farm buildings to flexible uses, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_householder_extensions_prior_approval_not_required
+        label: "Adding a storey to a home: not required"
+        description: "Prior approval applications for permitted development, adding a storey to a home, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_retail_and_sui_generis_uses_to_residential_prior_approval_not_required
+        label: "Shops and some other uses to homes: not required"
+        description: "Prior approval applications for permitted development, shops and some other uses to homes (redefined from 1 October 2021, so not comparable across that date), decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_commercial_business_and_service_to_residential_prior_approval_not_required
+        label: "Commercial, business and service buildings to homes: not required"
+        description: "Prior approval applications for permitted development, commercial, business and service buildings to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_to_residential_prior_approval_not_required
+        label: "Storage or distribution buildings to homes: not required"
+        description: "Prior approval applications for permitted development, storage or distribution buildings to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_and_light_industrial_to_residential_granted
+        label: "Storage, distribution and light industrial buildings to homes: granted"
+        description: "Prior approval applications for permitted development, storage, distribution and light industrial buildings to homes, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_and_light_industrial_to_residential_refused
+        label: "Storage, distribution and light industrial buildings to homes: refused"
+        description: "Prior approval applications for permitted development, storage, distribution and light industrial buildings to homes, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_dwellinghouses_granted
+        label: "Adding storeys of homes on detached houses: granted"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached houses, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_dwellinghouses_refused
+        label: "Adding storeys of homes on detached houses: refused"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached houses, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_blocks_of_flats_granted
+        label: "Adding storeys of homes on detached blocks of flats: granted"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached blocks of flats, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_blocks_of_flats_refused
+        label: "Adding storeys of homes on detached blocks of flats: refused"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached blocks of flats, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_dwellinghouses_in_a_terrace_granted
+        label: "Adding storeys of homes on terraced houses: granted"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced houses, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_dwellinghouses_in_a_terrace_refused
+        label: "Adding storeys of homes on terraced houses: refused"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced houses, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_shops_and_some_other_specified_high_street_uses_to_office_prior_approval_not_required
+        label: "Shops and some other high street uses to offices: not required"
+        description: "Prior approval applications for permitted development, shops and some other high street uses to offices, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_demolition_of_buildings_and_construction_of_dwellinghouses_prior_approval_not_required
+        label: "Demolishing buildings and building homes in their place: not required"
+        description: "Prior approval applications for permitted development, demolishing buildings and building homes in their place, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_commercial_or_mixed_use_building_granted
+        label: "Adding storeys of homes on detached commercial or mixed-use buildings: granted"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached commercial or mixed-use buildings, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_commercial_or_mixed_use_building_refused
+        label: "Adding storeys of homes on detached commercial or mixed-use buildings: refused"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached commercial or mixed-use buildings, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_or_nursery_from_various_and_temporary_school_buildings_on_vacant_commercial_land_granted
+        label: "Various uses to schools or nurseries, and temporary school buildings on empty commercial land: granted"
+        description: "Prior approval applications for permitted development, various uses to schools or nurseries, and temporary school buildings on empty commercial land, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_or_nursery_from_various_and_temporary_school_buildings_on_vacant_commercial_land_refused
+        label: "Various uses to schools or nurseries, and temporary school buildings on empty commercial land: refused"
+        description: "Prior approval applications for permitted development, various uses to schools or nurseries, and temporary school buildings on empty commercial land, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_or_distribution_centres_and_light_industrial_to_residential_prior_approval_not_required
+        label: "Storage, distribution and light industrial buildings to homes: not required"
+        description: "Prior approval applications for permitted development, storage, distribution and light industrial buildings to homes, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_dwellinghouses_prior_approval_not_required
+        label: "Adding storeys of homes on detached houses: not required"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached houses, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_blocks_of_flats_prior_approval_not_required
+        label: "Adding storeys of homes on detached blocks of flats: not required"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached blocks of flats, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_commercial_or_mixed_use_buildings_in_a_terrace_granted
+        label: "Adding storeys of homes on terraced commercial or mixed-use buildings: granted"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced commercial or mixed-use buildings, granted in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_commercial_or_mixed_use_buildings_in_a_terrace_refused
+        label: "Adding storeys of homes on terraced commercial or mixed-use buildings: refused"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced commercial or mixed-use buildings, refused in the quarter."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_dwellinghouses_in_a_terrace_prior_approval_not_required
+        label: "Adding storeys of homes on terraced houses: not required"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced houses, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_detached_commercial_or_mixed_use_building_prior_approval_not_required
+        label: "Adding storeys of homes on detached commercial or mixed-use buildings: not required"
+        description: "Prior approval applications for permitted development, adding storeys of homes on detached commercial or mixed-use buildings, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_school_or_nursery_from_various_and_temporary_school_buildings_on_vacant_commercial_land_prior_approval_not_required
+        label: "Various uses to schools or nurseries, and temporary school buildings on empty commercial land: not required"
+        description: "Prior approval applications for permitted development, various uses to schools or nurseries, and temporary school buildings on empty commercial land, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_building_upwards_to_create_dwellinghouses_on_commercial_or_mixed_use_buildings_in_a_terrace_prior_approval_not_required
+        label: "Adding storeys of homes on terraced commercial or mixed-use buildings: not required"
+        description: "Prior approval applications for permitted development, adding storeys of homes on terraced commercial or mixed-use buildings, decided in the quarter with prior approval not required (the development may go ahead without approving details)."
+        meta:
+          dimension:
+            type: number

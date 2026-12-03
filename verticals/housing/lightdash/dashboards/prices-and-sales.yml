@@ -1,0 +1,307 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: What homes in England and Wales sold for, and how many sold, since 1995.
+filters:
+  dimensions:
+    - label: Sale date
+      operator: inBetween
+      target:
+        fieldId: fct_sales_sale_date_day
+        tableName: fct_sales
+      tileTargets:
+        average-price-by-buyer-type:
+          fieldId: fct_house_price_index_month_month
+          tableName: fct_house_price_index
+        median-price-new-build-and-existing: false
+        new-build-share-by-year: false
+      values: []
+    - label: Region
+      operator: equals
+      target:
+        fieldId: dim_local_authority_region_name
+        tableName: dim_local_authority
+      tileTargets:
+        average-price-by-buyer-type: false
+      values: []
+    - label: Local authority
+      operator: equals
+      target:
+        fieldId: dim_local_authority_local_authority_name
+        tableName: dim_local_authority
+      tileTargets:
+        average-price-by-buyer-type: false
+      values: []
+    - label: Postcode district
+      operator: equals
+      target:
+        fieldId: fct_sales_postcode_district
+        tableName: fct_sales
+      tileTargets:
+        average-price-by-buyer-type: false
+      values: []
+    - label: Property type
+      operator: equals
+      target:
+        fieldId: fct_sales_property_type
+        tableName: fct_sales
+      tileTargets:
+        average-price-by-buyer-type: false
+      values: []
+    - label: Sale category
+      operator: equals
+      target:
+        fieldId: fct_sales_sale_category
+        tableName: fct_sales
+      tileTargets:
+        average-price-by-buyer-type: false
+        headline-month: false
+        individual-home-sales: false
+        new-build-share-by-year: false
+        sales-by-month: false
+        sales-registered-headline-month: false
+      values:
+        - Standard
+  metrics: []
+  tableCalculations: []
+name: Prices and sales
+verified: true
+ownerEmail: josh@lightdash.com
+slug: prices-and-sales
+spaceSlug: home-truths
+tabs: []
+tiles:
+  - h: 5
+    properties:
+      content: >-
+        What homes sold for, and how many sold, from January 1995 onwards. Every
+        figure comes from real, public data. Sales counts include every
+        registered sale, including repossessions, buy-to-lets and transfers to
+        non-private buyers. Median prices, and the postcode district map, cover
+        standard sales only: ordinary sales at full market value, the same
+        basis the ONS uses. To include every sale, choose both Standard and
+        Additional in the Sale category filter.
+
+
+        **Reading recent figures.** Sales take weeks or months to reach the
+        register. The two newest months are still filling in, so they are left
+        out of every tile except the table of individual sales. Counts for the
+        latest twelve months are also still rising, most of all for newly built
+        homes. Median prices are close estimates, not exact.
+
+
+        **Filters.** Use the filters at the top to pick a region, local
+        authority, postcode district, property type, sale category or range of
+        sale dates. The
+        maps, the property type chart and the table of sales cover the last 12
+        months until you choose dates.
+
+
+        [Market health: affordability, new homes and possession
+        claims](../market-health/view) · [What makes a place expensive:
+        neighbourhoods and what they have in
+        common](../what-makes-a-place-expensive/view) · [About the data: sources,
+        licences and when each was last loaded](../about-the-data/view)
+      hideFrame: false
+      title: Prices and sales of homes in England and Wales
+    tabSlug: null
+    type: markdown
+    w: 36
+    x: 0
+    "y": 0
+  - h: 5
+    properties:
+      chartName: Median price in the latest month
+      chartSlug: median-price-headline-month
+      hideTitle: false
+      title: Median price in the latest month
+    tabSlug: null
+    tileSlug: median-price-headline-month
+    type: saved_chart
+    w: 12
+    x: 0
+    "y": 5
+  - h: 5
+    properties:
+      chartName: Sales registered so far in the latest month
+      chartSlug: sales-registered-headline-month
+      hideTitle: false
+      title: Sales registered so far in the latest month
+    tabSlug: null
+    tileSlug: sales-registered-headline-month
+    type: saved_chart
+    w: 12
+    x: 12
+    "y": 5
+  - h: 5
+    properties:
+      chartName: Total paid for homes in the latest month
+      chartSlug: headline-month
+      hideTitle: false
+      title: Total paid for homes in the latest month
+    tabSlug: null
+    tileSlug: headline-month
+    type: saved_chart
+    w: 12
+    x: 24
+    "y": 5
+  - h: 1
+    properties:
+      showDivider: false
+      text: Over time
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 10
+  - h: 9
+    properties:
+      chartName: Median price by month since 1995
+      chartSlug: median-price-by-month
+      hideTitle: false
+      title: Median price by month since 1995
+    tabSlug: null
+    tileSlug: median-price-by-month
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 11
+  - h: 9
+    properties:
+      chartName: Sales by month since 1995
+      chartSlug: sales-by-month
+      hideTitle: false
+      title: Sales by month since 1995
+    tabSlug: null
+    tileSlug: sales-by-month
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 11
+  - h: 1
+    properties:
+      showDivider: false
+      text: Across England and Wales
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 20
+  - h: 12
+    properties:
+      chartName: Median price by local authority
+      chartSlug: median-price-by-local-authority-map
+      hideTitle: false
+      title: Median price by local authority
+    tabSlug: null
+    tileSlug: median-price-by-local-authority-map
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 21
+  - h: 12
+    properties:
+      chartName: Sales and median price by postcode district
+      chartSlug: where-homes-are-selling-map
+      hideTitle: false
+      title: Sales and median price by postcode district
+    tabSlug: null
+    tileSlug: where-homes-are-selling-map
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 21
+  - h: 1
+    properties:
+      showDivider: false
+      text: By type of home and buyer
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 33
+  - h: 8
+    properties:
+      chartName: Median price by property type
+      chartSlug: median-price-by-property-type
+      hideTitle: false
+      title: Median price by property type
+    tabSlug: null
+    tileSlug: median-price-by-property-type
+    type: saved_chart
+    w: 12
+    x: 0
+    "y": 34
+  - h: 8
+    properties:
+      chartName: >-
+        Average price paid by first-time buyers and existing owners, England and
+        Wales
+      chartSlug: average-price-by-buyer-type
+      hideTitle: false
+      title: >-
+        Average price paid by first-time buyers and existing owners, England and
+        Wales
+    tabSlug: null
+    tileSlug: average-price-by-buyer-type
+    type: saved_chart
+    w: 24
+    x: 12
+    "y": 34
+  - h: 1
+    properties:
+      showDivider: false
+      text: Newly built homes
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 42
+  - h: 8
+    properties:
+      chartName: Median price of newly built and existing homes, by year
+      chartSlug: median-price-new-build-and-existing
+      hideTitle: false
+      title: Median price of newly built and existing homes, by year
+    tabSlug: null
+    tileSlug: median-price-new-build-and-existing
+    type: saved_chart
+    w: 18
+    x: 0
+    "y": 43
+  - h: 8
+    properties:
+      chartName: Share of sales that were newly built homes, by year
+      chartSlug: new-build-share-by-year
+      hideTitle: false
+      title: Share of sales that were newly built homes, by year
+    tabSlug: null
+    tileSlug: new-build-share-by-year
+    type: saved_chart
+    w: 18
+    x: 18
+    "y": 43
+  - h: 1
+    properties:
+      showDivider: false
+      text: Individual sales
+    tabSlug: null
+    type: heading
+    w: 36
+    x: 0
+    "y": 51
+  - h: 10
+    properties:
+      chartName: Individual home sales
+      chartSlug: individual-home-sales
+      hideTitle: false
+      title: Individual home sales
+    tabSlug: null
+    tileSlug: individual-home-sales
+    type: saved_chart
+    w: 36
+    x: 0
+    "y": 52
+verification: null
+version: 1

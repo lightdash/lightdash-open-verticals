@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_resale_outcomes_share_of_resales_at_a_loss
+      splitBy: agg_resale_outcomes_flat_or_house
+      x: agg_resale_outcomes_years_held
+    optionValues:
+      legendPosition: top
+      m1Name: Share of resales at a loss
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: Flats and maisonettes=Flats=#c8553d; Houses=Houses=#1f6f8b
+      xAxisType: category
+      xBoundaryGap: true
+      xName: Whole years between buying and selling
+      yName: Share of resales sold for less than was paid
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'Of the homes resold since 2015, the share that sold for less than the
+  owner paid, by how many whole years the owner held it. Across England and Wales,
+  flats lost money more often than houses at every length of ownership, and for both
+  the share falls after about ten years. Years held also reflects when the home was
+  bought: many of those held 8 to 10 years were bought before the 2008 crash. England
+  and Wales, or the region or authority chosen at the top. HM Land Registry standard
+  sales where the earlier sale is also on record. Prices as paid, not adjusted for
+  inflation, improvements or costs, so the true share that lost money is higher.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_resale_outcomes_years_held
+  - agg_resale_outcomes_flat_or_house
+  exploreName: agg_resale_outcomes
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007013
+        operator: greaterThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_year_sold
+        values:
+        - 2015
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007014
+        operator: lessThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_years_held
+        values:
+        - 20
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007015
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+  sorts:
+  - descending: false
+    fieldId: agg_resale_outcomes_years_held
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of resales at a loss by years held, flats and houses, sold since 2015
+slug: investing-loss-share-by-years-held
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_resale_outcomes_years_held
+  - agg_resale_outcomes_flat_or_house
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+tableName: agg_resale_outcomes
+verification: null
+version: 1

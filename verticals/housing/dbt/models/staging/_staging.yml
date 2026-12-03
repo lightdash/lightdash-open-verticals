@@ -1,0 +1,1548 @@
+version: 2
+
+models:
+  - name: stg_price_paid
+    description: One row per home sale in England and Wales since 1995, with codes decoded to plain words.
+    columns:
+      - name: sale_id
+        data_tests: [unique, not_null]
+      - name: price_gbp
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false
+      - name: sale_date
+        data_tests: [not_null]
+      - name: property_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Detached, Semi-detached, Terraced, Flat, Other]
+      - name: tenure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Freehold, Leasehold, Unknown]
+      - name: sale_category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Standard, Additional]
+
+  - name: stg_postcodes
+    description: One row per England and Wales postcode, live or terminated, with the areas it belongs to.
+    columns:
+      - name: postcode_key
+        data_tests: [unique, not_null]
+      - name: local_authority_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_local_authorities')
+                field: local_authority_code
+      - name: police_force_area_code
+        description: ONS code of the police force area the postcode is in (raw pfacd).
+        data_tests: [not_null]
+      - name: easting
+        description: Grid easting in metres (raw east1m).
+      - name: northing
+        description: Grid northing in metres (raw north1m).
+
+  - name: stg_local_authorities
+    description: Current local authority districts with their names, all four nations (England and Wales from the postcode lookup, Scotland's council areas and Northern Ireland's councils from the names file).
+    data_tests:
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "country in ('England', 'Wales', 'Scotland', 'Northern Ireland')"
+    columns:
+      - name: local_authority_code
+        data_tests: [unique, not_null]
+      - name: local_authority_name
+        data_tests: [not_null]
+
+  - name: stg_regions
+    columns:
+      - name: region_code
+        data_tests: [unique, not_null]
+
+  - name: stg_neighbourhood_names
+    description: Names of 2021 census neighbourhoods (LSOA) and wider neighbourhoods (MSOA).
+    columns:
+      - name: area_code
+        data_tests: [unique, not_null]
+
+  - name: stg_house_price_index
+    description: Official UK House Price Index, one row per area and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, month]
+    columns:
+      - name: month
+        data_tests: [not_null]
+      - name: area_code
+        data_tests: [not_null]
+
+  - name: stg_load_log
+    description: One row per load attempt per raw table.
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [success, skipped, failed]
+
+  - name: stg_ons_rents
+    description: "ONS private rental prices, one row per month and area. Northern Ireland areas have no code."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [period_start, area_code, area_name]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_ons_rent_quartiles
+    description: "ONS rent quartiles by bedroom count, a 12-month snapshot. The months are not comparable with each other: never chart them as a trend."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [period_start, area_code, area_name]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_local_authority_changes
+    description: "Predecessor to successor links between local authority codes, with the date each took effect."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [old_code, new_code]
+    columns:
+      - name: old_code
+        data_tests: [not_null]
+      - name: new_code
+        data_tests: [not_null]
+      - name: effective_date
+        data_tests: [not_null]
+
+  - name: stg_ons_affordability
+    description: "ONS house price to workplace earnings ratios, one row per area, measure and price year ending September."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, measure, period_label]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [median_price, median_earnings, median_ratio, lower_quartile_price, lower_quartile_earnings, lower_quartile_ratio]
+
+  - name: stg_ashe_earnings
+    description: "ONS Annual Survey of Hours and Earnings, gross annual pay by workplace area. Years before 2012 use old three-digit council codes."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, period_label, measure]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [median, lower_quartile]
+
+  - name: stg_moj_possessions
+    description: "Ministry of Justice possession claims and orders by local authority and quarter. Zero counts are absent rows."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [period_label, possession_type, possession_action, area_code, area_name]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: possession_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Accelerated_Landlord, Mortgage, Other, Private_Landlord, Social_Landlord]
+      - name: possession_action
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Claims, Outright_Orders, Repossessions, Suspended_Orders, Warrants, Other]
+
+  - name: stg_hpi_repossessions
+    description: "HM Land Registry repossession sales by region, England and Wales only, by month."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [period_start, area_code]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_voa_council_tax_stock_band
+    description: "VOA council tax stock of properties by band, every geography level. The 'all properties' column is the total."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [geography, area_code]
+    columns:
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_voa_council_tax_stock_property_type
+    description: "VOA council tax stock of properties by property type and band, every geography level. Rows with band All are totals."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [geography, area_code, band]
+    columns:
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, B, C, D, E, F, G, H, I, All]
+
+  - name: stg_voa_council_tax_stock_build_period
+    description: "VOA council tax stock of properties by build period and band, every geography level. Rows with band All are totals."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [geography, area_code, band]
+    columns:
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: band
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, B, C, D, E, F, G, H, I, All]
+
+  - name: stg_council_tax_levels
+    description: "Average council tax by authority and financial year, England only. England's own row has area level country."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, measure, period_label]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [band_d_area, band_d_including_parish, band_d_excluding_parish, average_per_dwelling]
+
+  - name: stg_net_additional_dwellings
+    description: "Net additional dwellings by authority and financial year, England only."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, publisher_code, area_name, period_label]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_net_additional_dwellings_components
+    description: "Net additional dwellings by component, authority and financial year. The permitted development rows are splits inside the main flows: never sum all components."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, publisher_code, area_name, period_label, component]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_vacant_dwellings
+    description: "Empty homes (all and long-term) by authority and October count, England only."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, period_label, measure]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_house_building
+    description: "Dwelling starts and completions by tenure, authority and period, England only. Use publisher_code to tell apart councils the publisher lists twice."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [publisher_code, area_code, area_name, period_label, tenure, stage]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: tenure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [all, housing_associations, local_authority, private_enterprise]
+      - name: stage
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [starts, completions]
+
+  - name: stg_planning_decisions
+    description: "Planning application statistics (PS1) by authority and calendar quarter, England only. Codes mix ONS codes with old ministry codes."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, period_label]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+
+  - name: stg_planning_decisions_by_type
+    description: "Planning decisions by development type (PS2) by authority and calendar quarter, England only. Empty values are dropped. row_part separates 49 pairs of rows that share a code and name."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, area_name, period_label, row_part, development_type, measure]
+    columns:
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: measure
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [granted, decisions]
+
+  - name: stg_boe_rates
+    description: "Bank of England Bank Rate (daily) and mortgage rates (monthly, stamped at month end). UK-wide."
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [observation_date, series_code]
+    columns:
+      - name: area_level
+        data_tests: [accepted_area_level]
+      - name: period_start
+        data_tests: [not_null]
+      - name: period_type
+        data_tests: [accepted_period_type]
+      - name: series_name
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [bank_rate, fixed_2yr_75ltv, fixed_5yr_75ltv, revert_to_rate]
+
+
+  - name: stg_census_2021
+    description: 'Census 2021 topic summaries (TS054 tenure, TS003 household composition, TS007A age, TS063 occupation, TS050 bedrooms), one row per neighbourhood, table and category. Never sum across categories: parents, children and the total sit side by side. Work out shares within one table.'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, measure]
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, table_id, category]
+    columns:
+      - name: table_id
+        description: 'Census topic summary table: TS054 tenure, TS003 household composition, TS007A age in five-year bands, TS063 occupation, TS050 bedrooms.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [TS003, TS007A, TS050, TS054, TS063]
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [not_null]
+      - name: lsoa_name
+        description: Neighbourhood name as ONS publishes it.
+      - name: category
+        description: 'The category as published, topic first (Tenure of household: Owned: Owns outright).'
+      - name: measure
+        description: 'Stable key for the table and category: the table id, then the category after its topic in lower snake case (ts054_owned_owns_outright).'
+        data_tests: [not_null]
+      - name: value
+        description: Count of households or usual residents in the category on census day, 21 March 2021, as published (ONS perturbs counts slightly).
+        data_tests: [not_null]
+
+  - name: stg_english_deprivation
+    description: 'English indices of deprivation 2025 (File 7), one row per English 2021 neighbourhood. Relative within England only: never in one column, metric or chart series with the Welsh index.'
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code. English neighbourhoods only.
+        data_tests: [unique, not_null]
+      - name: lsoa_name
+        description: Neighbourhood name as published.
+      - name: local_authority_code_2024
+        description: Local authority district code on 2024 boundaries, as published.
+      - name: local_authority_name_2024
+        description: Local authority district name on 2024 boundaries, as published.
+      - name: imd_score
+        description: Score for the overall Index of Multiple Deprivation, as published. Not for arithmetic across domains.
+      - name: imd_rank
+        description: Rank for the overall Index of Multiple Deprivation among English neighbourhoods, 1 the most deprived.
+      - name: imd_decile
+        description: Decile for the overall Index of Multiple Deprivation among English neighbourhoods, 1 the most deprived 10%.
+        data_tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 1
+                max_value: 10
+      - name: income_score
+        description: Score for the income domain, as published. Not for arithmetic across domains.
+      - name: income_rank
+        description: Rank for the income domain among English neighbourhoods, 1 the most deprived.
+      - name: income_decile
+        description: Decile for the income domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: employment_score
+        description: Score for the employment domain, as published. Not for arithmetic across domains.
+      - name: employment_rank
+        description: Rank for the employment domain among English neighbourhoods, 1 the most deprived.
+      - name: employment_decile
+        description: Decile for the employment domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: education_score
+        description: Score for the education, skills and training domain, as published. Not for arithmetic across domains.
+      - name: education_rank
+        description: Rank for the education, skills and training domain among English neighbourhoods, 1 the most deprived.
+      - name: education_decile
+        description: Decile for the education, skills and training domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: health_score
+        description: Score for the health deprivation and disability domain, as published. Not for arithmetic across domains.
+      - name: health_rank
+        description: Rank for the health deprivation and disability domain among English neighbourhoods, 1 the most deprived.
+      - name: health_decile
+        description: Decile for the health deprivation and disability domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: crime_score
+        description: Score for the crime domain, as published. Not for arithmetic across domains.
+      - name: crime_rank
+        description: Rank for the crime domain among English neighbourhoods, 1 the most deprived.
+      - name: crime_decile
+        description: Decile for the crime domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: barriers_to_housing_score
+        description: Score for the barriers to housing and services domain, as published. Not for arithmetic across domains.
+      - name: barriers_to_housing_rank
+        description: Rank for the barriers to housing and services domain among English neighbourhoods, 1 the most deprived.
+      - name: barriers_to_housing_decile
+        description: Decile for the barriers to housing and services domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: living_environment_score
+        description: Score for the living environment domain, as published. Not for arithmetic across domains.
+      - name: living_environment_rank
+        description: Rank for the living environment domain among English neighbourhoods, 1 the most deprived.
+      - name: living_environment_decile
+        description: Decile for the living environment domain among English neighbourhoods, 1 the most deprived 10%.
+      - name: idaci_score
+        description: Score for the income deprivation affecting children index (IDACI), as published. Not for arithmetic across domains.
+      - name: idaci_rank
+        description: Rank for the income deprivation affecting children index (IDACI) among English neighbourhoods, 1 the most deprived.
+      - name: idaci_decile
+        description: Decile for the income deprivation affecting children index (IDACI) among English neighbourhoods, 1 the most deprived 10%.
+      - name: idaopi_score
+        description: Score for the income deprivation affecting older people index (IDAOPI), as published. Not for arithmetic across domains.
+      - name: idaopi_rank
+        description: Rank for the income deprivation affecting older people index (IDAOPI) among English neighbourhoods, 1 the most deprived.
+      - name: idaopi_decile
+        description: Decile for the income deprivation affecting older people index (IDAOPI) among English neighbourhoods, 1 the most deprived 10%.
+      - name: children_and_young_people_score
+        description: Score for the children and young people sub-domain of education, as published. Not for arithmetic across domains.
+      - name: children_and_young_people_rank
+        description: Rank for the children and young people sub-domain of education among English neighbourhoods, 1 the most deprived.
+      - name: children_and_young_people_decile
+        description: Decile for the children and young people sub-domain of education among English neighbourhoods, 1 the most deprived 10%.
+      - name: adult_skills_score
+        description: Score for the adult skills sub-domain of education, as published. Not for arithmetic across domains.
+      - name: adult_skills_rank
+        description: Rank for the adult skills sub-domain of education among English neighbourhoods, 1 the most deprived.
+      - name: adult_skills_decile
+        description: Decile for the adult skills sub-domain of education among English neighbourhoods, 1 the most deprived 10%.
+      - name: geographical_barriers_score
+        description: Score for the geographical barriers sub-domain of barriers to housing and services, as published. Not for arithmetic across domains.
+      - name: geographical_barriers_rank
+        description: Rank for the geographical barriers sub-domain of barriers to housing and services among English neighbourhoods, 1 the most deprived.
+      - name: geographical_barriers_decile
+        description: Decile for the geographical barriers sub-domain of barriers to housing and services among English neighbourhoods, 1 the most deprived 10%.
+      - name: wider_barriers_score
+        description: Score for the wider barriers sub-domain of barriers to housing and services, as published. Not for arithmetic across domains.
+      - name: wider_barriers_rank
+        description: Rank for the wider barriers sub-domain of barriers to housing and services among English neighbourhoods, 1 the most deprived.
+      - name: wider_barriers_decile
+        description: Decile for the wider barriers sub-domain of barriers to housing and services among English neighbourhoods, 1 the most deprived 10%.
+      - name: indoors_score
+        description: Score for the indoors sub-domain of living environment, as published. Not for arithmetic across domains.
+      - name: indoors_rank
+        description: Rank for the indoors sub-domain of living environment among English neighbourhoods, 1 the most deprived.
+      - name: indoors_decile
+        description: Decile for the indoors sub-domain of living environment among English neighbourhoods, 1 the most deprived 10%.
+      - name: outdoors_score
+        description: Score for the outdoors sub-domain of living environment, as published. Not for arithmetic across domains.
+      - name: outdoors_rank
+        description: Rank for the outdoors sub-domain of living environment among English neighbourhoods, 1 the most deprived.
+      - name: outdoors_decile
+        description: Decile for the outdoors sub-domain of living environment among English neighbourhoods, 1 the most deprived 10%.
+      - name: population_mid_2022
+        description: Total population at mid-2022, the publisher's denominator.
+      - name: dependent_children_mid_2022
+        description: Dependent children aged 0 to 15 at mid-2022.
+      - name: older_population_mid_2022
+        description: Population aged 60 and over at mid-2022.
+      - name: working_age_population_mid_2022
+        description: Working-age population aged 18 to 66 at mid-2022, for the employment domain.
+
+  - name: stg_welsh_deprivation
+    description: 'Welsh Index of Multiple Deprivation 2025, one row per Welsh 2021 neighbourhood. Relative within Wales only: never in one column, metric or chart series with the English index.'
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code. Welsh neighbourhoods only.
+        data_tests: [unique, not_null]
+      - name: lsoa_name_welsh_government
+        description: Neighbourhood name as the Welsh Government publishes it (Amlwch Port), not the ONS name.
+      - name: local_authority_name
+        description: Local authority name as published. The file has no local authority code.
+      - name: overall_rank
+        description: Overall index rank among Welsh neighbourhoods, 1 the most deprived. No ties.
+        data_tests: [unique, not_null]
+      - name: income_rank
+        description: Income domain rank, 1 the most deprived. Domains can have ties.
+      - name: employment_rank
+        description: Employment domain rank, 1 the most deprived.
+      - name: health_rank
+        description: Health domain rank, 1 the most deprived.
+      - name: education_rank
+        description: Education domain rank, 1 the most deprived.
+      - name: access_to_services_rank
+        description: Access to services domain rank, 1 the most deprived.
+      - name: housing_rank
+        description: Housing domain rank, 1 the most deprived.
+      - name: community_safety_rank
+        description: Community safety domain rank, 1 the most deprived.
+      - name: physical_environment_rank
+        description: Physical environment domain rank, 1 the most deprived.
+      - name: overall_decile
+        description: Overall index decile, 1 the most deprived 10%. The only published decile.
+      - name: overall_quintile
+        description: Overall index quintile, 1 the most deprived 20%.
+      - name: overall_quartile
+        description: Overall index quartile, 1 the most deprived 25%.
+      - name: overall_deprivation_group
+        description: 'Deprivation group, not a quintile: 1 the most deprived 10%, 2 10 to 20%, 3 20 to 30%, 4 30 to 50%, 5 the least deprived 50%.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_ofsted_inspections
+    description: Ofsted latest inspection per open state-funded school in England (monthly snapshot), one row per URN, under the published column names. Report card evaluation areas (from November 2025) and the previous framework's grades sit side by side and are never combined.
+    columns:
+      - name: web_link
+        description: Link to the school's Ofsted reports.
+      - name: urn
+        description: Unique reference number of the school.
+        data_tests: [unique, not_null]
+      - name: laestab
+        description: Published column 'laestab', text as published. Empty means no data.
+      - name: school_name
+        description: Published column 'school name', text as published. Empty means no data.
+      - name: ofsted_phase
+        description: 'Ofsted phase: Primary, Secondary, Special, Alternative provision or Nursery.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Primary, Secondary, Special, Alternative provision, Nursery]
+      - name: type_of_education
+        description: Published column 'type of education', text as published. Empty means no data.
+      - name: school_open_date
+        description: Published column 'school open date', as a date.
+      - name: admissions_policy
+        description: Published column 'admissions policy', text as published. Empty means no data.
+      - name: sixth_form
+        description: Published column 'sixth form', text as published. Empty means no data.
+      - name: designated_religious_character
+        description: Published column 'designated religious character', text as published. Empty means no data.
+      - name: religious_ethos
+        description: Published column 'religious ethos', text as published. Empty means no data.
+      - name: faith_grouping
+        description: Published column 'faith grouping', text as published. Empty means no data.
+      - name: ofsted_region
+        description: Published column 'ofsted region', text as published. Empty means no data.
+      - name: region
+        description: Published column 'region', text as published. Empty means no data.
+      - name: local_authority
+        description: Published column 'local authority', text as published. Empty means no data.
+      - name: parliamentary_constituency
+        description: Published column 'parliamentary constituency', text as published. Empty means no data.
+      - name: postcode
+        description: Published column 'postcode', text as published. Empty means no data.
+      - name: multi_academy_trust_uid
+        description: Published column 'multi academy trust uid', text as published. Empty means no data.
+      - name: multi_academy_trust_name
+        description: Published column 'multi academy trust name', text as published. Empty means no data.
+      - name: academy_sponsor_uid
+        description: Published column 'academy sponsor uid', text as published. Empty means no data.
+      - name: academy_sponsor_name
+        description: Published column 'academy sponsor name', text as published. Empty means no data.
+      - name: the_income_deprivation_affecting_children_index_idaci_quintile
+        description: Income deprivation affecting children index quintile of the school's area, as published.
+      - name: total_number_of_pupils
+        description: Number of pupils, as published.
+      - name: statutory_lowest_age
+        description: Published column 'statutory lowest age', as a whole number.
+      - name: statutory_highest_age
+        description: Published column 'statutory highest age', as a whole number.
+      - name: inspection_number_of_latest_full_inspection
+        description: Published column 'inspection number of latest full inspection', text as published. Empty means no data.
+      - name: inspection_type
+        description: Published column 'inspection type', text as published. Empty means no data.
+      - name: inspection_type_grouping
+        description: Published column 'inspection type grouping', text as published. Empty means no data.
+      - name: event_type_grouping
+        description: Published column 'event type grouping', text as published. Empty means no data.
+      - name: inspection_start_date
+        description: Published column 'inspection start date', as a date.
+      - name: publication_date
+        description: Published column 'publication date', as a date.
+      - name: does_the_latest_full_inspection_relate_to_the_urn_of_the_current_school
+        description: Published column 'does the latest full inspection relate to the urn of the current school', text as published. Empty means no data.
+      - name: urn_at_time_of_latest_full_inspection
+        description: Published column 'urn at time of latest full inspection', text as published. Empty means no data.
+      - name: laestab_at_time_of_latest_full_inspection
+        description: Published column 'laestab at time of latest full inspection', text as published. Empty means no data.
+      - name: school_name_at_time_of_latest_full_inspection
+        description: Published column 'school name at time of latest full inspection', text as published. Empty means no data.
+      - name: school_type_at_time_of_latest_full_inspection
+        description: Published column 'school type at time of latest full inspection', text as published. Empty means no data.
+      - name: category_of_concern
+        description: Category of concern at the latest full inspection. none recorded means not in a category of concern; empty means no such inspection.
+      - name: safeguarding_standards
+        description: Published column 'safeguarding standards', text as published. Empty means no data.
+      - name: inclusion
+        description: Published column 'inclusion', text as published. Empty means no data.
+      - name: curriculum_and_teaching
+        description: Published column 'curriculum and teaching', text as published. Empty means no data.
+      - name: achievement
+        description: Published column 'achievement', text as published. Empty means no data.
+      - name: attendance_and_behaviour
+        description: Published column 'attendance and behaviour', text as published. Empty means no data.
+      - name: personal_development_and_wellbeing
+        description: Published column 'personal development and wellbeing', text as published. Empty means no data.
+      - name: early_years_where_applicable
+        description: Published column 'early years where applicable', text as published. Empty means no data.
+      - name: post_16_provision_where_applicable
+        description: Published column 'post 16 provision where applicable', text as published. Empty means no data.
+      - name: leadership_and_governance
+        description: Published column 'leadership and governance', text as published. Empty means no data.
+      - name: inspection_number_of_latest_oeif_graded_inspection
+        description: Published column 'inspection number of latest oeif graded inspection', text as published. Empty means no data.
+      - name: inspection_type_of_latest_oeif_graded_inspection
+        description: Published column 'inspection type of latest oeif graded inspection', text as published. Empty means no data.
+      - name: inspection_type_grouping_of_latest_oeif_graded_inspection
+        description: Published column 'inspection type grouping of latest oeif graded inspection', text as published. Empty means no data.
+      - name: event_type_grouping_of_latest_oeif_graded_inspection
+        description: Published column 'event type grouping of latest oeif graded inspection', text as published. Empty means no data.
+      - name: inspection_start_date_of_latest_oeif_graded_inspection
+        description: Published column 'inspection start date of latest oeif graded inspection', as a date.
+      - name: publication_date_of_latest_oeif_graded_inspection
+        description: Published column 'publication date of latest oeif graded inspection', as a date.
+      - name: does_the_latest_oeif_graded_inspection_relate_to_the_urn_of_the_current_school
+        description: Published column 'does the latest oeif graded inspection relate to the urn of the current school', text as published. Empty means no data.
+      - name: urn_at_time_of_latest_oeif_graded_inspection
+        description: Published column 'urn at time of latest oeif graded inspection', text as published. Empty means no data.
+      - name: laestab_at_time_of_latest_oeif_graded_inspection
+        description: Published column 'laestab at time of latest oeif graded inspection', text as published. Empty means no data.
+      - name: school_name_at_time_of_latest_oeif_graded_inspection
+        description: Published column 'school name at time of latest oeif graded inspection', text as published. Empty means no data.
+      - name: school_type_at_time_of_latest_oeif_graded_inspection
+        description: Published column 'school type at time of latest oeif graded inspection', text as published. Empty means no data.
+      - name: latest_oeif_category_of_concern
+        description: Category of concern at the latest graded inspection under the previous framework. none recorded means not in a category of concern; empty means no such inspection.
+      - name: latest_oeif_overall_effectiveness
+        description: Overall effectiveness at the latest graded inspection under the previous framework (1 to 4, or Not judged), as published.
+      - name: latest_oeif_quality_of_education
+        description: Published column 'latest oeif quality of education', text as published. Empty means no data.
+      - name: latest_oeif_behaviour_and_attitudes
+        description: Published column 'latest oeif behaviour and attitudes', text as published. Empty means no data.
+      - name: latest_oeif_personal_development
+        description: Published column 'latest oeif personal development', text as published. Empty means no data.
+      - name: latest_oeif_effectiveness_of_leadership_and_management
+        description: Published column 'latest oeif effectiveness of leadership and management', text as published. Empty means no data.
+      - name: latest_oeif_safeguarding_is_effective
+        description: Published column 'latest oeif safeguarding is effective', text as published. Empty means no data.
+      - name: latest_oeif_early_years_provision_where_applicable
+        description: Published column 'latest oeif early years provision where applicable', text as published. Empty means no data.
+      - name: latest_oeif_sixth_form_provision_where_applicable
+        description: Published column 'latest oeif sixth form provision where applicable', text as published. Empty means no data.
+      - name: latest_ungraded_inspection_number
+        description: Published column 'latest ungraded inspection number', text as published. Empty means no data.
+      - name: date_of_latest_ungraded_inspection
+        description: Published column 'date of latest ungraded inspection', as a date.
+      - name: ungraded_inspection_publication_date
+        description: Published column 'ungraded inspection publication date', as a date.
+      - name: does_the_ungraded_inspection_relate_to_the_urn_of_the_current_school
+        description: Published column 'does the ungraded inspection relate to the urn of the current school', text as published. Empty means no data.
+      - name: urn_at_time_of_ungraded_inspection
+        description: Published column 'urn at time of ungraded inspection', text as published. Empty means no data.
+      - name: laestab_at_time_of_ungraded_inspection
+        description: Published column 'laestab at time of ungraded inspection', text as published. Empty means no data.
+      - name: school_name_at_time_of_ungraded_inspection
+        description: Published column 'school name at time of ungraded inspection', text as published. Empty means no data.
+      - name: school_type_at_time_of_ungraded_inspection
+        description: Published column 'school type at time of ungraded inspection', text as published. Empty means no data.
+      - name: ungraded_inspection_overall_outcome
+        description: Published column 'ungraded inspection overall outcome', text as published. Empty means no data.
+      - name: most_recent_category_of_concern
+        description: Most recent category of concern. none recorded means not in a category of concern; empty means no such inspection.
+
+  - name: stg_schools_register
+    description: Get Information about Schools, every establishment ever registered, open and closed, one row per URN. Codes as published, including placeholder neighbourhood codes.
+    columns:
+      - name: urn
+        description: Unique reference number of the establishment.
+        data_tests: [unique, not_null]
+      - name: dfe_local_authority_number
+        description: Three-digit DfE local authority number (000 does not apply), not an ONS code.
+      - name: dfe_local_authority_name
+        description: DfE local authority name.
+      - name: dfe_local_authority_ons_code
+        description: ONS code of the DfE local authority as published (X999999 where it does not apply).
+      - name: establishment_number
+        description: DfE establishment number within the local authority.
+      - name: establishment_name
+        description: Name of the establishment.
+      - name: establishment_type_code
+        description: Code of the type of establishment.
+      - name: establishment_type
+        description: Type of establishment, such as Academy converter or Community school.
+      - name: establishment_type_group_code
+        description: Code of the establishment type group.
+      - name: establishment_type_group
+        description: Establishment type group, such as Academies or Local authority maintained schools.
+      - name: status_code
+        description: Code of the establishment status.
+      - name: status
+        description: Open, Open but proposed to close, Proposed to open or Closed.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Open, 'Open, but proposed to close', Proposed to open, Closed]
+      - name: open_date
+        description: Date the establishment opened, where published.
+      - name: close_date
+        description: Date the establishment closed, where published.
+      - name: phase_code
+        description: Code of the phase of education.
+      - name: phase
+        description: Phase of education, such as Primary or Secondary.
+      - name: statutory_low_age
+        description: Lowest statutory pupil age.
+      - name: statutory_high_age
+        description: Highest statutory pupil age.
+      - name: gender
+        description: Boys, Girls or Mixed.
+      - name: religious_character
+        description: Religious character as published.
+      - name: admissions_policy
+        description: Admissions policy as published.
+      - name: official_sixth_form
+        description: Whether the establishment has an official sixth form, as published.
+      - name: nursery_provision
+        description: Whether the establishment has nursery provision, as published.
+      - name: trust_code
+        description: Code of the academy trust, where any.
+      - name: trust_name
+        description: Name of the academy trust, where any.
+      - name: ukprn
+        description: UK provider reference number, where any.
+      - name: last_changed_date
+        description: Date the record last changed.
+      - name: school_capacity
+        description: Number of pupil places.
+      - name: census_date
+        description: Date of the school census the pupil counts come from.
+      - name: pupils
+        description: Number of pupils at the school census. Empty for Welsh schools.
+      - name: boys
+        description: Number of boys at the school census.
+      - name: girls
+        description: Number of girls at the school census.
+      - name: free_school_meals_percentage
+        description: Percentage of pupils eligible for free school meals, as published.
+      - name: free_school_meals_pupils
+        description: Number of pupils eligible for free school meals.
+      - name: county_name
+        description: County as published.
+      - name: postcode
+        description: Postcode as published.
+      - name: postcode_key
+        description: Postcode in upper case without spaces, for joining to postcodes.
+      - name: dfe_region_code
+        description: DfE region letter (Z where it does not apply), not an ONS code.
+      - name: region_name
+        description: Region as published.
+      - name: district_code
+        description: District code as published (9999 where the register gives none).
+      - name: district_name
+        description: District name as published.
+      - name: ward_code
+        description: Ward code as published.
+      - name: ward_name
+        description: Ward name as published.
+      - name: constituency_code
+        description: Parliamentary constituency code as published.
+      - name: constituency_name
+        description: Parliamentary constituency name as published.
+      - name: urban_rural_code
+        description: Urban and rural classification code as published.
+      - name: urban_rural
+        description: Urban and rural classification as published.
+      - name: easting
+        description: Grid easting in metres as published (0 where the register has no location).
+      - name: northing
+        description: Grid northing in metres as published (0 where the register has no location).
+      - name: msoa_name
+        description: Wider neighbourhood (MSOA) name as published.
+      - name: lsoa_name
+        description: Neighbourhood name as published.
+      - name: msoa_code
+        description: Wider neighbourhood (MSOA) code, 2021 set, as published with placeholders.
+      - name: lsoa_code
+        description: '2021 neighbourhood (LSOA) code as published, with placeholders kept: 999999999, L99999999 (Channel Islands), M99999999 (Isle of Man).'
+      - name: uprn
+        description: Unique property reference number of the site, where published.
+      - name: country
+        description: Country as published, for overseas establishments.
+
+  - name: stg_ofcom_broadband_coverage
+    description: Ofcom Connected Nations fixed broadband coverage by output area, all premises, under the published column names. Shares are counts over all_premises.
+    columns:
+      - name: output_area_code
+        description: Output area code (2021 areas for England, Wales and Northern Ireland, 2022 for Scotland).
+        data_tests: [unique, not_null]
+      - name: all_premises
+        description: All premises in the output area. The denominator of every published share.
+      - name: all_matched_premises
+        description: Premises Ofcom matched to coverage data. Not the denominator of the shares.
+      - name: sfbb_availability_premises
+        description: 'Published share of all premises, percent to one decimal place: superfast broadband (30 Mbit/s or more) available. Recompute from counts for larger areas.'
+      - name: ufbb_100mbit_s_availability_premises
+        description: 'Published share of all premises, percent to one decimal place: ultrafast broadband at 100 Mbit/s or more available. Recompute from counts for larger areas.'
+      - name: ufbb_availability_premises
+        description: 'Published share of all premises, percent to one decimal place: ultrafast broadband (300 Mbit/s or more) available. Recompute from counts for larger areas.'
+      - name: gigabit_availability_premises
+        description: 'Published share of all premises, percent to one decimal place: gigabit broadband available. Recompute from counts for larger areas.'
+      - name: of_premises_unable_to_receive_2mbit_s
+        description: 'Published share of all premises, percent to one decimal place: unable to receive 2 Mbit/s. Recompute from counts for larger areas.'
+      - name: of_premises_unable_to_receive_5mbit_s
+        description: 'Published share of all premises, percent to one decimal place: unable to receive 5 Mbit/s. Recompute from counts for larger areas.'
+      - name: of_premises_unable_to_receive_10mbit_s
+        description: 'Published share of all premises, percent to one decimal place: unable to receive 10 Mbit/s. Recompute from counts for larger areas.'
+      - name: of_premises_unable_to_receive_30mbit_s
+        description: 'Published share of all premises, percent to one decimal place: unable to receive 30 Mbit/s. Recompute from counts for larger areas.'
+      - name: of_premises_unable_to_receive_decent_broadband_from_fixed_or_fwa
+        description: 'Published share of all premises, percent to one decimal place: unable to receive decent broadband from fixed or fixed wireless access. Recompute from counts for larger areas.'
+      - name: of_premises_with_nga
+        description: 'Published share of all premises, percent to one decimal place: with next generation access. Recompute from counts for larger areas.'
+      - name: of_premises_able_to_receive_decent_broadband_from_fwa
+        description: 'Published share of all premises, percent to one decimal place: able to receive decent broadband from fixed wireless access. Recompute from counts for larger areas.'
+      - name: number_of_premises_with_sfbb_availability
+        description: 'Premises count: with superfast broadband (30 Mbit/s or more) available.'
+      - name: number_of_premises_with_ufbb_100mbit_s_availability
+        description: 'Premises count: with ultrafast broadband at 100 Mbit/s or more available.'
+      - name: number_of_premises_with_ufbb_availability
+        description: 'Premises count: with ultrafast broadband (300 Mbit/s or more) available.'
+      - name: number_of_premises_with_gigabit_availability
+        description: 'Premises count: with gigabit broadband available.'
+      - name: number_of_premises_unable_to_receive_2mbit_s
+        description: 'Premises count: unable to receive 2 Mbit/s.'
+      - name: number_of_premises_unable_to_receive_5mbit_s
+        description: 'Premises count: unable to receive 5 Mbit/s.'
+      - name: number_of_premises_unable_to_receive_10mbit_s
+        description: 'Premises count: unable to receive 10 Mbit/s.'
+      - name: number_of_premises_unable_to_receive_30mbit_s
+        description: 'Premises count: unable to receive 30 Mbit/s.'
+      - name: number_of_premises_unable_to_receive_decent_broadband_from_fixed_or_fwa
+        description: 'Premises count: unable to receive decent broadband from fixed or fixed wireless access.'
+      - name: number_of_premises_with_nga
+        description: 'Premises count: with next generation access.'
+      - name: number_of_premises_able_to_receive_decent_broadband_from_fwa
+        description: 'Premises count: able to receive decent broadband from fixed wireless access.'
+      - name: of_premises_with_30_300mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 30 to 300 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: of_premises_with_300mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 300 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: of_premises_with_0_2mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 0 to 2 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: of_premises_with_2_5mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 2 to 5 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: of_premises_with_5_10mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 5 to 10 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: of_premises_with_10_30mbit_s_download_speed
+        description: 'Published share of all premises, percent to one decimal place: with 10 to 30 Mbit/s download speed. Recompute from counts for larger areas.'
+      - name: number_of_premises_with_30_300mbit_s_download_speed
+        description: 'Premises count: with 30 to 300 Mbit/s download speed.'
+      - name: number_of_premises_with_300mbit_s_download_speed
+        description: 'Premises count: with 300 Mbit/s download speed.'
+      - name: number_of_premises_with_0_2mbit_s_download_speed
+        description: 'Premises count: with 0 to 2 Mbit/s download speed.'
+      - name: number_of_premises_with_2_5mbit_s_download_speed
+        description: 'Premises count: with 2 to 5 Mbit/s download speed.'
+      - name: number_of_premises_with_5_10mbit_s_download_speed
+        description: 'Premises count: with 5 to 10 Mbit/s download speed.'
+      - name: number_of_premises_with_10_30mbit_s_download_speed
+        description: 'Premises count: with 10 to 30 Mbit/s download speed.'
+
+  - name: stg_energy_consumption_lsoa
+    description: DESNZ domestic electricity and gas consumption by 2021 neighbourhood and reporting year, 2015 on. The electricity year runs February to the next January; the gas year mid-May to mid-May. Not to be added up to larger areas, the publisher says.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [fuel, lsoa_code, year]
+    columns:
+      - name: fuel
+        description: electricity or gas.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [electricity, gas]
+      - name: year
+        description: The fuel's reporting year as labelled (2024 electricity is February 2024 to January 2025).
+        data_tests: [not_null]
+      - name: period_start
+        description: '1 January of the labelled year, a sort key only: the reporting year does not start then.'
+        data_tests: [not_null]
+      - name: period_type
+        description: Always reporting_year.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The labelled year (2024).
+      - name: local_authority_code
+        description: Local authority code as published.
+      - name: local_authority_name
+        description: Local authority name as published.
+      - name: msoa_code
+        description: Wider neighbourhood (MSOA) code as published.
+      - name: msoa_name
+        description: Wider neighbourhood (MSOA) name as published.
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [not_null]
+      - name: lsoa_name
+        description: Neighbourhood name as published.
+      - name: meters
+        description: Consuming domestic meters. Empty where no meters were allocated to the neighbourhood.
+      - name: consumption_kwh
+        description: Total domestic consumption in kilowatt hours.
+      - name: mean_consumption_kwh_per_meter
+        description: Mean consumption per meter in kilowatt hours, as published. Never average it.
+      - name: median_consumption_kwh_per_meter
+        description: Median consumption per meter in kilowatt hours, as published. Never average it.
+
+  - name: stg_transport_connectivity
+    description: DfT transport connectivity metric 2025, one score per neighbourhood, journey purpose and mode (October to December 2024, experimental). Scores are relative; do not compare modes directly.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, purpose, mode]
+    columns:
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [not_null]
+      - name: purpose
+        description: 'Journey purpose: employment, education, healthcare, leisure_and_community, shopping, residential or overall.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [employment, education, healthcare, leisure_and_community, shopping, residential, overall]
+      - name: mode
+        description: 'Mode: walking, cycling, public_transport, driving or overall (all modes).'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [walking, cycling, public_transport, driving, overall]
+      - name: score
+        description: Connectivity score from 0 to 100, 100 the most connected, as published.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 100
+
+  - name: stg_naptan_stops
+    description: NaPTAN active stop points in Great Britain. Place them by easting and northing. A station has several rows, so count one stop type per mode.
+    columns:
+      - name: atco_code
+        description: ATCO code, the stop point's unique identifier.
+        data_tests: [unique, not_null]
+      - name: common_name
+        description: Stop name as published.
+      - name: locality_name
+        description: Locality name as published.
+      - name: easting
+        description: Grid easting in metres. Empty where the stop has no grid reference.
+      - name: northing
+        description: Grid northing in metres. Empty where the stop has no grid reference.
+      - name: longitude
+        description: Longitude as published. Blank on about 34,000 active stops that have a grid reference.
+      - name: latitude
+        description: Latitude as published. Blank on about 34,000 active stops that have a grid reference.
+      - name: stop_type
+        description: NaPTAN stop type code, such as BCT (on-street bus stop), RLY (railway station) or PLT (metro platform). Meanings are in loaders/sources/naptan.py, which lists all 23 defined codes; the loader refuses any other code.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [BCT, BCS, BCQ, BCE, BST, RSE, RLY, RPL, TMU, MET, PLT, FTD, FER, FBT, AIR, GAT, TXR, STR, BCP, SDA, LCE, LCB, LPL]
+      - name: bus_stop_type
+        description: 'For on-street bus stops: MKD marked, CUS custom and practice, HAR hail and ride, FLX flexible zone.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [MKD, CUS, HAR, FLX]
+      - name: administrative_area_code
+        description: NaPTAN administrative area code.
+      - name: modification_datetime
+        description: When the stop point was last changed, as published. Some are placeholders from 1969 or empty.
+      - name: status
+        description: Always active here.
+
+  - name: stg_police_crime
+    description: 'data.police.uk street-level crime counted by month, force, 2021 neighbourhood and crime type. A force and month with no street file has no rows: not published, never zero.'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, force_slug, lsoa_code, crime_type]
+    columns:
+      - name: month
+        description: First day of the month the crimes were recorded in.
+        data_tests: [not_null]
+      - name: period_start
+        description: First day of the month.
+      - name: period_type
+        description: Always month.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The month as YYYY-MM.
+      - name: force_slug
+        description: The force's name in the data.police.uk file names (btp is British Transport Police).
+        data_tests: [not_null]
+      - name: lsoa_code
+        description: 2021 neighbourhood the anonymised map point falls in, which may be outside the force's area. Empty where the crime could not be placed.
+      - name: crime_type
+        description: One of the 14 published crime types, including Anti-social behaviour.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [Anti-social behaviour, Bicycle theft, Burglary, Criminal damage and arson, Drugs, Other crime, Other theft, Possession of weapons, Public order, Robbery, Shoplifting, Theft from the person, Vehicle crime, Violence and sexual offences]
+      - name: crimes
+        description: Number of crimes and incidents.
+        data_tests: [not_null]
+
+  - name: stg_police_force_months
+    description: One row per force and month with a data.police.uk street file. A missing force and month did not publish.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [month, force_slug]
+    columns:
+      - name: month
+        description: First day of the month.
+        data_tests: [not_null]
+      - name: period_start
+        description: First day of the month.
+      - name: period_type
+        description: Always month.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The month as YYYY-MM.
+      - name: force_slug
+        description: The force's name in the data.police.uk file names (btp is British Transport Police).
+        data_tests: [not_null]
+      - name: street_rows
+        description: Data rows in the force's street file for the month.
+
+  - name: stg_energy_certificates
+    description: 'MHCLG domestic energy performance certificates, England and Wales, one row per certificate lodged since 2008 (about 30.5 million), expired and replaced ones included, so a home can have several. Typed; the address and postcode fields are never loaded. Not for Lightdash: a certificate tied to a UPRN is data about one home, so only neighbourhood totals reach the marts.'
+    columns:
+      - name: uprn
+        description: Unique property reference number of the home. Empty on about 1.4% of certificates.
+      - name: uprn_source
+        description: How the UPRN was found, Energy Assessor or Address Matched, as published.
+      - name: lodgement_date
+        description: Date the certificate was lodged on the register.
+        data_tests: [not_null]
+      - name: inspection_date
+        description: Date the assessor inspected the home.
+      - name: current_energy_rating
+        description: Energy rating A (most efficient) to G at the time of the certificate.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [A, B, C, D, E, F, G]
+      - name: current_energy_efficiency
+        description: The SAP score behind the rating, 1 to 100 for almost every certificate; 17,280 in the November 2026 snapshot are above 100, which the publisher calls extreme values.
+      - name: potential_energy_rating
+        description: The rating the home could reach with the recommended improvements, A to G.
+      - name: total_floor_area_m2
+        description: Total floor area in square metres, as the assessor measured it; empty where 0 or not recorded. The publisher warns of extreme values (up to hundreds of thousands); use medians.
+      - name: property_type
+        description: House, Flat, Bungalow, Maisonette or Park home, as published.
+      - name: built_form
+        description: Detached, Semi-Detached, Mid-Terrace, End-Terrace, Enclosed Mid-Terrace or Enclosed End-Terrace, as published; empty where not recorded.
+      - name: construction_age_band
+        description: The construction age band as published (England and Wales RdSAP bands, the same bands without the prefix, Pre-1900, Post-2006, or a single year on newer certificates).
+      - name: tenure
+        description: Tenure as published, in mixed case (owner-occupied, rented (private), rented (social), unknown).
+      - name: transaction_type
+        description: Why the certificate was made (marketed sale, rental, new dwelling and others), as published in mixed case.
+      - name: main_fuel
+        description: Main heating fuel, as published.
+      - name: has_mains_gas
+        description: Whether the home has a mains gas connection; empty where not recorded.
+      - name: habitable_rooms
+        description: Number of habitable rooms; empty where not recorded.
+      - name: local_authority_code
+        description: ONS code of the local authority on current boundaries, as published.
+      - name: property_age_group
+        description: The construction age band in one of seven groups (Before 1900, 1900 to 1929, 1930 to 1949, 1950 to 1975, 1976 to 1990, 1991 to 2006, 2007 onwards). Empty where the band is empty or Not applicable, or a single year that is implausible (before 1500, such as 0100, or after the lodgement year) or not a four-digit year.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Before 1900', '1900 to 1929', '1930 to 1949', '1950 to 1975', '1976 to 1990', '1991 to 2006', '2007 onwards']
+  - name: stg_onsud
+    description: 'ONS UPRN Directory, every address point in England and Wales with its grid reference, postcode and 2021 census areas. Current and previous UPRNs, residential and not: a lookup, not a count of homes. About 38 million rows.'
+    columns:
+      - name: uprn
+        description: Unique property reference number.
+        data_tests: [unique, not_null]
+      - name: easting
+        description: Grid easting in metres.
+      - name: northing
+        description: Grid northing in metres.
+      - name: postcode
+        description: Postcode as published. Empty for some UPRNs.
+      - name: postcode_key
+        description: Postcode in upper case without spaces.
+      - name: output_area_code
+        description: 2021 output area code.
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+      - name: msoa_code
+        description: 2021 wider neighbourhood (MSOA) code.
+      - name: local_authority_code
+        description: Local authority code on the edition's boundaries.
+
+  - name: stg_flood_risk_properties
+    description: 'Environment Agency properties in areas at risk of flooding from rivers and sea, England only, one row per property at risk. No denominator: only properties at risk are listed.'
+    columns:
+      - name: uprn
+        description: Unique property reference number. Empty on about 242,000 rows, almost all non-residential or unclassified.
+        data_tests: [unique]
+      - name: property_type
+        description: RES residential, NRP non-residential, UNC unclassified.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [RES, NRP, UNC]
+      - name: risk_band
+        description: 'Chance of flooding a year, defences included: High 3.3% or more, Medium 1% to 3.3%, Low 0.1% to 1%, Very low under 0.1%.'
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [High, Medium, Low, Very low]
+
+  - name: stg_population_local_authority
+    description: 'ONS mid-year population estimates for every UK area and year (MYE4), on 30 June. Levels overlap: filter on area_level, never sum across levels or years.'
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, year]
+    columns:
+      - name: period_start
+        description: 30 June of the year, the date the estimate is for.
+        data_tests: [not_null]
+      - name: period_type
+        description: Always day.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: Mid-YYYY.
+      - name: year
+        description: Year of the mid-year estimate.
+        data_tests: [not_null]
+      - name: area_code
+        description: ONS area code as published.
+        data_tests: [not_null]
+      - name: area_name
+        description: Area name as published (countries and regions in capitals).
+      - name: geography
+        description: The publisher's level, such as Country, Region, County or Non-metropolitan District.
+      - name: area_level
+        description: The shared area level, from the code.
+        data_tests: [accepted_area_level]
+      - name: population
+        description: Estimated usual resident population on 30 June.
+        data_tests: [not_null]
+
+  - name: stg_population_lsoa
+    description: ONS mid-year population estimates for every 2021 neighbourhood and year, on 30 June. Never sum across years.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [lsoa_code, year]
+    columns:
+      - name: period_start
+        description: 30 June of the year, the date the estimate is for.
+        data_tests: [not_null]
+      - name: period_type
+        description: Always day.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: Mid-YYYY.
+      - name: year
+        description: Year of the mid-year estimate.
+        data_tests: [not_null]
+      - name: lsoa_code
+        description: 2021 neighbourhood (LSOA) code.
+        data_tests: [not_null]
+      - name: lsoa_name
+        description: Neighbourhood name as published.
+      - name: local_authority_code
+        description: 'Local authority code as published: 2021 boundaries to mid-2021, 2023 boundaries from mid-2022.'
+      - name: population
+        description: Estimated usual resident population on 30 June.
+        data_tests: [not_null]
+      - name: edition_released
+        description: Release date of the ONS edition the row comes from.
+
+  - name: stg_postcode_points
+    description: Every Great Britain postcode with a grid reference, live or terminated, for placing points by grid distance. Scottish postcodes are kept so a point near the border is not pulled into England.
+    columns:
+      - name: postcode_key
+        description: Postcode in upper case without spaces.
+        data_tests: [unique, not_null]
+      - name: country_code
+        description: 'ONS country code: E92000001 England, W92000004 Wales, S92000003 Scotland.'
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [E92000001, W92000004, S92000003]
+      - name: lsoa_code
+        description: 2021 neighbourhood code in England and Wales, 2022 data zone code in Scotland.
+      - name: local_authority_code
+        description: ONS code of the postcode's council on today's boundaries.
+      - name: latitude
+        description: Latitude of the postcode's point, empty where it is outside Great Britain's range.
+      - name: longitude
+        description: Longitude of the postcode's point.
+      - name: is_live
+        description: False for a terminated postcode.
+      - name: easting
+        description: Grid easting in metres.
+        data_tests: [not_null]
+      - name: northing
+        description: Grid northing in metres.
+        data_tests: [not_null]
+
+  - name: stg_ros_house_prices
+    description: Registers of Scotland residential sales and prices by council area and Scotland, one row per area and calendar year of registration, from 2004.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, year]
+    columns:
+      - name: area_code
+        description: ONS code of the council area (S12) or Scotland (S92000003).
+        data_tests: [not_null]
+      - name: area_name
+        description: Area name as published.
+      - name: area_level
+        description: local_authority for a council area, country for Scotland.
+        data_tests: [accepted_area_level]
+      - name: period_start
+        description: 1 January of the year.
+      - name: year
+        description: Calendar year the sales were registered.
+      - name: sales
+        description: Market-value residential sales registered in the year.
+      - name: lower_quartile_price_gbp
+        description: Lower quartile price, in pounds.
+      - name: median_price_gbp
+        description: Median price, in pounds.
+      - name: mean_price_gbp
+        description: Mean price, in pounds.
+      - name: upper_quartile_price_gbp
+        description: Upper quartile price, in pounds.
+  - name: stg_ni_house_prices
+    description: Land & Property Services verified residential sales and price spread for Northern Ireland's eleven councils, one row per council and calendar year of sale, from 2005.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, year]
+    columns:
+      - name: area_code
+        description: ONS code of the council (N09).
+        data_tests: [not_null]
+      - name: area_name
+        description: Council name.
+      - name: area_level
+        description: Always local_authority.
+        data_tests: [accepted_area_level]
+      - name: period_start
+        description: 1 January of the year.
+      - name: year
+        description: Calendar year of sale.
+      - name: sales
+        description: Verified residential sales.
+      - name: min_price_gbp
+        description: Lowest price, in pounds.
+      - name: lower_quartile_price_gbp
+        description: Lower quartile price, in pounds.
+      - name: median_price_gbp
+        description: Median price, in pounds.
+      - name: mean_price_gbp
+        description: Mean price, in pounds.
+      - name: upper_quartile_price_gbp
+        description: Upper quartile price, in pounds.
+      - name: max_price_gbp
+        description: Highest price, in pounds.
+  - name: stg_scot_new_build
+    description: Scottish Government new build starts, completions and housing association approvals by council area and Scotland, one row per area, quarter, sector and stage, from 1996 Q3.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, period_start, sector, stage]
+    columns:
+      - name: area_code
+        description: ONS code of the council area (S12) or Scotland (S92000003).
+        data_tests: [not_null]
+      - name: area_name
+        description: Area name as published.
+      - name: area_level
+        description: local_authority for a council area, country for Scotland.
+        data_tests: [accepted_area_level]
+      - name: period_start
+        description: First day of the calendar quarter.
+        data_tests: [not_null]
+      - name: period_type
+        description: Always quarter.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The quarter, written like 2024-Q4.
+      - name: sector
+        description: all, private, local_authority or housing_association.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [all, private, local_authority, housing_association]
+      - name: stage
+        description: starts, completions or approvals (housing association approvals, counted as starts in the all-sector figure).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [starts, completions, approvals]
+      - name: dwellings
+        description: Dwellings.
+  - name: stg_ni_new_dwellings
+    description: Department of Finance new dwelling starts and completions for Northern Ireland's eleven councils, one row per council, quarter and stage, from 2015 Q2.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, period_start, stage]
+    columns:
+      - name: area_code
+        description: ONS code of the council (N09).
+        data_tests: [not_null]
+      - name: area_name
+        description: Council name.
+      - name: area_level
+        description: Always local_authority.
+        data_tests: [accepted_area_level]
+      - name: period_start
+        description: First day of the calendar quarter.
+        data_tests: [not_null]
+      - name: period_type
+        description: Always quarter.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The quarter, written like 2025-Q3.
+      - name: stage
+        description: starts or completions.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [starts, completions]
+      - name: dwellings
+        description: Dwellings.
+
+  - name: stg_wales_new_dwellings
+    description: Welsh Government new dwellings started and completed, one row per area (the 22 councils from 1996 Q2, and Wales), calendar quarter, sector and stage. No quarters for April 2020 to March 2022.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [area_code, period_start, sector, stage]
+    columns:
+      - name: area_code
+        description: ONS code of the council (W06) or Wales (W92000004).
+        data_tests: [not_null]
+      - name: area_name
+        description: Council name, or Wales.
+      - name: area_level
+        description: local_authority or country.
+        data_tests: [accepted_area_level]
+      - name: period_start
+        description: First day of the calendar quarter.
+        data_tests: [not_null]
+      - name: period_type
+        description: Always quarter.
+        data_tests: [accepted_period_type]
+      - name: period_label
+        description: The quarter, written like 2026-Q2.
+      - name: sector
+        description: all, private, registered_social_landlord or local_authority.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [all, private, registered_social_landlord, local_authority]
+      - name: stage
+        description: starts or completions.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [starts, completions]
+      - name: dwellings
+        description: Dwellings.
+
+  - name: stg_inside_airbnb_listings
+    description: Inside Airbnb's newest scrape of Airbnb listings in London, Bristol, Greater Manchester and Edinburgh, one row per city and listing. Titles and host details are not loaded. CC BY 4.0.
+    columns:
+      - name: short_let_id
+        description: City and listing id.
+        data_tests: [unique, not_null]
+      - name: city
+        description: Inside Airbnb's city slug.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [london, bristol, greater-manchester, edinburgh]
+      - name: room_type
+        description: Entire home/apt, Private room, Shared room or Hotel room.
+        data_tests: [not_null]
+      - name: latitude
+        description: Published latitude, moved by Airbnb up to about 150 metres.
+        data_tests: [not_null]
+      - name: longitude
+        description: Published longitude, moved by Airbnb up to about 150 metres.
+        data_tests: [not_null]
+
+unit_tests:
+  - name: energy_certificate_age_bands_fall_in_one_group
+    description: >
+      Every form the construction age band takes in the register lands in one property age group: the RdSAP bands
+      with and without the "England and Wales: " prefix, Pre-1900, Post-2006, and single years. A single year is
+      grouped only when it is plausible, from 1500 to the lodgement year; 0100, 2090 (after the lodgement year), 0,
+      200, 20013 and Not applicable are empty, never Before 1900.
+    model: stg_energy_certificates
+    given:
+      - input: source('raw', 'energy_certificates')
+        rows:
+          - {UPRN: '1', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: before 1900'}
+          - {UPRN: '2', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'Pre-1900'}
+          - {UPRN: '3', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '1750'}
+          - {UPRN: '4', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: 1900-1929'}
+          - {UPRN: '5', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '1930-1949'}
+          - {UPRN: '6', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: 1967-1975'}
+          - {UPRN: '7', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '1983-1990'}
+          - {UPRN: '8', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: 2003-2006'}
+          - {UPRN: '9', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '2006'}
+          - {UPRN: '10', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'Post-2006'}
+          - {UPRN: '11', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: 2012 onwards'}
+          - {UPRN: '12', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'England and Wales: 2012-2021'}
+          - {UPRN: '13', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '2026'}
+          - {UPRN: '14', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '0100'}
+          - {UPRN: '15', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '2090'}
+          - {UPRN: '16', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '0'}
+          - {UPRN: '17', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '200'}
+          - {UPRN: '18', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: '20013'}
+          - {UPRN: '19', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: 'Not applicable'}
+          - {UPRN: '20', LODGEMENT_DATE: '2026-03-16', CONSTRUCTION_AGE_BAND: null}
+    expect:
+      rows:
+        - {uprn: 1, property_age_group: 'Before 1900'}
+        - {uprn: 2, property_age_group: 'Before 1900'}
+        - {uprn: 3, property_age_group: 'Before 1900'}
+        - {uprn: 4, property_age_group: '1900 to 1929'}
+        - {uprn: 5, property_age_group: '1930 to 1949'}
+        - {uprn: 6, property_age_group: '1950 to 1975'}
+        - {uprn: 7, property_age_group: '1976 to 1990'}
+        - {uprn: 8, property_age_group: '1991 to 2006'}
+        - {uprn: 9, property_age_group: '1991 to 2006'}
+        - {uprn: 10, property_age_group: '2007 onwards'}
+        - {uprn: 11, property_age_group: '2007 onwards'}
+        - {uprn: 12, property_age_group: '2007 onwards'}
+        - {uprn: 13, property_age_group: '2007 onwards'}
+        - {uprn: 14, property_age_group: null}
+        - {uprn: 15, property_age_group: null}
+        - {uprn: 16, property_age_group: null}
+        - {uprn: 17, property_age_group: null}
+        - {uprn: 18, property_age_group: null}
+        - {uprn: 19, property_age_group: null}
+        - {uprn: 20, property_age_group: null}

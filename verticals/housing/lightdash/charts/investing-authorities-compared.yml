@@ -1,0 +1,96 @@
+chartConfig:
+  config:
+    dataAppVizSlug: scatterplot-matrix
+    fieldMapping:
+      color: dim_local_authority_region_name
+      detail: dim_local_authority_local_authority_name
+      m1: yield_pct
+      m2: price_growth_pct
+      m3: average_price
+      m4: resales_at_a_loss_pct
+    optionValues:
+      maxPoints: 1000
+      pointOpacity: 70
+      pointSize: 4
+      showLegend: true
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: Each dot is a local authority in England and Wales, coloured by region;
+  every pair of measures has its own panel. Drag across a panel to pick out authorities
+  and see where they sit in the others. Cheap places yield more, and over the last
+  five years they have not grown more slowly for it. Yield is a year of rent as a
+  share of the price, before costs. Price growth is a year, compounded, over five
+  years. Resales at a loss are the share of homes resold in the last 36 months for
+  less than the owner paid. For all homes until you choose a property type at the
+  top. The local authority filter does not apply to this tile.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  exploreName: agg_investor_local_authority
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007021
+        operator: equals
+        target:
+          fieldId: agg_investor_local_authority_property_type
+        values:
+        - All homes
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007023
+    metrics:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007022
+        operator: notNull
+        target:
+          fieldId: agg_investor_local_authority_investor_gross_rental_yield
+        values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007024
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+  sorts:
+  - descending: true
+    fieldId: agg_investor_local_authority_investor_gross_rental_yield
+  tableCalculations:
+  - displayName: Gross yield, %
+    name: yield_pct
+    sql: round(100 * ${agg_investor_local_authority.investor_gross_rental_yield},
+      1)
+  - displayName: Price growth a year, %
+    name: price_growth_pct
+    sql: round(100 * ${agg_investor_local_authority.investor_annual_price_growth_5yr},
+      1)
+  - displayName: Average price
+    name: average_price
+    sql: round(${agg_investor_local_authority.investor_average_price})
+  - displayName: Resales at a loss, %
+    name: resales_at_a_loss_pct
+    sql: round(100 * ${agg_investor_local_authority.investor_share_of_resales_at_a_loss},
+      1)
+  timezone: project_timezone
+name: Yield, price growth, price and resales at a loss, by local authority
+slug: investing-authorities-compared
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_average_price
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+  - yield_pct
+  - price_growth_pct
+  - average_price
+  - resales_at_a_loss_pct
+tableName: agg_investor_local_authority
+verification: null
+version: 1

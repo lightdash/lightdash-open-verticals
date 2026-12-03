@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: dim_local_authority_year_short_lets_per_long_term_empty_home
+      x: dim_local_authority_local_authority_name
+    optionValues:
+      m1Color: '#2e7d5b'
+      m1Name: Per long-term empty home
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Whole homes on Airbnb per long-term empty home
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: 'Active whole-home Airbnb lets for every home empty and unfurnished for more than six months
+  (the newest October council tax count). Both take homes out of use: above 1, a council loses more to
+  Airbnb than to long-term emptiness. England. Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped
+  source, newest scrape of each city; MHCLG live table 615.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000002
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_active_whole_home_short_lets
+      - id: 5e7a1c00-0000-4000-8000-000000000012
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_long_term_empty_homes_for_short_let_rate
+      id: 5e7a1c00-0000-4000-8000-000000000013
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - dim_local_authority_year_short_lets_per_long_term_empty_home
+  sorts:
+  - descending: true
+    fieldId: dim_local_authority_year_short_lets_per_long_term_empty_home
+  tableCalculations: []
+  timezone: project_timezone
+name: Whole homes on Airbnb for every long-term empty home, the 20 highest councils
+slug: short-lets-per-empty-home-by-borough
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_year_short_lets_per_long_term_empty_home
+tableName: dim_local_authority_year
+verification: null
+version: 1

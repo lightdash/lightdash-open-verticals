@@ -1,0 +1,74 @@
+models:
+  - name: fct_interest_rates
+    description: "Bank of England rates for the whole UK, one row per month from January 1975: Bank Rate at the end of the month and the Bank's quoted rates for two-year and five-year fixed mortgages and the revert-to (standard variable) rate, from January 1995. Values are percentages."
+    meta:
+      metrics:
+        bank_rate_average:
+          type: average
+          label: "Bank Rate (%)"
+          description: "Bank Rate at the end of the month, in percent, averaged over the months in view. For one month it is that month's rate. UK-wide."
+        bank_rate_highest:
+          type: max
+          label: "Highest Bank Rate (%)"
+          description: "The highest month-end Bank Rate in the months in view, in percent."
+        fixed_2yr_mortgage_rate:
+          type: average
+          label: "Two-year fixed mortgage rate (%)"
+          description: "The Bank of England's quoted two-year fixed rate at 75% loan to value, in percent, averaged over the months in view. For one month it is that month's rate."
+        fixed_5yr_mortgage_rate:
+          type: average
+          label: "Five-year fixed mortgage rate (%)"
+          description: "The Bank of England's quoted five-year fixed rate at 75% loan to value, in percent, averaged over the months in view. For one month it is that month's rate."
+        revert_to_mortgage_rate:
+          type: average
+          label: "Revert-to mortgage rate (%)"
+          description: "The Bank of England's quoted revert-to rate, in percent, averaged over the months in view. For one month it is that month's rate."
+    columns:
+      - name: bank_rate
+        label: "Bank Rate (%)"
+        description: "Bank of England Bank Rate at the end of the month (the last rate published in it), in percent. UK-wide."
+        meta:
+          dimension:
+            type: number
+      - name: period_start
+        label: "Month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: revert_to_rate
+        label: "Revert-to mortgage rate (%)"
+        description: "Bank of England quoted revert-to rate (the standard variable rate a mortgage moves to when its deal ends), for the month, in percent. From January 1995."
+        meta:
+          dimension:
+            type: number
+      - name: fixed_2yr_75ltv
+        label: "Two-year fixed mortgage rate (%)"
+        description: "Bank of England quoted rate for a two-year fixed mortgage at 75% loan to value, for the month, in percent. From January 1995; empty for a month the Bank has not yet published."
+        meta:
+          dimension:
+            type: number
+      - name: fixed_5yr_75ltv
+        label: "Five-year fixed mortgage rate (%)"
+        description: "Bank of England quoted rate for a five-year fixed mortgage at 75% loan to value, for the month, in percent. From January 1995; empty for a month the Bank has not yet published."
+        meta:
+          dimension:
+            type: number
+      - name: period_start_year
+        label: "Month year"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: period_start_month
+        label: "Month month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: period_start_quarter
+        label: "Month quarter"
+        description: "The month."
+        meta:
+          dimension:
+            type: date

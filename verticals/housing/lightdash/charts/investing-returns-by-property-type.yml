@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_investor_local_authority_investor_gross_rental_yield
+      m2: agg_investor_local_authority_investor_annual_price_growth_5yr
+      m3: agg_investor_local_authority_investor_share_of_resales_at_a_loss
+      x: agg_investor_local_authority_property_type
+    optionValues:
+      legendPosition: top
+      m1Color: '#1f6f8b'
+      m1Name: Gross rental yield
+      m2Color: '#2e7d5b'
+      m2Name: Price growth a year, last five years
+      m3Color: '#c8553d'
+      m3Name: Resales at a loss, last 36 months
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xBoundaryGap: true
+      xCustomOrder: Flat or maisonette,Terraced,Semi-detached,Detached
+      xName: Property type
+      yName: Percent
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'For each kind of home: the gross rental yield (a year of rent as a share
+  of the price, before costs), how fast prices grew each year over the last five years,
+  and the share of homes resold in the last 36 months that went for less than the
+  owner paid. Across England and Wales, flats pay the most rent for the money, have
+  gained the least and lose money most often. Each bar is the simple average of the
+  local authorities in view, England and Wales, or the region or authority chosen
+  at the top. Rents: ONS. Prices: official house price index. Resales: HM Land Registry
+  standard sales, prices as paid, not adjusted for inflation or costs.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_investor_local_authority_property_type
+  exploreName: agg_investor_local_authority
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007011
+        operator: notEquals
+        target:
+          fieldId: agg_investor_local_authority_property_type
+        values:
+        - All homes
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007012
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Yield, price growth and resales at a loss, by property type
+slug: investing-returns-by-property-type
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_investor_local_authority_property_type
+  - agg_investor_local_authority_investor_gross_rental_yield
+  - agg_investor_local_authority_investor_annual_price_growth_5yr
+  - agg_investor_local_authority_investor_share_of_resales_at_a_loss
+tableName: agg_investor_local_authority
+verification: null
+version: 1

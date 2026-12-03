@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_sales_median_price
+      x: fct_sales_sale_date_month
+    optionValues:
+      dataZoom: slider
+      m1Color: "#1f6f8b"
+      m1Name: Median price
+      seriesType: line
+      showLegend: false
+      xAxisType: time
+      xName: Month of sale
+      yName: Median price
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The middle sale price each month of standard sales, ordinary sales at full
+  market value, the basis the ONS uses. To include every sale, choose both
+  Standard and Additional in the Sale category filter. Medians here are close
+  estimates, not exact. The two newest months are left out because they
+  are still filling in. Prices for the latest twelve months can still shift a
+  little as late sales, mostly newly built homes, are added. Drag the slider
+  under the chart to zoom in.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_month
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e51
+          operator: equals
+          target:
+            fieldId: fct_sales_sale_category
+          values:
+            - Standard
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e0a
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e09
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_median_price
+  sorts:
+    - descending: false
+      fieldId: fct_sales_sale_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Median price by month since 1995
+slug: median-price-by-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_month
+    - fct_sales_median_price
+tableName: fct_sales
+verification: null
+version: 1

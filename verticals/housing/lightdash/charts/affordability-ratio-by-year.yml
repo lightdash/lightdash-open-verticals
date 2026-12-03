@@ -1,0 +1,82 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_affordability_published_affordability_ratio
+      splitBy: fct_affordability_area_name
+      x: fct_affordability_year_ending_september_year
+    optionValues:
+      legendPosition: top
+      m1Name: Years of pay to buy a home
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Area=a|b|c|d|e|f|g|h|i|j|k|l|m|n|o|p|q|r|s|t|u|v|w|x|y|z=#1f6f8b
+      xAxisType: time
+      xName: Year to September, for England and Wales or the council chosen
+      xTimeFormat: "{yyyy}"
+      yName: Years of pay
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  The typical home price divided by the typical yearly pay of people who work
+  in the area, as published by the ONS, each year to September. The axis
+  names the area: with no local authority chosen it is England and Wales as a
+  whole; choose one to see that authority's own published ratios, or several
+  to compare them, each named in the legend. 1997 onwards.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_affordability_year_ending_september_year
+    - fct_affordability_area_name
+  exploreName: fct_affordability
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000502
+          operator: equals
+          target:
+            fieldId: fct_affordability_area_name
+          values:
+            - England and Wales
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000503
+          operator: equals
+          target:
+            fieldId: fct_affordability_area_level_label
+          values:
+            - Local authority
+            - National (a union of countries)
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000504
+          operator: equals
+          target:
+            fieldId: fct_affordability_is_predecessor_area
+          values:
+            - false
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000505
+          operator: notNull
+          target:
+            fieldId: fct_affordability_median_ratio
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000501
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_affordability_published_affordability_ratio
+  sorts:
+    - descending: false
+      fieldId: fct_affordability_year_ending_september_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Years of pay to buy a home, by year since 1997
+slug: affordability-ratio-by-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_affordability_year_ending_september_year
+    - fct_affordability_area_name
+    - fct_affordability_published_affordability_ratio
+tableName: fct_affordability
+verification: null
+version: 1

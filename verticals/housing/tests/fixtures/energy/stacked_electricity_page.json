@@ -1,0 +1,44 @@
+{
+ "base_path": "/government/statistical-data-sets/stacked-electricity-consumption-statistics-data",
+ "title": "Stacked electricity consumption statistics data",
+ "public_updated_at": "2025-12-18T09:30:11+00:00",
+ "details": {
+  "attachments": [
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "elec_region_stacked_2005-2024.csv",
+    "title": "Electricity consumption by Region, 2005 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/6942957636f089d38be1f1f8/elec_region_stacked_2005-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "elec_LA_stacked_2005-2024.csv",
+    "title": "Electricity consumption by Local Authority (LA), 2005 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/694295bd9273c48f554cf4ef/elec_LA_stacked_2005-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "elec_domestic_LSOA_stacked_2010-2024.csv",
+    "title": "Domestic electricity consumption by Lower Layer Super Output Area (LSOA) 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/694295f4fdbd8404f9e1f200/elec_domestic_LSOA_stacked_2010-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "elec_domestic_MSOA_stacked_2010-2024.csv",
+    "title": "Domestic electricity consumption by Middle Layer Super Output Area (MSOA) 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/69429613143d960161547d7a/elec_domestic_MSOA_stacked_2010-2024.csv"
+   },
+   {
+    "attachment_type": "file",
+    "content_type": "text/csv",
+    "filename": "elec_non-domestic_MSOA_stacked_2010-2024.csv",
+    "title": "Non-domestic electricity consumption by Middle Layer Super Output Area (MSOA) 2010 to 2024",
+    "url": "https://assets.publishing.service.gov.uk/media/6942963236f089d38be1f1fb/elec_non-domestic_MSOA_stacked_2010-2024.csv"
+   }
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_neighbourhood_share_households_owned
+      m2: dim_neighbourhood_share_premises_gigabit
+      m3: agg_neighbourhood_crimes_per_1000_residents
+      m4: >-
+        agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year
+      x: neighbourhood_price_band
+    optionValues:
+      layout: panels
+      m1Color: "#1f6f8b"
+      m1Name: Households owning their home (2021)
+      m2Color: "#1f6f8b"
+      m2Name: Premises with gigabit broadband
+      m3Color: "#c8553d"
+      m3Name: Crimes per 1,000 residents (12 months)
+      m4Color: "#2e7d5b"
+      m4Name: Electricity per meter, kWh, newest year
+      panelArrangement: grid
+      panelColumns: "2"
+      seriesType: bar
+      sharedY: false
+      showAxisTitles: false
+      showDataLabels: false
+      showLegend: false
+      xAxisType: category
+      xCustomOrder: >-
+        Under £150k,£150k to £250k,£250k to £400k,£400k to £600k,£600k to
+        £1m,£1m and over
+      xName: Neighbourhood median price, latest 36 months
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  Neighbourhoods grouped by their median price, one panel per measure, each
+  worked out from the totals of the neighbourhoods in the band. Prices are each
+  neighbourhood's median for standard sales (ordinary sales at full market
+  value, the basis the ONS uses) over the latest 36 months, HM Land Registry;
+  neighbourhoods with fewer than 10 such sales have no price. Those
+  neighbourhoods are left out of this tile. Home ownership and renting are from
+  Census 2021, as on census day, 21 March 2021. Gigabit broadband: the latest
+  Ofcom coverage snapshot (edition on About the data). Crime: per 1,000
+  residents over the latest 12 months, data.police.uk. Greater Manchester is not
+  published: its police force has published none of these months. A force with a
+  month missing is left out too, so its councils show no figure, never zero.
+  British Transport Police has published none since February 2025, so railway
+  crimes are not in these figures. Electricity use is for the newest electricity
+  year, which runs February to January, so energy years are not calendar years.
+  The electricity panel is the median use per meter of the middle neighbourhood
+  in the band. England and Wales; with a local authority chosen, its
+  neighbourhoods only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions:
+    - dimensionType: string
+      id: neighbourhood_price_band
+      name: Neighbourhood price band
+      sql: >-
+        CASE WHEN ${agg_neighbourhood.median_price_last_36_months_gbp} < 150000
+        THEN 'Under £150k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 250000 THEN
+        '£150k to £250k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 400000 THEN
+        '£250k to £400k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 600000 THEN
+        '£400k to £600k' WHEN
+        ${agg_neighbourhood.median_price_last_36_months_gbp} < 1000000 THEN
+        '£600k to £1m' ELSE '£1m and over' END
+      table: dim_neighbourhood
+      type: sql
+  dimensions:
+    - neighbourhood_price_band
+  exploreName: dim_neighbourhood
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003008
+          operator: notNull
+          target:
+            fieldId: agg_neighbourhood_median_price_last_36_months_gbp
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000003009
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year
+  sorts:
+    - descending: false
+      fieldId: neighbourhood_price_band
+  tableCalculations: []
+  timezone: project_timezone
+name: >-
+  Ownership, broadband, crime and electricity use by neighbourhood price band,
+  England and Wales
+slug: area-measures-by-price-band
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - neighbourhood_price_band
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year
+tableName: dim_neighbourhood
+verification: null
+version: 1

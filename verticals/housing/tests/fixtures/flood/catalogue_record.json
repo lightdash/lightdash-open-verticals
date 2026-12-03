@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "result": {
+    "name": "risk-of-flooding-from-rivers-and-sea-properties-in-areas-at-risk2",
+    "title": "Risk of Flooding from Rivers and Sea - Properties in Areas at Risk",
+    "extras": [
+      {
+        "key": "dataset-reference-date",
+        "value": "[{\"type\": \"creation\", \"value\": \"2024-12-04\"}, {\"type\": \"publication\", \"value\": \"2025-01-28\"}, {\"type\": \"revision\", \"value\": \"2026-06-18\"}]"
+      },
+      {
+        "key": "frequency-of-update",
+        "value": "asNeeded"
+      },
+      {
+        "key": "licence",
+        "value": "[\"Open Government Licence\"]"
+      }
+    ],
+    "resources": [
+      {
+        "name": "RoFRS_Properties_in_Areas_at_Risk.zip",
+        "format": "ZIP",
+        "url": "https://environment.data.gov.uk/api/file/download?fileDataSetId=9bd263eb-a5ce-46b6-b217-dc93d8699ef3&fileName=RoFRS_Properties_in_Areas_at_Risk.zip"
+      }
+    ]
+  }
+}

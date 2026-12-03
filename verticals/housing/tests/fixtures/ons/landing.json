@@ -1,0 +1,15 @@
+{
+ "uri": "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics",
+ "description": {
+  "releaseDate": "2026-11-18T00:00:00.000Z",
+  "nextRelease": "16 December 2026"
+ },
+ "datasets": [
+  {
+   "uri": "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/18november2026"
+  },
+  {
+   "uri": "/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics/21october2026"
+  }
+ ]
+}

@@ -1,0 +1,473 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: price_paid
+    name: Price Paid Data
+    publisher: HM Land Registry
+    url: https://www.gov.uk/government/statistical-data-sets/price-paid-data-downloads
+    cadence: monthly
+    licence: Open Government Licence v3.0. Address data is subject to Royal Mail and Ordnance Survey conditions.
+    attribution:
+      - "Contains HM Land Registry data © Crown copyright and database right 2021. This data is licensed under the Open Government Licence v3.0."
+    tables: [price_paid]
+    module: loaders.sources.price_paid
+    stage: 1
+
+  - id: nspl
+    name: National Statistics Postcode Lookup
+    publisher: Office for National Statistics
+    url: https://geoportal.statistics.gov.uk/
+    cadence: quarterly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains OS data © Crown copyright and database right 2026"
+      - "Contains Royal Mail data © Royal Mail copyright and database right 2026"
+      - "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    tables: [nspl, local_authority_names, region_names, lsoa_names, msoa_names]
+    module: loaders.sources.nspl
+    stage: 1
+
+  - id: uk_hpi
+    name: UK House Price Index
+    publisher: HM Land Registry and Office for National Statistics
+    url: https://www.gov.uk/government/collections/uk-house-price-index-reports
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0."
+    tables: [uk_hpi]
+    module: loaders.sources.uk_hpi
+    stage: 1
+
+  - id: ons_rents
+    name: Price Index of Private Rents
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/datasets/priceindexofprivaterentsukmonthlypricestatistics
+    cadence: monthly
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Crown copyright © 2026"
+      - "Source: Office for National Statistics"
+    tables: [ons_rents]
+    module: loaders.sources.ons_rents
+    stage: 2
+
+  - id: ons_rent_quartiles
+    name: Private rent price median and quartiles, England and Wales
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/privaterentpricemedianandquartilesenglandandwales
+    cadence: not announced
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Crown copyright © 2026"
+      - "Source: Office for National Statistics"
+    tables: [ons_rent_quartiles]
+    module: loaders.sources.ons_rent_quartiles
+    stage: 2
+
+  - id: ons_la_changes
+    name: Code History Database (local authority district code changes)
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/methodology/geography/geographicalproducts/namescodesandlookups/codehistorydatabasechd
+    cadence: twice a year
+    licence: "Lookup products are supplied under the Open Government Licence (https://www.ons.gov.uk/methodology/geography/licences)"
+    attribution:
+      - "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    tables: [local_authority_changes]
+    module: loaders.sources.ons_la_changes
+    stage: 2
+
+  - id: ons_affordability
+    name: House price to workplace-based earnings ratio
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/housing/datasets/ratioofhousepricetoworkplacebasedearningslowerquartileandmedian
+    cadence: annual
+    licence: "You may re-use this information (not including logos) free of charge in any format or medium, under the terms of the Open Government Licence"
+    attribution:
+      - "These statistics were adapted from data from the Land Registry licensed under the Open Government Licence v.3.0."
+      - "Source: Office for National Statistics"
+    tables: [ons_affordability]
+    module: loaders.sources.ons_affordability
+    stage: 2
+
+  - id: ashe_earnings
+    name: Annual Survey of Hours and Earnings, Table 8 (earnings by local authority of residence)
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/placeofresidencebylocalauthorityashetable8
+    cadence: annual
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Source: Annual Survey of Hours and Earnings, Office for National Statistics."
+    tables: [ashe_earnings]
+    module: loaders.sources.ashe_earnings
+    stage: 2
+
+  - id: moj_possessions
+    name: Mortgage and landlord possession statistics (local authority)
+    publisher: Ministry of Justice
+    url: https://www.gov.uk/government/collections/mortgage-and-landlord-possession-statistics
+    cadence: quarterly
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [moj_possessions]
+    module: loaders.sources.moj_possessions
+    stage: 2
+
+  - id: hpi_repossessions
+    name: UK House Price Index repossession sales
+    publisher: HM Land Registry and Office for National Statistics
+    url: https://www.gov.uk/government/collections/uk-house-price-index-reports
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains HM Land Registry data © Crown copyright and database right 2020. This data is licensed under the Open Government Licence v3.0."
+    tables: [hpi_repossessions]
+    module: loaders.sources.hpi_repossessions
+    stage: 2
+
+  - id: voa_council_tax_stock
+    name: Council Tax stock of properties (by band, property type and build period)
+    publisher: Valuation Office Agency
+    url: https://www.gov.uk/government/collections/valuation-office-council-tax-statistics
+    cadence: annual
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [voa_council_tax_stock_band, voa_council_tax_stock_property_type, voa_council_tax_stock_build_period]
+    module: loaders.sources.voa_council_tax_stock
+    stage: 2
+
+  - id: council_tax_levels
+    name: Council tax levels set by local authorities in England (Band D and average per dwelling)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-council-tax
+    cadence: annual
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [council_tax_levels]
+    module: loaders.sources.council_tax_levels
+    stage: 2
+
+  - id: net_additional_dwellings
+    name: Net additional dwellings by local authority district, England (live tables 122 and 123)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-net-supply-of-housing
+    cadence: annual
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [net_additional_dwellings, net_additional_dwellings_components]
+    module: loaders.sources.net_additional_dwellings
+    stage: 2
+
+  - id: vacant_dwellings
+    name: Vacant dwellings by local authority district, England (live table 615)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-dwelling-stock-including-vacants
+    cadence: annual
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [vacant_dwellings]
+    module: loaders.sources.vacant_dwellings
+    stage: 2
+
+  - id: house_building
+    name: House building, permanent dwellings started and completed by tenure and district, England (live tables 253 and 253a)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-house-building
+    cadence: quarterly
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [house_building]
+    module: loaders.sources.house_building
+    stage: 2
+
+  - id: planning_applications
+    name: Planning application statistics for district planning authorities, England (open data tables PS1 and PS2)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/statistical-data-sets/live-tables-on-planning-application-statistics
+    cadence: quarterly
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [planning_decisions, planning_decisions_by_type]
+    module: loaders.sources.planning_applications
+    stage: 2
+
+  - id: boe_rates
+    name: Bank Rate and quoted mortgage interest rates (Bank of England statistical database)
+    publisher: Bank of England
+    url: https://www.bankofengland.co.uk/boeapps/database/
+    cadence: daily for Bank Rate, monthly for mortgage rates
+    licence: "Reproduction of data in the Database is subject to the terms of the UK Open Government Licence, allowing and encouraging free and flexible data reuse."
+    attribution:
+      - "Source: Bank of England. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [boe_rates]
+    module: loaders.sources.boe_rates
+    stage: 2
+
+  - id: census_2021
+    name: Census 2021 topic summaries for neighbourhoods (LSOAs), England and Wales (tenure, household composition, age, occupation, bedrooms)
+    publisher: Office for National Statistics
+    url: https://www.nomisweb.co.uk/sources/census_2021_bulk
+    cadence: every ten years (a snapshot of Census Day, 21 March 2021)
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Office for National Statistics"
+    tables: [census_2021]
+    module: loaders.sources.census_2021
+    stage: 3
+
+  - id: english_deprivation
+    name: English indices of deprivation, all ranks, scores, deciles and population denominators by neighbourhood (File 7)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://www.gov.uk/government/collections/english-indices-of-deprivation
+    cadence: about every five years
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Ministry of Housing, Communities and Local Government"
+    tables: [english_deprivation]
+    module: loaders.sources.english_deprivation
+    stage: 3
+
+  - id: welsh_deprivation
+    name: Welsh Index of Multiple Deprivation 2025, index and domain ranks by neighbourhood
+    publisher: Welsh Government
+    url: https://www.gov.wales/welsh-index-multiple-deprivation-2025
+    cadence: irregular (2019, 2025); a new edition is a new page
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Welsh Government"
+    tables: [welsh_deprivation]
+    module: loaders.sources.welsh_deprivation
+    stage: 3
+
+  - id: ofsted_inspections
+    name: State-funded school inspections and outcomes, management information, latest inspection per school (England)
+    publisher: Ofsted
+    url: https://www.gov.uk/government/statistical-data-sets/monthly-management-information-ofsteds-school-inspections-outcomes
+    cadence: monthly (a snapshot "as at" the end of each month, published about ten days later)
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Ofsted"
+    tables: [ofsted_inspections]
+    module: loaders.sources.ofsted_inspections
+    stage: 3
+
+  - id: schools_register
+    name: Get Information about Schools, all establishment data (identity, size and place columns)
+    publisher: Department for Education
+    url: https://get-information-schools.service.gov.uk/Downloads
+    cadence: daily
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Department for Education, Get Information about Schools"
+    tables: [schools_register]
+    module: loaders.sources.schools_register
+    stage: 3
+
+  - id: ofcom_broadband
+    name: Ofcom Connected Nations, fixed broadband coverage by output area, all premises
+    publisher: Ofcom
+    url: https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/infrastructure-research
+    cadence: twice a year (a spring update with a January snapshot, and the annual report with a July snapshot)
+    licence: Open Government Licence; the material must be acknowledged as Ofcom copyright and the title of the publication specified
+    attribution:
+      - "© Ofcom copyright 2026"
+      - "Source: Ofcom, Connected Nations. Licensed under the Open Government Licence."
+    tables: [ofcom_broadband_coverage]
+    module: loaders.sources.ofcom_broadband
+    stage: 3
+    manual: true  # Ofcom's site answers GitHub's runners with 403 Forbidden; see "Loading Ofcom by hand" in the README
+
+  - id: desnz_energy
+    name: Domestic electricity and gas consumption by neighbourhood (LSOA), stacked files, Great Britain
+    publisher: Department for Energy Security and Net Zero
+    url: https://www.gov.uk/government/statistical-data-sets/stacked-electricity-consumption-statistics-data
+    cadence: annual (each December, revising 2015 onwards)
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Department for Energy Security and Net Zero"
+    tables: [energy_consumption_lsoa]
+    module: loaders.sources.desnz_energy
+    stage: 3
+
+  - id: dft_connectivity
+    name: Transport connectivity metric 2025, scores by neighbourhood (LSOA), England and Wales
+    publisher: Department for Transport
+    url: https://www.gov.uk/government/publications/transport-connectivity-metric
+    cadence: one edition so far (2025, Q4 2024 data); "next update TBD"
+    licence: 'The GOV.UK default, Open Government Licence v3.0 ("All content is available under the Open Government Licence v3.0, except where otherwise stated"); the file''s own metadata says "license: TBA"'
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - 'Source: Department for Transport, transport connectivity metric 2025 (published on GOV.UK; the file''s own metadata says "license: TBA", so the GOV.UK default, the Open Government Licence v3.0, is used)'
+    tables: [transport_connectivity]
+    module: loaders.sources.dft_connectivity
+    stage: 3
+
+  - id: naptan
+    name: NaPTAN, National Public Transport Access Nodes (stop points, Great Britain)
+    publisher: Department for Transport
+    url: https://beta-naptan.dft.gov.uk/Download/National
+    cadence: continuous (the live dataset, reloaded each run)
+    licence: Open Government Licence v3.0 ("The NaPTAN dataset is published under the Open Government Licence.")
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Department for Transport, NaPTAN"
+    tables: [naptan_stops]
+    module: loaders.sources.naptan
+    stage: 3
+
+  - id: police_crime
+    name: Police recorded crime and anti-social behaviour, street level, England and Wales (the last 36 months)
+    publisher: data.police.uk (Single Online Home National Digital Team, from data supplied by each police force)
+    url: https://data.police.uk/data/archive/
+    cadence: monthly (each archive holds the last 36 months, about five weeks behind)
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: data.police.uk"
+    tables: [police_crime, police_force_months]
+    module: loaders.sources.police_crime
+    stage: 3
+
+  - id: onsud
+    name: ONS UPRN Directory (address points to statistical areas, England and Wales)
+    publisher: Office for National Statistics
+    url: https://geoportal.statistics.gov.uk/
+    cadence: every six weeks in principle, irregular in practice (December 2025, then September 2026)
+    licence: Open Government Licence v3.0 ("Our UPRN products (derived from AddressBase®) are subject to the Open Government Licence.", ONS geography licences page, UPRN products)
+    attribution:
+      - "Contains OS data © Crown copyright and database right 2026"
+      - "Contains Royal Mail data © Royal Mail copyright and Database right 2026"
+      - "Contains GeoPlace data © Local Government Information House Limited copyright and database right 2026"
+      - "Source: Office for National Statistics licensed under the Open Government Licence v.3.0"
+    tables: [onsud]
+    module: loaders.sources.onsud
+    stage: 3
+
+  - id: ea_flood_risk
+    name: Risk of Flooding from Rivers and Sea, properties in areas at risk, England
+    publisher: Environment Agency
+    url: https://www.data.gov.uk/dataset/6cad6ebf-3b15-4c3f-9e5d-7f2240a60058/risk-of-flooding-from-rivers-and-sea-properties-in-areas-at-risk2
+    cadence: as needed (the edition is the newest file date inside the zip; the catalogue's revision date does not move when the file is replaced)
+    licence: Open Government Licence v3.0 ("These RoFRS products are available for use under the Open Government Licence.")
+    attribution:
+      - "© Environment Agency copyright and/or database right 2025. All rights reserved."
+      - "Some of the data in the database has been produced using data licensed from the Centre for Ecology and Hydrology, © NERC. © Crown Copyright and Database Rights 2025 OS AC0000807064."
+    tables: [flood_risk_properties]
+    module: loaders.sources.ea_flood_risk
+    stage: 3
+
+  - id: ons_population
+    name: Mid-year population estimates, by area of the UK (MYE4) and by neighbourhood (LSOA), England and Wales
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/populationestimatesforukenglandandwalesscotlandandnorthernireland
+    cadence: yearly (areas of the UK each autumn, neighbourhoods about two months later)
+    licence: All content is available under the Open Government Licence v3.0, except where otherwise stated
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Office for National Statistics"
+    tables: [population_local_authority, population_lsoa]
+    module: loaders.sources.ons_population
+    stage: 3
+
+  - id: energy_certificates
+    name: Domestic energy performance certificates, England and Wales (every certificate lodged since 2008, address fields left out)
+    publisher: Ministry of Housing, Communities and Local Government
+    url: https://get-energy-performance-data.communities.gov.uk/
+    cadence: monthly (the bulk file is rebuilt on the 1st of each month; loaded by hand)
+    licence: 'Open Government Licence v3.0 ("All data fields other than the address and postcode data (address, address 1, address 2, address 3, postcode) available via this website are licensed under the Open Government Licence v3.0, which includes Ordnance Survey UPRNs."). The address and postcode fields are not loaded.'
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Ministry of Housing, Communities and Local Government"
+    tables: [energy_certificates]
+    module: loaders.sources.energy_certificates
+    stage: 3
+    manual: true  # an 8 GB monthly snapshot behind a personal token; see "Loading energy certificates by hand" in the README
+
+  - id: ros_house_prices
+    name: Residential properties sales and price, by council area (Scotland)
+    publisher: Registers of Scotland
+    url: https://data.gov.scot/dataset/house_prices___residential_properties_sales_and_price
+    cadence: yearly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains Registers of Scotland data © Crown copyright and database right. This data is licensed under the Open Government Licence v3.0."
+    tables: [ros_house_prices]
+    module: loaders.sources.ros_house_prices
+    stage: 4
+
+  - id: scot_new_build
+    name: New build housing starts and completions, by council area (Scotland)
+    publisher: Scottish Government
+    url: https://data.gov.scot/dataset/new_build_housing_starts_and_completions
+    cadence: quarterly figures, refreshed on the portal about once a year
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Scottish Government, Housing Statistics"
+    tables: [scot_new_build]
+    module: loaders.sources.scot_new_build
+    stage: 4
+
+  - id: ni_house_prices
+    name: Northern Ireland annual descriptive house price statistics, by council (LGD)
+    publisher: Land & Property Services, Department of Finance (Northern Ireland)
+    url: https://www.data.gov.uk/dataset/northern-ireland-annual-descriptive-house-price-statistics-lgd-level
+    cadence: yearly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Land & Property Services, Department of Finance (Northern Ireland)"
+    tables: [ni_house_prices]
+    module: loaders.sources.ni_house_prices
+    stage: 4
+
+  - id: ni_new_dwellings
+    name: Northern Ireland new dwelling starts and completions, by council (LGD)
+    publisher: Department of Finance (Northern Ireland)
+    url: https://www.data.gov.uk/dataset/northern-ireland-new-dwelling-completions
+    cadence: quarterly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Department of Finance (Northern Ireland), Building Control"
+    tables: [ni_new_dwellings]
+    module: loaders.sources.ni_new_dwellings
+    stage: 4
+
+  - id: wales_new_dwellings
+    name: New dwellings started and completed, by council (Wales)
+    publisher: Welsh Government (StatsWales)
+    url: https://stats.gov.wales/en-GB/9b6ebb74-1e7f-43e3-9835-89cac8fec942
+    cadence: quarterly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Contains public sector information licensed under the Open Government Licence v3.0."
+      - "Source: Welsh Government, StatsWales, new house building"
+    tables: [wales_new_dwellings]
+    module: loaders.sources.wales_new_dwellings
+    stage: 4
+
+  - id: inside_airbnb
+    name: Airbnb listings in London, Bristol, Greater Manchester and Edinburgh (the newest scrape of each)
+    publisher: Inside Airbnb
+    url: https://insideairbnb.com/get-the-data/
+    cadence: about four scrapes a year per city
+    licence: "Creative Commons Attribution 4.0 International (CC BY 4.0). A scraped, independent source, not Airbnb's own data; included at Josh's decision, 2026-12-03 (https://insideairbnb.com/data-policies/)"
+    attribution:
+      - "Source: Inside Airbnb (insideairbnb.com), licensed under CC BY 4.0. Listing titles and host details removed."
+    tables: [inside_airbnb_listings]
+    module: loaders.sources.inside_airbnb
+    stage: 4

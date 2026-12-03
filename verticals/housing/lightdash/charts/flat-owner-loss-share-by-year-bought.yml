@@ -1,0 +1,80 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_resale_outcomes_share_of_resales_at_a_loss
+      splitBy: agg_resale_outcomes_flat_or_house
+      x: agg_resale_outcomes_year_bought
+    optionValues:
+      legendPosition: top
+      m1Name: Share sold at a loss
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: Flats and maisonettes=Flats=#c8553d; Houses=Houses=#1f6f8b
+      xAxisType: category
+      xBoundaryGap: true
+      xName: Year the owner bought
+      yName: Share sold for less than was paid
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: Of the homes sold since January 2025, the share that went for less than
+  the owner paid, by the year the owner bought. Find your own year. Across England
+  and Wales, about three in ten flats bought in 2016, 2017, 2018 or 2022 sold at a
+  loss, and about a quarter of those bought just before the 2008 crash; for houses
+  it is a few in a hundred for every year up to 2020. HM Land Registry standard sales
+  since January 2025 where the home's earlier sale is also on record. Prices as paid,
+  not adjusted for inflation, improvements or the costs of buying and selling. England
+  and Wales, or the region or authority chosen at the top.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_resale_outcomes_year_bought
+  - agg_resale_outcomes_flat_or_house
+  exploreName: agg_resale_outcomes
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007101
+        operator: greaterThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_year_sold
+        values:
+        - 2025
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007102
+        operator: greaterThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_year_bought
+        values:
+        - 2000
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007103
+        operator: lessThanOrEqual
+        target:
+          fieldId: agg_resale_outcomes_year_bought
+        values:
+        - 2024
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007104
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+  sorts:
+  - descending: false
+    fieldId: agg_resale_outcomes_year_bought
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of homes sold at a loss by the year the owner bought, flats and houses,
+  sold since January 2025
+slug: flat-owner-loss-share-by-year-bought
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_resale_outcomes_year_bought
+  - agg_resale_outcomes_flat_or_house
+  - agg_resale_outcomes_share_of_resales_at_a_loss
+tableName: agg_resale_outcomes
+verification: null
+version: 1

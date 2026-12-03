@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: dim_local_authority_year_repossessions_per_1000_dwellings_rate
+    optionValues:
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the year before
+      flipColors: true
+      label: Homes repossessed per 1,000 homes, {dim_local_authority_year_year_start_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sizeMode: fit
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Homes taken back by county court bailiffs for mortgage lenders and
+  landlords, per 1,000 homes in the area, in the latest complete calendar
+  year. This is the last stage of the same cases as the possession claims, so
+  never add the two. England and
+  Wales. Only the two most recent complete years have a rate, because the
+  count of homes is a 2026 snapshot, so there is no longer trend; the
+  comparison is with the year before. With no local authority chosen it is
+  worked out from the totals of every local authority.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_year_start_year
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000001402
+          operator: notNull
+          target:
+            fieldId: dim_local_authority_year_possession_claims_per_1000_dwellings
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000001401
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - dim_local_authority_year_repossessions_per_1000_dwellings_rate
+  sorts:
+    - descending: false
+      fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Homes repossessed per 1,000 homes, latest year
+slug: repossessions-rate-headline-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_year_start_year
+    - dim_local_authority_year_repossessions_per_1000_dwellings_rate
+tableName: dim_local_authority_year
+verification: null
+version: 1

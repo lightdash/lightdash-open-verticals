@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+target/
+dbt_packages/
+logs/
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+dbt/seeds/source_registry.csv
+.work/
+.claude/
+.superpowers/
+docs/superpowers/
+.lightdash-metadata.json
+.DS_Store
+profiles/.user.yml
+# credentials never belong in the repo
+*key*.json
+*credentials*.json
+gha-creds-*.json
+lightdash-token
+*.token
+.env
+.env.*

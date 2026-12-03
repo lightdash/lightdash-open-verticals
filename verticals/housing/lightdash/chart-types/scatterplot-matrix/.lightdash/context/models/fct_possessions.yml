@@ -1,0 +1,89 @@
+models:
+  - name: fct_possessions
+    description: "Ministry of Justice possession actions in county courts, England and Wales, by local authority and quarter from 2003: claims, orders, warrants and repossessions, for mortgages and for private, social and accelerated landlord cases. The actions are stages of one case (a claim, then an order, a warrant and a repossession), so add counts within one action, never across actions. Abolished councils' counts are added into today's authorities."
+    meta:
+      metrics:
+        repossessions:
+          type: sum
+          label: "Repossessions"
+          description: "Homes repossessed by county court bailiffs. Counts only repossessions, never added to other stages of the case. Homes given up without a bailiff are not counted."
+        possession_claims:
+          type: sum
+          label: "Possession claims"
+          description: "Possession claims made to county courts, all kinds of case unless you filter Possession type. Counts only claims; a claim, an order, a warrant and a repossession are stages of one case and are never added together."
+        possession_warrants:
+          type: sum
+          label: "Possession warrants"
+          description: "Warrants issued for county court bailiffs to repossess. Counts only warrants, never added to other stages of the case."
+        outright_possession_orders:
+          type: sum
+          label: "Outright possession orders"
+          description: "Orders that the home be given up by a set date. Counts only outright orders, never added to other stages of the case."
+        suspended_possession_orders:
+          type: sum
+          label: "Suspended possession orders"
+          description: "Orders that take effect only if the occupier breaks agreed terms, such as paying off arrears. Counts only suspended orders, never added to other stages of the case."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_possessions.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: possession_type
+        label: "Possession type"
+        description: "Kind of case: Mortgage (a lender against a borrower), Private landlord, Social landlord, Accelerated landlord (a quicker procedure for some private tenancies) or Other. Each case is one kind, so kinds add up."
+        meta:
+          dimension:
+            type: string
+      - name: area_level_label
+        label: "Area level"
+        description: "Local authority, or Other for court records the publisher could not assign to an authority (its code 1000, \"Not Identified\") and six rows with no code. The two levels do not overlap, so every row can be added."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Quarter year"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date
+      - name: possession_action
+        label: "Possession action"
+        description: "Stage of the case: Claims, Outright orders, Suspended orders, Warrants, Repossessions (by county court bailiffs) or Other. Stages of one case: never add one to another."
+        meta:
+          dimension:
+            type: string
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code as the publisher gave it. Where rows for abolished authorities were added into today's authority, every code that went in, separated by commas."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority. Counts published for abolished authorities are added into the authority that replaced them. Empty for rows that cannot be matched, which stay as published so totals still add up."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (the row includes figures published for an abolished authority, added into its successor), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Quarter quarter"
+        description: "First day of the calendar quarter."
+        meta:
+          dimension:
+            type: date

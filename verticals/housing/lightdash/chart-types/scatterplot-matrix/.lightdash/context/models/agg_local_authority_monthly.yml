@@ -1,0 +1,187 @@
+models:
+  - name: agg_local_authority_monthly
+    description: "One row per local authority and month. Every registered sale counted from the sale file, with the official index beside it. Faster than the full sales table for area trends."
+    meta:
+      metrics:
+        area_bank_rate:
+          type: average
+          label: "Bank Rate (%)"
+          description: "UK-wide month-end Bank Rate, in percent, averaged over the months in view. The same for every authority, so grouping by area does not change it."
+        area_rent_index:
+          type: average
+          label: "Rent index"
+          description: "Simple average of the ONS rent index across the authorities and months in view, where January 2023 equals 100. For one authority and one month it is the published figure."
+        area_sales_count:
+          type: sum
+          label: "Sales"
+          description: "Number of home sales, all sale categories. Matches Sales on the home sales table."
+        area_average_rent:
+          type: average
+          label: "Average monthly rent"
+          description: "Simple average of the ONS average monthly rent across the authorities and months in view, not weighted by the number of homes. For one authority and one month it is the published figure."
+        area_median_price:
+          type: median
+          label: "Median of monthly median prices"
+          description: "The middle value of the monthly median prices in view. For one area and one month it is that month's median. Medians here are close estimates, not exact."
+        area_rental_yield:
+          type: average
+          label: "Rental yield"
+          description: "Simple average of the monthly gross rental yields across the authorities and months in view, not weighted. For one authority and one month it is that month's yield."
+        area_average_price:
+          type: number
+          label: "Average price"
+          description: "Total sale value divided by the number of sales."
+        area_new_build_share:
+          type: number
+          label: "New-build share"
+          description: "Share of sales that were newly built homes."
+        area_total_sale_value:
+          type: sum
+          label: "Total sale value"
+          description: "Sum of all prices paid."
+        area_index_sales_volume:
+          type: sum
+          label: "Sales (official index)"
+          description: "Number of sales counted by the official index. Compare with Standard sales to see how closely the two sources agree."
+        area_standard_sales_count:
+          type: sum
+          label: "Standard sales"
+          description: "Number of standard sales. This is what the official index counts, so compare it with Sales (official index)."
+        area_new_build_sales_count:
+          type: sum
+          label: "New-build sales"
+          description: "Number of sales of newly built homes."
+        area_fixed_2yr_mortgage_rate:
+          type: average
+          label: "Two-year fixed mortgage rate (%)"
+          description: "UK-wide quoted two-year fixed mortgage rate at 75% loan to value, in percent, averaged over the months in view. The same for every authority."
+        area_fixed_5yr_mortgage_rate:
+          type: average
+          label: "Five-year fixed mortgage rate (%)"
+          description: "UK-wide quoted five-year fixed mortgage rate at 75% loan to value, in percent, averaged over the months in view. The same for every authority."
+        area_revert_to_mortgage_rate:
+          type: average
+          label: "Revert-to mortgage rate (%)"
+          description: "UK-wide quoted revert-to mortgage rate, in percent, averaged over the months in view. The same for every authority."
+        area_standard_sales_median_price:
+          type: median
+          label: "Median of monthly standard-sales medians"
+          description: "The middle value of the monthly standard-sales median prices in view. For one authority and one month it is that month's median."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${agg_local_authority_monthly.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: month
+        label: "Month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: bank_rate
+        label: "Bank Rate (%)"
+        description: "Bank of England Bank Rate at the end of the month, in percent. UK-wide, so the same on every authority row for the month."
+        meta:
+          dimension:
+            type: number
+      - name: month_year
+        label: "Month year"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: rent_index
+        label: "Rent index"
+        description: "ONS private rent index for the authority and month, where January 2023 equals 100. Not comparable with the house price index."
+        meta:
+          dimension:
+            type: number
+      - name: month_month
+        label: "Month month"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: price_index
+        label: "Price index (official)"
+        description: "Official house price index for the area and month, where January 2023 equals 100."
+        meta:
+          dimension:
+            type: number
+      - name: rental_yield
+        label: "Rental yield"
+        description: "Gross rental yield, twelve times the month's ONS average monthly rent in pounds divided by its standard-sales median price, as a fraction. Empty where either is missing or the median rests on fewer than 10 standard sales. Compares the average rent of all rented homes with the prices of the homes that sold, so it is a guide, not the return on any one home."
+        meta:
+          dimension:
+            type: number
+      - name: month_quarter
+        label: "Month quarter"
+        description: "The month."
+        meta:
+          dimension:
+            type: date
+      - name: is_provisional
+        label: "Month still filling in"
+        description: "True for the two most recent months, which are far from complete."
+        meta:
+          dimension:
+            type: boolean
+      - name: revert_to_rate
+        label: "Revert-to mortgage rate (%)"
+        description: "Bank of England quoted revert-to (standard variable) mortgage rate for the month, in percent. UK-wide, the same on every authority row."
+        meta:
+          dimension:
+            type: number
+      - name: fixed_2yr_75ltv
+        label: "Two-year fixed mortgage rate (%)"
+        description: "Bank of England quoted rate for a two-year fixed mortgage at 75% loan to value, for the month, in percent. UK-wide, the same on every authority row."
+        meta:
+          dimension:
+            type: number
+      - name: fixed_5yr_75ltv
+        label: "Five-year fixed mortgage rate (%)"
+        description: "Bank of England quoted rate for a five-year fixed mortgage at 75% loan to value, for the month, in percent. UK-wide, the same on every authority row."
+        meta:
+          dimension:
+            type: number
+      - name: average_rent_gbp
+        label: "Average rent"
+        description: "ONS average monthly private rent for the authority and month, in pounds, published under the authority's own current code. Empty before 2015, for City of London and the Isles of Scilly, and where the ONS publishes none."
+        meta:
+          dimension:
+            type: number
+      - name: median_price_gbp
+        label: "Median price"
+        description: "Median price in the area and month, all sale categories, a close estimate. Not comparable with the ONS median price; use the standard-sales median for that."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the local authority."
+        meta:
+          dimension:
+            type: string
+      - name: is_subject_to_revision
+        label: "Counts still rising (last 12 months)"
+        description: "True for the twelve most recent months, whose sales counts keep rising as late registrations arrive."
+        meta:
+          dimension:
+            type: boolean
+      - name: index_annual_change_pct
+        label: "Annual change (official, %)"
+        description: "Official change in average price over 12 months, in percent."
+        meta:
+          dimension:
+            type: number
+      - name: index_average_price_gbp
+        label: "Average price (official)"
+        description: "Official mix-adjusted average price for the area and month."
+        meta:
+          dimension:
+            type: number
+      - name: standard_sales_median_price_gbp
+        label: "Median price (standard sales)"
+        description: "Exact median price of standard sales in the authority and month, leaving out repossessions, buy-to-lets and transfers to non-private buyers. This is the same kind of median the ONS publishes, but agreement with the ONS has been measured only for years ending September, not for single months. Rests on few sales in small authorities."
+        meta:
+          dimension:
+            type: number

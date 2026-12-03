@@ -1,0 +1,90 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      grid:
+        containLabel: true
+      legend:
+        show: false
+      series:
+        - color: "#1f6f8b"
+          encode:
+            xRef:
+              field: fct_sales_property_type
+            yRef:
+              field: fct_sales_median_price
+          label:
+            position: right
+            show: true
+          name: Median price
+          type: bar
+      xAxis:
+        - name: Property type
+      yAxis:
+        - name: Median price
+    layout:
+      flipAxes: true
+      showIncompletePeriod: false
+      xField: fct_sales_property_type
+      yField:
+        - fct_sales_median_price
+  type: cartesian
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The middle sale price of standard sales (ordinary sales at full market
+  value, the basis the ONS uses) for each type of home. To include every sale,
+  choose both Standard and Additional in the Sale category filter. Medians here
+  are close estimates, not exact. Covers the last 12 months unless you set the sale date filter, and
+  always leaves out the two newest months, which are still filling in. "Other"
+  property, such as garages and mixed-use buildings, is never a standard sale,
+  so it shows only when Additional is chosen in the Sale category filter.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_property_type
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e53
+          operator: equals
+          target:
+            fieldId: fct_sales_sale_category
+          values:
+            - Standard
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e13
+          operator: inThePast
+          settings:
+            completed: true
+            unitOfTime: months
+          target:
+            fieldId: fct_sales_sale_date_month
+          values:
+            - 12
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e35
+          operator: equals
+          target:
+            fieldId: fct_sales_is_provisional
+          values:
+            - false
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e12
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - fct_sales_median_price
+  sorts:
+    - descending: false
+      fieldId: fct_sales_median_price
+  tableCalculations: []
+  timezone: project_timezone
+name: Median price by property type
+slug: median-price-by-property-type
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_property_type
+    - fct_sales_median_price
+tableName: fct_sales
+verification: null
+version: 1

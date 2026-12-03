@@ -1,0 +1,127 @@
+models:
+  - name: fct_affordability
+    description: "ONS house price to workplace earnings ratios by area, 1997 to 2025: median and lower quartile house prices, the earnings of people working in the area, and the ratio of the two. England and Wales, with local authorities, regions and countries. Each year's prices are for the year ending September, and its earnings are surveyed in April of that year."
+    meta:
+      metrics:
+        median_house_price:
+          type: average
+          label: "Median house price"
+          description: "Simple average of the ONS median house price across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure. Leaves out regions, countries and abolished areas."
+        affordability_ratio:
+          type: average
+          label: "Affordability ratio"
+          description: "Simple average of the ONS median house price to median workplace earnings ratio across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure. Leaves out regions, countries and abolished areas; for England, a region or a country use Published affordability ratio."
+        median_workplace_earnings:
+          type: average
+          label: "Median workplace earnings"
+          description: "Simple average of the ONS median annual earnings of people working in the area, across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure. Leaves out regions, countries and abolished areas."
+        lower_quartile_house_price:
+          type: average
+          label: "Lower quartile house price"
+          description: "Simple average of the ONS lower quartile house price across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure."
+        published_affordability_ratio:
+          type: max
+          label: "Published affordability ratio (one area and year)"
+          description: "The ONS median affordability ratio exactly as published, for any area including England, regions and countries. Right only when each row of the chart is one area and one year (group by Area and Year ending September); otherwise it shows the highest ratio in view."
+        lower_quartile_workplace_earnings:
+          type: average
+          label: "Lower quartile workplace earnings"
+          description: "Simple average of the ONS lower quartile annual earnings of people working in the area, across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure."
+        lower_quartile_affordability_ratio:
+          type: average
+          label: "Lower quartile affordability ratio"
+          description: "Simple average of the ONS lower quartile affordability ratio across the current local authorities and years in view, not weighted. For one authority and one year it is the published figure."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_affordability.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published."
+        meta:
+          dimension:
+            type: string
+      - name: median_ratio
+        label: "Affordability ratio"
+        description: "ONS median house price divided by median workplace earnings for the area and year. 8 means the typical home cost eight years of typical earnings."
+        meta:
+          dimension:
+            type: number
+      - name: period_label
+        label: "Year ending September"
+        description: "The year ending September the figures cover, such as 2025 for October 2024 to September 2025."
+        meta:
+          dimension:
+            type: string
+      - name: area_level_label
+        label: "Area level"
+        description: "Kind of area: Local authority, County, Region, Country (England, Wales, Scotland or Northern Ireland on its own), National (a union of countries, such as the UK or England and Wales) or Other. The levels overlap, so compare areas of one level at a time."
+        meta:
+          dimension:
+            type: string
+      - name: median_price_gbp
+        label: "Median house price"
+        description: "ONS median price paid for homes in the area in the year ending September, in pounds."
+        meta:
+          dimension:
+            type: number
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code exactly as the publisher gave it. An abolished authority keeps its old code."
+        meta:
+          dimension:
+            type: string
+      - name: is_predecessor_area
+        label: "Abolished area"
+        description: "True for a row published for an authority since abolished and matched to the one that replaced it. Its figures describe the old area, not today's, so the average metrics here leave these rows out; group by Area to see them."
+        meta:
+          dimension:
+            type: boolean
+      - name: median_earnings_gbp
+        label: "Median workplace earnings"
+        description: "ONS median gross annual earnings of people who work in the area (by where they work, not where they live), surveyed in April of the year, in pounds."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority the row belongs to; for an abolished authority, the one that replaced it. Empty for counties, regions, countries and old codes that cannot be matched."
+        meta:
+          dimension:
+            type: string
+      - name: lower_quartile_ratio
+        label: "Lower quartile affordability ratio"
+        description: "ONS lower quartile house price divided by lower quartile workplace earnings for the area and year, a measure of affordability for first-time buyers."
+        meta:
+          dimension:
+            type: number
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (through the ONS code history), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: year_ending_september
+        label: "Year ending September (as a date)"
+        description: "The year ending September as a date, 30 September of that year, for charts that need a date to draw a trend."
+        meta:
+          dimension:
+            type: date
+      - name: lower_quartile_price_gbp
+        label: "Lower quartile house price"
+        description: "ONS lower quartile price paid for homes in the area in the year ending September, in pounds. A quarter of homes sold for less."
+        meta:
+          dimension:
+            type: number
+      - name: year_ending_september_year
+        label: "Year ending September (as a date) year"
+        description: "The year ending September as a date, 30 September of that year, for charts that need a date to draw a trend."
+        meta:
+          dimension:
+            type: date
+      - name: lower_quartile_earnings_gbp
+        label: "Lower quartile workplace earnings"
+        description: "ONS lower quartile gross annual earnings of people who work in the area, surveyed in April of the year, in pounds. A quarter earn less."
+        meta:
+          dimension:
+            type: number

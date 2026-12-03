@@ -1,0 +1,35 @@
+{
+ "title": "English indices of deprivation 2025",
+ "base_path": "/government/statistics/english-indices-of-deprivation-2025",
+ "public_updated_at": "2025-11-17T09:20:39+00:00",
+ "details": {
+  "attachments": [
+   {
+    "title": "English indices of deprivation 2025: statistical release",
+    "url": "/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-statistical-release"
+   },
+   {
+    "title": "English indices of deprivation 2025: frequently asked questions",
+    "url": "/government/statistics/english-indices-of-deprivation-2025/english-indices-of-deprivation-2025-frequently-asked-questions"
+   },
+   {
+    "title": "File 6: Population denominators",
+    "filename": "File_6_IoD2025_Population_Denominators.xlsx",
+    "url": "https://assets.publishing.service.gov.uk/media/691ded46513046b952c500be/File_6_IoD2025_Population_Denominators.xlsx",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   },
+   {
+    "title": "File 7: All ranks, scores, deciles and population denominators for the Indices of Deprivation",
+    "filename": "File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv",
+    "url": "https://assets.publishing.service.gov.uk/media/691ded56d140bbbaa59a2a7d/File_7_IoD2025_All_Ranks_Scores_Deciles_Population_Denominators.csv",
+    "content_type": "text/csv"
+   },
+   {
+    "title": "File 8: Underlying indicators",
+    "filename": "File_8_IoD2025_Underlying_Indicators.xlsx",
+    "url": "https://assets.publishing.service.gov.uk/media/691dec012c6b98ecdbc500d4/File_8_IoD2025_Underlying_Indicators.xlsx",
+    "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+   }
+  ]
+ }
+}

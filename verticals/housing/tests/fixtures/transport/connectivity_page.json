@@ -1,0 +1,22 @@
+{
+  "base_path": "/government/publications/transport-connectivity-metric",
+  "title": "Transport connectivity metric",
+  "first_published_at": "2025-09-29T00:00:00+01:00",
+  "public_updated_at": "2025-09-29T00:00:00+01:00",
+  "details": {
+    "attachments": [
+      {
+        "attachment_type": "html",
+        "title": "Transport connectivity metric",
+        "url": "/government/publications/transport-connectivity-metric/transport-connectivity-metric"
+      },
+      {
+        "attachment_type": "file",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "filename": "connectivity_metrics_2025.ods",
+        "title": "Connectivity metrics 2025",
+        "url": "https://assets.publishing.service.gov.uk/media/68c966fc07d9e92bc5517b80/connectivity_metrics_2025.ods"
+      }
+    ]
+  }
+}

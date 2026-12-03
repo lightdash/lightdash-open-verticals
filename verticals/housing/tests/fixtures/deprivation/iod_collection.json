@@ -1,0 +1,110 @@
+{
+ "title": "English indices of deprivation",
+ "base_path": "/government/collections/english-indices-of-deprivation",
+ "links": {
+  "documents": [
+   {
+    "title": "English indices of deprivation 2025",
+    "base_path": "/government/statistics/english-indices-of-deprivation-2025",
+    "withdrawn": false,
+    "public_updated_at": "2025-11-17T09:20:39Z"
+   },
+   {
+    "title": "English indices of deprivation 2025: rural report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2025-rural-report",
+    "withdrawn": false,
+    "public_updated_at": "2025-10-30T09:30:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2025: research report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2025-research-report",
+    "withdrawn": false,
+    "public_updated_at": "2025-10-30T09:30:10Z"
+   },
+   {
+    "title": "English indices of deprivation 2025: technical report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2025-technical-report",
+    "withdrawn": false,
+    "public_updated_at": "2025-10-30T09:30:10Z"
+   },
+   {
+    "title": "English indices of deprivation 2019",
+    "base_path": "/government/statistics/english-indices-of-deprivation-2019",
+    "withdrawn": false,
+    "public_updated_at": "2019-09-26T08:30:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2019: mapping resources",
+    "base_path": "/guidance/english-indices-of-deprivation-2019-mapping-resources",
+    "withdrawn": false,
+    "public_updated_at": "2019-09-25T23:00:00Z"
+   },
+   {
+    "title": "Indices of Deprivation 2019: income and employment domains combined for England and Wales",
+    "base_path": "/government/statistics/indices-of-deprivation-2019-income-and-employment-domains-combined-for-england-and-wales",
+    "withdrawn": false,
+    "public_updated_at": "2020-12-10T09:30:09Z"
+   },
+   {
+    "title": "English indices of deprivation 2019: research report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2019-research-report",
+    "withdrawn": false,
+    "public_updated_at": "2019-09-26T08:30:01Z"
+   },
+   {
+    "title": "English indices of deprivation 2019: technical report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2019-technical-report",
+    "withdrawn": false,
+    "public_updated_at": "2019-09-26T08:30:01Z"
+   },
+   {
+    "title": "English indices of deprivation 2015",
+    "base_path": "/government/statistics/english-indices-of-deprivation-2015",
+    "withdrawn": false,
+    "public_updated_at": "2015-09-30T08:30:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2015: research report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2015-research-report",
+    "withdrawn": false,
+    "public_updated_at": "2015-09-30T08:31:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2015: technical report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2015-technical-report",
+    "withdrawn": false,
+    "public_updated_at": "2015-09-30T08:30:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2010",
+    "base_path": "/government/statistics/english-indices-of-deprivation-2010",
+    "withdrawn": false,
+    "public_updated_at": "2011-03-24T00:00:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2010: guidance",
+    "base_path": "/government/publications/english-indices-of-deprivation-2010-guidance",
+    "withdrawn": false,
+    "public_updated_at": "2011-03-24T00:00:00Z"
+   },
+   {
+    "title": "English indices of deprivation 2010: technical report",
+    "base_path": "/government/publications/english-indices-of-deprivation-2010-technical-report",
+    "withdrawn": false,
+    "public_updated_at": "2011-03-23T00:00:00Z"
+   },
+   {
+    "title": "Tracking economic and child income deprivation at neighbourhood level in England: 1999 to 2009",
+    "base_path": "/government/statistics/tracking-economic-and-child-income-deprivation-at-neighbourhood-level-in-england-1999-to-2009",
+    "withdrawn": false,
+    "public_updated_at": "2012-12-13T00:00:00Z"
+   },
+   {
+    "title": "English indices of deprivation: privacy notice",
+    "base_path": "/government/publications/english-indices-of-deprivation-privacy-notice",
+    "withdrawn": false,
+    "public_updated_at": "2019-09-26T08:30:03Z"
+   }
+  ]
+ }
+}

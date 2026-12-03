@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    conditionalFormattings:
+      - color: "#2f9e44"
+        darkColor: "#51cf66"
+        rules:
+          - id: fresh
+            operator: lessThan
+            values:
+              - 14
+        target:
+          fieldId: days_since_last_load
+      - color: "#e67700"
+        darkColor: "#ffa94d"
+        rules:
+          - id: ageing
+            operator: greaterThanOrEqual
+            values:
+              - 14
+        target:
+          fieldId: days_since_last_load
+      - color: "#e03131"
+        darkColor: "#ff6b6b"
+        rules:
+          - id: stale
+            operator: greaterThanOrEqual
+            values:
+              - 35
+        target:
+          fieldId: days_since_last_load
+    label: Days since the most recent successful load
+    selectedField: days_since_last_load
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+dashboardSlug: about-the-data
+description: >-
+  Whole days between today and the last time any source finished loading. A
+  large number means the data on these pages may be out of date. The figure
+  turns amber at 14 days and red at 35.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - data_sources_last_loaded_at_day
+  exploreName: data_sources
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e41
+          operator: notNull
+          target:
+            fieldId: data_sources_last_loaded_at_day
+          values: []
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e40
+  limit: 1
+  metricOverrides: {}
+  metrics: []
+  sorts:
+    - descending: true
+      fieldId: data_sources_last_loaded_at_day
+  tableCalculations:
+    - displayName: Days since the most recent successful load
+      format:
+        round: 0
+        type: number
+      name: days_since_last_load
+      sql: DATE_DIFF(CURRENT_DATE(), DATE(${data_sources.last_loaded_at_day}), DAY)
+  timezone: project_timezone
+name: Days since the most recent successful load
+slug: days-since-most-recent-successful-load
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - data_sources_last_loaded_at_day
+    - days_since_last_load
+tableName: data_sources
+verification: null
+version: 1

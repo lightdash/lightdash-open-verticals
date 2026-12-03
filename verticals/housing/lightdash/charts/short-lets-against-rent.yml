@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: fct_rents_average_rent
+      x: dim_local_authority_year_whole_home_short_lets_per_1000_dwellings
+    optionValues:
+      m1Color: '#1f6f8b'
+      m1Name: Average monthly rent
+      seriesType: scatter
+      showAxisTitles: true
+      showLegend: false
+      trendLine: linear
+      xAxisType: value
+      xName: Whole homes on Airbnb per 1,000 dwellings
+      yName: Average monthly rent
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: 'Each dot is a council Inside Airbnb scrapes in England with an ONS rent (the City of London
+  has none): across, active whole-home Airbnb lets per 1,000 dwellings on the council tax list; up, the
+  ONS average monthly private rent in the year of the scrape. The boroughs with the most homes on Airbnb
+  are also among the dearest to rent in. Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped source,
+  newest scrape of each city; ONS private rents; Valuation Office Agency.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_year_whole_home_short_lets_per_1000_dwellings
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000002
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_active_whole_home_short_lets
+      - id: 5e7a1c00-0000-4000-8000-000000000010
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_dwellings_for_short_let_rate
+      id: 5e7a1c00-0000-4000-8000-000000000011
+    metrics:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000098
+        operator: notNull
+        target:
+          fieldId: fct_rents_average_rent
+      id: 5e7a1c00-0000-4000-8000-000000000099
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_rents_average_rent
+  sorts:
+  - descending: false
+    fieldId: dim_local_authority_year_whole_home_short_lets_per_1000_dwellings
+  tableCalculations: []
+  timezone: project_timezone
+name: Average rent against whole homes on Airbnb per 1,000 dwellings, by council
+slug: short-lets-against-rent
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_year_whole_home_short_lets_per_1000_dwellings
+  - fct_rents_average_rent
+tableName: dim_local_authority_year
+verification: null
+version: 1

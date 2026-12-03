@@ -1,0 +1,96 @@
+{
+  "title": "Live tables on housing supply: net additional dwellings",
+  "public_updated_at": "2026-11-26T09:30:26+00:00",
+  "details": {
+    "attachments": [
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@levellingup.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6b06e9b9091d49d03c56c009",
+            "filename": "Live_Table_122.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 157704,
+        "filename": "Live_Table_122.ods",
+        "id": "9636543",
+        "isbn": "",
+        "title": "Table 122: housing supply; net additional dwellings, by local authority district, England",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6b06e9b9091d49d03c56c009/Live_Table_122.ods"
+      },
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@levellingup.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6b06e9ae1467fac8f01bd6b6",
+            "filename": "Live_Table_120.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 14924,
+        "filename": "Live_Table_120.ods",
+        "id": "9636544",
+        "isbn": "",
+        "title": "Table 120: components of housing supply; net additional dwellings, England",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6b06e9ae1467fac8f01bd6b6/Live_Table_120.ods"
+      },
+      {
+        "accessible": true,
+        "alternative_format_contact_email": "alternativeformats@levellingup.gov.uk",
+        "assets": [
+          {
+            "asset_manager_id": "6b06e9c51467fac8f01bd6b8",
+            "filename": "Live_Table_123.ods"
+          }
+        ],
+        "attachment_type": "file",
+        "command_paper_number": "",
+        "content_type": "application/vnd.oasis.opendocument.spreadsheet",
+        "file_size": 586925,
+        "filename": "Live_Table_123.ods",
+        "id": "9636545",
+        "isbn": "",
+        "title": "Table 123: housing supply; net additional dwellings, component flows of, by local authority district, England",
+        "unique_reference": "",
+        "unnumbered_command_paper": false,
+        "unnumbered_hoc_paper": false,
+        "url": "https://assets.publishing.service.gov.uk/media/6b06e9c51467fac8f01bd6b8/Live_Table_123.ods"
+      }
+    ],
+    "change_history": [
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2026-11-26T09:30:26Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2025-11-20T09:30:11Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2024-11-28T09:30:29Z"
+      },
+      {
+        "note": "Updated live tables.",
+        "public_timestamp": "2023-11-29T09:30:13Z"
+      },
+      {
+        "note": "Updated tables.",
+        "public_timestamp": "2022-11-24T09:30:17Z"
+      }
+    ]
+  }
+}

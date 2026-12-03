@@ -1,0 +1,243 @@
+models:
+  - name: fct_housing_supply
+    description: "Net additional dwellings in England by local authority and financial year (April to March), from 2001-02, the government's main measure of new housing supply. From 2012-13 it is split into new builds, conversions, changes of use, other gains and losses and demolitions. England only. Abolished councils' figures are added into today's authorities."
+    meta:
+      metrics:
+        total_demolitions:
+          type: sum
+          label: "Demolitions"
+          description: "Dwellings demolished, adding local authority rows only. A positive count, taken away in net additional dwellings. From 2012-13."
+        total_net_conversions:
+          type: sum
+          label: "Net conversions"
+          description: "Net dwellings gained by conversions, adding local authority rows only. From 2012-13."
+        total_net_change_of_use:
+          type: sum
+          label: "Net change of use"
+          description: "Net dwellings gained by change of use, adding local authority rows only. From 2012-13."
+        total_new_build_completions:
+          type: sum
+          label: "New-build completions"
+          description: "New-build dwellings completed, as counted in net additional dwellings, adding local authority rows only. From 2012-13."
+        total_net_additional_dwellings:
+          type: sum
+          label: "Net additional dwellings"
+          description: "Net additional dwellings, adding local authority rows only, so counties and England are not counted twice. Over all authorities it equals England's published figure."
+        total_adjustment_to_census_2021:
+          type: sum
+          label: "Adjustment to the 2021 census"
+          description: "The ministry's adjustment to the 2021 census, adding local authority rows only. 2012-13 to 2020-21 only."
+        permitted_development_new_builds:
+          type: sum
+          label: "Permitted development new builds"
+          description: "New-build dwellings completed under permitted development rights, adding local authority rows only. Already part of New-build completions, so never add the two."
+        total_net_other_gains_and_losses:
+          type: sum
+          label: "Net other gains and losses"
+          description: "Net other gains and losses of dwellings, adding local authority rows only. From 2012-13."
+        permitted_development_change_of_use:
+          type: sum
+          label: "Permitted development change of use"
+          description: "Dwellings created by change of use under permitted development rights, adding local authority rows only. Already part of Net change of use, so never add the two."
+      joins:
+        - join: dim_local_authority
+          sql_on: "${fct_housing_supply.local_authority_code} = ${dim_local_authority.local_authority_code}"
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Area name as published; on a row added up from several published rows, today's authority name."
+        meta:
+          dimension:
+            type: string
+      - name: demolitions
+        label: "Demolitions"
+        description: "Dwellings demolished, from 2012-13. A positive count that is taken away from the net figure."
+        meta:
+          dimension:
+            type: number
+      - name: period_label
+        label: "Financial year"
+        description: "The financial year, April to March, such as 2025-26. The newest year is provisional and the one before it revised."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Financial year start"
+        description: "First day of the financial year (1 April)."
+        meta:
+          dimension:
+            type: date
+      - name: publisher_code
+        label: "Ministry code"
+        description: "The ministry's own code for the area, where it has one. On a row added up from several, every code that went in."
+        meta:
+          dimension:
+            type: string
+      - name: demolitions_pdr
+        label: "Permitted development demolitions"
+        description: "Of the demolitions, dwellings demolished under permitted development rights. Already counted in Demolitions."
+        meta:
+          dimension:
+            type: number
+      - name: net_conversions
+        label: "Net conversions"
+        description: "Net dwellings gained by converting existing homes, such as splitting a house into flats, from 2012-13."
+        meta:
+          dimension:
+            type: number
+      - name: area_level_label
+        label: "Area level"
+        description: "Local authority, County, Country (England) or Other (the ministry's group rows such as London Boroughs). The levels overlap, so the metrics here add local authority rows only."
+        meta:
+          dimension:
+            type: string
+      - name: net_change_of_use
+        label: "Net change of use"
+        description: "Net dwellings gained by changing buildings from other uses, such as offices, to homes, from 2012-13."
+        meta:
+          dimension:
+            type: number
+      - name: period_start_year
+        label: "Financial year start year"
+        description: "First day of the financial year (1 April)."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code (as published)"
+        description: "Area code as the publisher gave it. Where rows for abolished authorities were added into today's authority, every code that went in, separated by commas."
+        meta:
+          dimension:
+            type: string
+      - name: new_build_pdr_total
+        label: "Permitted development new builds (all)"
+        description: "Of the new-build completions, dwellings built under permitted development rights, all kinds. Already counted in New-build completions; never add it to the main flows."
+        meta:
+          dimension:
+            type: number
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of today's local authority. Counts published for abolished authorities are added into the authority that replaced them. Empty for rows that cannot be matched, which stay as published so totals still add up."
+        meta:
+          dimension:
+            type: string
+      - name: mapping_status_label
+        label: "Mapping status"
+        description: "How the row was matched to today's local authorities: Current code (published under today's code), Matched from an abolished authority (the row includes figures published for an abolished authority, added into its successor), Split authority, not placed (an old authority divided between two or more of today's), Old code, not placed (no link to today's authorities) or No code, not placed. Not a local authority for every other kind of area."
+        meta:
+          dimension:
+            type: string
+      - name: new_build_completions
+        label: "New-build completions"
+        description: "Newly built dwellings completed, as counted in net additional dwellings, from 2012-13."
+        meta:
+          dimension:
+            type: number
+      - name: net_additional_dwellings
+        label: "Net additional dwellings"
+        description: "Net additional dwellings in the financial year, from 2001-02. Figures before 2021-22 are not whole numbers because of the ministry's adjustment to the 2021 census."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_total_to_residential
+        label: "Permitted development to homes (all)"
+        description: "Of the change of use, dwellings created under permitted development rights (changes allowed without a full planning application), all kinds. Already counted in Net change of use; never add it to the main flows."
+        meta:
+          dimension:
+            type: number
+      - name: adjustment_to_census_2021
+        label: "Adjustment to the 2021 census"
+        description: "The ministry's adjustment to bring the yearly figures into line with the 2021 census, financial years 2012-13 to 2020-21 only."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_unspecified
+        label: "Permitted development new builds of an unspecified kind"
+        description: "Of the permitted development new builds, dwellings built of an unspecified kind. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_office_to_residential
+        label: "Permitted development from offices"
+        description: "Of the permitted development change of use, dwellings created from offices. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: net_other_gains_and_losses
+        label: "Net other gains and losses"
+        description: "Net other gains and losses of dwellings, such as caravans and houseboats, from 2012-13."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_storage_to_residential
+        label: "Permitted development from storage buildings"
+        description: "Of the permitted development change of use, dwellings created from storage buildings. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_any_other_to_residential
+        label: "Permitted development from any other use"
+        description: "Of the permitted development change of use, dwellings created from any other use. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_unspecified_to_residential
+        label: "Permitted development from an unspecified use"
+        description: "Of the permitted development change of use, dwellings created from an unspecified use. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_agricultural_to_residential
+        label: "Permitted development from farm buildings"
+        description: "Of the permitted development change of use, dwellings created from farm buildings. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_light_industrial_to_residential
+        label: "Permitted development from light industrial buildings"
+        description: "Of the permitted development change of use, dwellings created from light industrial buildings. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_upwards_detached_flats
+        label: "Permitted development new builds by adding storeys on detached blocks of flats"
+        description: "Of the permitted development new builds, dwellings built by adding storeys on detached blocks of flats. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_upwards_detached_houses
+        label: "Permitted development new builds by adding storeys on detached houses"
+        description: "Of the permitted development new builds, dwellings built by adding storeys on detached houses. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_upwards_terraced_houses
+        label: "Permitted development new builds by adding storeys on terraced houses"
+        description: "Of the permitted development new builds, dwellings built by adding storeys on terraced houses. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_demolition_and_construction
+        label: "Permitted development new builds by demolishing a building and building homes in its place"
+        description: "Of the permitted development new builds, dwellings built by demolishing a building and building homes in its place. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_upwards_detached_commercial
+        label: "Permitted development new builds by adding storeys on detached commercial buildings"
+        description: "Of the permitted development new builds, dwellings built by adding storeys on detached commercial buildings. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: new_build_pdr_upwards_terraced_commercial
+        label: "Permitted development new builds by adding storeys on terraced commercial buildings"
+        description: "Of the permitted development new builds, dwellings built by adding storeys on terraced commercial buildings. Already counted in New-build completions."
+        meta:
+          dimension:
+            type: number
+      - name: pdr_commercial_business_service_to_residential
+        label: "Permitted development from commercial, business and service buildings"
+        description: "Of the permitted development change of use, dwellings created from commercial, business and service buildings. Already counted in Net change of use."
+        meta:
+          dimension:
+            type: number

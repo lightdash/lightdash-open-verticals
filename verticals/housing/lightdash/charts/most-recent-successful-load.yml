@@ -1,0 +1,45 @@
+chartConfig:
+  config:
+    label: Most recent successful load
+    selectedField: data_sources_last_loaded_at_day
+    showBigNumberLabel: true
+  type: big_number
+contentType: chart
+dashboardSlug: about-the-data
+description: >-
+  The latest day on which any source finished loading. The table below gives the
+  date for each source.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - data_sources_last_loaded_at_day
+  exploreName: data_sources
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e22
+          operator: notNull
+          target:
+            fieldId: data_sources_last_loaded_at_day
+          values: []
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e21
+  limit: 1
+  metricOverrides: {}
+  metrics:
+    - data_sources_rows_loaded
+  sorts:
+    - descending: true
+      fieldId: data_sources_last_loaded_at_day
+  tableCalculations: []
+  timezone: project_timezone
+name: Most recent successful load
+slug: most-recent-successful-load
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - data_sources_last_loaded_at_day
+    - data_sources_rows_loaded
+tableName: data_sources
+verification: null
+version: 1

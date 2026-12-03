@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_empty_homes_period_start_year
+      value: fct_empty_homes_total_long_term_empty_homes
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: at the October {fct_empty_homes_period_label} count
+      comparisonSource: previousPeriod
+      label: Homes empty for more than six months and change on a year earlier, England or the English councils chosen. No figure for Welsh councils
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: var(--ld-ink, #1a1b1e)
+      rule1Operator: gte
+      rule1Threshold: "-1000000000000"
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#c8553d"
+      valueAggregation: latest
+      valueColor: var(--ld-gray-4, #ced4da)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Homes empty and substantially unfurnished for more than six months, as
+  councils counted them for council tax in October. England only, from 2004:
+  it shows a dash for a Welsh council. With no local authority chosen it adds
+  up every English authority, which equals England's published total. In
+  October 2025 there were 303,185, the most since 2009 and up 14% on a year
+  earlier. The line shows every year.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_empty_homes_period_start_year
+    - fct_empty_homes_period_label
+  exploreName: fct_empty_homes
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_empty_homes_total_long_term_empty_homes
+  sorts:
+    - descending: true
+      fieldId: fct_empty_homes_period_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Long-term empty homes, latest count, England only
+slug: empty-homes-headline-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_empty_homes_period_start_year
+    - fct_empty_homes_period_label
+    - fct_empty_homes_total_long_term_empty_homes
+tableName: fct_empty_homes
+verification: null
+version: 1

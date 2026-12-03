@@ -1,0 +1,50 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: agg_flat_owner_local_authority_flat_owner_gross_rental_yield
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Before costs, {agg_flat_owner_local_authority_rent_period_label}
+      labelSize: 14
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'A year of the average flat rent as a share of the average flat price,
+  before every cost: mortgage interest, service charge, repairs, letting fees, empty
+  months and tax. Flats yield more than any other kind of home because they are cheap
+  for the rent they fetch. Rents: ONS. Prices: official house price index. It is the
+  simple average of the local authorities in view: England and Wales, or the region
+  or authority chosen at the top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_rent_period_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_gross_rental_yield
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield of a flat
+slug: flat-owner-yield-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_rent_period_label
+  - agg_flat_owner_local_authority_flat_owner_gross_rental_yield
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

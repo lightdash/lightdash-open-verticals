@@ -1,0 +1,103 @@
+chartConfig:
+  config:
+    columns:
+      agg_flat_owner_local_authority_flat_owner_flat_price:
+        name: Average flat price
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_gross_rental_yield:
+        name: Gross yield
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_monthly_rent:
+        name: Monthly rent
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_against_peak:
+        name: Against its high
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_change_10yr:
+        name: Change, ten years
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_change_1yr:
+        name: Change, one year
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_price_change_5yr:
+        name: Change, five years
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_resales:
+        name: Flat resales
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_share_of_resales_at_a_loss:
+        name: Resales at a loss
+        visible: true
+      agg_flat_owner_local_authority_flat_owner_step_up_to_semi_detached:
+        name: Step up to a semi-detached house
+        visible: true
+      dim_local_authority_local_authority_name:
+        frozen: true
+        name: Local authority
+        visible: true
+      dim_local_authority_region_name:
+        name: Region
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'One row per local authority in England and Wales, biggest fall in the
+  flat price over five years first; click a column heading to sort by it. Average
+  flat price is the newest month of the official house price index; the changes are
+  totals over one, five and ten years, not adjusted for inflation. Against its high
+  compares the price with its highest month since 1995. Step up is the average semi-detached
+  price less the average flat price. Rent is the ONS average for a flat over the newest
+  12 months and gross yield is a year of it as a share of the price, before costs.
+  Resales at a loss is the share of flats resold in the last 36 months for less than
+  the owner paid, with the number of resales it rests on beside it: treat a share
+  from a few dozen with care.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_flat_price
+  - agg_flat_owner_local_authority_flat_owner_price_change_1yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_10yr
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+  - agg_flat_owner_local_authority_flat_owner_step_up_to_semi_detached
+  - agg_flat_owner_local_authority_flat_owner_monthly_rent
+  - agg_flat_owner_local_authority_flat_owner_gross_rental_yield
+  - agg_flat_owner_local_authority_flat_owner_share_of_resales_at_a_loss
+  - agg_flat_owner_local_authority_flat_owner_resales
+  sorts:
+  - descending: false
+    fieldId: agg_flat_owner_local_authority_flat_owner_price_change_5yr
+  tableCalculations: []
+  timezone: project_timezone
+name: 'Every local authority: flat price, change, step up, rent and resales at a loss'
+slug: flat-owner-local-authority-table
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_region_name
+  - agg_flat_owner_local_authority_flat_owner_flat_price
+  - agg_flat_owner_local_authority_flat_owner_price_change_1yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_10yr
+  - agg_flat_owner_local_authority_flat_owner_price_against_peak
+  - agg_flat_owner_local_authority_flat_owner_step_up_to_semi_detached
+  - agg_flat_owner_local_authority_flat_owner_monthly_rent
+  - agg_flat_owner_local_authority_flat_owner_gross_rental_yield
+  - agg_flat_owner_local_authority_flat_owner_share_of_resales_at_a_loss
+  - agg_flat_owner_local_authority_flat_owner_resales
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

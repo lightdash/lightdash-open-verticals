@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_empty_homes_total_long_term_empty_homes
+      m2: fct_empty_homes_total_short_term_empty_homes
+      x: fct_empty_homes_period_start_year
+    optionValues:
+      legendPosition: top
+      m1Color: "#c8553d"
+      m1Name: Empty for more than six months
+      m2Color: "#9cc5d4"
+      m2Name: Empty for six months or less
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Year of the October count
+      xTimeFormat: "{yyyy}"
+      yIntegerTicks: true
+      yName: Empty homes
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Empty homes on the council tax list each October since 2004, split into
+  those empty for more than six months and the rest, which are mostly between
+  owners or tenants. England only. Long-term empty homes fell by almost two
+  fifths between 2008 and 2016 and have climbed back since: 303,185 in October 2025. Some of the
+  2013 fall is a change in how empty homes were reported, when the old
+  exemptions for them ended. With no local authority chosen it adds up every
+  English authority. In 2004 Wandsworth published only its long-term figure,
+  so that year's two lines come to 3,039 more than England's total.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_empty_homes_period_start_year
+  exploreName: fct_empty_homes
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_empty_homes_total_long_term_empty_homes
+    - fct_empty_homes_total_short_term_empty_homes
+  sorts:
+    - descending: false
+      fieldId: fct_empty_homes_period_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Empty homes in England each October since 2004
+slug: empty-homes-by-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_empty_homes_period_start_year
+    - fct_empty_homes_total_long_term_empty_homes
+    - fct_empty_homes_total_short_term_empty_homes
+tableName: fct_empty_homes
+verification: null
+version: 1

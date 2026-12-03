@@ -1,0 +1,58 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: agg_flat_owner_local_authority_flat_owner_price_change_5yr
+      value: agg_flat_owner_local_authority_flat_owner_price_change_1yr
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Year to {agg_flat_owner_local_authority_price_month_label}
+      labelSize: 14
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: '#e03131'
+      rule1Operator: <
+      rule1Threshold: '0'
+      secondaryLabel: over five years
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'How much the average flat price has moved over the year to the newest
+  month, and under it over five years in total. Below zero, flats are cheaper than
+  they were. Not adjusted for inflation, so a flat that only held its price has lost
+  buying power. Official house price index, the simple average of the local authorities
+  in view: England and Wales, or the region or authority chosen at the top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_price_month_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_price_change_1yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Change in the average flat price over one year and five years
+slug: flat-owner-price-change-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_price_month_label
+  - agg_flat_owner_local_authority_flat_owner_price_change_1yr
+  - agg_flat_owner_local_authority_flat_owner_price_change_5yr
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

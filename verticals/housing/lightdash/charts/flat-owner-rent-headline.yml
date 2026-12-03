@@ -1,0 +1,48 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      value: agg_flat_owner_local_authority_flat_owner_monthly_rent
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: A month, {agg_flat_owner_local_authority_rent_period_label}
+      labelSize: 14
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'The average monthly private rent for a flat or maisonette over the newest
+  12 months the ONS publishes. It covers every rented flat, not only new lets, so
+  a flat let today may fetch more. It is the simple average of the local authorities
+  in view: England and Wales, or the region or authority chosen at the top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_rent_period_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_monthly_rent
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Average monthly rent of a flat
+slug: flat-owner-rent-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_rent_period_label
+  - agg_flat_owner_local_authority_flat_owner_monthly_rent
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

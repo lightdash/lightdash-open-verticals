@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: dim_local_authority_year_year_start_year
+      value: fct_housing_supply_total_net_additional_dwellings
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: in {dim_local_authority_year_financial_year}
+      comparisonSource: previousPeriod
+      label: Homes added and change on a year earlier, England or the English councils chosen. No figure for Welsh councils
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: var(--ld-ink, #1a1b1e)
+      rule1Operator: gte
+      rule1Threshold: "-1000000000000"
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#2e7d5b"
+      valueAggregation: latest
+      valueColor: var(--ld-gray-4, #ced4da)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  Net additional homes in the latest financial year (April to March): new
+  homes built, plus conversions and changes of use, minus demolitions. This is
+  the government's main measure of new housing supply. England only, from
+  2001-02: it shows a dash for a Welsh council. With no local authority chosen
+  it adds up every English authority, which falls a few hundred homes short of England's published total because a
+  few councils' history cannot be placed: Barnsley is missing before 2025-26,
+  so the change on the year before is flattered by a little. This is a count,
+  not an average. The line shows every year.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_year_year_start_year
+    - dim_local_authority_year_financial_year
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000702
+          operator: greaterThanOrEqual
+          target:
+            fieldId: dim_local_authority_year_year
+          values:
+            - 2001
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000701
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_housing_supply_total_net_additional_dwellings
+  sorts:
+    - descending: true
+      fieldId: dim_local_authority_year_year_start_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Homes added, latest financial year, England only
+slug: net-additional-homes-headline-year
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_year_year_start_year
+    - dim_local_authority_year_financial_year
+    - fct_housing_supply_total_net_additional_dwellings
+tableName: dim_local_authority_year
+verification: null
+version: 1

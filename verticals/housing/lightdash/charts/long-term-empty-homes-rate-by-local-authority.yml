@@ -1,0 +1,89 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      grid:
+        containLabel: true
+      legend:
+        show: false
+      series:
+        - color: "#c8553d"
+          encode:
+            xRef:
+              field: dim_local_authority_local_authority_name
+            yRef:
+              field: long_term_empty_per_1000_homes
+          label:
+            position: right
+            show: true
+          name: Long-term empty homes per 1,000 homes
+          type: bar
+      xAxis:
+        - name: ""
+      yAxis:
+        - name: Long-term empty homes per 1,000 homes
+    layout:
+      flipAxes: true
+      showIncompletePeriod: false
+      xField: dim_local_authority_local_authority_name
+      yField:
+        - long_term_empty_per_1000_homes
+  type: cartesian
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  The 20 English councils with the most homes empty for more than six months
+  for their size, at the newest October count. Each rate is the council's
+  long-term empty homes (ministry live table 615) divided by every home on its
+  council tax list (Valuation Office, March 2026). The two sources are joined
+  on the local authority in the semantic layer, through the Local authorities
+  table, so neither is counted twice. Seaside towns (Torbay, Hastings, Thanet,
+  Blackpool), former industrial towns (Middlesbrough, North East
+  Lincolnshire) and the most expensive parts of London (Kensington and
+  Chelsea, Barnet, Camden) all make the list: across England about 12 homes in
+  every 1,000 are long-term empty. England only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_local_authority_local_authority_name
+  exploreName: dim_local_authority
+  filters:
+    dimensions:
+      and:
+        - id: 2f6a3c51-8e0d-4b7a-9c21-00000000e101
+          operator: equals
+          target:
+            fieldId: fct_empty_homes_is_latest_count
+          values:
+            - true
+      id: 2f6a3c51-8e0d-4b7a-9c21-00000000e100
+  limit: 20
+  metricOverrides: {}
+  metrics:
+    - fct_empty_homes_total_long_term_empty_homes
+    - fct_council_tax_stock_all_dwellings
+  sorts:
+    - descending: true
+      fieldId: long_term_empty_per_1000_homes
+  tableCalculations:
+    - displayName: Long-term empty homes per 1,000 homes
+      format:
+        round: 1
+        type: number
+      name: long_term_empty_per_1000_homes
+      sql: >-
+        round(1000 * ${fct_empty_homes.total_long_term_empty_homes} /
+        nullif(${fct_council_tax_stock.all_dwellings}, 0), 1)
+  timezone: project_timezone
+name: Where homes stand empty longest, per 1,000 homes, England
+slug: long-term-empty-homes-rate-by-local-authority
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_local_authority_local_authority_name
+    - fct_empty_homes_total_long_term_empty_homes
+    - fct_council_tax_stock_all_dwellings
+    - long_term_empty_per_1000_homes
+tableName: dim_local_authority
+verification: null
+version: 1

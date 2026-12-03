@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: agg_flat_owner_local_authority_flat_owner_mortgage_rate_5yr_fixed
+      value: agg_flat_owner_local_authority_flat_owner_yield_minus_mortgage_rate
+    optionValues:
+      colorSparklineByTrend: false
+      customValueSize: 40
+      label: Percentage points, {agg_flat_owner_local_authority_rent_period_label}
+      labelSize: 14
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: '#e03131'
+      rule1Operator: <
+      rule1Threshold: '0'
+      secondaryLabel: percent, five-year fixed mortgage rate
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      sparklineColor: '#1f6f8b'
+      valueAggregation: latest
+      valueSuffix: ' pts'
+  type: data_app_viz
+contentType: chart
+dashboardSlug: should-i-sell-my-flat
+description: 'The gross rental yield of a flat less the Bank of England''s newest
+  quoted five-year fixed mortgage rate (shown under it, in percent), in percentage
+  points. Above zero, a year of rent is a bigger share of the flat''s price than a
+  year of interest on borrowing all of it, before any other cost. The mortgage rate
+  is a home buyer''s rate for the whole UK; a mortgage for letting usually costs more.
+  It is the simple average of the local authorities in view: England and Wales, or
+  the region or authority chosen at the top.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_flat_owner_local_authority_rent_period_label
+  exploreName: agg_flat_owner_local_authority
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_flat_owner_local_authority_flat_owner_yield_minus_mortgage_rate
+  - agg_flat_owner_local_authority_flat_owner_mortgage_rate_5yr_fixed
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield of a flat less the five-year fixed mortgage rate
+slug: flat-owner-yield-gap-headline
+spaceSlug: home-owners
+tableConfig:
+  columnOrder:
+  - agg_flat_owner_local_authority_rent_period_label
+  - agg_flat_owner_local_authority_flat_owner_yield_minus_mortgage_rate
+  - agg_flat_owner_local_authority_flat_owner_mortgage_rate_5yr_fixed
+tableName: agg_flat_owner_local_authority
+verification: null
+version: 1

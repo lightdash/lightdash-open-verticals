@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: dim_local_authority_year_short_lets_per_home_sold
+      x: dim_local_authority_local_authority_name
+    optionValues:
+      m1Color: '#c8553d'
+      m1Name: Per home sold
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xAxisType: category
+      xName: ''
+      yName: Whole homes on Airbnb per home sold
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: Active whole-home Airbnb lets for every home sold in the newest complete calendar year (HM
+  Land Registry). Above 1, a council has more homes let to visitors than homes changing hands in a whole
+  year. England and Wales. Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped source, newest scrape
+  of each city; HM Land Registry Price Paid Data.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000002
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_active_whole_home_short_lets
+      - id: 5e7a1c00-0000-4000-8000-000000000008
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_homes_sold_for_short_let_rate
+      id: 5e7a1c00-0000-4000-8000-000000000009
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - dim_local_authority_year_short_lets_per_home_sold
+  sorts:
+  - descending: true
+    fieldId: dim_local_authority_year_short_lets_per_home_sold
+  tableCalculations: []
+  timezone: project_timezone
+name: Whole homes on Airbnb for every home sold in a year, the 20 highest councils
+slug: short-lets-per-home-sold-by-council
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_year_short_lets_per_home_sold
+tableName: dim_local_authority_year
+verification: null
+version: 1

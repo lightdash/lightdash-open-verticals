@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    dataAppVizVersion: 1
+    fieldMapping:
+      m1: dim_local_authority_year_short_lets_per_1000_people
+      splitBy: dim_local_authority_country
+      x: dim_local_authority_local_authority_name
+    optionValues:
+      m1Name: Per 1,000 people
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      splitColorGroups: England=England=#1f6f8b; Scotland=Scotland=#2e7d5b
+      xAxisType: category
+      xName: ''
+      yName: Whole homes on Airbnb per 1,000 people
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: short-lets
+description: 'Active whole-home Airbnb lets per 1,000 residents, in the councils Inside Airbnb scrapes:
+  London''s boroughs, Bristol, Greater Manchester''s ten and Edinburgh. Residents are the newest ONS mid-year
+  population. Inside Airbnb (insideairbnb.com, CC BY 4.0), a scraped source, newest scrape of each city;
+  ONS.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_country
+  exploreName: dim_local_authority_year
+  filters:
+    dimensions:
+      and:
+      - id: 5e7a1c00-0000-4000-8000-000000000002
+        operator: notNull
+        target:
+          fieldId: dim_local_authority_year_active_whole_home_short_lets
+      id: 5e7a1c00-0000-4000-8000-000000000007
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - dim_local_authority_year_short_lets_per_1000_people
+  sorts:
+  - descending: true
+    fieldId: dim_local_authority_year_short_lets_per_1000_people
+  tableCalculations: []
+  timezone: project_timezone
+name: Whole homes on Airbnb per 1,000 people, the 20 highest councils
+slug: short-lets-per-1000-people-by-council
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+  - dim_local_authority_local_authority_name
+  - dim_local_authority_country
+  - dim_local_authority_year_short_lets_per_1000_people
+tableName: dim_local_authority_year
+verification: null
+version: 1

@@ -1,0 +1,111 @@
+chartConfig:
+  config:
+    eChartsConfig:
+      legend:
+        show: true
+      series:
+        - color: "#c8553d"
+          encode:
+            xRef:
+              field: fct_sales_sale_date_year
+            yRef:
+              field: fct_sales_median_price
+              pivotValues:
+                - field: fct_sales_is_new_build
+                  value: true
+          name: Newly built
+          showSymbol: false
+          type: line
+        - color: "#1f6f8b"
+          encode:
+            xRef:
+              field: fct_sales_sale_date_year
+            yRef:
+              field: fct_sales_median_price
+              pivotValues:
+                - field: fct_sales_is_new_build
+                  value: false
+          name: Existing
+          showSymbol: false
+          type: line
+      xAxis:
+        - name: Year of sale
+      yAxis:
+        - min: "0"
+          name: Median price
+    layout:
+      showGridY: true
+      showIncompletePeriod: false
+      xField: fct_sales_sale_date_year
+      yField:
+        - fct_sales_median_price
+  type: cartesian
+contentType: chart
+dashboardSlug: prices-and-sales
+description: >-
+  The middle sale price each year of standard sales (ordinary sales at full
+  market value, the basis the ONS uses) for newly built homes and for homes
+  that had been lived in before. To include every sale, choose both Standard
+  and Additional in the Sale category filter. Medians here are close
+  estimates, not exact. This year
+  and last year are left out: newly built homes take much longer to reach the
+  register, so those years are not complete yet. The sale date filter does not
+  change this chart.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - fct_sales_sale_date_year
+    - fct_sales_is_new_build
+  exploreName: fct_sales
+  filters:
+    dimensions:
+      and:
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e54
+          operator: equals
+          target:
+            fieldId: fct_sales_sale_category
+          values:
+            - Standard
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e15
+          operator: notInThePast
+          settings:
+            completed: true
+            unitOfTime: years
+          target:
+            fieldId: fct_sales_sale_date_year
+          values:
+            - 1
+        - id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e33
+          operator: notInTheCurrent
+          settings:
+            completed: false
+            unitOfTime: years
+          target:
+            fieldId: fct_sales_sale_date_year
+          values:
+            - 1
+      id: 5c1e2a34-0b61-4f0e-9a51-1d2b3c4d5e14
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_sales_median_price
+  sorts:
+    - descending: false
+      fieldId: fct_sales_sale_date_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Median price of newly built and existing homes, by year
+pivotConfig:
+  columns:
+    - fct_sales_is_new_build
+slug: median-price-new-build-and-existing
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_sales_sale_date_year
+    - fct_sales_is_new_build
+    - fct_sales_median_price
+tableName: fct_sales
+verification: null
+version: 1

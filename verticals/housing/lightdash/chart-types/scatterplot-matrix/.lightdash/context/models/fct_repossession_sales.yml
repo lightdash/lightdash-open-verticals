@@ -1,0 +1,56 @@
+models:
+  - name: fct_repossession_sales
+    description: "HM Land Registry repossession sales by month from May 2016, for the nine English regions, England and Wales. There are no local authority figures. England overlaps its regions, so add up one area level at a time; each metric here keeps to one level."
+    meta:
+      metrics:
+        repossession_sales_regions:
+          type: sum
+          label: "Repossession sales (English regions)"
+          description: "Sales of repossessed homes, adding the nine English region rows only. Wales has no regions, so it is not included."
+        repossession_sales_countries:
+          type: sum
+          label: "Repossession sales (England and Wales)"
+          description: "Sales of repossessed homes, adding the country rows (England and Wales) only, so regions are not counted twice. Group by Area for each country."
+    columns:
+      - name: area_name
+        label: "Area"
+        description: "Name of the region or country."
+        meta:
+          dimension:
+            type: string
+      - name: period_start
+        label: "Month"
+        description: "The month of the sales."
+        meta:
+          dimension:
+            type: date
+      - name: area_level_label
+        label: "Area level"
+        description: "Region for the nine English regions, Country for England and for Wales. England is the total of its regions."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_year
+        label: "Month year"
+        description: "The month of the sales."
+        meta:
+          dimension:
+            type: date
+      - name: period_start_month
+        label: "Month month"
+        description: "The month of the sales."
+        meta:
+          dimension:
+            type: date
+      - name: area_code_published
+        label: "Area code"
+        description: "ONS code of the region or country."
+        meta:
+          dimension:
+            type: string
+      - name: period_start_quarter
+        label: "Month quarter"
+        description: "The month of the sales."
+        meta:
+          dimension:
+            type: date

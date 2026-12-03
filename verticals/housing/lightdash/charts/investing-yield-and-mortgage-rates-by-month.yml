@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: agg_yield_and_mortgage_rates_monthly_gross_rental_yield_pct
+      m2: agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+      m3: agg_yield_and_mortgage_rates_monthly_fixed_2yr_rate
+      x: agg_yield_and_mortgage_rates_month_month
+    optionValues:
+      legendPosition: top
+      m1Color: '#1f6f8b'
+      m1Name: Gross rental yield, middle local authority
+      m2Color: '#c8553d'
+      m2Name: Five-year fixed mortgage
+      m3Color: '#8a8f98'
+      m3LineStyle: dashed
+      m3Name: Two-year fixed mortgage
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month, England and Wales
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Percent
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: where-to-invest
+description: 'The gross rental yield of the middle local authority in England and
+  Wales (a year of the average rent as a share of the average price, before costs)
+  beside the Bank of England''s quoted five-year and two-year fixed mortgage rates
+  at 75% loan to value, all in percent. Where the yield line is under a mortgage line,
+  borrowing costs more than the rent brings in. Rents: ONS. Prices: official house
+  price index. Mortgage rates are home buyer rates for the whole UK; landlord mortgages
+  usually cost more. The filters at the top do not change this tile.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - agg_yield_and_mortgage_rates_month_month
+  exploreName: agg_yield_and_mortgage_rates
+  filters:
+    dimensions:
+      and:
+      - id: 7d2b9c10-4e3a-4f1b-8c6d-000000007009
+        operator: equals
+        target:
+          fieldId: agg_yield_and_mortgage_rates_area_name
+        values:
+        - England and Wales
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000007010
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - agg_yield_and_mortgage_rates_monthly_gross_rental_yield_pct
+  - agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+  - agg_yield_and_mortgage_rates_monthly_fixed_2yr_rate
+  sorts:
+  - descending: false
+    fieldId: agg_yield_and_mortgage_rates_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Gross rental yield against mortgage rates, by month since 2015
+slug: investing-yield-and-mortgage-rates-by-month
+spaceSlug: property-investing
+tableConfig:
+  columnOrder:
+  - agg_yield_and_mortgage_rates_month_month
+  - agg_yield_and_mortgage_rates_monthly_gross_rental_yield_pct
+  - agg_yield_and_mortgage_rates_monthly_fixed_5yr_rate
+  - agg_yield_and_mortgage_rates_monthly_fixed_2yr_rate
+tableName: agg_yield_and_mortgage_rates
+verification: null
+version: 1

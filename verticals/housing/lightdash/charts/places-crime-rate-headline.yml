@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      secondary: agg_neighbourhood_sum_crimes_last_12_months
+      value: agg_neighbourhood_crimes_per_1000_residents
+    optionValues:
+      customValueSize: 40
+      label: Latest 12 months. Greater Manchester not published
+      labelSize: 14
+      labelTransform: none
+      rule1Apply: text
+      rule1Color: "var(--ld-ink, #1a1b1e)"
+      rule1Operator: gte
+      rule1Threshold: "-1000000000000"
+      secondaryLabel: crimes, {agg_neighbourhood_crime_period_label}
+      secondarySize: 15
+      showCardBorder: false
+      showCardShadow: false
+      showComparison: false
+      sizeMode: custom
+      valueAggregation: latest
+      valueColor: "var(--ld-gray-4, #ced4da)"
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  Street crimes and anti-social behaviour reported to the police over the latest
+  12 months published, per 1,000 residents (ONS mid-year estimates) of the
+  neighbourhoods whose force published every month, and below it the number of
+  crimes. data.police.uk, England and Wales. Greater Manchester is not
+  published: its police force has published none of these months. A force with a
+  month missing is left out too, so its councils show no figure, never zero.
+  British Transport Police has published none since February 2025, so railway
+  crimes are not in these figures. A council with no figure shows a pale dash.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - agg_neighbourhood_crime_period_label
+  exploreName: dim_neighbourhood
+  filters: {}
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_sum_crimes_last_12_months
+  sorts: []
+  tableCalculations: []
+  timezone: project_timezone
+name: Crimes per 1,000 residents, latest 12 months
+slug: places-crime-rate-headline
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - agg_neighbourhood_crime_period_label
+    - agg_neighbourhood_crimes_per_1000_residents
+    - agg_neighbourhood_sum_crimes_last_12_months
+tableName: dim_neighbourhood
+verification: null
+version: 1

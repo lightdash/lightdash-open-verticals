@@ -1,0 +1,34 @@
+models:
+  - name: dim_local_authority
+    description: "The 318 local authorities in England and Wales on current boundaries, with region and country."
+    columns:
+      - name: country
+        label: "Country"
+        description: "England or Wales."
+        meta:
+          dimension:
+            type: string
+      - name: region_code
+        label: "Region code"
+        description: "ONS code of the English region. Empty for Wales."
+        meta:
+          dimension:
+            type: string
+      - name: region_name
+        label: "Region"
+        description: "English region, or Wales."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_code
+        label: "Local authority code"
+        description: "ONS code of the local authority."
+        meta:
+          dimension:
+            type: string
+      - name: local_authority_name
+        label: "Local authority"
+        description: "Name of the local authority."
+        meta:
+          dimension:
+            type: string

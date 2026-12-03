@@ -1,0 +1,52 @@
+version: 2
+
+seeds:
+  - name: source_registry
+    description: Written from sources.yml by `make registry`. One row per raw table.
+    config:
+      column_types:
+        stage: int64
+        manual: boolean
+
+  - name: police_force_areas
+    description: >
+      One row per territorial police force area in England and Wales (39 English, 4 Welsh). Codes and names are
+      from the ONS file "PFA Police Force Area names and codes UK as at 12_23.csv" in the `Documents/` folder of the
+      National Statistics Postcode Lookup zip (August 2026 edition); the same file is in the ONS UPRN Directory zip.
+      The non-territorial rows of that file (Channel Islands, Isle of Man, Northern Ireland, Scotland) are left out.
+      `force_slug` is the force's name in the data.police.uk archive member names. Greater Manchester has no files
+      in the archive, so its slug is the force id from https://data.police.uk/api/forces. British Transport Police
+      (`btp`) is not a force area and is not in the seed.
+    config:
+      column_types:
+        police_force_area_code: string
+        police_force_area_name: string
+        force_slug: string
+    columns:
+      - name: police_force_area_code
+        data_tests: [unique, not_null]
+      - name: police_force_area_name
+        data_tests: [unique, not_null]
+      - name: force_slug
+        data_tests: [unique, not_null]
+
+  - name: scottish_council_code_changes
+    description: >
+      The four Scottish council codes replaced after small boundary changes: Glasgow City and North Lanarkshire
+      (2018) and Fife and Perth and Kinross (2019). The ONS Code History Database file the project loads covers
+      England and Wales only, so these links are kept here and added to stg_local_authority_changes. The new codes
+      are the ones in the ONS local authority names file; the dates are when the boundary changes took effect,
+      which matches when the earnings file switches code (Glasgow City and North Lanarkshire from 2018, Fife and
+      Perth and Kinross from 2020). Northern Ireland's eleven councils have kept their codes since April 2015.
+    config:
+      column_types:
+        old_code: string
+        old_name: string
+        new_code: string
+        new_name: string
+        effective_date: string
+    columns:
+      - name: old_code
+        data_tests: [unique, not_null]
+      - name: new_code
+        data_tests: [unique, not_null]

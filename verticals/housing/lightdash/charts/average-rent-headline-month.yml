@@ -1,0 +1,100 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue2: fct_rents_published_average_rent__pop__month_12__r7e1n2
+      time: fct_rents_period_start_month
+      value: fct_rents_published_average_rent
+    optionValues:
+      colorSparklineByTrend: false
+      comparison2Format: percentage
+      comparison2Label: on a year earlier
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Rent a month, {fct_rents_area_name}, {fct_rents_period_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: "#1f6f8b"
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: market-health
+description: >-
+  The average monthly rent paid by private tenants, as published by the ONS,
+  in the latest month it has published. With no local authority chosen it is
+  the ONS figure for England; the ONS publishes Wales separately and no figure
+  for England and Wales together. Choose a local authority to see its own
+  published rent. January 2015 onwards; the line shows every month.
+metricQuery:
+  additionalMetrics:
+    - baseMetricId: fct_rents_published_average_rent
+      format: "[$£]#,##0"
+      generationType: periodOverPeriod
+      granularity: MONTH
+      hidden: false
+      label: Published average rent (12 months ago)
+      name: published_average_rent__pop__month_12__r7e1n2
+      periodOffset: 12
+      sql: ${TABLE}.average_rent_gbp
+      table: fct_rents
+      timeDimensionId: fct_rents_period_start_month
+      type: max
+  customDimensions: []
+  dimensions:
+    - fct_rents_period_start_month
+    - fct_rents_area_name
+  exploreName: fct_rents
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000302
+          operator: equals
+          target:
+            fieldId: fct_rents_area_name
+          values:
+            - England
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000303
+          operator: equals
+          target:
+            fieldId: fct_rents_area_level_label
+          values:
+            - Local authority
+            - Country
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000304
+          operator: equals
+          target:
+            fieldId: fct_rents_is_predecessor_area
+          values:
+            - false
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000000305
+          operator: notNull
+          target:
+            fieldId: fct_rents_average_rent_gbp
+          values: []
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000000301
+  limit: 500
+  metricOverrides: {}
+  metrics:
+    - fct_rents_published_average_rent
+    - fct_rents_published_average_rent__pop__month_12__r7e1n2
+  sorts:
+    - descending: true
+      fieldId: fct_rents_period_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average monthly private rent, latest month
+slug: average-rent-headline-month
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - fct_rents_period_start_month
+    - fct_rents_area_name
+    - fct_rents_published_average_rent
+    - fct_rents_published_average_rent__pop__month_12__r7e1n2
+tableName: fct_rents
+verification: null
+version: 1

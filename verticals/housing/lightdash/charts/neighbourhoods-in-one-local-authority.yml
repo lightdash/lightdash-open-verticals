@@ -1,0 +1,127 @@
+chartConfig:
+  config:
+    columns:
+      agg_neighbourhood_crimes_per_1000_residents:
+        name: Crimes per 1,000 (12 months)
+        visible: true
+      agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year:
+        name: Electricity per meter, kWh (newest year)
+        visible: true
+      agg_neighbourhood_median_of_neighbourhood_median_prices:
+        name: Median price (36 months)
+        visible: true
+      agg_neighbourhood_sum_standard_sales_last_36_months:
+        name: Standard sales (36 months)
+        visible: true
+      dim_neighbourhood_lsoa_code:
+        visible: false
+      dim_neighbourhood_lsoa_name:
+        frozen: true
+        name: Neighbourhood
+        visible: true
+        width: 190
+      dim_neighbourhood_share_households_owned:
+        name: Own their home (2021)
+        visible: true
+      dim_neighbourhood_share_households_private_rented:
+        name: Rent privately (2021)
+        visible: true
+      dim_neighbourhood_share_premises_gigabit:
+        name: Gigabit broadband
+        visible: true
+      dim_neighbourhood_share_properties_at_flood_risk_any:
+        name: Homes at flood risk (England only)
+        visible: true
+      dim_neighbourhood_sum_bus_stops_count:
+        name: Bus stops
+        visible: true
+      dim_neighbourhood_sum_rail_stations_count:
+        name: Rail stations
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: what-makes-a-place-expensive
+description: >-
+  Every neighbourhood in Bristol, City of until you choose a local authority at
+  the top, dearest first, with what it is like. Prices are each neighbourhood's
+  median for standard sales (ordinary sales at full market value, the basis the
+  ONS uses) over the latest 36 months, HM Land Registry; neighbourhoods with
+  fewer than 10 such sales have no price. Home ownership and renting are from
+  Census 2021, as on census day, 21 March 2021. Gigabit broadband: the latest
+  Ofcom coverage snapshot (edition on About the data). Crime is per 1,000
+  residents over the latest 12 months, data.police.uk. Greater Manchester is not
+  published: its police force has published none of these months. A force with a
+  month missing is left out too, so its councils show no figure, never zero.
+  British Transport Police has published none since February 2025, so railway
+  crimes are not in these figures. Flood risk is the share of homes at any risk
+  from rivers and the sea. England only: no comparable figure is published for
+  Wales. Homes in areas at risk of flooding from rivers and the sea, Environment
+  Agency, over dwellings on the council tax list; the share can exceed 100% in
+  neighbourhoods with holiday and caravan parks, whose homes are not on the
+  council tax list. Bus stops and rail stations from NaPTAN, placed by nearest
+  postcode. They count places, not services: a stop with one bus a week counts
+  the same as a busy one. Electricity use is for the newest electricity year,
+  which runs February to January, so energy years are not calendar years. The
+  electricity column is the neighbourhood's median use per meter. England and
+  Wales except where a column says England only.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+    - dim_neighbourhood_lsoa_name
+    - dim_neighbourhood_lsoa_code
+  exploreName: dim_neighbourhood
+  filters:
+    dimensions:
+      and:
+        - id: 7d2b9c10-4e3a-4f1b-8c6d-000000003020
+          operator: equals
+          target:
+            fieldId: dim_neighbourhood_local_authority_name
+          values:
+            - Bristol, City of
+      id: 7d2b9c10-4e3a-4f1b-8c6d-000000003021
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+    - agg_neighbourhood_median_of_neighbourhood_median_prices
+    - agg_neighbourhood_sum_standard_sales_last_36_months
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_households_private_rented
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+    - dim_neighbourhood_share_properties_at_flood_risk_any
+    - dim_neighbourhood_sum_bus_stops_count
+    - dim_neighbourhood_sum_rail_stations_count
+    - agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year
+  sorts:
+    - descending: true
+      fieldId: agg_neighbourhood_median_of_neighbourhood_median_prices
+  tableCalculations: []
+  timezone: project_timezone
+name: >-
+  Neighbourhoods in one local authority (Bristol until you choose), dearest
+  first
+slug: neighbourhoods-in-one-local-authority
+spaceSlug: home-truths
+tableConfig:
+  columnOrder:
+    - dim_neighbourhood_lsoa_name
+    - dim_neighbourhood_lsoa_code
+    - agg_neighbourhood_median_of_neighbourhood_median_prices
+    - agg_neighbourhood_sum_standard_sales_last_36_months
+    - dim_neighbourhood_share_households_owned
+    - dim_neighbourhood_share_households_private_rented
+    - dim_neighbourhood_share_premises_gigabit
+    - agg_neighbourhood_crimes_per_1000_residents
+    - dim_neighbourhood_share_properties_at_flood_risk_any
+    - dim_neighbourhood_sum_bus_stops_count
+    - dim_neighbourhood_sum_rail_stations_count
+    - agg_neighbourhood_median_of_neighbourhood_electricity_medians_newest_year
+tableName: dim_neighbourhood
+verification: null
+version: 1
