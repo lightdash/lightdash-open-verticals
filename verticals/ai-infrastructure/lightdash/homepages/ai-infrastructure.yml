@@ -54,6 +54,25 @@ config:
               - tableName: fct_taiwan_monthly_revenue
                 metricName: server_makers_revenue_usd
                 label: AI server makers' revenue
+    - id: play
+      blocks:
+        - id: apps
+          type: resources
+          config:
+            title: Press play on the AI build-out
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: follow-the-money
+                title: Follow the money
+                description: Watch cloud spending flow into AI chips, quarter by quarter.
+                url: lightdash://apps/follow-the-money/view
+              - kind: data-app
+                appSlug: data-centre-timelapse
+                title: Data centre timelapse
+                description: Watch the largest AI data centres switch on and grow.
+                url: lightdash://apps/data-centre-timelapse/view
     - id: story
       blocks:
         - id: start-here

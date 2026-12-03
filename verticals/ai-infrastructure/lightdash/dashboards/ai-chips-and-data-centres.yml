@@ -138,6 +138,16 @@ tiles:
   w: 36
   x: 0
   y: 30
+- h: 18
+  properties:
+    appSlug: data-centre-timelapse
+    hideTitle: true
+    title: Data centre timelapse
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 31
 - h: 10
   properties:
     chartName: Power of the largest AI data centres, built and planned, 2023 to 2028
@@ -149,7 +159,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 31
+  y: 49
 - h: 10
   properties:
     chartName: Power of the largest AI data centres in the US, by state, this quarter
@@ -161,7 +171,7 @@ tiles:
   type: saved_chart
   w: 12
   x: 0
-  y: 41
+  y: 59
 - h: 10
   properties:
     chartName: The 20 largest AI data centres this quarter
@@ -173,7 +183,7 @@ tiles:
   type: saved_chart
   w: 24
   x: 12
-  y: 41
+  y: 59
 - h: 1
   properties:
     showDivider: false
@@ -182,7 +192,7 @@ tiles:
   type: heading
   w: 36
   x: 0
-  y: 51
+  y: 69
 - h: 5
   properties:
     chartName: Electricity sold to Virginia's businesses, latest whole year
@@ -194,7 +204,7 @@ tiles:
   type: saved_chart
   w: 18
   x: 0
-  y: 52
+  y: 70
 - h: 5
   properties:
     chartName: Electricity sold to US businesses, latest whole year
@@ -206,7 +216,7 @@ tiles:
   type: saved_chart
   w: 18
   x: 18
-  y: 52
+  y: 70
 - h: 10
   properties:
     chartName: Electricity sold to businesses in the data centre states against the rest of the US, since
@@ -219,7 +229,7 @@ tiles:
   type: saved_chart
   w: 22
   x: 0
-  y: 57
+  y: 75
 - h: 10
   properties:
     chartName: Where business electricity grew most, 2019 to the latest whole year
@@ -231,7 +241,7 @@ tiles:
   type: saved_chart
   w: 14
   x: 22
-  y: 57
+  y: 75
 - h: 9
   properties:
     chartName: Largest AI data centres and the growth in business electricity, by state
@@ -243,7 +253,7 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 67
+  y: 85
 verification: null
 verified: true
 version: 1

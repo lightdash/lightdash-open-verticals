@@ -27,3 +27,9 @@ seeds:
         sort_order: int64
   - name: us_states
     description: The two letter code and name of each US state and the District of Columbia, to read the state from a data centre's address.
+  - name: data_centre_locations
+    description: Where each of Epoch AI's largest AI data centres is, for maps, keyed by Epoch's data centre name. Looked up once from Epoch's addresses with the US Census Bureau geocoder (public domain); where the address was missing or did not match, the town or county is used instead, from OpenStreetMap (© OpenStreetMap contributors, Open Database Licence). A data centre Epoch adds later has no row until the file is updated.
+    config:
+      column_types:
+        latitude: float64
+        longitude: float64

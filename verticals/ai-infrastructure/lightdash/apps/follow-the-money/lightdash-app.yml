@@ -1,0 +1,10 @@
+codeVersion: 1
+slug: follow-the-money
+version: 1
+name: Follow the money
+description: Press play and watch the AI money move quarter by quarter, from the
+  cloud companies' capital spending to the AI chips it buys, beside the revenue
+  of Taiwan's chip makers, server makers and packagers.
+template: null
+spaceSlug: ai-build-out
+scaffoldingVersion: 3.240.5

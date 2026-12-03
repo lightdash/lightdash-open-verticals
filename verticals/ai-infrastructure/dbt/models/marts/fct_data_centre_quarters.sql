@@ -64,6 +64,9 @@ select
     coalesce(centres.country, 'Not known') as country,
     case when centres.country = 'United States' then coalesce(states.us_state, 'Not known') end as us_state,
     centres.address,
+    locations.latitude,
+    locations.longitude,
+    locations.located_by,
     at_quarter_end.observed_on as figures_as_of,
     at_quarter_end.construction_status,
     at_quarter_end.buildings_operational,
@@ -79,4 +82,5 @@ select
 from at_quarter_end
 inner join centres using (data_centre)
 left join states using (data_centre)
+left join {{ ref('data_centre_locations') }} locations using (data_centre)
 left join {{ ref('companies') }} companies on centres.owner = companies.epoch_short_name
