@@ -1,0 +1,82 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: revenue_per_h100e
+      x: dim_quarters_quarter_quarter
+    optionValues:
+      lineWidth: 2.5
+      m1Color: '#d4a017'
+      m1Name: Revenue per H100 equivalent sold
+      seriesType: line
+      showLegend: false
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: US dollars per H100 equivalent
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: 'Nvidia''s revenue each quarter (its SEC filings) divided by the computing power of the Nvidia
+  chips sold that quarter (Epoch AI). It fell from about $64,000 per H100 equivalent in mid 2023 to about
+  $24,000 since 2025: newer chips such as Blackwell pack much more computing power for each dollar. Revenue
+  includes gaming, networking and software, so the figure is higher than the price of AI computing power
+  alone. The two sources are joined on the quarter in the semantic layer, through the AI build-out by
+  quarter table. Capital spending is cash paid for property and equipment, from each company''s 10-Q and
+  10-K filings with the SEC; equipment taken on finance leases is not included. Fiscal quarters are placed
+  in the calendar quarter holding their midpoint. From Epoch AI''s AI chip sales and AI chip owners datasets
+  (CC BY 4.0), estimated from company reports and analyst estimates. Computing power is in H100 equivalents,
+  the number of Nvidia H100 chips that would match it, so newer chips count for more than one. The newest
+  quarter, which Epoch is still counting, is left out.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_quarters_quarter_quarter
+  exploreName: dim_quarters
+  filters:
+    dimensions:
+      and:
+      - id: c9ae274f-d547-56bc-9bfc-69531976c84a
+        operator: equals
+        target:
+          fieldId: fct_chip_sales_is_reported_quarter
+        values:
+        - true
+      - id: 13cc7b8f-59b8-5aa1-a989-355511235592
+        operator: greaterThanOrEqual
+        target:
+          fieldId: dim_quarters_year
+        values:
+        - 2023
+      id: eb53e48c-7152-5afb-900a-98cff72db2a5
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_nvidia_revenue
+  - fct_chip_sales_nvidia_computing_power_sold
+  sorts:
+  - descending: false
+    fieldId: dim_quarters_quarter_quarter
+  tableCalculations:
+  - displayName: Revenue per H100 equivalent sold
+    format:
+      currency: USD
+      round: 0
+      type: currency
+    name: revenue_per_h100e
+    sql: round(${fct_company_quarters.nvidia_revenue} / nullif(${fct_chip_sales.nvidia_computing_power_sold},
+      0))
+  timezone: project_timezone
+name: Nvidia revenue for each H100 equivalent of computing power it sold, since 2023
+slug: nvidia-revenue-per-unit-of-computing-power
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - dim_quarters_quarter_quarter
+  - fct_company_quarters_nvidia_revenue
+  - fct_chip_sales_nvidia_computing_power_sold
+  - revenue_per_h100e
+tableName: dim_quarters
+verification: null
+version: 1

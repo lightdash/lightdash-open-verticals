@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_imports_twelve_months_to_month
+      value: fct_imports_total_import_value
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the 12 months before
+      comparisonSource: previousPeriod
+      label: AI hardware imported, 12 months to {fct_imports_twelve_months_to_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#76b900'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: 'The value of everything in this project that arrived in the US: chips, servers and other
+  computers, boards and parts, storage, networking equipment and chip-making machines. The figure is the
+  twelve months to the newest month Census has published, compared with the twelve months before. The
+  line shows each twelve months back to 2014. US imports for the products that make up AI hardware, by
+  country of origin, in US dollars of the day as declared at the border. From the US Census Bureau, updated
+  monthly.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_twelve_months_to_month
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 7a42b042-0ee9-5754-a4d2-7f46aa2b9a92
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_twelve_months
+        values:
+        - true
+      id: 3af65bfe-f735-5630-afd8-9e79013526f3
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: true
+    fieldId: fct_imports_twelve_months_to_month
+  tableCalculations: []
+  timezone: project_timezone
+name: AI hardware imported into the US, latest 12 months
+slug: ai-hardware-imports-headline
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

@@ -1,0 +1,364 @@
+version: 2
+
+models:
+  - name: fct_chip_sales
+    description: AI chips sold each calendar quarter from 2022, one row per chip and quarter, as Epoch AI estimates them from company reports and analyst estimates. Rows add up freely. Filter on the reported quarters so the newest quarter, which Epoch is still counting, is left out.
+    config:
+      meta:
+        spotlight:
+          categories: [chips_and_compute]
+        label: AI chips sold
+        primary_key: chip_sale_id
+        joins:
+          - join: dim_companies
+            label: Chip designer
+            sql_on: ${fct_chip_sales.ticker} = ${dim_companies.ticker}
+            relationship: many-to-one
+            fields: [company, kind]
+    columns:
+      - name: chip_sale_id
+        description: Designer, chip and quarter, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: quarter
+        description: Calendar quarter the chips were sold.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year the chips were sold.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: designer
+        description: The company that designed the chip. Google's TPUs and Amazon's Trainium are made for their own data centres.
+        config: {meta: {dimension: {label: Chip designer}}}
+      - name: ticker
+        description: Stock market ticker of the designer, where its SEC filings are loaded.
+        config: {meta: {dimension: {label: Designer ticker}}}
+      - name: chip_type
+        description: The chip, for example H100, B200 or TPU v6e.
+        config: {meta: {dimension: {label: Chip}}}
+      - name: designer_group
+        description: Nvidia, AMD, the cloud companies' own chips (Google TPUs and Amazon Trainium) or Chinese chips (Huawei and Cambricon).
+        config: {meta: {dimension: {label: Kind of chip}}}
+      - name: is_incomplete
+        description: True where Epoch marks the quarter's figure for this chip as not yet fully counted.
+        config: {meta: {dimension: {label: Is still being counted}}}
+      - name: is_reported_quarter
+        description: True up to the latest quarter Epoch has counted in full for every designer. Filter on true before comparing quarters.
+        config: {meta: {dimension: {label: Is a fully counted quarter}}}
+      - name: units
+        description: Chips sold, Epoch's central estimate.
+        config:
+          meta:
+            dimension: {label: Chips, format: '#,##0'}
+            metrics:
+              total_chips_sold:
+                type: sum
+                label: AI chips sold
+                description: Number of AI chips sold, Epoch's central estimate.
+                format: '#,##0'
+      - name: units_low
+        description: Chips sold, Epoch's 5th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: units_high
+        description: Chips sold, Epoch's 95th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: h100_equivalents
+        description: Computing power of the chips sold, as the number of Nvidia H100 chips that would match it.
+        config:
+          meta:
+            dimension: {label: H100 equivalents, format: '#,##0'}
+            metrics:
+              computing_power_sold:
+                type: sum
+                label: Computing power sold (H100 equivalents)
+                description: Computing power of the AI chips sold, as the number of Nvidia H100 chips that would match it. Epoch's central estimate.
+                format: '#,##0'
+              nvidia_computing_power_sold:
+                type: sum
+                label: Nvidia computing power sold (H100 equivalents)
+                description: Computing power of the Nvidia chips sold, as H100 equivalents.
+                format: '#,##0'
+                filters:
+                  - designer: Nvidia
+      - name: h100_equivalents_low
+        description: Computing power sold, Epoch's 5th percentile.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              computing_power_sold_low:
+                type: sum
+                label: Computing power sold, low estimate
+                description: Epoch's 5th percentile for the computing power sold, in H100 equivalents. Adding percentiles across chips overstates the range, so read it as a rough bound.
+                format: '#,##0'
+      - name: h100_equivalents_high
+        description: Computing power sold, Epoch's 95th percentile.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              computing_power_sold_high:
+                type: sum
+                label: Computing power sold, high estimate
+                description: Epoch's 95th percentile for the computing power sold, in H100 equivalents. Adding percentiles across chips overstates the range, so read it as a rough bound.
+                format: '#,##0'
+      - name: power_mw
+        description: Power the chips sold draw at full load, in megawatts, chips only (not cooling or the rest of the server).
+        config:
+          meta:
+            dimension: {label: Chip power (MW), format: '#,##0'}
+            metrics:
+              chip_power_sold_mw:
+                type: sum
+                label: Chip power sold (MW)
+                description: Power the AI chips sold draw at full load, in megawatts. Chips only; a data centre needs roughly twice as much once servers and cooling are counted.
+                format: '#,##0'
+      - name: chip_cost_usd
+        description: Epoch's rough price of one chip, in US dollars.
+        config: {meta: {dimension: {label: Price of one chip, format: '[$$]#,##0'}}}
+      - name: cost_usd
+        description: Epoch's rough value of the chips sold, in US dollars.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              value_of_chips_sold:
+                type: sum
+                label: Value of chips sold
+                description: Epoch's rough value of the AI chips sold (chips times an approximate price per chip), in US dollars.
+                format: '[$$]#,##0.0,,,"B"'
+
+  - name: fct_chip_purchases
+    description: AI chips bought each calendar quarter from 2022, one row per owner, chip and quarter, as Epoch AI estimates them. Owners are Microsoft, Meta, Alphabet (Google), Amazon, Oracle, CoreWeave, xAI, owners in China together and everyone else together. Filter on the reported quarters so the newest quarter is left out.
+    config:
+      meta:
+        spotlight:
+          categories: [chips_and_compute]
+        label: AI chips bought
+        primary_key: chip_purchase_id
+        joins:
+          - join: dim_companies
+            label: Owner
+            sql_on: ${fct_chip_purchases.ticker} = ${dim_companies.ticker}
+            relationship: many-to-one
+            fields: [kind, company_order]
+          - join: fct_company_quarters
+            label: Owner's spending that quarter
+            sql_on: ${fct_chip_purchases.ticker} = ${fct_company_quarters.ticker} and ${fct_chip_purchases.quarter} = ${fct_company_quarters.quarter}
+            relationship: many-to-one
+            fields: [total_capital_spending, total_revenue]
+    columns:
+      - name: chip_purchase_id
+        description: Owner, chip and quarter, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: quarter
+        description: Calendar quarter the chips were bought.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year the chips were bought.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: epoch_owner
+        description: The owner as Epoch AI names it.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: owner
+        description: The company that owns the chips. "Owners in China" is every owner in China together and "Everyone else" every owner Epoch does not name.
+        config: {meta: {dimension: {label: Owner}}}
+      - name: ticker
+        description: Stock market ticker of the owner, where its SEC filings are loaded.
+        config: {meta: {dimension: {label: Owner ticker}}}
+      - name: designer
+        description: The company that designed the chip.
+        config: {meta: {dimension: {label: Chip designer}}}
+      - name: chip_type
+        description: The chip, for example H100, B200 or TPU v6e.
+        config: {meta: {dimension: {label: Chip}}}
+      - name: is_cloud_company
+        description: True for owners whose SEC filings are loaded.
+        config: {meta: {dimension: {label: Is a cloud company with SEC filings}}}
+      - name: is_incomplete
+        description: True where Epoch marks the quarter as not yet fully counted.
+        config: {meta: {dimension: {label: Is still being counted}}}
+      - name: is_reported_quarter
+        description: True up to the latest quarter Epoch has counted in full. Filter on true before comparing quarters.
+        config: {meta: {dimension: {label: Is a fully counted quarter}}}
+      - name: units
+        description: Chips bought, Epoch's central estimate.
+        config:
+          meta:
+            dimension: {label: Chips, format: '#,##0'}
+            metrics:
+              total_chips_bought:
+                type: sum
+                label: AI chips bought
+                description: Number of AI chips bought, Epoch's central estimate.
+                format: '#,##0'
+      - name: units_low
+        description: Chips bought, Epoch's 5th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: units_high
+        description: Chips bought, Epoch's 95th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: h100_equivalents
+        description: Computing power of the chips bought, as the number of Nvidia H100 chips that would match it.
+        config:
+          meta:
+            dimension: {label: H100 equivalents, format: '#,##0'}
+            metrics:
+              computing_power_bought:
+                type: sum
+                label: Computing power bought (H100 equivalents)
+                description: Computing power of the AI chips bought, as the number of Nvidia H100 chips that would match it. Epoch's central estimate.
+                format: '#,##0'
+      - name: h100_equivalents_low
+        description: Computing power bought, Epoch's 5th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: h100_equivalents_high
+        description: Computing power bought, Epoch's 95th percentile.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: power_mw
+        description: Power the chips bought draw at full load, in megawatts, chips only.
+        config:
+          meta:
+            dimension: {label: Chip power (MW), format: '#,##0'}
+            metrics:
+              chip_power_bought_mw:
+                type: sum
+                label: Chip power bought (MW)
+                description: Power the AI chips bought draw at full load, in megawatts. Chips only, not servers or cooling.
+                format: '#,##0'
+
+  - name: fct_data_centre_quarters
+    description: The world's largest AI data centres at the end of each calendar quarter, as Epoch AI tracks them from satellite images, permits and company statements. One row per data centre and quarter, from its first observation to the end of 2030; quarters after today are plans. Each row carries the latest figures dated on or before the quarter's end. Add rows up within a quarter, never across quarters, so always group or filter by quarter.
+    config:
+      meta:
+        spotlight:
+          categories: [data_centres]
+        label: Largest AI data centres
+        primary_key: data_centre_quarter_id
+        joins:
+          - join: dim_companies
+            label: Owner
+            sql_on: ${fct_data_centre_quarters.ticker} = ${dim_companies.ticker}
+            relationship: many-to-one
+            fields: [kind, company_order]
+    columns:
+      - name: data_centre_quarter_id
+        description: Data centre and quarter, the table's key.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: data_centre
+        description: The data centre's name, as Epoch AI gives it.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {label: Data centre}
+            metrics:
+              data_centres:
+                type: count_distinct
+                label: Data centres
+                description: Number of data centres.
+                format: '#,##0'
+      - name: quarter
+        description: Calendar quarter. Figures are as at its last day.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Quarter, type: date, time_intervals: [QUARTER, YEAR]}}}
+      - name: year
+        description: Calendar year of the quarter.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: is_plan
+        description: True for quarters that start after today, where the figures are announced or expected plans.
+        config: {meta: {dimension: {label: Is a plan}}}
+      - name: is_current_quarter
+        description: True for the quarter that includes today. Filter on it to see data centres as they are now.
+        config: {meta: {dimension: {label: Is the current quarter}}}
+      - name: owner
+        description: The company that owns the data centre, the first Epoch lists. "Not known" where Epoch names none.
+        config: {meta: {dimension: {label: Owner}}}
+      - name: owner_group
+        description: The owner for the seven owners with the most power built or planned (Oracle, Meta, Alphabet, Microsoft, Amazon, SpaceXAI and CoreWeave), and "Everyone else" for the rest, including owners Epoch does not name.
+        config: {meta: {dimension: {label: Owner (largest seven)}}}
+      - name: owner_confidence
+        description: How sure Epoch is of the owner (confident, likely or speculative).
+        config: {meta: {dimension: {label: Owner confidence}}}
+      - name: ticker
+        description: Stock market ticker of the owner, where its SEC filings are loaded.
+        config: {meta: {dimension: {label: Owner ticker}}}
+      - name: users
+        description: The companies Epoch believes use the data centre, for example the AI labs renting it.
+        config: {meta: {dimension: {label: Users}}}
+      - name: country
+        description: Country the data centre is in.
+        config: {meta: {dimension: {label: Country}}}
+      - name: us_state
+        description: US state, read from the address, for data centres in the US. "Not known" where the address does not say.
+        config: {meta: {dimension: {label: US state}}}
+      - name: address
+        description: Address, as Epoch gives it.
+        config: {meta: {dimension: {label: Address}}}
+      - name: figures_as_of
+        description: Date of the observation or plan the quarter's figures come from.
+        config: {meta: {dimension: {label: Figures as of, type: date, time_intervals: [DAY]}}}
+      - name: construction_status
+        description: Epoch's note on building work at that date.
+        config: {meta: {dimension: {label: Building work}}}
+      - name: buildings_operational
+        description: Number of buildings running.
+        config: {meta: {dimension: {label: Buildings running, format: '#,##0.#'}}}
+      - name: is_running
+        description: True once the data centre draws any power.
+        config: {meta: {dimension: {label: Is running}}}
+      - name: it_power_mw
+        description: Power for the computers alone, in megawatts.
+        config:
+          meta:
+            dimension: {label: IT power (MW), format: '#,##0'}
+            metrics:
+              total_it_power_mw:
+                type: sum
+                label: IT power (MW)
+                description: Power for the computers alone in the largest AI data centres, in megawatts. Pick one quarter or group by quarter.
+                format: '#,##0'
+      - name: power_mw
+        description: Total power the data centre draws, in megawatts, including cooling.
+        config:
+          meta:
+            dimension: {label: Power (MW), format: '#,##0'}
+            metrics:
+              total_data_centre_power_mw:
+                type: sum
+                label: Data centre power (MW)
+                description: Total power the largest AI data centres draw, including cooling, in megawatts. Pick one quarter or group by quarter; adding quarters together means nothing. A gigawatt (1,000 MW) is about the average power use of 800,000 US homes.
+                format: '#,##0'
+      - name: h100_equivalents
+        description: Computing power in the data centre, as H100 equivalents.
+        config:
+          meta:
+            dimension: {label: H100 equivalents, format: '#,##0'}
+            metrics:
+              data_centre_computing_power:
+                type: sum
+                label: Computing power in data centres (H100 equivalents)
+                description: Computing power in the largest AI data centres, as the number of Nvidia H100 chips that would match it. Pick one quarter or group by quarter.
+                format: '#,##0'
+      - name: capital_cost_usd
+        description: Epoch's estimate of what the data centre has cost to build and fill so far, in 2025 US dollars.
+        config:
+          meta:
+            dimension: {label: Capital cost, format: '[$$]#,##0.0,,,"B"'}
+            metrics:
+              data_centre_capital_cost:
+                type: sum
+                label: Capital cost of data centres
+                description: Epoch's estimate of what the largest AI data centres have cost so far (buildings, power and cooling, and chips), in 2025 US dollars. Pick one quarter or group by quarter.
+                format: '[$$]#,##0.0,,,"B"'
+      - name: compute_cost_usd
+        description: Part of the capital cost spent on chips and servers, in 2025 US dollars.
+        config: {meta: {dimension: {label: Cost of chips and servers, format: '[$$]#,##0.0,,,"B"'}}}
+      - name: construction_cost_usd
+        description: Part of the capital cost spent on buildings, power and cooling, in 2025 US dollars.
+        config: {meta: {dimension: {label: Cost of buildings, format: '[$$]#,##0.0,,,"B"'}}}
+      - name: annual_operating_cost_usd
+        description: Epoch's estimate of a year's running costs, in 2025 US dollars.
+        config: {meta: {dimension: {label: Yearly running cost, format: '[$$]#,##0.0,,,"B"'}}}
+      - name: water_use_mgd
+        description: Water used, in millions of US gallons a day, where Epoch has a figure.
+        config: {meta: {dimension: {label: Water (million gallons a day), format: '#,##0.00'}}}

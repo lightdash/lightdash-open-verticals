@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_imports_twelve_months_to_month
+      value: fct_imports_price_per_unit
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the 12 months before
+      comparisonSource: previousPeriod
+      label: Value of one server, 12 months to {fct_imports_twelve_months_to_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of servers and desktop units that arrived in the US divided by how many arrived.
+  A rising figure means a mix shifting towards bigger machines, such as servers built around AI chips.
+  The figure is the twelve months to the newest month Census has published, compared with the twelve months
+  before. The line shows each twelve months back to 2014. US imports for the products that make up AI
+  hardware, by country of origin, in US dollars of the day as declared at the border. From the US Census
+  Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_twelve_months_to_month
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 73c3bfc0-aefa-55dc-9e8b-04bad24a223f
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_twelve_months
+        values:
+        - true
+      - id: a5381a99-30af-53fb-a6d9-2652a0f7bc59
+        operator: equals
+        target:
+          fieldId: fct_imports_product
+        values:
+        - Servers and desktop units
+      id: c880ae76-bf86-5e78-8202-0cb95c1b1344
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_price_per_unit
+  sorts:
+  - descending: true
+    fieldId: fct_imports_twelve_months_to_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average declared value of an imported server, latest 12 months
+slug: server-price-headline
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_price_per_unit
+tableName: fct_imports
+verification: null
+version: 1

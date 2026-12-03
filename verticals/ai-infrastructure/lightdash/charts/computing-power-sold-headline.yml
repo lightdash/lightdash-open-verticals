@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_chip_sales_quarter_quarter
+      value: fct_chip_sales_computing_power_sold
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the quarter before
+      comparisonSource: previousPeriod
+      label: H100 equivalents sold, {fct_chip_sales_quarter_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#76b900'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The computing power of all the AI chips sold in the latest quarter Epoch AI has counted in
+  full, from Nvidia, AMD, Google, Amazon, Huawei and Cambricon, against the quarter before. The line goes
+  back to 2022. From Epoch AI's AI chip sales and AI chip owners datasets (CC BY 4.0), estimated from
+  company reports and analyst estimates. Computing power is in H100 equivalents, the number of Nvidia
+  H100 chips that would match it, so newer chips count for more than one. The newest quarter, which Epoch
+  is still counting, is left out.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_chip_sales_quarter_quarter
+  exploreName: fct_chip_sales
+  filters:
+    dimensions:
+      and:
+      - id: 38189f7c-eacf-5f4b-89b9-87528985be4c
+        operator: equals
+        target:
+          fieldId: fct_chip_sales_is_reported_quarter
+        values:
+        - true
+      id: b1837aa0-5de4-5ff7-b463-a28300e06644
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_chip_sales_computing_power_sold
+  sorts:
+  - descending: true
+    fieldId: fct_chip_sales_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: AI computing power sold, latest quarter
+slug: computing-power-sold-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_chip_sales_quarter_quarter
+  - fct_chip_sales_computing_power_sold
+tableName: fct_chip_sales
+verification: null
+version: 1

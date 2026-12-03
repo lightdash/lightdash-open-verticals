@@ -1,0 +1,57 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_top500_systems_total_computing_power
+      splitBy: fct_top500_systems_country_group
+      x: fct_top500_systems_list_date_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: United States=united states=#3b6fb6; China=china=#c0392b; Japan=japan=#d4a017;
+        Germany=germany=#2c3e50; France=france=#7b4fa8; Italy=italy=#1a9e8f; Rest of the world=rest=#c8cdd3
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: List
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Computing power (petaflops)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: The combined speed of the 500 fastest public supercomputers on each list, stacked by country.
+  The United States holds the most computing power, about 7,400 petaflops of nearly 20,000 in November
+  2026. China has the number one system, LineShine, but lists only 18 systems, down from 173 in 2021,
+  since Chinese sites stopped submitting most of their systems. From the TOP500 lists of the world's fastest
+  public supercomputers (TOP500.org, no open licence stated, included at Josh's decision), June and November
+  since 2012. Computing power is the LINPACK benchmark speed in petaflops. Accelerators are the GPUs or
+  other co-processors next to the CPUs. The big AI companies' clusters are mostly not on the list.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_top500_systems_list_date_month
+  - fct_top500_systems_country_group
+  exploreName: fct_top500_systems
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_top500_systems_total_computing_power
+  sorts:
+  - descending: false
+    fieldId: fct_top500_systems_list_date_month
+  tableCalculations: []
+  timezone: project_timezone
+name: TOP500 computing power by country, each list since 2012
+slug: top500-computing-power-by-country
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_top500_systems_list_date_month
+  - fct_top500_systems_country_group
+  - fct_top500_systems_total_computing_power
+tableName: fct_top500_systems
+verification: null
+version: 1

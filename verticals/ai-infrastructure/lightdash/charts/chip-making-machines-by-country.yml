@@ -1,0 +1,64 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_import_value
+      x: fct_imports_country
+    optionValues:
+      m1Color: '#9aa5b1'
+      m1Name: Import value
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Import value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of machines for making chips, wafers and the masks used to print them that arrived
+  in the US in the twelve months to the newest month published, by country of origin. They come mostly
+  from Japan, the Netherlands and South Korea, and track how fast chip factories in the US are being fitted
+  out. US imports for the products that make up AI hardware, by country of origin, in US dollars of the
+  day as declared at the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_country
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 58bf9e58-c960-569c-ada0-6e08ff2747ca
+        operator: equals
+        target:
+          fieldId: fct_imports_period
+        values:
+        - Latest 12 months
+      - id: e3313a7e-d309-5d6e-bda8-de1c05ba3720
+        operator: equals
+        target:
+          fieldId: fct_imports_category
+        values:
+        - Chip-making machines
+      id: da43fc01-9622-59d7-9f4c-7fb65ddc879e
+  limit: 10
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: true
+    fieldId: fct_imports_total_import_value
+  tableCalculations: []
+  timezone: project_timezone
+name: Where chip-making machines come from, latest 12 months
+slug: chip-making-machines-by-country
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_country
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

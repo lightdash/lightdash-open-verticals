@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_construction_construction_spending_annual_rate
+      splitBy: fct_construction_building
+      x: fct_construction_month_month
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Data centres=data centres=#76b900; Power plants and grid=power=#d4a017; Chip and
+        electronics factories=chip=#3b6fb6; General offices=general=#9aa5b1
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Spending, yearly rate
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: Money being spent each month building US data centres, power plants and the grid, and factories
+  for chips and electronics, against general offices for scale. Data centre building passed general offices
+  in 2025 and is now more than twice as much. Chip factory building peaked in mid 2024, as plants funded
+  by the CHIPS Act were built, and has fallen since. US private construction spending from the US Census
+  Bureau, seasonally adjusted and shown as a yearly rate, so each month can be compared directly. Updated
+  monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_construction_month_month
+  - fct_construction_building
+  exploreName: fct_construction
+  filters:
+    dimensions:
+      and:
+      - id: ba62f952-9394-5821-9a54-0bcfa984fac9
+        operator: equals
+        target:
+          fieldId: fct_construction_building
+        values:
+        - Data centres
+        - Power plants and grid
+        - Chip and electronics factories
+        - General offices
+      - id: 2b38ac89-b8f7-5da9-9ee3-be0842faadd7
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_construction_year
+        values:
+        - 2014
+      id: e0ffa136-1e2e-51ab-a687-da10fa5c83fc
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_construction_construction_spending_annual_rate
+  sorts:
+  - descending: false
+    fieldId: fct_construction_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Building data centres, power, chip factories and offices, each month since 2014
+slug: construction-for-ai-by-month
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_construction_month_month
+  - fct_construction_building
+  - fct_construction_construction_spending_annual_rate
+tableName: fct_construction
+verification: null
+version: 1

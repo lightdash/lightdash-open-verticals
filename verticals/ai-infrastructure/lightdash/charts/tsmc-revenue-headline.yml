@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue: fct_taiwan_monthly_revenue_total_revenue_usd_year_before
+      time: fct_taiwan_monthly_revenue_month_month
+      value: fct_taiwan_monthly_revenue_tsmc_revenue_usd
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on a year before
+      comparisonSource: field
+      label: TSMC revenue, {fct_taiwan_monthly_revenue_month_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#76b900'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: TSMC's revenue in the newest month it has reported, in US dollars, against the same month
+  a year before. TSMC makes almost every advanced AI chip, including Nvidia's, AMD's, Google's TPUs and
+  Amazon's Trainium. The line goes back to 2019. From the Taiwan Stock Exchange's monthly revenue summary
+  of listed companies (Open Government Data License, version 1.0). Taiwanese companies report revenue
+  every month, so they are the earliest hard figures on AI demand. US dollars use each month's average
+  Federal Reserve H.10 rate.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_taiwan_monthly_revenue_month_month
+  exploreName: fct_taiwan_monthly_revenue
+  filters:
+    dimensions:
+      and:
+      - id: 4ba7d889-2eef-51b9-af59-94ea43496b35
+        operator: equals
+        target:
+          fieldId: fct_taiwan_monthly_revenue_company
+        values:
+        - TSMC
+      - id: 620efaf6-6f1f-5f2c-ad3e-6eb66eabcedc
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_taiwan_monthly_revenue_year
+        values:
+        - 2019
+      id: 37f79a60-72f2-5795-8f54-3bc442fc53c7
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_taiwan_monthly_revenue_tsmc_revenue_usd
+  - fct_taiwan_monthly_revenue_total_revenue_usd_year_before
+  sorts:
+  - descending: false
+    fieldId: fct_taiwan_monthly_revenue_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: TSMC's revenue, latest month
+slug: tsmc-revenue-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_taiwan_monthly_revenue_month_month
+  - fct_taiwan_monthly_revenue_tsmc_revenue_usd
+  - fct_taiwan_monthly_revenue_total_revenue_usd_year_before
+tableName: fct_taiwan_monthly_revenue
+verification: null
+version: 1

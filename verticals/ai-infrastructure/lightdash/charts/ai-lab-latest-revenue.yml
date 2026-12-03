@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    columns:
+      fct_ai_lab_revenue_company:
+        name: AI lab
+        visible: true
+      fct_ai_lab_revenue_confidence:
+        name: Epoch's confidence
+        visible: true
+      fct_ai_lab_revenue_highest_run_rate:
+        name: Annualised revenue
+        visible: true
+      fct_ai_lab_revenue_observed_on_day:
+        name: Date of the figure
+        visible: true
+      fct_ai_lab_revenue_revenue_kind:
+        name: Kind of figure
+        visible: true
+      fct_ai_lab_revenue_source_type:
+        name: Source
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: Each lab's newest annualised revenue figure, what kind of figure it is, how confident Epoch
+  AI is in it and whether it came from the company or the press. Anthropic's $81bn comes from the company
+  itself and Epoch is confident in it; OpenAI's $50bn is a media report Epoch rates as likely. From Epoch
+  AI's Data on AI companies (CC BY 4.0). Most figures are annualised run rates (a month's revenue times
+  twelve) reported by the press, not audited accounts; Epoch gives each a confidence level (Confident,
+  Likely or Uncertain), shown in the table.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_ai_lab_revenue_company
+  - fct_ai_lab_revenue_observed_on_day
+  - fct_ai_lab_revenue_revenue_kind
+  - fct_ai_lab_revenue_confidence
+  - fct_ai_lab_revenue_source_type
+  exploreName: fct_ai_lab_revenue
+  filters:
+    dimensions:
+      and:
+      - id: 4a1aada2-6211-5658-8dd3-a230733481ae
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_revenue_is_latest_run_rate
+        values:
+        - true
+      id: 9330b857-ca8e-5b4a-b100-29fadfdf34da
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_ai_lab_revenue_highest_run_rate
+  sorts:
+  - descending: true
+    fieldId: fct_ai_lab_revenue_highest_run_rate
+  tableCalculations: []
+  timezone: project_timezone
+name: The latest reported revenue of each AI lab, with Epoch AI's confidence
+slug: ai-lab-latest-revenue
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_ai_lab_revenue_company
+  - fct_ai_lab_revenue_observed_on_day
+  - fct_ai_lab_revenue_revenue_kind
+  - fct_ai_lab_revenue_confidence
+  - fct_ai_lab_revenue_source_type
+  - fct_ai_lab_revenue_highest_run_rate
+tableName: fct_ai_lab_revenue
+verification: null
+version: 1

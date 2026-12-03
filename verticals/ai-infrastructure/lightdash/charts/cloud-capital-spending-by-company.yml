@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_quarters_total_capital_spending
+      splitBy: fct_company_quarters_company
+      x: fct_company_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Microsoft=microsoft=#3b6fb6; Amazon=amazon=#e07b39; Alphabet=alphabet=#76b900;
+        Meta=meta=#7b4fa8; Oracle=oracle=#c0392b; CoreWeave=coreweave=#1a9e8f
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: Capital spending
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: What each of the six cloud companies paid for property and equipment each quarter, stacked.
+  Amazon spends the most. Oracle and CoreWeave, small until 2024, now each spend more in a quarter than
+  they did in the whole of 2024. Capital spending is cash paid for property and equipment, from each company's
+  10-Q and 10-K filings with the SEC; equipment taken on finance leases is not included. Fiscal quarters
+  are placed in the calendar quarter holding their midpoint.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_quarters_quarter_quarter
+  - fct_company_quarters_company
+  exploreName: fct_company_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 99ada19b-ef8d-5162-8b37-352853fbe8bd
+        operator: equals
+        target:
+          fieldId: fct_company_quarters_kind
+        values:
+        - Cloud companies
+      - id: 3f0a1aa2-8fa8-5393-92a3-58b8aca1f8b8
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_company_quarters_year
+        values:
+        - 2015
+      id: 1ea01717-b581-5938-8866-4dfb83805816
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_total_capital_spending
+  sorts:
+  - descending: false
+    fieldId: fct_company_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Capital spending of the cloud companies each quarter, since 2015
+slug: cloud-capital-spending-by-company
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_company_quarters_quarter_quarter
+  - fct_company_quarters_company
+  - fct_company_quarters_total_capital_spending
+tableName: fct_company_quarters
+verification: null
+version: 1

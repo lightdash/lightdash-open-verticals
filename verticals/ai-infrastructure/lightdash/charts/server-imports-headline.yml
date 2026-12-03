@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_imports_twelve_months_to_month
+      value: fct_imports_total_import_value
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the 12 months before
+      comparisonSource: previousPeriod
+      label: Servers imported, 12 months to {fct_imports_twelve_months_to_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1a9e8f'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of servers and desktop computer units that arrived in the US. Census does not separate
+  servers from desktop units, but the value of each unit has risen many times over, which points to large
+  servers for data centres. The figure is the twelve months to the newest month Census has published,
+  compared with the twelve months before. The line shows each twelve months back to 2014. US imports for
+  the products that make up AI hardware, by country of origin, in US dollars of the day as declared at
+  the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_twelve_months_to_month
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 4828b599-c118-5362-b514-604924e733ac
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_twelve_months
+        values:
+        - true
+      - id: c7f06f1f-3513-546d-bd5b-af90dfa2ebe2
+        operator: equals
+        target:
+          fieldId: fct_imports_product
+        values:
+        - Servers and desktop units
+      id: fe8013ac-4c27-56ba-ac39-5c8fcb873fb7
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: true
+    fieldId: fct_imports_twelve_months_to_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Servers imported into the US, latest 12 months
+slug: server-imports-headline
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

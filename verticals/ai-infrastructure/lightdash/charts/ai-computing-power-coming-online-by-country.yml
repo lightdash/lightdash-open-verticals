@@ -1,0 +1,62 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_gpu_clusters_total_added_h100_equivalents
+      splitBy: fct_gpu_clusters_country_group
+      x: fct_gpu_clusters_first_operational_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: United States=united states=#3b6fb6; China=china=#c0392b; Rest of the world=rest=#1a9e8f;
+        Not known=not known=#9aa5b1
+      stack: normal
+      xAxisType: category
+      xName: Year first running
+      yName: H100 equivalents added
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: The computing power of large AI clusters that started running each year, by where they are.
+  A cluster built in phases counts only what each phase added. Most of it has been in the United States
+  since 2022. Clusters in China are anonymised and rounded in Epoch's public data. From Epoch AI's GPU
+  clusters dataset (CC BY 4.0). Computing power is in H100 equivalents, the number of Nvidia H100 chips
+  that would match it. Epoch's public list thins out after early 2025, so the latest year is undercounted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gpu_clusters_first_operational_year
+  - fct_gpu_clusters_country_group
+  exploreName: fct_gpu_clusters
+  filters:
+    dimensions:
+      and:
+      - id: d213608b-9f0a-56b6-96ec-e9cdf6a0ba58
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_gpu_clusters_first_operational_year
+        values:
+        - 2017
+      id: 377169b4-b231-5a12-8fef-c94fe4a91319
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_gpu_clusters_total_added_h100_equivalents
+  sorts:
+  - descending: false
+    fieldId: fct_gpu_clusters_first_operational_year
+  tableCalculations: []
+  timezone: project_timezone
+name: AI computing power coming online each year, by country
+slug: ai-computing-power-coming-online-by-country
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_gpu_clusters_first_operational_year
+  - fct_gpu_clusters_country_group
+  - fct_gpu_clusters_total_added_h100_equivalents
+tableName: fct_gpu_clusters
+verification: null
+version: 1

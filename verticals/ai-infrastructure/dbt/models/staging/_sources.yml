@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher data loaded as it arrives by the loaders in this repo.
+    database: lightdash-analytics
+    schema: lightdash_demo_ai_infrastructure_raw
+    tables:
+      - name: census_imports
+        description: US imports of AI hardware by month, country of origin and ten digit product code, from the Census Bureau's trade API.
+      - name: census_construction
+        description: US private construction spending by month and kind of building, in millions of dollars, as spent and at a seasonally adjusted annual rate.
+      - name: sec_financials
+        description: Capital spending and revenue figures from company 10-Q and 10-K filings, one row per figure as filed.
+      - name: epoch_gpu_clusters
+        description: Epoch AI's list of large AI computing clusters, one row per cluster or phase.
+      - name: epoch_chip_sales
+        description: Epoch AI's estimate of AI chips sold, one row per chip and calendar quarter.
+      - name: epoch_chip_owners
+        description: Epoch AI's estimate of AI chips bought, one row per owner, chip and calendar quarter.
+      - name: epoch_data_centers
+        description: Epoch AI's list of the largest AI data centres, one row per data centre.
+      - name: epoch_data_center_timelines
+        description: Dated observations and plans for each of Epoch AI's data centres, one row per data centre and date.
+      - name: eia_electricity_sales
+        description: Electricity sold in each US state by month and sector, with revenue, customers and price, from the EIA's form EIA-861M.
+      - name: top500_systems
+        description: The 500 fastest public supercomputers on each TOP500 list from June 2012, one row per list and rank.
+      - name: twse_monthly_revenue
+        description: Monthly revenue of TSMC and Taiwan's AI server makers from January 2015, in thousands of New Taiwan dollars, from the Taiwan Stock Exchange.
+      - name: fed_twd_rate
+        description: New Taiwan dollars per US dollar each working day from 2000, from the Federal Reserve's H.10 release.
+      - name: epoch_ai_companies
+        description: The AI labs Epoch AI tracks, one row per company.
+      - name: epoch_ai_company_revenue
+        description: Reported revenue figures for the AI labs, one row per report, mostly from press reports, with Epoch AI's confidence level.
+      - name: epoch_ai_company_funding
+        description: Funding rounds of the AI labs, one row per round, with Epoch AI's confidence level.
+      - name: _load_log
+        description: One row per load attempt.

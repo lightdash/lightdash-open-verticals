@@ -1,0 +1,213 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Money, buildings, hardware and computing power for AI, joined by quarter: cloud company
+  capital spending and Nvidia revenue (SEC), US data centre, power and chip factory construction (Census),
+  server imports (Census) and the world''s large AI clusters (Epoch AI).'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: The AI build-out
+ownerEmail: josh@lightdash.com
+slug: the-ai-build-out
+spaceSlug: ai-build-out
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'Building AI takes money, buildings, power and hardware. This page joins four public sources
+      on the calendar quarter to show each step: what the cloud companies spend (their SEC filings), what
+      Nvidia sells (its SEC filings), what is being built in the US (Census construction spending), what
+      hardware arrives (Census trade figures) and where the large AI clusters are (Epoch AI).
+
+
+      **Capital spending covers more than AI.** It is everything the companies pay for buildings and equipment.
+      But since 2023 most of the growth has been data centres.
+
+
+      [The AI build-out](../the-ai-build-out/view) · [AI chips and data centres](../ai-chips-and-data-centres/view)
+      · [Who earns from the AI build-out](../who-earns-from-the-ai-build-out/view) · [AI hardware coming
+      into the US](../ai-hardware-coming-into-the-us/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: The AI build-out
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Cloud company capital spending, latest quarter
+    chartSlug: cloud-capital-spending-headline
+    hideTitle: false
+    title: Cloud company capital spending
+  tabSlug: null
+  tileSlug: cloud-capital-spending-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Data centre construction in the US, latest month at a yearly rate
+    chartSlug: data-centre-construction-headline
+    hideTitle: false
+    title: Data centre construction, yearly rate
+  tabSlug: null
+  tileSlug: data-centre-construction-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: Nvidia revenue, latest quarter
+    chartSlug: nvidia-revenue-headline
+    hideTitle: false
+    title: Nvidia revenue
+  tabSlug: null
+  tileSlug: nvidia-revenue-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: Servers imported into the US, latest quarter
+    chartSlug: server-imports-quarter-headline
+    hideTitle: false
+    title: Servers imported
+  tabSlug: null
+  tileSlug: server-imports-quarter-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 10
+  properties:
+    chartName: Money, buildings and hardware for AI, each quarter since 2015
+    chartSlug: four-measures-of-the-ai-build-out
+    hideTitle: false
+    title: Money, buildings and hardware for AI, each quarter
+  tabSlug: null
+  tileSlug: four-measures-of-the-ai-build-out
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 8
+- h: 1
+  properties:
+    showDivider: false
+    text: Who is spending?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 18
+- h: 10
+  properties:
+    chartName: Capital spending of the cloud companies each quarter, since 2015
+    chartSlug: cloud-capital-spending-by-company
+    hideTitle: false
+    title: Capital spending by company, each quarter
+  tabSlug: null
+  tileSlug: cloud-capital-spending-by-company
+  type: saved_chart
+  w: 20
+  x: 0
+  y: 19
+- h: 10
+  properties:
+    chartName: Capital spending as a share of revenue, each quarter since 2015
+    chartSlug: capital-spending-share-of-revenue
+    hideTitle: false
+    title: Capital spending as a share of revenue
+  tabSlug: null
+  tileSlug: capital-spending-share-of-revenue
+  type: saved_chart
+  w: 16
+  x: 20
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: What is being built?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 10
+  properties:
+    chartName: Building data centres, power, chip factories and offices, each month since 2014
+    chartSlug: construction-for-ai-by-month
+    hideTitle: false
+    title: Data centres, power, chip factories and offices, each month
+  tabSlug: null
+  tileSlug: construction-for-ai-by-month
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+- h: 1
+  properties:
+    showDivider: false
+    text: Where is the computing power?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 40
+- h: 10
+  properties:
+    chartName: Capital spending and AI computing power brought online, 2023 to 2025
+    chartSlug: capital-spending-and-computing-power-by-company
+    hideTitle: false
+    title: Capital spending and AI computing power brought online, by company
+  tabSlug: null
+  tileSlug: capital-spending-and-computing-power-by-company
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 41
+- h: 10
+  properties:
+    chartName: Who owns the most AI computing power, in large clusters
+    chartSlug: largest-ai-cluster-owners
+    hideTitle: false
+    title: Who owns the most AI computing power
+  tabSlug: null
+  tileSlug: largest-ai-cluster-owners
+  type: saved_chart
+  w: 16
+  x: 0
+  y: 51
+- h: 10
+  properties:
+    chartName: AI computing power coming online each year, by country
+    chartSlug: ai-computing-power-coming-online-by-country
+    hideTitle: false
+    title: AI computing power coming online each year
+  tabSlug: null
+  tileSlug: ai-computing-power-coming-online-by-country
+  type: saved_chart
+  w: 20
+  x: 16
+  y: 51
+- h: 10
+  properties:
+    chartName: The 20 largest AI clusters
+    chartSlug: largest-ai-clusters
+    hideTitle: false
+    title: The 20 largest AI clusters
+  tabSlug: null
+  tileSlug: largest-ai-clusters
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 61
+verification: null
+verified: true
+version: 1

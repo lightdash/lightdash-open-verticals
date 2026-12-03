@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_data_centre_quarters_quarter_quarter
+      value: fct_data_centre_quarters_total_data_centre_power_mw
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the quarter before
+      comparisonSource: previousPeriod
+      label: MW in the largest AI data centres, {fct_data_centre_quarters_quarter_quarter}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The power drawn by the largest AI data centres Epoch AI tracks, as at the end of this quarter,
+  against the quarter before. The line goes back to 2019. A gigawatt (1,000 MW) is about the average power
+  use of 800,000 US homes. From Epoch AI's AI data centers dataset (CC BY 4.0), which tracks about a hundred
+  of the world's largest AI data centres from satellite images, permits and company statements. Figures
+  after today are announced or expected plans. Power includes cooling.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_data_centre_quarters_quarter_quarter
+  exploreName: fct_data_centre_quarters
+  filters:
+    dimensions:
+      and:
+      - id: ab278de1-0338-5357-adcf-ef73aa6b055e
+        operator: equals
+        target:
+          fieldId: fct_data_centre_quarters_is_plan
+        values:
+        - false
+      id: 3f18d31e-1e32-5382-9755-3bc0a3d2617f
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  sorts:
+  - descending: true
+    fieldId: fct_data_centre_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Power of the largest AI data centres, this quarter
+slug: data-centre-power-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_data_centre_quarters_quarter_quarter
+  - fct_data_centre_quarters_total_data_centre_power_mw
+tableName: fct_data_centre_quarters
+verification: null
+version: 1

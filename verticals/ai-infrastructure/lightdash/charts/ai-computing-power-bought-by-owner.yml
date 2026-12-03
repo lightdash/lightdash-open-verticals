@@ -1,0 +1,67 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_chip_purchases_computing_power_bought
+      splitBy: fct_chip_purchases_owner
+      x: fct_chip_purchases_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Microsoft=microsoft=#3b6fb6; Amazon=amazon=#e07b39; Alphabet=alphabet=#76b900;
+        Meta=meta=#7b4fa8; Oracle=oracle=#c0392b; CoreWeave=coreweave=#1a9e8f; xAI=xai=#2c3e50; SpaceXAI=spacexai=#2c3e50;
+        Owners in China=china=#d4a017; Everyone else=everyone=#c8cdd3; Not known=not known=#c8cdd3
+      splitSort: total
+      stack: normal
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: H100 equivalents bought
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: The computing power of the AI chips each company bought each quarter, stacked. Alphabet bought
+  the most, mainly its own TPUs, followed by Microsoft. "Everyone else" is every owner Epoch does not
+  name, such as smaller cloud companies, AI labs and governments; owners in China are counted together.
+  From Epoch AI's AI chip sales and AI chip owners datasets (CC BY 4.0), estimated from company reports
+  and analyst estimates. Computing power is in H100 equivalents, the number of Nvidia H100 chips that
+  would match it, so newer chips count for more than one. The newest quarter, which Epoch is still counting,
+  is left out.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_chip_purchases_quarter_quarter
+  - fct_chip_purchases_owner
+  exploreName: fct_chip_purchases
+  filters:
+    dimensions:
+      and:
+      - id: e845f526-ba67-50e9-9ee4-709dc191f288
+        operator: equals
+        target:
+          fieldId: fct_chip_purchases_is_reported_quarter
+        values:
+        - true
+      id: 9ed322e9-4025-592d-a1e9-412abd928ba0
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_chip_purchases_computing_power_bought
+  sorts:
+  - descending: false
+    fieldId: fct_chip_purchases_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: AI computing power bought each quarter, by owner, since 2022
+slug: ai-computing-power-bought-by-owner
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_chip_purchases_quarter_quarter
+  - fct_chip_purchases_owner
+  - fct_chip_purchases_computing_power_bought
+tableName: fct_chip_purchases
+verification: null
+version: 1

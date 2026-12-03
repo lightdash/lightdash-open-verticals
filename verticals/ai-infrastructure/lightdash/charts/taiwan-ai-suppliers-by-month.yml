@@ -1,0 +1,68 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_taiwan_monthly_revenue_total_revenue_usd
+      splitBy: fct_taiwan_monthly_revenue_company
+      x: fct_taiwan_monthly_revenue_month_month
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      seriesType: line
+      showLegend: true
+      splitColorGroups: TSMC=tsmc=#76b900; Foxconn (Hon Hai)=foxconn=#3b6fb6; Quanta=quanta=#d4a017; Wistron=wistron=#7b4fa8;
+        Wiwynn=wiwynn=#1a9e8f; ASE=ase=#9aa5b1
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yAxisType: log
+      yName: Revenue (US dollars)
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: 'Revenue each month in US dollars for TSMC, the contract manufacturers that build most AI
+  servers (Foxconn, Quanta, Wistron and Wiwynn) and the chip packager ASE. The server makers grew fastest:
+  Wiwynn''s revenue in 2025 was nearly six times its 2019 level, Quanta''s doubled and Wistron''s grew
+  two and a half times between 2023 and 2025. The scale is logarithmic, so equal steps up mean equal growth.
+  Foxconn, Quanta and Wistron also make iPhones, laptops and other electronics, so not all of their revenue
+  is AI; Wiwynn makes almost nothing but data centre servers. From the Taiwan Stock Exchange''s monthly
+  revenue summary of listed companies (Open Government Data License, version 1.0). Taiwanese companies
+  report revenue every month, so they are the earliest hard figures on AI demand. US dollars use each
+  month''s average Federal Reserve H.10 rate.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_taiwan_monthly_revenue_month_month
+  - fct_taiwan_monthly_revenue_company
+  exploreName: fct_taiwan_monthly_revenue
+  filters:
+    dimensions:
+      and:
+      - id: b9b02fea-4537-5fe1-ae63-657402a2d12e
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_taiwan_monthly_revenue_year
+        values:
+        - 2019
+      id: 7d6823da-2bcd-520d-baf3-036ecd461a2d
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_taiwan_monthly_revenue_total_revenue_usd
+  sorts:
+  - descending: false
+    fieldId: fct_taiwan_monthly_revenue_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Monthly revenue of TSMC and Taiwan's AI server makers, since 2019
+slug: taiwan-ai-suppliers-by-month
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_taiwan_monthly_revenue_month_month
+  - fct_taiwan_monthly_revenue_company
+  - fct_taiwan_monthly_revenue_total_revenue_usd
+tableName: fct_taiwan_monthly_revenue
+verification: null
+version: 1

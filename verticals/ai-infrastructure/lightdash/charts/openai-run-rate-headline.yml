@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_ai_lab_revenue_observed_on_day
+      value: fct_ai_lab_revenue_highest_run_rate
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the report before
+      comparisonSource: previousPeriod
+      label: OpenAI, annualised revenue at {fct_ai_lab_revenue_observed_on_day}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#2c3e50'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: who-earns-from-the-ai-build-out
+description: OpenAI's latest annualised revenue (a month's revenue times twelve) that Epoch AI has recorded,
+  against the report before it. The line shows every report since 2023. From Epoch AI's Data on AI companies
+  (CC BY 4.0). Most figures are annualised run rates (a month's revenue times twelve) reported by the
+  press, not audited accounts; Epoch gives each a confidence level (Confident, Likely or Uncertain), shown
+  in the table.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_ai_lab_revenue_observed_on_day
+  exploreName: fct_ai_lab_revenue
+  filters:
+    dimensions:
+      and:
+      - id: 601d17fa-dcad-5b45-b096-7de64a278d0a
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_revenue_is_whole_company_run_rate
+        values:
+        - true
+      - id: 3b22d928-ed93-58b6-94d4-898a951d7dda
+        operator: equals
+        target:
+          fieldId: fct_ai_lab_revenue_company
+        values:
+        - OpenAI
+      - id: 2fc959e4-84d6-5d12-a476-a4dd359567c2
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_ai_lab_revenue_year
+        values:
+        - 2023
+      id: bf9650ed-d270-53e5-be44-099691e6fe7b
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_ai_lab_revenue_highest_run_rate
+  sorts:
+  - descending: false
+    fieldId: fct_ai_lab_revenue_observed_on_day
+  tableCalculations: []
+  timezone: project_timezone
+name: OpenAI's annualised revenue, latest report
+slug: openai-run-rate-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_ai_lab_revenue_observed_on_day
+  - fct_ai_lab_revenue_highest_run_rate
+tableName: fct_ai_lab_revenue
+verification: null
+version: 1

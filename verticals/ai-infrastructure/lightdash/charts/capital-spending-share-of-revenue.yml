@@ -1,0 +1,77 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_company_quarters_capital_spending_share_of_revenue
+      splitBy: fct_company_quarters_company
+      x: fct_company_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Microsoft=microsoft=#3b6fb6; Amazon=amazon=#e07b39; Alphabet=alphabet=#76b900;
+        Meta=meta=#7b4fa8; Oracle=oracle=#c0392b; CoreWeave=coreweave=#1a9e8f
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: auto
+      yName: Share of revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: Each cloud company's capital spending divided by its revenue in the same quarter. Before
+  2023 most spent between 5% and 20% of revenue, and Meta a little more. In the latest quarter Amazon,
+  Alphabet and Microsoft spent about 40% and Meta about half, and Oracle spent more than its whole revenue.
+  CoreWeave, which spends more than twice its revenue, is left out so the others stay readable. Capital
+  spending is cash paid for property and equipment, from each company's 10-Q and 10-K filings with the
+  SEC; equipment taken on finance leases is not included. Fiscal quarters are placed in the calendar quarter
+  holding their midpoint.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_quarters_quarter_quarter
+  - fct_company_quarters_company
+  exploreName: fct_company_quarters
+  filters:
+    dimensions:
+      and:
+      - id: 7f04a248-a4cf-5edd-ad26-1a2416363add
+        operator: equals
+        target:
+          fieldId: fct_company_quarters_kind
+        values:
+        - Cloud companies
+      - id: dc8aa08c-c5a4-53f3-b430-4ed0640bca53
+        operator: notEquals
+        target:
+          fieldId: fct_company_quarters_ticker
+        values:
+        - CRWV
+      - id: 1b9bebeb-9454-510b-bfcd-3eab45f116eb
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_company_quarters_year
+        values:
+        - 2015
+      id: ef197da1-bb2e-5e36-9f7e-0ea5c651dbf6
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_company_quarters_capital_spending_share_of_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_company_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Capital spending as a share of revenue, each quarter since 2015
+slug: capital-spending-share-of-revenue
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_company_quarters_quarter_quarter
+  - fct_company_quarters_company
+  - fct_company_quarters_capital_spending_share_of_revenue
+tableName: fct_company_quarters
+verification: null
+version: 1

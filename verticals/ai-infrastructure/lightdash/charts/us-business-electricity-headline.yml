@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      comparisonValue: fct_electricity_sales_electricity_sold_2019_baseline
+      time: fct_electricity_sales_month_year
+      value: fct_electricity_sales_total_electricity_sold
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 0
+      comparisonFormat: percentage
+      comparisonLabel: on 2019
+      comparisonSource: field
+      label: Electricity sold to US businesses, {fct_electricity_sales_month_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#9aa5b1'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: Electricity sold to businesses in all 50 states and DC in the latest whole year, against
+  2019. The line goes back to 2010. From the US Energy Information Administration's monthly survey of
+  electricity sales (form EIA-861M), public domain. Data centres buy electricity as businesses (EIA's
+  commercial sector), together with offices and shops, so growth there well beyond the rest of the US
+  is mostly data centres. Some large data centres buy as industrial customers or straight from a power
+  plant and do not show here. Whole calendar years only; the newest months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_electricity_sales_month_year
+  exploreName: fct_electricity_sales
+  filters:
+    dimensions:
+      and:
+      - id: 090415a5-ba3e-58b8-9c31-4dd048061051
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_sector
+        values:
+        - commercial
+      - id: 0ba441be-1f01-5e68-b933-d0d0e7b97278
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_is_in_whole_year
+        values:
+        - true
+      id: e236a480-fcb7-54d9-93f2-d09213d81a57
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_electricity_sales_total_electricity_sold
+  - fct_electricity_sales_electricity_sold_2019_baseline
+  sorts:
+  - descending: false
+    fieldId: fct_electricity_sales_month_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Electricity sold to US businesses, latest whole year
+slug: us-business-electricity-headline
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_electricity_sales_month_year
+  - fct_electricity_sales_total_electricity_sold
+  - fct_electricity_sales_electricity_sold_2019_baseline
+tableName: fct_electricity_sales
+verification: null
+version: 1

@@ -1,0 +1,113 @@
+contentType: homepage
+version: 1
+name: ai-infrastructure
+config:
+  version: 1
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              # Who is paying for the AI build-out, and who is getting paid?
+
+              **The cloud companies spent $240 billion on buildings and equipment in the third quarter of 2026, more than six times as much as three years before.**
+
+              What the cloud companies spend, the chips, data centres and power it buys, and who earns from it, all from public data published by the SEC, the US Census Bureau, the EIA, Epoch AI and the Taiwan Stock Exchange.
+    - id: hero
+      blocks:
+        - id: ask
+          type: ask-ai-hero
+          config:
+            showGreeting: false
+            showRecommendedActions: false
+            density: compact
+    - id: explore
+      blocks:
+        - id: actions
+          type: quick-actions
+          config:
+            actions:
+              - type: ask-ai
+                primary: true
+              - type: browse-dashboards
+              - type: dashboard
+                dashboardSlug: about-the-data
+                label: About the data
+    - id: numbers
+      blocks:
+        - id: headline-numbers
+          type: metrics
+          config:
+            title: The numbers right now
+            items:
+              - tableName: fct_construction
+                metricName: data_centre_construction_annual_rate
+                label: Data centre construction, annual rate
+              - tableName: fct_imports
+                metricName: server_imports
+                label: Server imports
+              - tableName: fct_taiwan_monthly_revenue
+                metricName: tsmc_revenue_usd
+                label: TSMC revenue
+              - tableName: fct_taiwan_monthly_revenue
+                metricName: server_makers_revenue_usd
+                label: AI server makers' revenue
+    - id: story
+      blocks:
+        - id: start-here
+          type: collection
+          config:
+            title: Start with the story
+            source: manual
+            layout: list
+            items:
+              - contentType: dashboard
+                slug: the-ai-build-out
+              - contentType: dashboard
+                slug: ai-chips-and-data-centres
+              - contentType: dashboard
+                slug: who-earns-from-the-ai-build-out
+              - contentType: dashboard
+                slug: ai-hardware-coming-into-the-us
+        - id: sources
+          type: resources
+          config:
+            title: Where the data comes from
+            layout: list
+            showDescriptions: true
+            items:
+              - kind: link
+                title: SEC company filings
+                description: Cloud and chip company spending.
+                url: https://www.sec.gov/search-filings/edgar-application-programming-interfaces
+              - kind: link
+                title: US Census Bureau
+                description: Data centres built, hardware imported.
+                url: https://www.census.gov/construction/c30/c30index.html
+              - kind: link
+                title: Epoch AI
+                description: AI chips, clusters and data centres.
+                url: https://epoch.ai/data/ai-data-centers
+              - kind: link
+                title: EIA electricity sales
+                description: Power sold in every US state.
+                url: https://www.eia.gov/electricity/data/eia861m/
+    - id: talk
+      blocks:
+        - id: own-data
+          type: cta
+          config:
+            title: See this on your own data
+            description: This is Lightdash on public data. Your team can have the same semantic layer, dashboards and AI analyst on your own warehouse.
+            buttonLabel: Talk to our team
+            target:
+              type: link
+              url: https://www.lightdash.com/start
+            theme: dark
+            background: theme
+publication:
+  isDefault: true
+  groups: []
+  roles: []

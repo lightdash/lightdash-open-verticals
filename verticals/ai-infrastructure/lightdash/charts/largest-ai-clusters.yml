@@ -1,0 +1,99 @@
+chartConfig:
+  config:
+    columns:
+      fct_company_quarters_total_capital_spending:
+        name: Owner's capital spending that quarter
+        visible: true
+      fct_gpu_clusters_cluster:
+        name: Cluster
+        visible: true
+      fct_gpu_clusters_country:
+        name: Country
+        visible: true
+      fct_gpu_clusters_first_operational_date_day:
+        name: First running
+        visible: true
+      fct_gpu_clusters_owner_company:
+        name: Owner
+        visible: true
+      fct_gpu_clusters_primary_chip:
+        name: Main chip
+        visible: true
+      fct_gpu_clusters_total_ai_chips:
+        name: AI chips
+        visible: true
+      fct_gpu_clusters_total_h100_equivalents:
+        name: H100 equivalents
+        visible: true
+      fct_gpu_clusters_total_hardware_cost:
+        name: Hardware cost
+        visible: true
+      fct_gpu_clusters_total_power_capacity_mw:
+        name: Power (MW)
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: the-ai-build-out
+description: The largest AI computing clusters in Epoch AI's public list, by computing power, at their
+  latest phase, with owner, country, when they started running, their main chip, how many chips, the power
+  they draw (including cooling) and Epoch's estimate of what the hardware cost. For clusters owned by
+  a company whose SEC filings are loaded, the last column is what the owner paid for property and equipment
+  in the quarter the cluster started running, joined in the semantic layer on owner and quarter. From
+  Epoch AI's GPU clusters dataset (CC BY 4.0). Computing power is in H100 equivalents, the number of Nvidia
+  H100 chips that would match it. Epoch's public list thins out after early 2025, so the latest year is
+  undercounted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_gpu_clusters_cluster
+  - fct_gpu_clusters_owner_company
+  - fct_gpu_clusters_country
+  - fct_gpu_clusters_first_operational_date_day
+  - fct_gpu_clusters_primary_chip
+  exploreName: fct_gpu_clusters
+  filters:
+    dimensions:
+      and:
+      - id: a2d13867-fd1c-57dc-83c5-ee1f0160e976
+        operator: equals
+        target:
+          fieldId: fct_gpu_clusters_is_latest_phase
+        values:
+        - true
+      id: d430a4bb-70aa-534f-be88-5b669fe29aad
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_gpu_clusters_total_ai_chips
+  - fct_gpu_clusters_total_h100_equivalents
+  - fct_gpu_clusters_total_power_capacity_mw
+  - fct_gpu_clusters_total_hardware_cost
+  - fct_company_quarters_total_capital_spending
+  sorts:
+  - descending: true
+    fieldId: fct_gpu_clusters_total_h100_equivalents
+  tableCalculations: []
+  timezone: project_timezone
+name: The 20 largest AI clusters
+slug: largest-ai-clusters
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - fct_gpu_clusters_cluster
+  - fct_gpu_clusters_owner_company
+  - fct_gpu_clusters_country
+  - fct_gpu_clusters_first_operational_date_day
+  - fct_gpu_clusters_primary_chip
+  - fct_gpu_clusters_total_ai_chips
+  - fct_gpu_clusters_total_h100_equivalents
+  - fct_gpu_clusters_total_power_capacity_mw
+  - fct_gpu_clusters_total_hardware_cost
+  - fct_company_quarters_total_capital_spending
+tableName: fct_gpu_clusters
+verification: null
+version: 1

@@ -1,0 +1,66 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_import_value
+      splitBy: fct_imports_country_group
+      x: fct_imports_twelve_months_to_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Taiwan=taiwan=#76b900; Mexico=mexico=#1a9e8f; Vietnam=vietnam=#3b6fb6; Thailand=thailand=#7b4fa8;
+        South Korea=south korea=#d4a017; Malaysia=malaysia=#e07b39; China=china=#c0392b; Philippines=philippines=#8fb8de;
+        Other countries=other countries=#c8cdd3
+      splitSort: total
+      stack: percent
+      xAxisType: category
+      xName: Twelve months to
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Share of import value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The share of AI hardware arriving in the US from each of the eight largest countries of origin
+  in the latest twelve months, and every other country together, for each twelve months back from the
+  newest month published. China sent nearly half until 2018, when tariffs on Chinese goods began, and
+  about 2% in the latest twelve months. Taiwan, Mexico and Vietnam have taken its place. US imports for
+  the products that make up AI hardware, by country of origin, in US dollars of the day as declared at
+  the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_country_group
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 72d599f5-b970-55cb-b079-942793c652a2
+        operator: equals
+        target:
+          fieldId: fct_imports_is_in_whole_twelve_months
+        values:
+        - true
+      id: a929a00f-1427-5150-b71d-9854c09150f6
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: false
+    fieldId: fct_imports_twelve_months_to_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Each country's share of AI hardware imports, each 12 months since 2014
+slug: country-shares-each-year
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_twelve_months_to_month
+  - fct_imports_country_group
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1

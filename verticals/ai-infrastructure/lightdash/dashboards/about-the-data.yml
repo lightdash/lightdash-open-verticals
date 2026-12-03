@@ -1,0 +1,126 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where each source comes from, its licence, how the sources join, which products count as
+  AI hardware, which edition is loaded and when each was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: ai-hardware-imports
+tabs: []
+tiles:
+- h: 9
+  properties:
+    content: '**US Census Bureau, international trade.** US imports by month, ten digit product code and
+      country of origin, from January 2013. A weekly job checks for a new month and reloads every month,
+      because Census revises recent months. Source: US Census Bureau, USA Trade Online and the International
+      Trade API. This product uses the Census Bureau Data API but is not endorsed or certified by the
+      Census Bureau.
+
+
+      **Which products count as AI hardware.** Chips (integrated circuits), servers and other computers,
+      computer boards and parts, memory modules, disk drives and solid state storage, network switches
+      and routers, and machines for making chips. Keyboards, scanners and parts for typewriters and cash
+      registers, which share some of the same product headings, are left out. These products also go into
+      phones, laptops and cars, so not every dollar is AI.
+
+
+      **US Census Bureau, construction spending.** Money spent on private construction each month by kind
+      of building, from January 1993, with data centres counted on their own from January 2014. Census
+      revises recent months with each release, so the whole series is reloaded. Source: US Census Bureau,
+      Construction Spending.
+
+
+      **SEC filings.** Capital spending (cash paid for property and equipment) and revenue for Microsoft,
+      Amazon, Alphabet, Meta, Oracle, CoreWeave, Nvidia, Broadcom and AMD, from their 10-Q and 10-K filings,
+      through the SEC''s EDGAR company facts API. Year-to-date figures are turned into quarters, and fiscal
+      quarters are placed in the calendar quarter holding their midpoint.
+
+
+      **Epoch AI, GPU clusters.** The world''s large AI computing clusters, with owner, country, chips,
+      computing power, power draw and estimated cost. Clusters in China are anonymised and rounded. Source:
+      Epoch AI, GPU clusters dataset, licensed CC BY 4.0.
+
+
+      **Epoch AI, AI chip sales and AI chip owners.** Estimates of the AI chips sold each calendar quarter
+      from 2022 by designer and chip, and of who bought them, with a range for each. Source: Epoch AI,
+      Data on AI chip sales and Data on AI chip owners, licensed CC BY 4.0.
+
+
+      **Epoch AI, AI data centers.** About a hundred of the world''s largest AI data centres, with owner,
+      users, address and a dated timeline of power, computing power and cost, including plans to 2030.
+      Each quarter carries the latest figures dated by its end. Source: Epoch AI, AI data centers, licensed
+      CC BY 4.0.
+
+
+      **US Energy Information Administration, electricity sales.** Electricity sold each month in every
+      US state and DC, by sector (homes, businesses, industry and transport), with revenue, customers
+      and average price, from January 2010, from form EIA-861M. EIA revises recent months, so the whole
+      file is reloaded each month. Source: US Energy Information Administration, Form EIA-861M. Public
+      domain.
+
+
+      **Epoch AI, AI companies.** Revenue reports and funding rounds of the leading AI labs (OpenAI, Anthropic,
+      xAI, Mistral AI, DeepSeek and others). Most revenue figures are annualised run rates from press
+      reports, each with Epoch''s confidence level and the kind of source. Source: Epoch AI, Data on AI
+      companies, licensed CC BY 4.0.
+
+
+      **Taiwan Stock Exchange, monthly revenue.** Revenue each month from January 2015 for TSMC, Foxconn
+      (Hon Hai), Quanta, Wistron, Wiwynn and ASE, from the exchange''s monthly revenue summary of listed
+      companies. Source: Taiwan Stock Exchange, under Taiwan''s Open Government Data License, version
+      1.0.
+
+
+      **Federal Reserve, H.10 exchange rates.** New Taiwan dollars per US dollar each working day, averaged
+      by month to put Taiwanese revenue in US dollars. Source: Board of Governors of the Federal Reserve
+      System. Public domain.
+
+
+      **TOP500.** The 500 fastest public supercomputers on each list from June 2012, with country, maker,
+      accelerator, LINPACK speed and power. TOP500 states no open licence (Copyright TOP500.org); no open
+      source covers the same systems, so it is included at Josh''s decision of 3 December 2026. Source:
+      TOP500.org.
+
+
+      **How the sources join.** The joins are in the semantic layer. AI build-out by quarter joins company
+      figures, construction, imports and clusters on the calendar quarter. Companies joins each company''s
+      quarters and the clusters it owns. AI computing clusters joins each cluster to its owner and the
+      owner''s spending that quarter, and AI chips bought joins each owner''s purchases to its spending
+      that quarter. AI build-out by quarter and Companies also join chip sales, chip purchases and data
+      centres, and AI build-out by quarter joins electricity sales. US states joins electricity sales
+      and the largest AI data centres on the state. AI build-out by quarter also joins Taiwan''s monthly
+      revenue, the AI labs'' revenue reports and funding rounds, and the TOP500 lists on the quarter,
+      and AI labs joins each lab''s revenue reports and funding rounds. Lightdash keeps each source''s
+      totals right across the joins.
+
+
+      [The AI build-out](../the-ai-build-out/view) · [AI chips and data centres](../ai-chips-and-data-centres/view)
+      · [Who earns from the AI build-out](../who-earns-from-the-ai-build-out/view) · [AI hardware coming
+      into the US](../ai-hardware-coming-into-the-us/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 6
+  properties:
+    chartName: Data sources and when they were last loaded
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Sources, licences and latest loads
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+verification: null
+version: 1

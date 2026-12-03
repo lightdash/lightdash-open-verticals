@@ -1,0 +1,86 @@
+chartConfig:
+  config:
+    columns:
+      dim_us_states_us_state:
+        name: US state
+        visible: true
+      fct_data_centre_quarters_total_data_centre_power_mw:
+        name: Power in the largest AI data centres now (MW)
+        visible: true
+      fct_electricity_sales_electricity_added_since_2019:
+        name: Business electricity added since 2019
+        visible: true
+      fct_electricity_sales_electricity_growth_since_2019:
+        name: Growth since 2019
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: ai-chips-and-data-centres
+description: 'For each US state with one of the largest AI data centres Epoch AI tracks: the power those
+  data centres draw now, beside the electricity sold to businesses in the latest whole year against 2019.
+  Texas, Ohio and Virginia have both. Tennessee and Mississippi do not, so their data centres'' electricity
+  is counted elsewhere: xAI''s Colossus sites near Memphis have run partly on their own gas turbines,
+  and some large data centres buy as industrial customers. The two sources are joined on the state in
+  the semantic layer, through the US states table. From Epoch AI''s AI data centers dataset (CC BY 4.0),
+  which tracks about a hundred of the world''s largest AI data centres from satellite images, permits
+  and company statements. Figures after today are announced or expected plans. Power includes cooling.
+  From the US Energy Information Administration''s monthly survey of electricity sales (form EIA-861M),
+  public domain. Data centres buy electricity as businesses (EIA''s commercial sector), together with
+  offices and shops, so growth there well beyond the rest of the US is mostly data centres. Some large
+  data centres buy as industrial customers or straight from a power plant and do not show here. Whole
+  calendar years only; the newest months are preliminary.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_us_states_us_state
+  exploreName: dim_us_states
+  filters:
+    dimensions:
+      and:
+      - id: dfefa566-f7d9-55fc-a8fa-9053e28fcc9d
+        operator: equals
+        target:
+          fieldId: fct_data_centre_quarters_is_current_quarter
+        values:
+        - true
+      - id: 890211b0-3a8d-54d0-8eba-424cef997aff
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_sector
+        values:
+        - commercial
+      - id: 2807675b-9000-5ff3-94fe-a9f9f252c941
+        operator: equals
+        target:
+          fieldId: fct_electricity_sales_is_in_latest_whole_year
+        values:
+        - true
+      id: 45df9781-be3e-5adb-b93d-59be969f17a5
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  - fct_electricity_sales_electricity_added_since_2019
+  - fct_electricity_sales_electricity_growth_since_2019
+  sorts:
+  - descending: true
+    fieldId: fct_data_centre_quarters_total_data_centre_power_mw
+  tableCalculations: []
+  timezone: project_timezone
+name: Largest AI data centres and the growth in business electricity, by state
+slug: ai-data-centres-and-business-electricity-by-state
+spaceSlug: ai-build-out
+tableConfig:
+  columnOrder:
+  - dim_us_states_us_state
+  - fct_data_centre_quarters_total_data_centre_power_mw
+  - fct_electricity_sales_electricity_added_since_2019
+  - fct_electricity_sales_electricity_growth_since_2019
+tableName: dim_us_states
+verification: null
+version: 1

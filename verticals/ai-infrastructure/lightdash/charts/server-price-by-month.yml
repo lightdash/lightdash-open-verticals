@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_price_per_unit
+      x: fct_imports_month_month
+    optionValues:
+      lineWidth: 2.5
+      m1Color: '#d4a017'
+      m1Name: Value of one server
+      seriesType: line
+      showLegend: false
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Average value per unit
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of servers and desktop units arriving in the US each month divided by how many
+  arrived. It rose slowly from about $800 in 2013 to about $2,000 in 2022, then jumped to about $14,000
+  in 2026, as the mix shifted to large servers built around AI chips. US imports for the products that
+  make up AI hardware, by country of origin, in US dollars of the day as declared at the border. From
+  the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_month_month
+  exploreName: fct_imports
+  filters:
+    dimensions:
+      and:
+      - id: 488b3dba-7116-593c-8ee6-81be02f0c49d
+        operator: equals
+        target:
+          fieldId: fct_imports_product
+        values:
+        - Servers and desktop units
+      id: 21e7c8d2-43ea-5daa-9146-55f5877a4fe7
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_imports_price_per_unit
+  sorts:
+  - descending: false
+    fieldId: fct_imports_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average declared value of an imported server, each month since 2013
+slug: server-price-by-month
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_month_month
+  - fct_imports_price_per_unit
+tableName: fct_imports
+verification: null
+version: 1

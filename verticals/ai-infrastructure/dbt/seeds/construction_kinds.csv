@@ -1,0 +1,10 @@
+category,building,is_ai_related,sort_order
+Data center,Data centres,true,1
+Electric,Power plants and grid,true,2
+Computer/electronic/electrical,Chip and electronics factories,true,3
+General,General offices,false,4
+Warehouse,Warehouses,false,5
+Communication,Telecoms,false,6
+Manufacturing,All factories,false,7
+Nonresidential,All buildings other than homes,false,8
+Total private construction,All private construction,false,9

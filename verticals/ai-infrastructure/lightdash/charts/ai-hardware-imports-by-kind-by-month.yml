@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_imports_total_import_value
+      splitBy: fct_imports_category
+      x: fct_imports_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Servers and computers=servers=#76b900; Boards and parts=boards=#1a9e8f; Networking=networking=#3b6fb6;
+        Storage=storage=#7b4fa8; Chips=chips=#d4a017; Chip-making machines=chip-making=#9aa5b1
+      stack: normal
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Import value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: ai-hardware-coming-into-the-us
+description: The value of AI hardware arriving in the US each month, stacked by kind. Servers and computers
+  are the largest part. Imports roughly doubled in the twelve months to the newest month, as companies
+  built data centres for AI. US imports for the products that make up AI hardware, by country of origin,
+  in US dollars of the day as declared at the border. From the US Census Bureau, updated monthly.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_imports_month_month
+  - fct_imports_category
+  exploreName: fct_imports
+  filters: {}
+  limit: 5000
+  metricOverrides: {}
+  metrics:
+  - fct_imports_total_import_value
+  sorts:
+  - descending: false
+    fieldId: fct_imports_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: AI hardware imported each month by kind, since 2013
+slug: ai-hardware-imports-by-kind-by-month
+spaceSlug: ai-hardware-imports
+tableConfig:
+  columnOrder:
+  - fct_imports_month_month
+  - fct_imports_category
+  - fct_imports_total_import_value
+tableName: fct_imports
+verification: null
+version: 1
