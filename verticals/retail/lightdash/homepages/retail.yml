@@ -22,23 +22,23 @@ config:
               | 2025 | 20% more |
 
               Forty years of British shopping, from card spending day by day through Christmas to the high streets and the shops that go bust, all public data from the ONS, the Bank of England, the Insolvency Service and the Consumer Data Research Centre, refreshed every week.
-        - id: countdown
-          type: resources
+        - id: start-here
+          type: collection
           config:
-            title: Count down to Christmas
-            layout: card
-            showDescriptions: true
+            title: Start with the story
+            source: manual
+            layout: list
             items:
-              - kind: data-app
-                appSlug: christmas-countdown
-                title: The Christmas countdown
-                description: Move through the days to Christmas and see how this year's spending runs against every Christmas since 2020.
-                url: lightdash://apps/christmas-countdown/view
-              - kind: data-app
-                appSlug: christmas-order-book
-                title: The Christmas order book
-                description: You run a gift shop. Pick the week you order your Christmas stock and see how many shops beat you to it.
-                url: lightdash://apps/christmas-order-book/view
+              - contentType: dashboard
+                slug: how-britain-shops-at-christmas
+              - contentType: dashboard
+                slug: what-moves-christmas-shopping
+              - contentType: dashboard
+                slug: a-gift-retailers-peak-season
+              - contentType: dashboard
+                slug: when-shops-go-bust
+              - contentType: dashboard
+                slug: britains-high-streets
     - id: hero
       blocks:
         - id: ask
@@ -62,6 +62,25 @@ config:
               - type: dashboard
                 dashboardSlug: about-the-data
                 label: About the data
+    - id: play
+      blocks:
+        - id: countdown
+          type: resources
+          config:
+            title: Count down to Christmas
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: christmas-countdown
+                title: The Christmas countdown
+                description: Move through the days to Christmas and see how this year's spending runs against every Christmas since 2020.
+                url: lightdash://apps/christmas-countdown/view
+              - kind: data-app
+                appSlug: christmas-order-book
+                title: The Christmas order book
+                description: You run a gift shop. Pick the week you order your Christmas stock and see how many shops beat you to it.
+                url: lightdash://apps/christmas-order-book/view
     - id: numbers
       blocks:
         - id: headline-numbers
@@ -79,25 +98,8 @@ config:
                 metricName: retail_insolvencies
                 label: Retail insolvencies
                 flipColors: true
-    - id: story
+    - id: talk
       blocks:
-        - id: start-here
-          type: collection
-          config:
-            title: Start with the story
-            source: manual
-            layout: list
-            items:
-              - contentType: dashboard
-                slug: how-britain-shops-at-christmas
-              - contentType: dashboard
-                slug: what-moves-christmas-shopping
-              - contentType: dashboard
-                slug: a-gift-retailers-peak-season
-              - contentType: dashboard
-                slug: when-shops-go-bust
-              - contentType: dashboard
-                slug: britains-high-streets
         - id: sources
           type: resources
           config:
@@ -125,8 +127,6 @@ config:
                 title: Consumer Data Research Centre
                 description: Every UK retail centre and how exposed it is to online shopping.
                 url: https://data.geods.ac.uk/dataset/retail-centre-boundaries-and-open-indicators
-    - id: talk
-      blocks:
         - id: own-data
           type: cta
           config:
