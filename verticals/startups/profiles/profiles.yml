@@ -4,7 +4,7 @@ startups:
     dev:
       type: bigquery
       method: oauth
-      project: lightdash-analytics
+      project: "{{ env_var('GCP_PROJECT', 'lightdash-analytics') }}"
       # local builds go to their own dataset so they never overwrite the live demo
       dataset: lightdash_demo_startups_dev
       location: US
@@ -15,7 +15,7 @@ startups:
       # Application default credentials: GOOGLE_APPLICATION_CREDENTIALS names the service account key locally, and
       # the short-lived Workload Identity Federation credentials (or the key fallback) in CI.
       method: oauth
-      project: lightdash-analytics
+      project: "{{ env_var('GCP_PROJECT', 'lightdash-analytics') }}"
       dataset: lightdash_demo_startups
       location: US
       threads: 8

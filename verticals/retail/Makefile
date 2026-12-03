@@ -16,6 +16,9 @@ LIGHTDASH_DIR := lightdash
 # Always name the project, so a deploy never lands in whichever project the CLI last used.
 # Set it to your project UUID: export LIGHTDASH_PROJECT=... (the weekly refresh sets it from the environment's secret).
 LIGHTDASH_PROJECT ?=
+# The Google Cloud project that holds the BigQuery datasets. Also read by loaders/bq.py, profiles/ and _sources.yml.
+GCP_PROJECT ?= lightdash-analytics
+export GCP_PROJECT
 SOURCE ?=
 FORCE ?=
 
@@ -46,11 +49,11 @@ load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchan
 
 .PHONY: sync-dev-raw
 sync-dev-raw: ## Copy every live raw table, _load_log included, into the dev raw dataset
-	@tables=$$(bq ls --max_results=1000 --format=json lightdash-analytics:lightdash_demo_retail_raw | jq -r '.[].tableReference.tableId'); \
+	@tables=$$(bq ls --max_results=1000 --format=json $(GCP_PROJECT):lightdash_demo_retail_raw | jq -r '.[].tableReference.tableId'); \
 	test -n "$$tables" || { echo "no raw tables listed"; exit 1; }; \
 	for t in $$tables; do \
 		echo "copying $$t"; \
-		bq cp -f lightdash-analytics:lightdash_demo_retail_raw.$$t lightdash-analytics:lightdash_demo_retail_dev_raw.$$t || exit 1; \
+		bq cp -f $(GCP_PROJECT):lightdash_demo_retail_raw.$$t $(GCP_PROJECT):lightdash_demo_retail_dev_raw.$$t || exit 1; \
 	done
 
 .PHONY: registry
