@@ -44,6 +44,26 @@ make upload                                  # upload charts and dashboards
 
 `make build` writes to the dev datasets. The live project reads the `ci` target, which needs the service account's key: `DBT_TARGET=ci GOOGLE_APPLICATION_CREDENTIALS=<key file> make build deploy`.
 
+## Readmissions: what each target needs
+
+| Target | Needs |
+|---|---|
+| `make install`, `make test`, `make validate` | Nothing: no credentials, no network beyond package installs. This is what a pull request runs. |
+| `make load` | Google credentials with write access to `lightdash-analytics.lightdash_demo_hospitals_raw`. There is no dev raw dataset: `loaders/bq.py` fixes the project and raw dataset, so every load writes the live raw tables. To run against your own project, change `PROJECT` and `RAW_DATASET` there first. |
+| `make build`, `make parse` | Google credentials (`make auth`, or `GOOGLE_APPLICATION_CREDENTIALS`). The project and datasets come from `profiles/profiles.yml`: the `dev` target by default, the live datasets with `DBT_TARGET=ci`. This vertical does not read `GCP_PROJECT`; to use your own project, edit `profiles/profiles.yml`. |
+| `make deploy`, `make upload` | `LIGHTDASH_URL`, `LIGHTDASH_API_KEY` and `LIGHTDASH_PROJECT` (the Makefile defaults it to the US Hospitals project, so always set your own if you are not Lightdash staff). `make upload` also pins the lead dashboard to the project home page. Without `LIGHTDASH_API_KEY` the Makefile looks for the factory's token file, which only Lightdash staff have. |
+
+There is no `make check`, `freshness` or `catalog` target here.
+
+## Readmissions: how it runs on main
+
+Healthcare keeps its own workflows instead of the shared Refresh and Admin:
+
+- `Healthcare refresh` (`.github/workflows/healthcare-readmissions-refresh.yml`): load, build, deploy and upload, then the same deploy and upload to the demo copy. Runs Mondays 07:00 UTC and on every push to main that changes `verticals/healthcare/`. Lightdash staff start it by hand with `gh workflow run healthcare-readmissions-refresh.yml -R lightdash/lightdash-open-verticals` (add `-f source=<id>` for one source, `-f force=true` to reload unchanged editions).
+- `Healthcare admin` (`.github/workflows/healthcare-chart-types.yml`): chart types, data app thumbnails and homepages, after every Healthcare refresh on main. By hand: `gh workflow run healthcare-chart-types.yml -R lightdash/lightdash-open-verticals`.
+
+Pull requests do not create Lightdash preview projects (they used to, with write credentials on every pull request; that was removed when healthcare moved here). They run the shared Validate workflow: `make test` and `make validate`, with no secrets.
+
 ## Where the data goes
 
 | Dataset | Contents |
