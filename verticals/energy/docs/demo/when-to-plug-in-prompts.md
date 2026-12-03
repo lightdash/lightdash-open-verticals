@@ -2,7 +2,7 @@
 
 The exact prompts used to build "When to plug in" in the Lightdash data app builder, in order. Use them to rebuild it live.
 
-Project: Energy on analytics.lightdash.cloud. New > Data app.
+Project: this one, deployed to your Lightdash. New > Data app.
 
 ## Before the first prompt
 
