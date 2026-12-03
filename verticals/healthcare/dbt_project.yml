@@ -1,0 +1,29 @@
+name: 'lightdash_demo_healthcare'
+version: '1.8.0'
+config-version: 2
+profile: 'lightdash_demo_healthcare'
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  lightdash_demo_healthcare:
+    +materialized: view
+    # Readmission penalties and quality measures, loaded from CMS by the loaders in this repo.
+    readmissions:
+      +persist_docs:
+        relation: true
+        columns: true
+      staging:
+        +materialized: view
+        +schema: stg
+      marts:
+        +materialized: table
+        +tags: ['lightdash']
