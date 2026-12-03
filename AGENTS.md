@@ -36,6 +36,7 @@ So:
 - Open a pull request; never push to main. The required check is `all-checks`, which fails if any vertical the change touches fails its tests. Staff merge only when every check is green; everyone else's pull request is merged by staff.
 - Staff only, from here down. Merging starts `Refresh` for the verticals the change touched (load, build, deploy, upload, chart check), then `Admin` (chart types, data app thumbnails, homepages). Watch them with `gh run list -R lightdash/lightdash-open-verticals` and read the failed step's log; the change is done when both are green.
 - To rerun one by hand: `gh workflow run refresh.yml -R lightdash/lightdash-open-verticals -f vertical=<name>`.
+- Healthcare is the exception: merging starts `Healthcare refresh`, then `Healthcare admin`. Rerun it with `gh workflow run healthcare-readmissions-refresh.yml -R lightdash/lightdash-open-verticals`. Its pull requests get no Lightdash preview project; see `verticals/healthcare/README.md`.
 
 ## Shared machinery
 
