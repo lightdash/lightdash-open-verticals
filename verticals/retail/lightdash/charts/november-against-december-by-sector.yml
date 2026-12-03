@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_retail_sales_uplift_on_the_year
+      splitBy: fct_retail_sales_month_name
+      x: fct_retail_sales_sector
+    optionValues:
+      legendPosition: top
+      orientation: horizontal
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: December=december=#c0392b; November=november=#d4a017
+      xName: ''
+      yName: Busier than a typical week
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: For each kind of shop, how much busier a week of November and a week of December were than
+  a typical week, in the newest complete year. Electrical shops, computer and phone shops, and online
+  retailers now take more in November, the Black Friday month, than in December. Shops in Great Britain.
+  Office for National Statistics figures for Great Britain, in pounds of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_sector
+  - fct_retail_sales_month_name
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 89e0b7c0-e781-5251-8aff-aae0bea4d035
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_latest_complete_year
+        values:
+        - true
+      - id: fcfd82ac-bb51-57e2-adb0-6564a5c9a3fa
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector_level
+        values:
+        - detailed
+      - id: 45a7f92e-8514-54f3-9f96-83299adb93c1
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_month_name
+        values:
+        - November
+        - December
+      id: 92980e12-c590-5e41-bdb6-b29d4d01592d
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_uplift_on_the_year
+  sorts:
+  - descending: false
+    fieldId: fct_retail_sales_sector
+  tableCalculations: []
+  timezone: project_timezone
+name: Where November now beats December, by kind of shop
+slug: november-against-december-by-sector
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_sector
+  - fct_retail_sales_month_name
+  - fct_retail_sales_uplift_on_the_year
+tableName: fct_retail_sales
+verification: null
+version: 1

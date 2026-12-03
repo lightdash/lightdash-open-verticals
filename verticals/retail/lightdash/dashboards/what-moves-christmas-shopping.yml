@@ -1,0 +1,282 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Shop visits, prices, weather, bank holidays and consumer credit joined to card spending:
+  is this Christmas really bigger, does Black Friday fill shops or online baskets, does the weather keep
+  anyone at home, and do people borrow to pay for it.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: What moves Christmas shopping
+ownerEmail: josh@lightdash.com
+slug: what-moves-christmas-shopping
+spaceSlug: how-britain-shops-at-christmas
+tabs: []
+tiles:
+- h: 4
+  properties:
+    content: 'Five more open datasets joined to the card spending: how many people visit shops each week,
+      what prices are doing, the weather, bank holidays and how much households borrow. Together they
+      ask whether this Christmas is really bigger, whether Black Friday fills shops or only online baskets,
+      whether the weather keeps anyone at home and whether people borrow to pay for it.
+
+
+      **This Christmas''s calendar:** Christmas Day 2026 is a Friday and Boxing Day a Saturday, so the
+      Boxing Day bank holiday moves to Monday 28 December across the UK. In Scotland, 2 January falls
+      on a Saturday and moves to Monday 4 January.
+
+
+      Shop visits start in July 2024, so they cover two Christmases so far. Card spending is per Revolut
+      account, whose customers are younger and more urban than the UK as a whole.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: What moves Christmas shopping
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Consumer prices against a year before, newest month
+    chartSlug: prices-headline
+    hideTitle: false
+    title: Prices against a year before
+  tabSlug: null
+  tileSlug: prices-headline
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 4
+- h: 5
+  properties:
+    chartName: Shop visits, newest week
+    chartSlug: footfall-headline
+    hideTitle: false
+    title: Shop visits, newest week
+  tabSlug: null
+  tileSlug: footfall-headline
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 4
+- h: 1
+  properties:
+    showDivider: false
+    text: Is this Christmas really bigger?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Card spending over the same days each year, in cash and after price rises
+    chartSlug: card-spending-cash-and-prices
+    hideTitle: false
+    title: Card spending over the same days each year, in cash and after price rises
+  tabSlug: null
+  tileSlug: card-spending-cash-and-prices
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 10
+- h: 1
+  properties:
+    showDivider: false
+    text: Spending is up; are shops busier?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 19
+- h: 9
+  properties:
+    chartName: Shop visits and card spending, week by week
+    chartSlug: footfall-against-card-spending
+    hideTitle: false
+    title: Shop visits and card spending, week by week
+  tabSlug: null
+  tileSlug: footfall-against-card-spending
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 20
+- h: 9
+  properties:
+    chartName: 'Black Friday week against the week before: card spending on shopping and shop visits'
+    chartSlug: black-friday-baskets-not-high-streets
+    hideTitle: false
+    title: Black Friday fills baskets more than shops
+  tabSlug: null
+  tileSlug: black-friday-baskets-not-high-streets
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 20
+- h: 1
+  properties:
+    showDivider: false
+    text: Online or in person?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 9
+  properties:
+    chartName: Share of card transactions made online, 1 November to 6 January
+    chartSlug: online-share-through-christmas
+    hideTitle: false
+    title: Black Friday is the online peak; the days before Christmas are for shops
+  tabSlug: null
+  tileSlug: online-share-through-christmas
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+- h: 1
+  properties:
+    showDivider: false
+    text: Where people shop
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 39
+- h: 10
+  properties:
+    chartName: Shop visits by kind of place, week by week
+    chartSlug: footfall-by-kind-of-place
+    hideTitle: false
+    title: Town centres are holding up; retail parks are quieter
+  tabSlug: null
+  tileSlug: footfall-by-kind-of-place
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 40
+- h: 10
+  properties:
+    chartName: The last full week before Christmas 2025 against a normal October week, by region
+    chartSlug: christmas-rush-by-region
+    hideTitle: false
+    title: Northern Ireland gets the biggest Christmas rush
+  tabSlug: null
+  tileSlug: christmas-rush-by-region
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 40
+- h: 1
+  properties:
+    showDivider: false
+    text: Does the weather keep people at home?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 50
+- h: 9
+  properties:
+    chartName: Shop visits against the weeks around them, by the week's weather
+    chartSlug: weather-and-shop-visits
+    hideTitle: false
+    title: Only snow keeps shoppers away, and not by much
+  tabSlug: null
+  tileSlug: weather-and-shop-visits
+  type: saved_chart
+  w: 14
+  x: 0
+  y: 51
+- h: 9
+  properties:
+    chartName: Shop visits and the temperature, week by week
+    chartSlug: footfall-and-temperature
+    hideTitle: false
+    title: Shop visits follow the calendar, not the thermometer
+  tabSlug: null
+  tileSlug: footfall-and-temperature
+  type: saved_chart
+  w: 22
+  x: 14
+  y: 51
+- h: 1
+  properties:
+    showDivider: false
+    text: Do people borrow to pay for Christmas?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 60
+- h: 5
+  properties:
+    chartName: Credit card borrowing, growth on the year, newest month
+    chartSlug: card-borrowing-growth-headline
+    hideTitle: false
+    title: Credit card borrowing, growth on the year
+  tabSlug: null
+  tileSlug: card-borrowing-growth-headline
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 61
+- h: 5
+  properties:
+    chartName: Owed on credit cards, newest month
+    chartSlug: card-balances-headline
+    hideTitle: false
+    title: Owed on credit cards
+  tabSlug: null
+  tileSlug: card-balances-headline
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 61
+- h: 10
+  properties:
+    chartName: Net new borrowing in an average month, credit cards and other consumer credit, 2016 to
+      2025
+    chartSlug: borrowing-by-month-of-the-year
+    hideTitle: false
+    title: Black Friday, not Christmas, is the big month for credit cards
+  tabSlug: null
+  tileSlug: borrowing-by-month-of-the-year
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 66
+- h: 10
+  properties:
+    chartName: Net new credit card borrowing in November, each year since 1996
+    chartSlug: november-card-borrowing-by-year
+    hideTitle: false
+    title: November card borrowing hit a record in 2025
+  tabSlug: null
+  tileSlug: november-card-borrowing-by-year
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 66
+- h: 10
+  properties:
+    chartName: Credit card borrowing, prices and the amount shops sold, growth on the year, since 2022
+    chartSlug: card-borrowing-against-prices-and-sales
+    hideTitle: false
+    title: Card debt is growing faster than prices while shops sell no more
+  tabSlug: null
+  tileSlug: card-borrowing-against-prices-and-sales
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 76
+verification: null
+version: 1

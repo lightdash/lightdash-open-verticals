@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_consumer_credit_month_start_month
+      value: fct_consumer_credit_growth_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the month before
+      comparisonSource: previousPeriod
+      flipColors: true
+      label: Credit card borrowing, growth on the year, {fct_consumer_credit_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'How much more households owed on credit cards than a year before, in the newest month the
+  Bank of England has published, measured the Bank''s way (each month''s new borrowing over what was owed
+  before, seasonally adjusted). The comparison is with the month before, in percentage points; red when
+  growth rose. The line runs from 2024. Consumer credit to UK households from the Bank of England: credit
+  cards, and other consumer credit such as car finance, personal loans and overdrafts. Student loans are
+  left out. Source: Bank of England Database, licensed under the Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_credit_month_start_month
+  exploreName: fct_consumer_credit
+  filters:
+    dimensions:
+      and:
+      - id: f0941296-a6bc-527c-8d51-ac8cd2e494f9
+        operator: equals
+        target:
+          fieldId: fct_consumer_credit_product
+        values:
+        - Credit cards
+      - id: fa63a21f-8145-5511-b644-364f623dd6f3
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_consumer_credit_year
+        values:
+        - 2024
+      id: 0ee47688-e6b8-5e41-a0ba-0a82409fd078
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_credit_growth_points
+  sorts:
+  - descending: true
+    fieldId: fct_consumer_credit_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Credit card borrowing, growth on the year, newest month
+slug: card-borrowing-growth-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_consumer_credit_month_start_month
+  - fct_consumer_credit_growth_points
+tableName: fct_consumer_credit
+verification: null
+version: 1

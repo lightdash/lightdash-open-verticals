@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: fct_company_insolvencies
+    description: Company insolvencies in Great Britain by month, country, kind of insolvency and industry, since January 2016, from the Insolvency Service's record-level data. Counted as in the official tables, so bulk liquidations are left out. Retail companies carry the ONS retail sales sector their industry code belongs to. The month is when the insolvency was registered, which can be weeks after the business stopped trading.
+    config:
+      meta:
+        spotlight:
+          categories: [insolvencies]
+        label: Company insolvencies
+        primary_key: insolvency_id
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [insolvency_id]
+    columns:
+      - name: insolvency_id
+        description: Month, location, kind of insolvency and industry codes, the table's key.
+        data_tests: [not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month
+        description: The month the insolvency was registered with Companies House, or the date of the court order for a compulsory liquidation.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: year
+        description: Calendar year the insolvency was registered.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_of_year
+        description: Month number, 1 for January to 12 for December.
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: month_name
+        description: Month name, January to December.
+        config: {meta: {dimension: {label: Month name}}}
+      - name: country
+        description: England and Wales, or Scotland, by where the company is registered. Northern Ireland is not in the record-level data.
+        config: {meta: {dimension: {label: Country}}}
+      - name: case_type
+        description: The kind of insolvency. A creditors' voluntary liquidation is the owners closing an insolvent company; a compulsory liquidation is ordered by a court; an administration tries to rescue the business or sell it.
+        config: {meta: {dimension: {label: Kind of insolvency}}}
+      - name: sic_section
+        description: Industry section letter (SIC 2007). G is wholesale and retail trade.
+        config: {meta: {dimension: {label: Industry section}}}
+      - name: sic_division
+        description: Two-digit industry code (SIC 2007). 47 is retail, except motor vehicles.
+        config: {meta: {dimension: {label: Industry division}}}
+      - name: sic_class
+        description: Four-digit industry code (SIC 2007), or NA when the publisher has none.
+        config: {meta: {dimension: {label: Industry class}}}
+      - name: is_retail
+        description: True for retailers (industry division 47).
+        config: {meta: {dimension: {label: Is a retailer}}}
+      - name: retail_sector
+        description: For retailers, the kind of shop, named as in the ONS retail sales. Not known when the company has no four-digit industry code. Empty for other industries.
+        config: {meta: {dimension: {label: Kind of shop}}}
+      - name: retail_sector_group
+        description: For retailers, the broad group the kind of shop belongs to, such as Food or Household goods.
+        config: {meta: {dimension: {label: Kind of shop group}}}
+      - name: is_complete_year
+        description: True for years with all twelve months published.
+        config: {meta: {dimension: {label: Is a complete year}}}
+      - name: is_latest_month
+        description: True for the newest month published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: insolvencies
+        description: Number of companies that entered insolvency.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_insolvencies:
+                type: sum
+                label: Company insolvencies
+                description: Companies that entered insolvency, in every industry, added up over the rows in view.
+                format: '#,##0'
+              retail_insolvencies:
+                type: sum
+                label: Retail insolvencies
+                description: Retail companies (industry division 47) that entered insolvency.
+                format: '#,##0'
+                filters:
+                  - is_retail: true
+              retail_share_of_insolvencies:
+                type: number
+                label: Retail share of insolvencies
+                description: Retail insolvencies as a share of all company insolvencies.
+                sql: ${retail_insolvencies} / nullif(${total_insolvencies}, 0)
+                format: '0.0%'

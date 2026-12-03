@@ -1,0 +1,241 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'The run-up to Christmas inside a real UK online giftware retailer, from its published invoices
+  for December 2009 to December 2011: when the season starts, what sells, who buys and what gets cancelled.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: A gift retailer's peak season, 2009 to 2011
+ownerEmail: josh@lightdash.com
+slug: a-gift-retailers-peak-season
+spaceSlug: inside-a-gift-retailers-peak-season
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'What the run-up to Christmas looks like from inside one business: a real UK online giftware
+      retailer whose every invoice from December 2009 to 9 December 2011 has been published for research.
+      Most of its customers were shops and other businesses buying stock, so its Christmas starts in September
+      and peaks in mid November.
+
+
+      **This is history, not today.** The data is from 2009 to 2011 and stops on 9 December 2011, so comparisons
+      between the two years use the 14 weeks from 3 September to 9 December. Postage, fees and sales cancelled
+      the same day are left out.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Inside a gift retailer's peak season
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Revenue in the 14 weeks before Christmas 2011
+    chartSlug: run-up-revenue-headline
+    hideTitle: false
+    title: Revenue before Christmas 2011
+  tabSlug: null
+  tileSlug: run-up-revenue-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Orders in the 14 weeks before Christmas 2011
+    chartSlug: run-up-orders-headline
+    hideTitle: false
+    title: Orders before Christmas 2011
+  tabSlug: null
+  tileSlug: run-up-orders-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: Typical order value in the 14 weeks before Christmas 2011
+    chartSlug: run-up-order-value-headline
+    hideTitle: false
+    title: Typical order value
+  tabSlug: null
+  tileSlug: run-up-order-value-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: Christmas products as a share of revenue before Christmas 2011
+    chartSlug: christmas-share-headline
+    hideTitle: false
+    title: Christmas products' share of revenue
+  tabSlug: null
+  tileSlug: christmas-share-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: When does the season start?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 9
+  properties:
+    chartName: Weekly revenue in the run-up to Christmas, 2010 against 2011
+    chartSlug: run-up-revenue-by-week
+    hideTitle: false
+    title: Weekly revenue in the run-up to Christmas, 2010 against 2011
+  tabSlug: null
+  tileSlug: run-up-revenue-by-week
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: Revenue by month, 2010 against 2011
+    chartSlug: revenue-by-month
+    hideTitle: false
+    title: Revenue by month, 2010 against 2011
+  tabSlug: null
+  tileSlug: revenue-by-month
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 18
+- h: 9
+  properties:
+    chartName: Revenue by month and kind of customer, 2009 to 2011
+    chartSlug: revenue-by-kind-of-customer
+    hideTitle: false
+    title: Revenue by month and kind of customer
+  tabSlug: null
+  tileSlug: revenue-by-kind-of-customer
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 18
+- h: 1
+  properties:
+    showDivider: false
+    text: What sells?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 27
+- h: 11
+  properties:
+    chartName: The 15 best selling Christmas products of 2011
+    chartSlug: top-christmas-products
+    hideTitle: false
+    title: The 15 best selling Christmas products of 2011
+  tabSlug: null
+  tileSlug: top-christmas-products
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 28
+- h: 11
+  properties:
+    chartName: When Christmas products sell, 2010 against 2011
+    chartSlug: christmas-product-revenue-by-month
+    hideTitle: false
+    title: When Christmas products sell, 2010 against 2011
+  tabSlug: null
+  tileSlug: christmas-product-revenue-by-month
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 28
+- h: 1
+  properties:
+    showDivider: false
+    text: 'Try it: a look back at 2010 and 2011'
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 39
+- h: 24
+  properties:
+    appSlug: christmas-order-book
+    hideTitle: true
+    title: The Christmas order book
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 40
+- h: 1
+  properties:
+    showDivider: false
+    text: Who buys, and do they come back?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 64
+- h: 9
+  properties:
+    chartName: Typical order value by time of year and kind of customer, 2009 to 2011
+    chartSlug: order-size-by-time-of-year
+    hideTitle: false
+    title: Typical order value by time of year and kind of customer
+  tabSlug: null
+  tileSlug: order-size-by-time-of-year
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 65
+- h: 9
+  properties:
+    chartName: Did customers who first bought for Christmas 2010 come back in 2011?
+    chartSlug: christmas-2010-newcomers-who-came-back
+    hideTitle: false
+    title: Did Christmas 2010's new customers come back in 2011?
+  tabSlug: null
+  tileSlug: christmas-2010-newcomers-who-came-back
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 65
+- h: 1
+  properties:
+    showDivider: false
+    text: What gets sent back?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 74
+- h: 9
+  properties:
+    chartName: Value cancelled each week around Christmas 2010
+    chartSlug: cancelled-value-by-week
+    hideTitle: false
+    title: Value cancelled each week around Christmas 2010
+  tabSlug: null
+  tileSlug: cancelled-value-by-week
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 75
+verification: null
+version: 1

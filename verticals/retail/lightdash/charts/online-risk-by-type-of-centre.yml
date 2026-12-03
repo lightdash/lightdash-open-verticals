@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: dim_retail_centres_average_online_risk
+      x: dim_retail_centres_group_name
+    optionValues:
+      m1Color: '#c0392b'
+      m1Name: Average online risk
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Average online risk, 1 to 100
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'CDRC''s 2022 types of centre, by their average online risk. Big regional destinations and
+  mass and value high streets are the most exposed; secondary retail parks and shopping centres, built
+  round bulky goods, food and parking, are the least. Online risk is CDRC''s e-resilience index, 1 to
+  100, which combines supply vulnerability (how much of what the centre offers is easy to buy online)
+  and online exposure (how much the people living nearby shop online). Despite its name, a higher score
+  means more at risk. Retail centres are drawn by the Consumer Data Research Centre (CDRC): its 2021 boundaries
+  for every cluster of shops in the UK, and its 2022 indicators for the 1,245 centres with at least 50
+  retail units. The data for this research have been provided by the Consumer Data Research Centre, an
+  ESRC data investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government Licence
+  v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_retail_centres_group_name
+  exploreName: dim_retail_centres
+  filters:
+    dimensions:
+      and:
+      - id: 45ea697a-d4ec-583e-9541-1640d261b28d
+        operator: equals
+        target:
+          fieldId: dim_retail_centres_has_indicators
+        values:
+        - true
+      id: eb857cd6-380e-5bd1-9988-6a4429e2b54c
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - dim_retail_centres_average_online_risk
+  - dim_retail_centres_retail_centres
+  sorts:
+  - descending: true
+    fieldId: dim_retail_centres_average_online_risk
+  tableCalculations: []
+  timezone: project_timezone
+name: Online risk by type of centre
+slug: online-risk-by-type-of-centre
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_retail_centres_group_name
+  - dim_retail_centres_average_online_risk
+  - dim_retail_centres_retail_centres
+tableName: dim_retail_centres
+verification: null
+version: 1

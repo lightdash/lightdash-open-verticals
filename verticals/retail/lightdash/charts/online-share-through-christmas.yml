@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_card_spending_average_online_share
+      splitBy: dim_days_season_label
+      x: dim_days_days_to_christmas
+    optionValues:
+      legendPosition: top
+      lineWidth: 2
+      percentZeroBaseline: false
+      seriesType: line
+      showLegend: true
+      splitColorGroups: 2021=2021=#d5dbe1; 2022=2022=#aab4bf; 2023=2023=#7f8c8d; 2024=2024=#2c3e50; 2025=2025=#d4a017;
+        2026=2026=#c0392b
+      xAxisType: category
+      xName: Days to Christmas
+      yName: Made online
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'Each line is one Christmas, reading left to right from 54 days before Christmas Day to 12
+  days after. The share made online peaks around Black Friday, then falls to its lowest of the season
+  in the days before Christmas, when people shop in person, and climbs again with the January sales. Card
+  spending is per Revolut account, as an average of the seven days ending on each day, so a Sunday covers
+  the same week as the shop visits. Revolut customers are younger and more urban than the UK as a whole.
+  Source: Revolut, via the Office for National Statistics.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_days_days_to_christmas
+  - dim_days_season_label
+  exploreName: fct_card_spending
+  filters:
+    dimensions:
+      and:
+      - id: 930eeb3d-cef7-5b0d-af52-112d61db4a8e
+        operator: equals
+        target:
+          fieldId: fct_card_spending_series
+        values:
+        - Online share
+      - id: 18041a72-89b8-5747-a9e9-876c9189d3a2
+        operator: equals
+        target:
+          fieldId: dim_days_is_christmas_window
+        values:
+        - true
+      - id: b48624eb-f0a7-5625-99d9-b1c6fb0cc3cd
+        operator: greaterThan
+        target:
+          fieldId: dim_days_season
+        values:
+        - 2020
+      id: 348ec617-e6fa-5003-8f31-6177d828ea81
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_card_spending_average_online_share
+  sorts:
+  - descending: true
+    fieldId: dim_days_days_to_christmas
+  - descending: false
+    fieldId: dim_days_season_label
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of card transactions made online, 1 November to 6 January
+slug: online-share-through-christmas
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_days_days_to_christmas
+  - dim_days_season_label
+  - fct_card_spending_average_online_share
+tableName: fct_card_spending
+verification: null
+version: 1

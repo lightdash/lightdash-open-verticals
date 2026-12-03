@@ -1,0 +1,52 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_company_insolvencies_month_month
+      value: fct_company_insolvencies_retail_insolvencies
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the month before
+      comparisonSource: previousPeriod
+      label: Retail insolvencies, {fct_company_insolvencies_month_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#2c3e50'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: when-shops-go-bust
+description: 'How many retail companies entered insolvency in the newest month published, against the
+  month before. Monthly counts move around a lot, so compare with the yearly figures before reading much
+  into one month. Companies registered in England, Wales and Scotland, counted as in the Insolvency Service''s
+  official tables, so bulk liquidations are left out. The month is when the insolvency was registered,
+  which can be weeks after the shop stopped trading. Source: Insolvency Service.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_insolvencies_month_month
+  exploreName: fct_company_insolvencies
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_company_insolvencies_retail_insolvencies
+  sorts:
+  - descending: true
+    fieldId: fct_company_insolvencies_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Retail insolvencies in the latest month
+slug: retail-insolvencies-month-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_company_insolvencies_month_month
+  - fct_company_insolvencies_retail_insolvencies
+tableName: fct_company_insolvencies
+verification: null
+version: 1

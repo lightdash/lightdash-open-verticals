@@ -1,0 +1,40 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher data loaded as it arrives by the loaders in this repo.
+    database: lightdash-analytics
+    schema: lightdash_demo_retail_raw
+    tables:
+      - name: ons_series_values
+        description: Every series in the ONS Retail Sales Index time series file, one row per series and month.
+      - name: ons_pounds_values
+        description: ONS average weekly retail sales in thousands of pounds, not seasonally adjusted, one row per sector and month.
+      - name: revolut_spending_values
+        description: Daily card spending per Revolut account from ONS, 7-day rolling averages, one row per series group, series and day.
+      - name: uci_invoice_lines
+        description: Every invoice line of a UK online giftware retailer from December 2009 to December 2011, as published by UCI, both sheets.
+      - name: footfall_values
+        description: ONS weekly retail footfall from BT Active Intelligence, by region and by kind of place, one row per group, series and week.
+      - name: cpi_values
+        description: Four ONS consumer price indices, 2015 = 100, one row per series and month.
+      - name: boe_consumer_credit
+        description: Bank of England consumer credit to individuals, credit cards and other consumer credit, amount owed and net and gross lending, seasonally adjusted and not, in millions of pounds, one row per series and month.
+      - name: weather_daily
+        description: Daily weather from Open-Meteo for twelve cities, one per footfall region, since January 2020.
+      - name: bank_holidays
+        description: UK bank holidays from gov.uk for England and Wales, Scotland and Northern Ireland.
+      - name: company_insolvencies
+        description: Insolvency Service record-level company insolvencies for Great Britain since January 2016, counted by month, location, kind of insolvency and industry code. No company names.
+      - name: cdrc_retail_centres
+        description: CDRC's 6,423 UK retail centres (2021 boundaries), one row each, with a point inside the boundary. A fixed snapshot vendored in data/cdrc.
+      - name: cdrc_typology
+        description: CDRC's 2022 typology for the 1,245 centres with at least 50 retail units.
+      - name: cdrc_indicators
+        description: CDRC's open indicators for the 1,245 centres with at least 50 retail units (clone town score, e-resilience and catchment deprivation).
+      - name: cdrc_classification_hierarchy
+        description: CDRC's 11 retail centre classifications in order, with a description and colour.
+      - name: cdrc_output_area_lookup
+        description: Census output areas each CDRC retail centre overlaps, with the share of the centre in each.
+      - name: _load_log
+        description: One row per load attempt.

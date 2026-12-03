@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_footfall_weeks_average_against_neighbouring_weeks
+      x: dim_days_week_weather
+    optionValues:
+      m1Color: '#5b84b1'
+      m1Name: Against the weeks around it
+      markLineType: custom
+      markLineValue: '0'
+      seriesType: bar
+      showDataLabels: true
+      xAxisType: category
+      xCustomOrder: Snow,Freezing,Very wet,Wet,Dry or showery
+      xName: The week's weather
+      yName: Shop visits against the weeks around them
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'Each bar is the average change in shop visits against the five weeks around it, which takes
+  out the season so the week''s own weather shows. Snow is the only weather with a clear effect, about
+  2% fewer visits, and only five weeks since July 2024 had it. Very wet weeks were down slightly; ordinary
+  rain made no difference. Weeks from 16 December to 9 January are left out, because Christmas swamps
+  everything else. Snow means 1 cm or more over the week, very wet 30 mm or more and wet 15 mm or more.
+  Shop visits come from BT Active Intelligence, via the Office for National Statistics: counts of mobile
+  phones near shopping places, leaving out people who live there, as an index where 100 is an average
+  week of 2023. Weeks run Monday to Sunday. Weather is the average of twelve cities, one in each region,
+  from Open-Meteo.com (ERA5, Copernicus Climate Change Service).'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_days_week_weather
+  exploreName: fct_footfall_weeks
+  filters:
+    dimensions:
+      and:
+      - id: 30c6bcee-4ae5-5e9a-adbf-f767ed512219
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_series
+        values:
+        - UK total
+      - id: e47641ba-6c3d-5e47-9acd-872002b84b5b
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_is_near_christmas
+        values:
+        - false
+      id: 0c894493-ca4a-5726-8da6-22ac3517d65d
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_against_neighbouring_weeks
+  - fct_footfall_weeks_weeks
+  sorts:
+  - descending: false
+    fieldId: dim_days_week_weather
+  tableCalculations: []
+  timezone: project_timezone
+name: Shop visits against the weeks around them, by the week's weather
+slug: weather-and-shop-visits
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_days_week_weather
+  - fct_footfall_weeks_average_against_neighbouring_weeks
+  - fct_footfall_weeks_weeks
+tableName: fct_footfall_weeks
+verification: null
+version: 1

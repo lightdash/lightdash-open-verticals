@@ -1,0 +1,28 @@
+published_sector,sector,sector_group,level,sort_order
+All Retailing including automotive fuel - All Retailing,All retailing including fuel,All retailing,total,1
+All Retailing excluding automotive fuel - All Retailing,All retailing,All retailing,total,2
+Predominantly Food Stores Total - All Businesses,All food shops,Food,group,10
+Predominantly Non-food Stores Total - All Businesses,All non-food shops,All retailing,total,3
+Non-Specialised Predominantly Non-food Stores - All Businesses,Department stores,Department stores,group,20
+"Textiles, Clothing, Footwear & Leather - All Businesses",All clothing and footwear shops,Clothing and footwear,group,30
+Household Goods Stores - All Businesses,All household goods shops,Household goods,group,40
+Other Non-food Stores - All Businesses,All other non-food shops,Other non-food,group,50
+Non-store Retailing - All Retailing,All online and mail order,Online and mail order,group,60
+Automotive fuel,Petrol stations,Fuel,group,70
+Non-Specialised Food Stores - All Businesses,Supermarkets,Food,detailed,11
+Specialist Food Stores,"Butchers, bakers and other specialist food shops",Food,detailed,12
+"Alcoholic and Other beverages, and Tobacco",Off-licences and tobacconists,Food,detailed,13
+Retail Sale of Textiles,Fabric and textile shops,Clothing and footwear,detailed,31
+Retail Sale of Clothing - All Businesses,Clothing shops,Clothing and footwear,detailed,32
+Footwear & Leather Goods,Shoe and leather goods shops,Clothing and footwear,detailed,33
+"Furniture, Lighting, etc. NES",Furniture and lighting shops,Household goods,detailed,41
+Electrical Household Appliances,Electrical appliance shops,Household goods,detailed,42
+"Hardware, Paint and Glass",DIY and hardware shops,Household goods,detailed,43
+Audio and video and music,Music and video shops,Household goods,detailed,44
+"Other Retail Sale in Specialised Stores - Pharmaceutical, Medical, Cosmetic and Toilet Goods",Chemists and cosmetics shops,Other non-food,detailed,51
+"Other Retail Sale in Specialised Stores - Books, Newspapers and Periodicals",Bookshops and newsagents,Other non-food,detailed,52
+Other Retail Sale in Specialised Stores - Floor Coverings,Carpet and flooring shops,Other non-food,detailed,53
+Other Retail Sale in Specialised Stores - Computers and Telecommunications,Computer and phone shops,Other non-food,detailed,54
+Other Retail Sale in Specialised Stores - Specialised Stores NEC,"Toy, jewellery, sports and other specialist shops",Other non-food,detailed,55
+Non-store Retailing - Mail Order Houses,Online and mail order retailers,Online and mail order,detailed,61
+Non-store Retailing - Non-store excluding Mail Order,Market stalls and other non-store sellers,Online and mail order,detailed,62

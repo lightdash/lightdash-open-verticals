@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_retail_sales_year
+      value: fct_retail_sales_uplift_on_the_year_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the year before
+      comparisonSource: previousPeriod
+      label: A November week against a typical week, {fct_retail_sales_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: How much more shops in Great Britain took in an average week of November than in a typical
+  week of the same year, for the newest complete year. Black Friday was counted in November in every recent
+  year except 2019 and 2024, when it fell on 29 November and ONS counted it in December, so a change from
+  or to one of those years is partly the calendar. The comparison is with the year before, in percentage
+  points, and the line runs from 1986. Office for National Statistics figures for Great Britain, in pounds
+  of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_retail_sales_year
+  exploreName: fct_retail_sales
+  filters:
+    dimensions:
+      and:
+      - id: 514035b0-7c37-51a2-816f-ba026863c332
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_sector
+        values:
+        - All retailing
+      - id: 0195aa0d-d367-53a6-b36e-878681bb410f
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_is_complete_year
+        values:
+        - true
+      - id: 0ac668cf-7f5a-5eaf-963e-6b8a96b26488
+        operator: equals
+        target:
+          fieldId: fct_retail_sales_month_name
+        values:
+        - November
+      id: 21f1dec7-f0c1-55ae-891b-abd0485a726c
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_retail_sales_uplift_on_the_year_points
+  sorts:
+  - descending: true
+    fieldId: fct_retail_sales_year
+  tableCalculations: []
+  timezone: project_timezone
+name: How much busier a November week is than a typical week
+slug: november-uplift-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_retail_sales_year
+  - fct_retail_sales_uplift_on_the_year_points
+tableName: fct_retail_sales
+verification: null
+version: 1

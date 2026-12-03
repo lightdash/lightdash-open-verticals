@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: fct_christmas_spending
+    description: Card spending per Revolut account on each day from 1 November to 6 January, for every Christmas since 2020, by spending category and by age. Each day's figure is the average day in the week ending that day, compared with an average day in the October before, so the years line up despite growth and inflation. Revolut customers are younger and more urban than the UK as a whole. Source is Revolut, via the Office for National Statistics.
+    config:
+      meta:
+        spotlight:
+          categories: [spending]
+        label: Christmas card spending
+        joins:
+          - join: dim_days
+            label: Weather and holidays
+            sql_on: ${fct_christmas_spending.spend_date} = ${dim_days.day}
+            relationship: many-to-one
+            fields: [day_name, is_weekend, bank_holiday, is_bank_holiday, week_bank_holidays, week_mean_temp_c, week_rain_mm, week_snow_cm, week_weather, average_week_temperature]
+          - join: dim_months
+            label: Prices that month
+            sql_on: date_trunc(${fct_christmas_spending.spend_date}, month) = ${dim_months.month_start}
+            relationship: many-to-one
+            fields: [cpi_all_items, price_rise_on_the_year, average_price_rise_on_the_year, is_cpi_published]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series, spend_date]
+    columns:
+      - name: series_group
+        description: category for a spending category or all spending, age for an age band.
+        config: {meta: {dimension: {label: Split by}}}
+      - name: series
+        description: What is being spent on, such as Shopping or Groceries, or who is spending, such as Aged 18-34. All spending is every category together.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Spending on}}}
+      - name: series_order
+        description: Puts all spending first, then the categories, then the age bands.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: spend_date
+        description: The day. Its figure is the average day in the seven days ending on it.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Day, type: date, time_intervals: [DAY, WEEK]}}}
+      - name: season
+        description: The year of the Christmas. 1 to 6 January belong to the Christmas before.
+        config: {meta: {dimension: {label: Christmas, format: '0'}}}
+      - name: season_label
+        description: The year of the Christmas, as text, for colouring one line per year.
+        config: {meta: {dimension: {label: Christmas (label)}}}
+      - name: christmas_day
+        config: {meta: {dimension: {hidden: true}}}
+      - name: black_friday
+        description: Black Friday that year, the day after the fourth Thursday of November.
+        config: {meta: {dimension: {label: Black Friday, type: date}}}
+      - name: days_to_christmas
+        description: Days from this day to Christmas Day. Negative after Christmas.
+        config: {meta: {dimension: {label: Days to Christmas, format: '0'}}}
+      - name: days_since_black_friday
+        description: Days from Black Friday to this day. Negative before Black Friday.
+        config: {meta: {dimension: {label: Days since Black Friday, format: '0'}}}
+      - name: is_black_friday
+        config: {meta: {dimension: {label: Is Black Friday}}}
+      - name: is_complete_season
+        description: True when the data reaches Christmas Day that year.
+        config: {meta: {dimension: {label: Is a complete Christmas}}}
+      - name: is_latest_season
+        description: True for the newest Christmas in the data, which may not have reached Christmas yet.
+        config: {meta: {dimension: {label: Is the latest Christmas}}}
+      - name: is_newest_day
+        description: True for the newest day published.
+        config: {meta: {dimension: {label: Is the newest day}}}
+      - name: index_value
+        description: Spending per account as an index, 100 being an average day of 2023.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_index:
+                type: average
+                label: Spending index (2023 = 100)
+                description: Spending per account, 100 being an average day of 2023. Not adjusted for inflation.
+                format: '0.0'
+      - name: october_average
+        config: {meta: {dimension: {hidden: true}}}
+      - name: against_october
+        description: The day's spending against an average October day of the same year. 1.5 means half as much again.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_october:
+                type: average
+                label: Against a normal October day
+                description: Spending against an average day in the October before. 1.5 means half as much again.
+                format: '0.00"x"'
+  - name: fct_christmas_peaks
+    description: For each spending category or age band and each complete Christmas since 2020, the busiest day of the run-up, and the highest day in Black Friday week and in the week before Christmas, against a normal October day. Source is Revolut, via the Office for National Statistics.
+    config:
+      meta:
+        spotlight:
+          categories: [spending]
+        label: Christmas peaks
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series, season]
+    columns:
+      - name: series_group
+        config: {meta: {dimension: {label: Split by}}}
+      - name: series
+        config: {meta: {dimension: {label: Spending on}}}
+      - name: series_order
+        config: {meta: {dimension: {hidden: true}}}
+      - name: season
+        config: {meta: {dimension: {label: Christmas, format: '0'}}}
+      - name: season_label
+        config: {meta: {dimension: {label: Christmas (label)}}}
+      - name: peak_day
+        description: The day whose week was the busiest between 1 November and Christmas Day.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Busiest day, type: date}}}
+      - name: peak_against_october
+        config: {meta: {dimension: {label: Busiest day against October, format: '0.00"x"'}}}
+      - name: peak_week
+        description: Black Friday week, Christmas week (18 to 24 December) or another week.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Black Friday week, Christmas week, Another week]
+        config: {meta: {dimension: {label: When the peak came}}}
+      - name: black_friday_week_high
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              highest_in_black_friday_week:
+                type: max
+                label: Black Friday week
+                description: The highest day in the seven days from Black Friday, against a normal October day.
+                format: '0.00"x"'
+      - name: christmas_week_high
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              highest_in_christmas_week:
+                type: max
+                label: The week before Christmas
+                description: The highest day from 18 to 24 December, against a normal October day.
+                format: '0.00"x"'

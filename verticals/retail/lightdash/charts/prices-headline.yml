@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: dim_months_month_start_month
+      value: dim_months_price_rise_points
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: raw
+      comparisonLabel: points on the month before
+      comparisonSource: previousPeriod
+      label: Prices against a year before, {dim_months_month_start_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: How much higher consumer prices were in the newest month the Office for National Statistics
+  has published than in the same month a year before. The comparison is with the month before, in percentage
+  points. Prices are the Office for National Statistics consumer prices index for all items.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_months_month_start_month
+  exploreName: dim_months
+  filters:
+    dimensions:
+      and:
+      - id: a53d3f81-8b62-50d2-b28f-55cc2cda361d
+        operator: equals
+        target:
+          fieldId: dim_months_is_cpi_published
+        values:
+        - true
+      - id: dede88df-d218-57b1-8cc0-7e9c7fb81334
+        operator: greaterThan
+        target:
+          fieldId: dim_months_year
+        values:
+        - 2015
+      id: a0ec922e-0e13-53f2-814f-88482934035a
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - dim_months_price_rise_points
+  sorts:
+  - descending: true
+    fieldId: dim_months_month_start_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Consumer prices against a year before, newest month
+slug: prices-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_months_month_start_month
+  - dim_months_price_rise_points
+tableName: dim_months
+verification: null
+version: 1

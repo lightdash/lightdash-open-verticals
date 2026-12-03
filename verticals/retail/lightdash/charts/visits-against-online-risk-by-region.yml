@@ -1,0 +1,90 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_footfall_weeks_average_against_last_year
+      m2: dim_retail_centres_average_online_risk
+      x: dim_footfall_places_place
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#5b84b1'
+      m1Name: Shop visits, change on the year
+      m2Color: '#c0392b'
+      m2Name: Online risk (right axis)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showDataLabels: false
+      showLegend: true
+      xAxisType: category
+      xName: ''
+      yName: Change on the year
+      yRightName: Online risk, 1 to 100
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'For each region and nation: the change in shop visits on the same weeks a year before, over
+  the latest 13 weeks (bars), and the average online risk of its retail centres (line, right axis). London
+  has the highest online risk and is the only region with more visitors than a year ago. Northern Ireland
+  is left out because CDRC publishes no indicators for its centres. Joined in the semantic layer on the
+  region. Shop visits come from BT Active Intelligence, via the Office for National Statistics: counts
+  of mobile phones near shopping places, leaving out people who live there, as an index where 100 is an
+  average week of 2023. Weeks run Monday to Sunday. Online risk is CDRC''s e-resilience index, 1 to 100,
+  which combines supply vulnerability (how much of what the centre offers is easy to buy online) and online
+  exposure (how much the people living nearby shop online). Despite its name, a higher score means more
+  at risk. Retail centres are drawn by the Consumer Data Research Centre (CDRC): its 2021 boundaries for
+  every cluster of shops in the UK, and its 2022 indicators for the 1,245 centres with at least 50 retail
+  units. The data for this research have been provided by the Consumer Data Research Centre, an ESRC data
+  investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_footfall_places_place
+  exploreName: dim_footfall_places
+  filters:
+    dimensions:
+      and:
+      - id: 77622704-a2f7-512f-9157-644f75b81b85
+        operator: equals
+        target:
+          fieldId: dim_footfall_places_place_group
+        values:
+        - Region
+      - id: 0e1d865b-0463-5e7a-ab34-501ba465d9aa
+        operator: notEquals
+        target:
+          fieldId: dim_footfall_places_place
+        values:
+        - UK total
+        - England
+        - Northern Ireland
+      - id: 199d7a99-3bf4-51ca-988c-2813c76fdc5e
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_is_latest_13_weeks
+        values:
+        - true
+      id: 2fcd71e2-8448-519b-9020-c1acdf221111
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_against_last_year
+  - dim_retail_centres_average_online_risk
+  sorts:
+  - descending: true
+    fieldId: dim_retail_centres_average_online_risk
+  tableCalculations: []
+  timezone: project_timezone
+name: London's shops are the most exposed to online shopping, and the only ones getting busier
+slug: visits-against-online-risk-by-region
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_footfall_places_place
+  - fct_footfall_weeks_average_against_last_year
+  - dim_retail_centres_average_online_risk
+tableName: dim_footfall_places
+verification: null
+version: 1

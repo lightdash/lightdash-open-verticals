@@ -1,0 +1,26 @@
+# Metrics Catalog: categories for the Metrics page. Each mart model's
+# meta.spotlight.categories puts its metrics in one of these.
+spotlight:
+  default_visibility: show
+  categories:
+    sales:
+      label: Retail sales
+      color: violet
+    online:
+      label: Online shopping
+      color: blue
+    spending:
+      label: Spending and credit
+      color: green
+    high_streets:
+      label: High streets and footfall
+      color: orange
+    insolvencies:
+      label: Insolvencies
+      color: red
+    gift_retailer:
+      label: Gift retailer
+      color: pink
+    context:
+      label: Prices, weather and calendar
+      color: gray

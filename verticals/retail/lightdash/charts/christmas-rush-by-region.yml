@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_footfall_weeks_average_against_october
+      x: fct_footfall_weeks_series
+    optionValues:
+      m1Color: '#1e7b4f'
+      m1Name: Against October
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      xName: Region
+      yName: Against a normal October week
+      yRange: tight
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'How much busier shops were in the week ending 21 December 2025 than in an average October
+  week, region by region. Northern Ireland''s shops got the biggest Christmas rush. London''s were barely
+  busier than in October, because London''s shops are busy all year. Shop visits come from BT Active Intelligence,
+  via the Office for National Statistics: counts of mobile phones near shopping places, leaving out people
+  who live there, as an index where 100 is an average week of 2023. Weeks run Monday to Sunday.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_footfall_weeks_series
+  exploreName: fct_footfall_weeks
+  filters:
+    dimensions:
+      and:
+      - id: 0ace8d1d-266a-5989-80a4-0ae80ea5af41
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_series_group
+        values:
+        - Region
+      - id: c584701c-2bfe-5ae4-8463-76ec9a59f544
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_christmas_week
+        values:
+        - Last full week before Christmas
+      - id: 1ba0490f-64e9-5062-b5ef-0a31cc20540d
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_season
+        values:
+        - 2025
+      id: 3ea6e08a-0276-58bf-b5a8-91f447f8ee0e
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_against_october
+  sorts:
+  - descending: true
+    fieldId: fct_footfall_weeks_average_against_october
+  tableCalculations: []
+  timezone: project_timezone
+name: The last full week before Christmas 2025 against a normal October week, by region
+slug: christmas-rush-by-region
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_footfall_weeks_series
+  - fct_footfall_weeks_average_against_october
+tableName: fct_footfall_weeks
+verification: null
+version: 1

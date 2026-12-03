@@ -1,0 +1,15 @@
+cdid,measure,sector,sort_order
+J4MC,online_share,All retailing,1
+KQ77,online_share,Food shops,10
+KQ76,online_share,Department stores,20
+KQ7B,online_share,Clothing and footwear shops,30
+KQ7C,online_share,Household goods shops,40
+KQ79,online_share,Other non-food shops,50
+KQ7A,online_share,Online and mail order retailers,60
+JE2J,online_weekly_sales,All retailing,1
+KQ7F,online_weekly_sales,Food shops,10
+KQ7E,online_weekly_sales,Department stores,20
+KQ7J,online_weekly_sales,Clothing and footwear shops,30
+KQ7K,online_weekly_sales,Household goods shops,40
+KQ7H,online_weekly_sales,Other non-food shops,50
+KQ7I,online_weekly_sales,Online and mail order retailers,60

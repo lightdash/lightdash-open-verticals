@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_order_lines_revenue
+      x: fct_order_lines_description
+    optionValues:
+      m1Color: '#c0392b'
+      m1Name: Revenue
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: The Christmas products that earned the most in 2011, up to 9 December. A Christmas product
+  is one whose description names Christmas, advent, Santa, reindeer, snowmen, baubles and the like. Paper
+  chain kits lead by a long way. A real UK online giftware retailer, most of whose customers were other
+  businesses. Data from 2009 to 2011, published by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_order_lines_description
+  exploreName: fct_order_lines
+  filters:
+    dimensions:
+      and:
+      - id: efef3050-7fd2-5be3-99e3-cc24b0e7d0a1
+        operator: equals
+        target:
+          fieldId: fct_order_lines_is_christmas_product
+        values:
+        - true
+      - id: d9574211-03a7-59c1-b02c-18c207ec7c65
+        operator: equals
+        target:
+          fieldId: fct_order_lines_year
+        values:
+        - 2011
+      - id: 7c379d3f-50b6-59f9-8c3d-9ea7d50b1367
+        operator: equals
+        target:
+          fieldId: fct_order_lines_is_sale
+        values:
+        - true
+      id: 345927d3-db48-5248-b183-c1172314352e
+  limit: 15
+  metricOverrides: {}
+  metrics:
+  - fct_order_lines_revenue
+  sorts:
+  - descending: true
+    fieldId: fct_order_lines_revenue
+  tableCalculations: []
+  timezone: project_timezone
+name: The 15 best selling Christmas products of 2011
+slug: top-christmas-products
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_order_lines_description
+  - fct_order_lines_revenue
+tableName: fct_order_lines
+verification: null
+version: 1

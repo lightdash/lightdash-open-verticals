@@ -1,0 +1,69 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_consumer_credit_average_net_borrowing_not_adjusted
+      splitBy: fct_consumer_credit_product
+      x: fct_consumer_credit_month_name
+    optionValues:
+      legendPosition: top
+      markLineType: custom
+      markLineValue: '0'
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Credit cards=Credit cards=#c0392b; Other consumer credit=Other consumer credit=#9aa5b1
+      xAxisType: category
+      xCustomOrder: January,February,March,April,May,June,July,August,September,October,November,December
+      xName: Month
+      yName: Net new borrowing in an average month
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'New borrowing less repayments in each calendar month, as it happened (not seasonally adjusted),
+  averaged over the ten years 2016 to 2025. Credit cards jump in November, about £1.4bn in an average
+  year, as Black Friday spending lands on the cards; December adds much less, and January is when households
+  pay their cards down most, by about £0.9bn. Other consumer credit peaks in March and September, the
+  months new number plates bring out new cars on finance. Consumer credit to UK households from the Bank
+  of England: credit cards, and other consumer credit such as car finance, personal loans and overdrafts.
+  Student loans are left out. Source: Bank of England Database, licensed under the Open Government Licence
+  v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_consumer_credit_month_name
+  - fct_consumer_credit_product
+  exploreName: fct_consumer_credit
+  filters:
+    dimensions:
+      and:
+      - id: 476be9d2-0f60-5196-b2e3-255504dc97c4
+        operator: inBetween
+        target:
+          fieldId: fct_consumer_credit_year
+        values:
+        - 2016
+        - 2025
+      id: b0fa2dd2-819e-517e-b7cb-b6f0f1881e7b
+  limit: 50
+  metricOverrides: {}
+  metrics:
+  - fct_consumer_credit_average_net_borrowing_not_adjusted
+  sorts:
+  - descending: false
+    fieldId: fct_consumer_credit_month_name
+  - descending: false
+    fieldId: fct_consumer_credit_product
+  tableCalculations: []
+  timezone: project_timezone
+name: Net new borrowing in an average month, credit cards and other consumer credit, 2016 to 2025
+slug: borrowing-by-month-of-the-year
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_consumer_credit_month_name
+  - fct_consumer_credit_product
+  - fct_consumer_credit_average_net_borrowing_not_adjusted
+tableName: fct_consumer_credit
+verification: null
+version: 1

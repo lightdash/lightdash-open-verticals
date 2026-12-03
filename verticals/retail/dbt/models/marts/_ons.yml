@@ -1,0 +1,252 @@
+version: 2
+
+models:
+  - name: fct_retail_sales
+    description: Retail sales in Great Britain by sector and month since 1986, from the Office for National Statistics. Figures are the value of an average week's sales, in pounds of the day and not seasonally adjusted, so the Christmas peak is left in. ONS months are four or five weeks long, which is why months are compared on their average week.
+    config:
+      meta:
+        spotlight:
+          categories: [sales]
+        label: Retail sales
+        primary_key: [sector, month_start]
+        joins:
+          - join: dim_months
+            label: Prices that month
+            sql_on: ${fct_retail_sales.month_start} = ${dim_months.month_start}
+            relationship: many-to-one
+            fields: [cpi_all_items, price_rise_on_the_year, average_price_rise_on_the_year, is_cpi_published]
+          - join: fct_company_insolvencies
+            label: Insolvencies of that kind of shop
+            sql_on: ${fct_retail_sales.sector} = ${fct_company_insolvencies.retail_sector} and ${fct_retail_sales.month_start} = ${fct_company_insolvencies.month}
+            relationship: one-to-many
+            fields: [retail_insolvencies, case_type, country]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sector, month_start]
+    columns:
+      - name: sector
+        description: The kind of shop, in plain words. "All retailing" leaves out petrol stations.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Sector}}}
+      - name: sector_group
+        description: The broad group the sector belongs to, such as Food or Household goods.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Sector group}}}
+      - name: sector_level
+        description: Total for the whole of retail, group for one of the seven broad groups, or detailed for a kind of shop within a group. Pick one level so sales are not counted twice.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [total, group, detailed]
+        config: {meta: {dimension: {label: Sector level}}}
+      - name: sector_order
+        description: Order that keeps each sector beside its group.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: First day of the month. ONS reporting months are four or five weeks long and do not start exactly on the first.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_of_year
+        description: Month number, 1 for January to 12 for December.
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: month_name
+        description: Month name, January to December.
+        config: {meta: {dimension: {label: Month name}}}
+      - name: weeks
+        description: Weeks in the ONS reporting month, four or five.
+        config: {meta: {dimension: {label: Weeks in the month, format: '0'}}}
+      - name: is_complete_year
+        description: True when all twelve months of the year have been published.
+        config: {meta: {dimension: {label: Is a complete year}}}
+      - name: is_latest_complete_year
+        description: True for the newest year with all twelve months published.
+        config: {meta: {dimension: {label: Is the latest complete year}}}
+      - name: is_latest_month
+        description: True for the newest month ONS has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: weekly_sales_gbp
+        description: Value of an average week's sales in the month, in pounds.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_weekly_sales:
+                type: average
+                label: Average weekly sales
+                description: Value of an average week's sales, in pounds of the day. Averaged across the months in view.
+                format: '[$£]#,##0.0,,,"B"'
+              average_weekly_sales_millions:
+                type: average
+                label: Average weekly sales (£m)
+                description: Value of an average week's sales, in millions of pounds of the day. Averaged across the months in view.
+                format: '[$£]#,##0,,"M"'
+      - name: monthly_sales_gbp
+        description: Sales in the whole reporting month, in pounds. Five week months are bigger than four week months for that reason alone.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_sales:
+                type: sum
+                label: Total sales
+                description: Sales added up over the months in view, in pounds of the day. Look at one sector level at a time.
+                format: '[$£]#,##0.0,,,"B"'
+              insolvencies_per_billion_of_sales:
+                type: number
+                label: Insolvencies per £1bn of sales
+                description: Retail companies that entered insolvency for every billion pounds of sales, joined from the Insolvency Service on the kind of shop and month. Use detailed sectors, plus Department stores and Petrol stations, which ONS does not split.
+                sql: ${fct_company_insolvencies.retail_insolvencies} / nullif(${total_sales} / 1e9, 0)
+                format: '0.0'
+      - name: year_average_weekly_sales_gbp
+        description: Value of an average week's sales across the whole year. Empty until the year is complete.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: weekly_sales_vs_year_average
+        description: The month's average week divided by the year's average week. 1.2 means a week in that month took 20% more than a typical week that year. Empty until the year is complete.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0.1
+                max_value: 3.5
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              week_against_the_year:
+                type: average
+                label: Week against the year's average
+                description: How a week in the month compares with a typical week that year. 1.2 means 20% more than typical, 0.9 means 10% less. Complete years only.
+                format: '0.00"x"'
+              uplift_on_the_year:
+                type: number
+                sql: avg(${TABLE}.weekly_sales_vs_year_average) - 1
+                label: Uplift on a typical week
+                description: How much more a week in the month took than a typical week that year. 20% means a fifth more than typical. Complete years only.
+                format: '0%'
+              uplift_on_the_year_points:
+                type: number
+                sql: (avg(${TABLE}.weekly_sales_vs_year_average) - 1) * 100
+                label: Uplift on a typical week (points)
+                description: The same uplift as a plain number, where 20 means 20%. Use it when comparing two periods, so the difference reads in percentage points.
+                format: '0"%"'
+      - name: change_on_a_year_earlier
+        description: Change in the month's average week against the same month a year earlier. 0.05 means 5% higher. Not adjusted for prices.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              change_on_a_year_earlier_avg:
+                type: average
+                label: Change on a year earlier
+                description: Change in average weekly sales against the same month a year earlier, in pounds of the day, so price rises are included.
+                format: '0.0%'
+
+  - name: fct_internet_sales
+    description: Online retail sales in Great Britain by sector and month, from the Office for National Statistics. The share of each sector's sales made online from 2009 (2006 for all retailing), and the value of an average week's online sales. Not seasonally adjusted.
+    config:
+      meta:
+        spotlight:
+          categories: [online]
+        label: Online sales
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [sector, month_start]
+    columns:
+      - name: sector
+        description: The kind of shop. "Online and mail order retailers" are businesses with no shops, so nearly all their sales are online.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Sector}}}
+      - name: sector_order
+        description: Order that puts all retailing first.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: month_start
+        description: First day of the month.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_of_year
+        description: Month number, 1 for January to 12 for December.
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: month_name
+        description: Month name, January to December.
+        config: {meta: {dimension: {label: Month name}}}
+      - name: is_latest_month
+        description: True for the newest month ONS has published.
+        config: {meta: {dimension: {label: Is the latest month}}}
+      - name: online_share
+        description: Share of the sector's sales made online, from 0 to 1.
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 1
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_online_share:
+                type: average
+                label: Share of sales made online
+                description: Share of the sector's sales made online, averaged across the months in view.
+                format: '0.0%'
+              average_online_share_points:
+                type: number
+                sql: avg(${TABLE}.online_share) * 100
+                label: Share of sales made online (points)
+                description: The same share as a plain number, where 29.3 means 29.3%. Use it when comparing two periods, so the difference reads in percentage points.
+                format: '0.0"%"'
+      - name: online_weekly_sales_gbp
+        description: Value of an average week's online sales in the month, in pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_online_weekly_sales:
+                type: average
+                label: Average weekly online sales
+                description: Value of an average week's online sales, in pounds of the day. Averaged across the months in view.
+                format: '[$£]#,##0.00,,,"B"'
+
+  - name: fct_ons_series
+    description: Every series in the ONS Retail Sales Index file as published, one row per series and month, for looking up a figure the other tables do not carry. Units differ by series, so look at one series at a time.
+    config:
+      meta:
+        spotlight:
+          categories: [sales]
+        label: ONS series (as published)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [cdid, month_start]
+    columns:
+      - name: cdid
+        description: ONS's four character id for the series. It stays the same when ONS rewords the title.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Series id}}}
+      - name: title
+        description: The series title as ONS publishes it.
+        config: {meta: {dimension: {label: Series title}}}
+      - name: unit
+        description: The unit as ONS publishes it, such as % or £m. Blank for an index.
+        config: {meta: {dimension: {label: Unit}}}
+      - name: month_start
+        description: First day of the month.
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: value
+        description: The published number.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              series_value:
+                type: average
+                label: Value
+                description: The published number, averaged across the months in view. Units differ by series, so filter to one series.
+                format: '#,##0.0'

@@ -1,0 +1,59 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_internet_sales_average_online_share
+      x: fct_internet_sales_month_start
+    optionValues:
+      areaOpacity: 20
+      lineWidth: 2
+      m1Color: '#1e7b4f'
+      m1Name: Bought online
+      seriesType: area
+      showLegend: false
+      xAxisType: time
+      xName: Month
+      yName: Share of sales made online
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: The share of all retail sales in Great Britain made online. It climbed slowly to about a
+  fifth by 2019, jumped during the 2020 and 2021 lockdowns, and settled above where it started. The spike
+  each year is November, when Black Friday offers are mostly taken up online. Office for National Statistics
+  figures for Great Britain, in pounds of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_internet_sales_month_start
+  exploreName: fct_internet_sales
+  filters:
+    dimensions:
+      and:
+      - id: dfc95efd-0cf3-5c77-bcf2-f51d90dc4185
+        operator: equals
+        target:
+          fieldId: fct_internet_sales_sector
+        values:
+        - All retailing
+      id: 8e631c05-ab3b-565a-83e7-f760997a7aec
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_internet_sales_average_online_share
+  sorts:
+  - descending: false
+    fieldId: fct_internet_sales_month_start
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of retail sales made online, each month since 2006
+slug: online-share-by-month
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_internet_sales_month_start
+  - fct_internet_sales_average_online_share
+tableName: fct_internet_sales
+verification: null
+version: 1

@@ -1,0 +1,75 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_card_spending_average_index
+      m2: fct_card_spending_average_index_in_latest_prices
+      x: fct_card_spending_season
+    optionValues:
+      legendPosition: top
+      m1Color: '#d4a017'
+      m1Name: In pounds of the day
+      m2Color: '#c0392b'
+      m2Name: After price rises
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xName: Year
+      yName: Spending (2023 = 100)
+      yRange: includeZero
+  type: data_app_viz
+contentType: chart
+dashboardSlug: what-moves-christmas-shopping
+description: 'All card spending over the same stretch of each year: from the first of the newest month
+  the data reaches to its newest day, so if the data stops on 15 November, every year''s 1 to 15 November.
+  Gold is spending in pounds of the day. Red restates it in the prices of the newest month published,
+  using consumer prices for all items, so the bars compare what the money would buy. In cash, spending
+  rose every year. After prices, 2021 to 2023 were flat, 2025 jumped, and 2026 so far is about level with
+  2025. Card spending is per Revolut account, as an average of the seven days ending on each day, so a
+  Sunday covers the same week as the shop visits. Revolut customers are younger and more urban than the
+  UK as a whole. Source: Revolut, via the Office for National Statistics. Prices are the Office for National
+  Statistics consumer prices index for all items.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_card_spending_season
+  exploreName: fct_card_spending
+  filters:
+    dimensions:
+      and:
+      - id: d8d73251-466d-52e8-a9c3-b17e1da8565f
+        operator: equals
+        target:
+          fieldId: fct_card_spending_series
+        values:
+        - All spending
+      - id: 52f74762-ed49-5013-a582-5fa1c951be24
+        operator: equals
+        target:
+          fieldId: fct_card_spending_is_same_days_as_newest_month
+        values:
+        - true
+      id: 7c3d6c2d-62fd-57be-8605-21816e926b1d
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_card_spending_average_index
+  - fct_card_spending_average_index_in_latest_prices
+  sorts:
+  - descending: false
+    fieldId: fct_card_spending_season
+  tableCalculations: []
+  timezone: project_timezone
+name: Card spending over the same days each year, in cash and after price rises
+slug: card-spending-cash-and-prices
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_card_spending_season
+  - fct_card_spending_average_index
+  - fct_card_spending_average_index_in_latest_prices
+tableName: fct_card_spending
+verification: null
+version: 1

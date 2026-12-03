@@ -1,0 +1,76 @@
+/* A paper ledger: cream stock, ruled lines, ink, and the green, red and gold of a shop at Christmas. */
+.book {
+    --paper: #f5eedd;
+    --paper-deep: #ebe1c9;
+    --ink: #2a2118;
+    --ink-soft: #6b5d4c;
+    --rule: #d9cdb0;
+    --green: #1f4d3a;
+    --red: #a8262b;
+    --gold: #b98524;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+    background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgb(185 133 36 / 0.13) 31px 32px);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+.book-frame { max-width: 1400px; margin: 0 auto; padding: 28px 24px 20px; }
+.book-header h1 { font-family: ui-serif, Georgia, 'Times New Roman', serif; font-size: 44px; line-height: 1.05; letter-spacing: -0.01em; color: var(--green); margin: 2px 0 8px; }
+.book-intro { max-width: 60ch; font-size: 16px; color: var(--ink); margin: 0 0 22px; }
+.book-label { font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin: 0; }
+.book-message { font-family: ui-serif, Georgia, serif; font-size: 18px; padding: 40px 0; }
+
+.book-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .book-layout { grid-template-columns: 1fr; } }
+
+.book-shelf { background: var(--paper-deep); border: 1px solid var(--rule); border-radius: 4px; padding: 14px; }
+.book-search { width: 100%; margin: 10px 0; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 3px; background: #fffaf0; color: var(--ink); font-size: 14px; }
+.book-search:focus-visible, .book-item:focus-visible, .book-week:focus-visible, .book-seasons button:focus-visible, .book-slider:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.book-list { list-style: none; margin: 0; padding: 0; max-height: 620px; overflow-y: auto; }
+.book-item { display: block; width: 100%; text-align: left; padding: 8px 8px; border: 0; border-bottom: 1px dashed var(--rule); background: transparent; color: var(--ink); cursor: pointer; }
+.book-item:hover { background: rgb(31 77 58 / 0.07); }
+.book-item[aria-pressed='true'] { background: var(--green); color: #fdf8ea; }
+.book-item-name { display: block; font-family: ui-serif, Georgia, serif; font-size: 15px; line-height: 1.25; }
+.book-item-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; opacity: 0.8; }
+.book-spark { width: 70px; height: 18px; fill: currentColor; }
+.book-empty { padding: 12px 8px; color: var(--ink-soft); font-size: 14px; }
+
+.book-page { background: #fffaf0; border: 1px solid var(--rule); border-radius: 4px; padding: 22px 24px 24px; box-shadow: 0 1px 0 #fff inset, 0 10px 24px -18px rgb(42 33 24 / 0.5); }
+.book-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.book-product { font-family: ui-serif, Georgia, serif; font-size: 30px; line-height: 1.1; margin: 4px 0 0; }
+.book-seasons { display: inline-flex; border: 1px solid var(--green); border-radius: 3px; overflow: hidden; }
+.book-seasons button { padding: 7px 14px; border: 0; background: transparent; color: var(--green); font-size: 13px; cursor: pointer; }
+.book-seasons button[aria-pressed='true'] { background: var(--green); color: #fdf8ea; }
+.book-hint { margin: 10px 0 18px; color: var(--ink-soft); font-size: 14px; max-width: 75ch; }
+
+.book-calendar { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 6px; }
+.book-week { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 26px 4px 8px; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink); cursor: pointer; transition: background 120ms; }
+.book-week:hover { background: var(--paper-deep); }
+.book-week[data-state='gone'] { background: repeating-linear-gradient(135deg, #efe6d0 0 6px, #e6dbc0 6px 12px); }
+.book-week[data-state='chosen'] { border-color: var(--red); box-shadow: 0 0 0 2px var(--red); background: #fff; }
+.book-week-units { height: 16px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+.book-week-bars { position: relative; height: 200px; display: block; }
+.book-bar, .book-bar-ghost { position: absolute; bottom: 0; left: 18%; right: 18%; border-radius: 2px 2px 0 0; transition: height 220ms ease; }
+.book-bar { background: var(--green); }
+.book-week[data-state='gone'] .book-bar { background: #8b9a8f; }
+.book-week[data-state='chosen'] .book-bar { background: var(--red); }
+.book-bar-ghost { left: 6%; right: 6%; border: 1.5px dashed var(--gold); border-bottom: 0; background: transparent; }
+.book-week-date { font-family: ui-serif, Georgia, serif; font-size: 13px; text-align: center; white-space: nowrap; }
+.book-week-count { font-family: ui-monospace, Menlo, monospace; font-size: 10px; text-align: center; color: var(--ink-soft); }
+.book-flag { position: absolute; top: 4px; left: 50%; transform: translateX(-50%); padding: 1px 6px; background: var(--red); color: #fff; font-size: 10px; letter-spacing: 0.04em; white-space: nowrap; border-radius: 2px; }
+.book-slider { width: 100%; margin: 14px 0 4px; accent-color: var(--red); }
+@media (prefers-reduced-motion: reduce) { .book-bar, .book-bar-ghost, .book-week { transition: none; } }
+
+.book-receipt { position: relative; margin-top: 18px; padding: 18px 20px; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.book-receipt-lead { font-family: ui-serif, Georgia, serif; font-size: 18px; margin: 0 0 14px; max-width: calc(100% - 250px); }
+.book-stamp { position: absolute; top: 14px; right: 16px; padding: 6px 14px; border: 3px double currentColor; border-radius: 4px; font-family: ui-serif, Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; transform: rotate(-4deg); }
+.book-stamp[data-tone='green'] { color: var(--green); }
+.book-stamp[data-tone='gold'] { color: var(--gold); }
+.book-stamp[data-tone='red'] { color: var(--red); }
+.book-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; }
+@media (max-width: 1100px) { .book-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .book-receipt-lead { max-width: none; padding-top: 44px; } }
+.book-facts dt { font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+.book-facts dd { margin: 2px 0 4px; font-family: ui-serif, Georgia, serif; font-size: 34px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.book-facts dd small { font-size: 16px; color: var(--ink-soft); }
+.book-facts p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.book-footer { margin-top: 18px; font-size: 12px; color: var(--ink-soft); max-width: 110ch; }

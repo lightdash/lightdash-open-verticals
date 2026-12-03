@@ -1,0 +1,1246 @@
+rc_id,supergroup_id,supergroup_name,group_id,group_name
+RC_EW_1004,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_101,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1010,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1013,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1014,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1023,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1032,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1035,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1036,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1039,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1048,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1068,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1077,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1078,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1086,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1091,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1096,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_11,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1107,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1114,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1118,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1119,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1122,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1125,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_113,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1135,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1139,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1141,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1145,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1149,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1151,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1152,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1156,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_116,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1163,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_117,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1170,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1172,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1176,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1177,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1178,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1183,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1185,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1188,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1197,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1200,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1201,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1205,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1209,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_121,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1217,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_122,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1230,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1233,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1234,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1247,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_125,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1252,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1253,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1257,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1262,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1268,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1272,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1274,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1279,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1290,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_1293,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1304,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1306,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1309,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1311,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1312,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_1317,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1318,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1323,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1324,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1325,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1328,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1329,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1332,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1335,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1339,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1343,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1346,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1348,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1358,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1363,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1370,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1372,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1379,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1385,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1388,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1391,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1396,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1397,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1404,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_141,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1414,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1416,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1422,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1430,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1431,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1436,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1446,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1447,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1451,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1459,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1463,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1467,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1475,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1476,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1487,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1490,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1492,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1494,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1496,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1506,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1511,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1521,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1528,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1529,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1530,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1532,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1542,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1545,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1553,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_156,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1561,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1563,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1566,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1570,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1574,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1578,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1581,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1583,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1593,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_16,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_161,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1620,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_163,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1635,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1637,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1641,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1647,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1648,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1652,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1658,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_167,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1678,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1683,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1693,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_1699,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_171,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1710,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1714,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1724,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1730,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1731,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1734,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_174,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1740,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1742,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1744,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1753,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1755,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1760,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1765,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1771,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1781,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1786,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1787,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1789,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1796,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_18,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1804,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1806,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1807,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1810,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1819,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1821,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1824,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_183,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1830,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1834,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1835,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1837,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_184,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1845,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1846,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1859,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1865,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1866,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1872,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1873,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1876,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_188,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_1881,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1885,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1890,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1897,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1921,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1922,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1923,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1927,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1935,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1937,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1938,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1941,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1951,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1953,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1956,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1961,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1967,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_1975,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_1979,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_1980,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_1983,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_1988,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_20,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2017,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2033,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2036,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2043,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2048,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2049,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2054,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2060,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2067,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2068,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2080,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2085,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2095,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_21,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2112,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2118,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2121,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2126,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2128,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2129,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2141,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2144,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2146,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_215,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2151,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2154,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2157,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_216,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2179,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2183,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2185,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2188,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2189,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_219,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2192,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2199,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_22,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2201,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2204,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2212,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2217,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2223,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2228,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_223,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2230,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2232,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2239,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2240,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2245,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2246,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2247,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2251,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2253,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2264,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2265,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_227,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2272,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2275,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2282,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2289,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2294,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_23,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2308,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_231,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2314,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2317,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2328,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2329,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2330,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2335,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2337,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2338,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2341,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2342,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2347,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2355,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2361,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2368,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2372,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2380,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2382,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_2387,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_239,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2397,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_24,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2400,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2404,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2406,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2408,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2409,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_241,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2417,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2419,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2422,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2423,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2426,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2434,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2437,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2439,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2451,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2465,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2467,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2471,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2474,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2478,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_248,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2481,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2484,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2486,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2489,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2490,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2498,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2502,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2504,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2508,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_251,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2520,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2523,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2524,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2526,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_253,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2545,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2549,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_255,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2550,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2552,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2562,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2567,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2569,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2571,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2574,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2589,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_2594,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2608,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2609,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_261,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2613,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2617,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2623,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2628,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2630,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2635,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_264,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2645,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2652,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2654,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2663,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2673,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2676,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2681,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2685,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2686,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2702,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2704,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2705,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2707,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2709,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2713,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2720,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2721,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2723,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2729,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2739,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2746,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2751,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_2755,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2756,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_276,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2776,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2778,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_278,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2788,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2794,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2808,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2809,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_281,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2813,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_2824,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2829,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2832,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2833,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2834,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2840,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2848,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2879,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2881,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2888,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2889,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2892,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2896,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_29,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2902,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_2905,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2909,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2911,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2912,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2920,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2922,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2929,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_2934,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2939,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_294,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2942,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2953,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2955,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2963,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2969,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2977,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_2979,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2982,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_2987,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_2994,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_2998,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3007,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_3012,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3014,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3016,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_302,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3031,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3045,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3051,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3053,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3056,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3064,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3065,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3066,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_307,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3072,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3074,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3077,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3079,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3081,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3083,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3085,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3091,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3094,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3096,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_31,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3101,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3102,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3109,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3115,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3118,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3124,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3129,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3130,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_3134,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3138,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3142,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_3143,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3150,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3162,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3177,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3183,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3189,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_319,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3210,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3218,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3229,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3244,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3248,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3251,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3254,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3255,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3265,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_327,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3272,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3273,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3298,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_33,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3301,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3305,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3306,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_331,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_3313,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3314,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3319,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3323,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3333,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_3334,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3337,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3344,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3347,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3352,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3360,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3362,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3369,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3375,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3380,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3381,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3390,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3391,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3392,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3396,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3397,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3403,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3405,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3411,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3416,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3417,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3424,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3429,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3432,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3441,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3442,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3447,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_3465,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3467,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3470,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3474,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3476,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_3488,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3493,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3496,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3497,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3501,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3503,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3504,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3507,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3508,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_351,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_3514,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3522,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_3523,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_3526,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3529,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3532,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3533,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3538,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3543,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3546,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3560,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3565,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3569,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_357,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_358,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3580,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3588,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_36,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3603,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3604,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3608,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3615,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3616,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3620,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3625,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_3626,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_363,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3631,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3636,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3638,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3642,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3644,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3645,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3646,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3656,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3659,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3670,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3682,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3687,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_369,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3693,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3694,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3695,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3697,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3699,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3706,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3707,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3712,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3716,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3722,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3723,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3727,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_3732,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3736,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_374,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3741,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3744,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3747,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3753,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3754,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3755,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3759,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3764,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3767,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3770,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3773,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3775,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3781,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3785,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_379,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3797,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3798,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_380,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_3800,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3806,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3813,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3814,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3816,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3830,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3831,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3832,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3834,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3841,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3851,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3862,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3864,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3873,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3875,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3879,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3883,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3884,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3885,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3887,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3888,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3889,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_389,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3890,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3892,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_3893,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3898,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_39,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3903,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_391,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3911,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_3917,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3921,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3927,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_393,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3934,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3939,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_394,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3947,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3949,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3959,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3961,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3966,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3969,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_3973,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_3980,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3981,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_3984,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3985,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3989,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_3991,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_3999,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_400,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4004,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4011,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4017,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4024,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4025,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4027,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_403,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_4030,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4031,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4034,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4042,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4054,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4058,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4066,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4070,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4073,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4074,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4076,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4079,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4083,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4089,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_409,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4092,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_4099,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4101,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4105,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4107,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4111,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4112,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4117,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4123,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4129,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4133,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4137,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4138,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4142,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4144,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4146,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4149,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4152,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4156,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4157,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4158,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4159,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_416,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4161,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4172,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_418,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4180,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4181,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4182,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4189,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4190,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4193,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4194,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4195,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4198,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_420,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4202,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4205,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4208,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4212,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4213,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4214,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4220,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4222,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4224,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4230,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4238,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4240,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4241,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4244,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4246,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4256,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4257,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_426,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4262,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4264,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4271,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4277,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4280,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4284,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4286,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4290,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4291,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4302,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4308,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4309,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4316,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4317,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4322,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4341,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4349,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4356,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4367,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_440,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4403,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4409,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4412,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4415,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4419,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_443,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4434,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4438,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4441,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_4444,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4446,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4449,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4452,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4456,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4458,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4459,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_446,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4461,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4467,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4476,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4478,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4479,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4481,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4485,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4487,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4490,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4491,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4492,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4496,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4503,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4507,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4512,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4521,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4523,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4524,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4529,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_453,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_4533,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4538,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_454,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4540,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4544,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4551,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4552,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4553,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_456,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4560,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4574,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4576,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4581,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4582,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4599,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_46,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4600,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4602,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4606,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4607,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_461,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4613,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4615,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4618,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4620,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4624,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4629,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4631,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4634,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4638,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_464,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4653,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4656,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_466,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4661,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4668,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4673,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4681,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4684,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4690,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_47,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_471,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4710,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4717,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4718,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4722,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_473,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4730,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4731,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4733,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4747,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4748,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4767,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4777,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4779,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4781,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4785,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_479,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4794,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4797,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4808,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4814,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4820,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4823,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4825,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4826,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4829,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4830,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4843,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4846,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_4850,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4857,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4858,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4863,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4866,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4868,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4869,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4872,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4876,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4877,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_489,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4890,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4892,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4894,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_4897,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4898,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4910,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4918,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_4920,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4923,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4927,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_493,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4935,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4943,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4970,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_4979,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_4983,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_4985,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4986,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_4991,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_4999,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_50,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5014,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5016,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5017,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5019,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_502,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5022,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5025,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5029,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5030,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5032,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5037,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_504,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5043,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5057,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5066,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5071,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5073,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5075,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5081,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5089,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5090,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_5093,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5096,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5099,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_510,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5107,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5109,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5116,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5118,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_512,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5131,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5133,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_5135,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5138,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5151,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5152,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5153,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5157,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_516,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5167,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_517,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5174,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5181,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5183,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5184,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5198,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5200,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5201,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5206,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5207,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_5208,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_521,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5210,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5215,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5219,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5220,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5221,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5222,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5225,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5231,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5232,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5233,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5236,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5241,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5243,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5245,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5257,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5259,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_5265,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5269,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5270,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5278,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5285,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5289,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_529,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5294,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5296,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5297,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5306,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5310,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5316,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5319,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5323,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5327,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_533,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5330,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5333,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5336,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_534,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5342,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5347,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5350,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5353,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5357,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5364,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5367,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5371,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5372,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5375,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5377,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5383,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5389,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5399,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5404,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5409,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5411,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5416,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5419,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_542,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5421,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5423,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5425,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5428,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_543,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5430,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5431,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5433,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5435,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5446,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5449,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5452,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5454,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5458,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5459,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5461,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5476,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5486,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_549,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5498,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5504,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5506,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5509,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5521,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5525,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_554,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5557,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5563,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5564,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5568,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_5574,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5576,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_558,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5584,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5585,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5586,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5594,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_5595,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_562,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5630,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5632,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5633,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5638,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5642,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5648,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5659,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5663,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5671,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5675,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_5678,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5682,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5683,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_5689,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5699,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5701,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5712,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_572,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5725,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5727,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5736,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5738,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5739,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_574,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5741,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5742,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5743,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_5746,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5752,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5767,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_577,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5770,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_5778,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_5786,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_5787,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5809,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_5811,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_5815,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_590,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_600,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_6000,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_6001,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_6002,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_61,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_612,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_622,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_623,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_629,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_654,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_658,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_664,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_671,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_672,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_675,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_677,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_68,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_685,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_688,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_697,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_704,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_705,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_708,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_71,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_712,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_718,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_72,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_720,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_EW_723,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_724,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_731,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_735,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_738,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_740,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_741,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_742,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_751,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_767,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_769,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_77,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_772,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_773,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_776,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_777,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_779,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_792,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_793,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_80,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_804,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_807,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_819,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_82,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_826,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_EW_836,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_837,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_843,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_848,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_852,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_855,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_862,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_876,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_879,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_891,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_EW_90,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_903,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_904,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_911,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_920,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_923,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_925,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_933,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_936,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_944,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_946,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_948,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_EW_952,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_954,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_957,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_EW_958,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_966,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_969,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_97,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_971,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_EW_979,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_EW_982,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_995,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_EW_998,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_1,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_110,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_116,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_120,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_122,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_135,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_136,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_SC_138,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_145,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_146,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_15,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_151,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_1642,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_SC_166,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_169,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_17,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_1712,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_18,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_187,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_19,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_199,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_215,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_217,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_226,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_229,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_SC_241,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_244,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_257,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_272,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_275,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_279,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_28,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_280,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_SC_283,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_29,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_3,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_311,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_319,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_32,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_SC_328,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_332,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_335,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_336,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_347,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_35,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_352,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_355,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_357,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_36,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_368,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_373,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_381,2,Retail and shopping parks,2.2,Secondary retail parks and shopping centres
+RC_SC_382,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_SC_39,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_41,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_SC_43,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_48,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_54,3,Leading comparison and leisure destinations,3.1,Large regional retail and leisure destinations
+RC_SC_55,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_SC_62,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_66,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_SC_69,2,Retail and shopping parks,2.1,Primary shopping centres and premium destinations
+RC_SC_7,4,Traditional high streets and market towns,4.2,Indie high streets
+RC_SC_71,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_75,3,Leading comparison and leisure destinations,3.2,Sub-regional retail and leisure destinations
+RC_SC_77,1,Local 'everyday' goods and service centres,1.2,District urban service centres
+RC_SC_82,1,Local 'everyday' goods and service centres,1.1,Local urban convenience centres
+RC_SC_89,4,Traditional high streets and market towns,4.1,Mass and value high streets
+RC_SC_90,4,Traditional high streets and market towns,4.2,Indie high streets

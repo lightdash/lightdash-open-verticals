@@ -1,0 +1,431 @@
+version: 2
+
+models:
+  - name: dim_days
+    description: One row per day since January 2020, with UK bank holidays and the weather. Weather is the average of twelve cities, one in each region ONS reports footfall for, weighted equally. The week figures cover the seven days ending on the day, the same days as a Revolut 7-day average or an ONS footfall week ending then. Weather data by Open-Meteo.com, from Copernicus ERA5. Bank holidays from gov.uk, listed from 2021 only.
+    config:
+      meta:
+        spotlight:
+          categories: [context]
+        label: Days, weather and holidays
+    columns:
+      - name: day
+        description: The day.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Day, type: date, time_intervals: [DAY, WEEK, MONTH, YEAR]}}}
+      - name: day_name
+        config: {meta: {dimension: {label: Day of the week}}}
+      - name: is_weekend
+        config: {meta: {dimension: {label: Is a weekend}}}
+      - name: month_start
+        config: {meta: {dimension: {hidden: true}}}
+      - name: season
+        description: The Christmas the day belongs to. July to December belong to that year's Christmas, January to June to the one before.
+        config: {meta: {dimension: {label: Christmas, format: '0'}}}
+      - name: season_label
+        description: The Christmas the day belongs to, as text, for one line or colour per year.
+        config: {meta: {dimension: {label: Christmas (label)}}}
+      - name: black_friday
+        description: Black Friday that Christmas, the day after the fourth Thursday of November.
+        config: {meta: {dimension: {label: Black Friday, type: date}}}
+      - name: days_to_christmas
+        description: Days from this day to Christmas Day. Negative after Christmas.
+        config: {meta: {dimension: {label: Days to Christmas, format: '0'}}}
+      - name: days_since_black_friday
+        description: Days from Black Friday to this day. Negative before Black Friday.
+        config: {meta: {dimension: {label: Days since Black Friday, format: '0'}}}
+      - name: is_christmas_window
+        description: True from 1 November to 6 January.
+        config: {meta: {dimension: {label: Is between 1 November and 6 January}}}
+      - name: bank_holiday
+        description: The bank holiday in England and Wales that day, if any.
+        config: {meta: {dimension: {label: Bank holiday}}}
+      - name: is_bank_holiday
+        description: True on a bank holiday in England and Wales. Blank before 2021, which gov.uk no longer lists.
+        config: {meta: {dimension: {label: Is a bank holiday}}}
+      - name: is_bank_holiday_known
+        config: {meta: {dimension: {hidden: true}}}
+      - name: week_bank_holidays
+        description: Bank holidays in England and Wales in the seven days ending on this day.
+        config: {meta: {dimension: {label: Bank holidays that week}}}
+      - name: mean_temp_c
+        description: Average temperature that day across the twelve cities, in degrees Celsius.
+        config:
+          meta:
+            dimension: {label: Temperature (°C), format: '0.0'}
+            metrics:
+              average_temperature:
+                type: average
+                label: Average temperature (°C)
+                format: '0.0'
+      - name: min_temp_c
+        config: {meta: {dimension: {label: Overnight low (°C), format: '0.0'}}}
+      - name: rain_mm
+        description: Rain, sleet and snow that day as water, in millimetres, averaged across the twelve cities.
+        config:
+          meta:
+            dimension: {label: Rain (mm), format: '0.0'}
+            metrics:
+              average_rain:
+                type: average
+                label: Average daily rain (mm)
+                format: '0.0'
+      - name: snow_cm
+        description: Snowfall that day in centimetres, averaged across the twelve cities.
+        config: {meta: {dimension: {label: Snow (cm), format: '0.0'}}}
+      - name: sunshine_hours
+        config: {meta: {dimension: {label: Sunshine (hours), format: '0.0'}}}
+      - name: week_mean_temp_c
+        description: Average temperature over the seven days ending on this day.
+        config:
+          meta:
+            dimension: {label: Temperature that week (°C), format: '0.0'}
+            metrics:
+              average_week_temperature:
+                type: average
+                label: Temperature that week (°C)
+                format: '0.0'
+      - name: week_rain_mm
+        description: Rain over the seven days ending on this day, in millimetres.
+        config: {meta: {dimension: {label: Rain that week (mm), format: '0'}}}
+      - name: week_snow_cm
+        description: Snowfall over the seven days ending on this day, in centimetres.
+        config: {meta: {dimension: {label: Snow that week (cm), format: '0.0'}}}
+      - name: week_sunshine_hours
+        config: {meta: {dimension: {label: Sunshine that week (hours), format: '0'}}}
+      - name: week_weather
+        description: "The seven days ending on this day, in the first of these that fits: Snow (1 cm or more), Freezing (average below 2°C), Very wet (30 mm or more), Wet (15 mm or more), or Dry or showery. Averages of the twelve cities."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Snow, Freezing, Very wet, Wet, Dry or showery]
+        config: {meta: {dimension: {label: Weather that week}}}
+      - name: week_weather_order
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: dim_region_weather_days
+    description: One row per footfall region and day since January 2020, the weather in the region's largest city, that day and over the seven days ending then. Weather data by Open-Meteo.com, from Copernicus ERA5.
+    config:
+      meta:
+        spotlight:
+          categories: [context]
+        label: Weather by region
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [region, weather_date]
+    columns:
+      - name: region
+        config: {meta: {dimension: {label: Region}}}
+      - name: place
+        description: The city the weather is for.
+        config: {meta: {dimension: {label: City}}}
+      - name: weather_date
+        config: {meta: {dimension: {label: Day, type: date}}}
+      - name: mean_temp_c
+        config: {meta: {dimension: {label: Temperature (°C), format: '0.0'}}}
+      - name: rain_mm
+        config: {meta: {dimension: {label: Rain (mm), format: '0.0'}}}
+      - name: snow_cm
+        config: {meta: {dimension: {label: Snow (cm), format: '0.0'}}}
+      - name: sunshine_hours
+        config: {meta: {dimension: {label: Sunshine (hours), format: '0.0'}}}
+      - name: week_mean_temp_c
+        config:
+          meta:
+            dimension: {label: Temperature that week (°C), format: '0.0'}
+            metrics:
+              average_week_temperature:
+                type: average
+                label: Temperature that week (°C)
+                format: '0.0'
+      - name: week_rain_mm
+        config:
+          meta:
+            dimension: {label: Rain that week (mm), format: '0'}
+            metrics:
+              average_week_rain:
+                type: average
+                label: Rain that week (mm)
+                format: '0'
+      - name: week_snow_cm
+        config: {meta: {dimension: {label: Snow that week (cm), format: '0.0'}}}
+      - name: week_sunshine_hours
+        config: {meta: {dimension: {label: Sunshine that week (hours), format: '0'}}}
+
+  - name: dim_months
+    description: One row per month since January 1988, with consumer prices from the Office for National Statistics (CPI, 2015 = 100). Months after the newest CPI release carry its figure forward so the newest spending can still be priced, and are marked as not yet published.
+    config:
+      meta:
+        spotlight:
+          categories: [context]
+        label: Prices by month
+    columns:
+      - name: month_start
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Month, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: year
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_name
+        config: {meta: {dimension: {label: Month name}}}
+      - name: cpi_all_items
+        description: Consumer prices index, all items, 2015 = 100.
+        config: {meta: {dimension: {label: Consumer prices (2015 = 100), format: '0.0'}}}
+      - name: cpi_food
+        config: {meta: {dimension: {label: Food and soft drink prices (2015 = 100), format: '0.0'}}}
+      - name: cpi_clothing
+        config: {meta: {dimension: {label: Clothing and footwear prices (2015 = 100), format: '0.0'}}}
+      - name: cpi_household_goods
+        config: {meta: {dimension: {label: Furniture and household goods prices (2015 = 100), format: '0.0'}}}
+      - name: is_cpi_published
+        description: False for months ONS has not published prices for yet; their prices are the newest month's.
+        config: {meta: {dimension: {label: Prices are published}}}
+      - name: latest_cpi_month
+        config: {meta: {dimension: {label: Newest prices month, type: date}}}
+      - name: price_rise_on_the_year
+        description: How much higher consumer prices were than in the same month a year before.
+        config:
+          meta:
+            dimension: {label: Price rise on the year, format: '0.0%'}
+            metrics:
+              average_price_rise_on_the_year:
+                type: average
+                label: Price rise on the year
+                format: '0.0%'
+              price_rise_points:
+                type: number
+                label: Price rise on the year (%)
+                description: The same rise as a number of percent, so a change from one month to the next reads in percentage points.
+                sql: avg(${TABLE}.price_rise_on_the_year) * 100
+                format: '0.0"%"'
+      - name: to_latest_prices
+        description: Multiply a month's pounds by this to state them in the prices of the newest month ONS has published.
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: fct_card_spending
+    description: Card spending per Revolut account on every day since January 2020, by spending category and by age, and the share of transactions made online. Each figure is the average day in the seven days ending on that day, so a Sunday's figure covers the same Monday to Sunday as an ONS footfall week. Revolut customers are younger and more urban than the UK as a whole. Source is Revolut, via the Office for National Statistics.
+    config:
+      meta:
+        spotlight:
+          categories: [spending]
+        label: Card spending
+        joins:
+          - join: dim_days
+            label: Weather and holidays
+            sql_on: ${fct_card_spending.spend_date} = ${dim_days.day}
+            relationship: many-to-one
+          - join: dim_months
+            label: Prices that month
+            sql_on: date_trunc(${fct_card_spending.spend_date}, month) = ${dim_months.month_start}
+            relationship: many-to-one
+          - join: fct_footfall_weeks
+            alias: uk_footfall
+            label: UK shop visits that week
+            sql_on: ${fct_card_spending.spend_date} = ${uk_footfall.week_ending} and ${uk_footfall.series} = 'UK total'
+            relationship: many-to-one
+            fields: [week_ending, christmas_week, average_footfall, average_against_week_before, average_against_last_year]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series, spend_date]
+    columns:
+      - name: series_group
+        description: category for a spending category or all spending, age for an age band, online for the online share.
+        config: {meta: {dimension: {label: Split by}}}
+      - name: series
+        description: What is being spent on, such as Shopping, who is spending, such as Aged 18-34, or Online share.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Spending on}}}
+      - name: series_order
+        config: {meta: {dimension: {hidden: true}}}
+      - name: spend_date
+        description: The day. Its figure is the average day in the seven days ending on it.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Day, type: date, time_intervals: [DAY, WEEK, MONTH, YEAR]}}}
+      - name: season
+        description: The Christmas the day belongs to. July to December belong to that year's Christmas, January to June to the one before.
+        config: {meta: {dimension: {label: Christmas, format: '0'}}}
+      - name: index_value
+        description: Spending per account as an index, 100 being an average day of 2023, in pounds of the day.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_index:
+                type: average
+                label: Spending, in pounds of the day (2023 = 100)
+                format: '0.0'
+      - name: index_in_latest_prices
+        description: The spending index restated in the prices of the newest month ONS has published, using consumer prices for all items, so years compare in what the money would buy.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_index_in_latest_prices:
+                type: average
+                label: Spending, after price rises (2023 = 100)
+                format: '0.0'
+      - name: online_share
+        description: The share of card transactions made online.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_online_share:
+                type: average
+                label: Share of transactions made online
+                format: '0.0%'
+      - name: against_seven_days_before
+        description: The figure against the same series seven days before, so a Sunday against the Sunday before compares one Monday to Sunday week with the last.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_seven_days_before:
+                type: number
+                label: Change on the week before
+                sql: avg(${TABLE}.against_seven_days_before) - 1
+                format: '0%'
+      - name: is_same_days_as_newest_month
+        description: True for the days of the month the newest data has reached, in every year. If the data stops on 15 November, true for 1 to 15 November of every year.
+        config: {meta: {dimension: {label: Is in the days the newest month has reached}}}
+      - name: is_newest_day
+        config: {meta: {dimension: {label: Is the newest day}}}
+      - name: is_cpi_published
+        description: False when the month's prices are not published yet and the newest published month's are used.
+        config: {meta: {dimension: {label: Prices are published}}}
+
+  - name: fct_footfall_weeks
+    description: Shop visits in each week since July 2024, by region and by kind of place, as an index where 100 is the 2023 weekly average. Counts come from mobile phones near shopping places, not from tills, and leave out people who live there. Weeks run Monday to Sunday. Source is BT Active Intelligence, via the Office for National Statistics.
+    config:
+      meta:
+        spotlight:
+          categories: [high_streets]
+        label: Shop visits (footfall)
+        joins:
+          - join: dim_days
+            label: UK weather and holidays that week
+            sql_on: ${fct_footfall_weeks.week_ending} = ${dim_days.day}
+            relationship: many-to-one
+            fields: [week_bank_holidays, week_mean_temp_c, week_rain_mm, week_snow_cm, week_sunshine_hours, week_weather, week_weather_order, days_to_christmas, average_week_temperature]
+          - join: dim_region_weather_days
+            alias: region_weather
+            label: The region's weather that week
+            sql_on: ${fct_footfall_weeks.weather_region} = ${region_weather.region} and ${fct_footfall_weeks.week_ending} = ${region_weather.weather_date}
+            relationship: many-to-one
+            fields: [place, week_mean_temp_c, week_rain_mm, week_snow_cm, average_week_temperature, average_week_rain]
+          - join: fct_card_spending
+            alias: card_all
+            label: All card spending that week
+            sql_on: ${fct_footfall_weeks.week_ending} = ${card_all.spend_date} and ${card_all.series} = 'All spending'
+            relationship: many-to-one
+            fields: [average_index, average_index_in_latest_prices, average_against_seven_days_before]
+          - join: fct_card_spending
+            alias: card_shopping
+            label: Card spending on shopping that week
+            sql_on: ${fct_footfall_weeks.week_ending} = ${card_shopping.spend_date} and ${card_shopping.series} = 'Shopping'
+            relationship: many-to-one
+            fields: [average_index, average_index_in_latest_prices, average_against_seven_days_before]
+          - join: fct_card_spending
+            alias: card_online
+            label: Online share of card transactions that week
+            sql_on: ${fct_footfall_weeks.week_ending} = ${card_online.spend_date} and ${card_online.series} = 'Online share'
+            relationship: many-to-one
+            fields: [average_online_share]
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series, week_ending]
+    columns:
+      - name: series_group
+        description: Region for a region or country of the UK, Kind of place for town and city centres, retail parks or local centres.
+        config: {meta: {dimension: {label: Split by}}}
+      - name: series
+        description: The region, country or kind of place. UK total is every region together.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Where}}}
+      - name: series_order
+        config: {meta: {dimension: {hidden: true}}}
+      - name: week_ending
+        description: The Sunday the week ends on.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Week ending, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: week_starting
+        config: {meta: {dimension: {label: Week starting, type: date}}}
+      - name: season
+        config: {meta: {dimension: {label: Christmas, format: '0'}}}
+      - name: season_label
+        config: {meta: {dimension: {label: Christmas (label)}}}
+      - name: christmas_week
+        description: Black Friday week (the Monday to Sunday around Black Friday), the last full week before Christmas (ending 18 to 24 December), Christmas and New Year (ending 25 December to 7 January), or another week.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Black Friday week, Last full week before Christmas, Christmas and New Year, Another week]
+        config: {meta: {dimension: {label: Which week}}}
+      - name: is_near_christmas
+        description: True for weeks ending 16 December to 9 January, which are left out when comparing a week with the weeks around it.
+        config: {meta: {dimension: {label: Is near Christmas}}}
+      - name: is_covered_by_card_spending
+        description: True for weeks the Revolut card spending reaches. Card spending is published about a week later than footfall.
+        config: {meta: {dimension: {label: Has card spending}}}
+      - name: is_latest_13_weeks
+        description: True for the 13 newest weeks published, about the last three months.
+        config: {meta: {dimension: {label: Is in the latest 13 weeks}}}
+      - name: weather_region
+        config: {meta: {dimension: {hidden: true}}}
+      - name: index_value
+        description: Shop visits that week, 100 being an average week of 2023.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_footfall:
+                type: average
+                label: Shop visits (2023 = 100)
+                format: '0.0'
+      - name: against_week_before
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_week_before:
+                type: number
+                label: Shop visits, change on the week before
+                sql: avg(${TABLE}.against_week_before) - 1
+                format: '0%'
+      - name: against_last_year
+        description: Shop visits against the same week a year before (52 weeks earlier).
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_last_year:
+                type: number
+                label: Shop visits, change on the year
+                sql: avg(${TABLE}.against_last_year) - 1
+                format: '0%'
+      - name: against_october
+        description: Shop visits against an average October week of the same Christmas.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_october:
+                type: average
+                label: Shop visits against a normal October week
+                format: '0.00"x"'
+      - name: against_neighbouring_weeks
+        description: Shop visits against the average of the five weeks centred on this one, which takes out the season so a week's own events, such as snow, show up.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_against_neighbouring_weeks:
+                type: number
+                label: Shop visits against the weeks around it
+                sql: avg(${TABLE}.against_neighbouring_weeks) - 1
+                format: '0.0%'
+              weeks:
+                type: count
+                label: Weeks

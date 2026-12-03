@@ -1,0 +1,118 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Where the data comes from, its licence, which edition is loaded and when it was last loaded.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: About the data
+ownerEmail: josh@lightdash.com
+slug: about-the-data
+spaceSlug: how-britain-shops-at-christmas
+tabs: []
+tiles:
+- h: 7
+  properties:
+    content: 'Ten sources, all free to reuse.
+
+
+      **Office for National Statistics, Retail Sales Index.** Monthly retail sales for Great Britain by
+      kind of shop, and the share sold online. A weekly job checks for a new release and reloads it. Source:
+      Office for National Statistics, Retail Sales Index. Contains public sector information licensed
+      under the Open Government Licence v3.0.
+
+
+      **Office for National Statistics, UK spending on Revolut debit cards.** Daily card spending per
+      Revolut account since January 2020, by category and by age, as 7-day averages. ONS publishes it
+      about every two weeks and the weekly job reloads it. Revolut customers are younger and more urban
+      than the UK as a whole. Source: Revolut, via Office for National Statistics, UK spending on Revolut
+      debit cards. Contains public sector information licensed under the Open Government Licence v3.0.
+
+
+      **UCI Online Retail II.** Every invoice line of one UK online giftware retailer from 1 December
+      2009 to 9 December 2011. It is loaded once and never changes. Source: Chen, D. (2012). Online Retail
+      II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed under CC BY 4.0.
+
+
+      **Office for National Statistics, UK retail footfall.** Weekly shop visits by region and by kind
+      of place since July 2024, from BT Active Intelligence. Source: BT Active Intelligence, via Office
+      for National Statistics, UK retail footfall. Contains public sector information licensed under the
+      Open Government Licence v3.0.
+
+
+      **Office for National Statistics, consumer price inflation.** Monthly consumer prices (CPI) for
+      all items, food, clothing and household goods, used to state spending after price rises. Source:
+      Office for National Statistics, consumer price inflation. Contains public sector information licensed
+      under the Open Government Licence v3.0.
+
+
+      **Open-Meteo historical weather.** Daily temperature, rain, snow and sunshine since 2020 for twelve
+      cities, one in each region, from the ERA5 reanalysis. Reloaded weekly. Weather data by Open-Meteo.com
+      (https://open-meteo.com/), licensed under CC BY 4.0. Contains modified Copernicus Climate Change
+      Service information.
+
+
+      **GOV.UK bank holidays.** Bank holidays for England and Wales, Scotland and Northern Ireland. gov.uk
+      lists them from 2021. Source: GOV.UK. Contains public sector information licensed under the Open
+      Government Licence v3.0.
+
+
+      **Insolvency Service, company insolvency statistics.** Every company that entered insolvency in
+      England, Wales and Scotland since January 2016, from the record-level file that comes with each
+      monthly release, counted by month, kind of insolvency and industry code. No company names are stored.
+      The weekly job reloads it when a new month is out. Source: Insolvency Service, Company Insolvency
+      Statistics. Contains public sector information licensed under the Open Government Licence v3.0.
+
+
+      **Consumer Data Research Centre, retail centre boundaries, typology and open indicators.** Every
+      retail centre in the UK (2021 boundaries) and, for the 1,245 with at least 50 retail units, the
+      2022 typology, clone town score, e-resilience and catchment deprivation. The files sit behind a
+      free login, so they were downloaded once and are kept in this repository; they do not change. Source:
+      Consumer Data Research Centre (DOI 10.20390/retailcentres2022). The data for this research have
+      been provided by the Consumer Data Research Centre, an ESRC data investment, under project ID CDRC
+      498-01, ES/L011840/1; ES/L011891/1. Contains public sector information licensed under the Open Government
+      Licence v3.0.
+
+
+      **Bank of England, consumer credit.** Monthly credit card and other consumer credit to UK households
+      since 1993: what is owed, and new borrowing less repayments, seasonally adjusted and not. Student
+      loans are left out. The weekly job reloads it when the Bank publishes a new month. Source: Bank
+      of England Database, consumer credit to individuals. Contains public sector information licensed
+      under the Open Government Licence v3.0.
+
+
+      The newer sources are joined to the Revolut card spending by day, week and month. Retail insolvencies
+      join the ONS retail sales in the semantic layer, on the kind of shop and the month, and CDRC''s
+      retail centres join the weekly shop visits on the kind of place and the region, and the Bank of
+      England''s consumer credit joins prices and the ONS retail sales on the month. The gift retailer''s
+      figures are never combined with anything: they are over a decade old and describe one business,
+      not British retail.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: About this project
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 4
+  properties:
+    chartName: Data sources and when they were last loaded
+    chartSlug: data-sources-and-loads
+    hideTitle: false
+    title: Sources, licences and latest loads
+  tabSlug: null
+  tileSlug: data-sources-and-loads
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 7
+verification: null
+version: 1

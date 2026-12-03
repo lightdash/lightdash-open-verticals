@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_company_insolvencies_year
+      value: fct_company_insolvencies_retail_insolvencies
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the year before
+      comparisonSource: previousPeriod
+      label: Retail insolvencies, {fct_company_insolvencies_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#c0392b'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: when-shops-go-bust
+description: 'How many retail companies (industry division 47, every kind of shop and online seller) entered
+  insolvency in the newest year with all twelve months published, against the year before. The line runs
+  from 2016. Companies registered in England, Wales and Scotland, counted as in the Insolvency Service''s
+  official tables, so bulk liquidations are left out. The month is when the insolvency was registered,
+  which can be weeks after the shop stopped trading. Source: Insolvency Service.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_company_insolvencies_year
+  exploreName: fct_company_insolvencies
+  filters:
+    dimensions:
+      and:
+      - id: 393daab4-f5cc-5a3f-b11e-034ee3582dde
+        operator: equals
+        target:
+          fieldId: fct_company_insolvencies_is_complete_year
+        values:
+        - true
+      id: b1284baa-7fc4-5fa7-b8a2-1bda966e6a40
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_company_insolvencies_retail_insolvencies
+  sorts:
+  - descending: true
+    fieldId: fct_company_insolvencies_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Retail insolvencies in the latest complete year
+slug: retail-insolvencies-year-headline
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_company_insolvencies_year
+  - fct_company_insolvencies_retail_insolvencies
+tableName: fct_company_insolvencies
+verification: null
+version: 1

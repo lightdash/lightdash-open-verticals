@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_daily_sales_total_christmas_product_revenue
+      splitBy: fct_daily_sales_year_label
+      x: fct_daily_sales_month_name
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: 2010=2010=#9aa5b1; 2011=2011=#c0392b
+      xCustomOrder: January,February,March,April,May,June,July,August,September,October,November,December
+      xName: Month
+      yName: Christmas product revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: Revenue from Christmas products in each month of 2010 and 2011. They start to sell in July
+  and August, when shops place their first Christmas orders, and peak in November. December 2011 holds
+  only nine days, because the data stops on 9 December 2011. A real UK online giftware retailer, most
+  of whose customers were other businesses. Data from 2009 to 2011, published by the UCI Machine Learning
+  Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_daily_sales_month_name
+  - fct_daily_sales_year_label
+  exploreName: fct_daily_sales
+  filters:
+    dimensions:
+      and:
+      - id: 0ffa0a90-f6f3-526a-95de-7624ab5a7225
+        operator: equals
+        target:
+          fieldId: fct_daily_sales_year
+        values:
+        - 2010
+        - 2011
+      id: fcf705f5-1083-554e-833c-d96c6f4c6661
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_daily_sales_total_christmas_product_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_daily_sales_month_name
+  tableCalculations: []
+  timezone: project_timezone
+name: When Christmas products sell, 2010 against 2011
+slug: christmas-product-revenue-by-month
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_daily_sales_month_name
+  - fct_daily_sales_year_label
+  - fct_daily_sales_total_christmas_product_revenue
+tableName: fct_daily_sales
+verification: null
+version: 1

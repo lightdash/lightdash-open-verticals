@@ -1,0 +1,82 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_footfall_weeks_average_against_last_year
+      m2: dim_retail_centres_average_online_risk
+      x: dim_footfall_places_place
+    optionValues:
+      dualAxis: true
+      legendPosition: top
+      m1Color: '#5b84b1'
+      m1Name: Shop visits, change on the year
+      m2Color: '#c0392b'
+      m2Name: Online risk (right axis)
+      m2Right: true
+      m2Type: line
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      xAxisType: category
+      xName: ''
+      yName: Change on the year
+      yRightName: Online risk, 1 to 100
+  type: data_app_viz
+contentType: chart
+dashboardSlug: britains-high-streets
+description: 'For each kind of place: the change in shop visits on the same weeks a year before, over
+  the latest 13 weeks (bars), and the average online risk of CDRC''s centres of that kind (line, right
+  axis). Retail parks have the lowest online risk, yet they are the kind of place losing visitors fastest;
+  town and city centres are holding level. The two sources are joined in the semantic layer on the kind
+  of place. Shop visits come from BT Active Intelligence, via the Office for National Statistics: counts
+  of mobile phones near shopping places, leaving out people who live there, as an index where 100 is an
+  average week of 2023. Weeks run Monday to Sunday. Online risk is CDRC''s e-resilience index, 1 to 100,
+  which combines supply vulnerability (how much of what the centre offers is easy to buy online) and online
+  exposure (how much the people living nearby shop online). Despite its name, a higher score means more
+  at risk. Retail centres are drawn by the Consumer Data Research Centre (CDRC): its 2021 boundaries for
+  every cluster of shops in the UK, and its 2022 indicators for the 1,245 centres with at least 50 retail
+  units. The data for this research have been provided by the Consumer Data Research Centre, an ESRC data
+  investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Open Government Licence v3.0.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - dim_footfall_places_place
+  exploreName: dim_footfall_places
+  filters:
+    dimensions:
+      and:
+      - id: b616aa32-f3a6-5bd9-9c5f-b6ff0c5461e8
+        operator: equals
+        target:
+          fieldId: dim_footfall_places_place_group
+        values:
+        - Kind of place
+      - id: a6a8c5e7-dabe-59b0-9c26-f3b8a5d95adf
+        operator: equals
+        target:
+          fieldId: fct_footfall_weeks_is_latest_13_weeks
+        values:
+        - true
+      id: 736b0c57-f1a5-5284-a40d-c6c0cfed667a
+  limit: 10
+  metricOverrides: {}
+  metrics:
+  - fct_footfall_weeks_average_against_last_year
+  - dim_retail_centres_average_online_risk
+  sorts:
+  - descending: false
+    fieldId: dim_footfall_places_place
+  tableCalculations: []
+  timezone: project_timezone
+name: Retail parks are losing visitors, though they are the least exposed to online shopping
+slug: visits-against-online-risk-by-kind-of-place
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - dim_footfall_places_place
+  - fct_footfall_weeks_average_against_last_year
+  - dim_retail_centres_average_online_risk
+tableName: dim_footfall_places
+verification: null
+version: 1

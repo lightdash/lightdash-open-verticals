@@ -1,0 +1,63 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_internet_sales_average_online_share
+      x: fct_internet_sales_sector
+    optionValues:
+      m1Color: '#1e7b4f'
+      m1Name: Bought online
+      orientation: horizontal
+      seriesType: bar
+      showDataLabels: true
+      showLegend: false
+      xName: ''
+      yName: Share of sales made online
+  type: data_app_viz
+contentType: chart
+dashboardSlug: how-britain-shops-at-christmas
+description: The share of each kind of retailer's sales made online in the newest month published, in
+  Great Britain. Online and mail order retailers have no shops, so nearly all their sales are online.
+  Food shops sell the least online. Office for National Statistics figures for Great Britain, in pounds
+  of the day and not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_internet_sales_sector
+  exploreName: fct_internet_sales
+  filters:
+    dimensions:
+      and:
+      - id: bc65e859-6423-5fe6-82e3-692700f302a1
+        operator: equals
+        target:
+          fieldId: fct_internet_sales_is_latest_month
+        values:
+        - true
+      - id: b38fbd60-d644-509b-882c-025d288b8313
+        operator: notEquals
+        target:
+          fieldId: fct_internet_sales_sector
+        values:
+        - All retailing
+      id: 9ea92a29-5457-57ef-bbad-a58d6d06faa0
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_internet_sales_average_online_share
+  sorts:
+  - descending: true
+    fieldId: fct_internet_sales_average_online_share
+  tableCalculations: []
+  timezone: project_timezone
+name: Share of sales made online by kind of shop, latest month
+slug: online-share-by-sector
+spaceSlug: how-britain-shops-at-christmas
+tableConfig:
+  columnOrder:
+  - fct_internet_sales_sector
+  - fct_internet_sales_average_online_share
+tableName: fct_internet_sales
+verification: null
+version: 1

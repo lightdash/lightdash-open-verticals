@@ -1,0 +1,74 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_orders_year
+      value: fct_orders_median_order_value
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the same weeks of 2010
+      comparisonSource: previousPeriod
+      label: Typical order, 3 September to 9 December {fct_orders_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: 'The middle order by value from 3 September to 9 December 2011: half of orders were worth
+  more and half were worth less. The comparison is with the same weeks of 2010. Orders are large because
+  most customers were shops and other businesses buying stock. A real UK online giftware retailer, most
+  of whose customers were other businesses. Data from 2009 to 2011, published by the UCI Machine Learning
+  Repository.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_orders_year
+  exploreName: fct_orders
+  filters:
+    dimensions:
+      and:
+      - id: 432cd201-001f-5e63-a119-49a00dfe20d0
+        operator: equals
+        target:
+          fieldId: fct_orders_is_run_up
+        values:
+        - true
+      - id: 47c52d64-7d8a-5dad-86d9-d42ad573670f
+        operator: equals
+        target:
+          fieldId: fct_orders_year
+        values:
+        - 2010
+        - 2011
+      - id: 3122a3cd-5ca2-59bb-9b82-7f9dc4796732
+        operator: equals
+        target:
+          fieldId: fct_orders_order_type
+        values:
+        - Sale
+      id: bd4c88a3-609b-5398-ba43-4a5a73c48c38
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_orders_median_order_value
+  sorts:
+  - descending: true
+    fieldId: fct_orders_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Typical order value in the 14 weeks before Christmas 2011
+slug: run-up-order-value-headline
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_orders_year
+  - fct_orders_median_order_value
+tableName: fct_orders
+verification: null
+version: 1

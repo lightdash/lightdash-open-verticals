@@ -1,0 +1,587 @@
+version: 2
+
+models:
+  - name: fct_order_lines
+    description: Every invoice line of a real UK online giftware retailer from 1 December 2009 to 9 December 2011, published by the UCI Machine Learning Repository. Most of its customers were other businesses buying in bulk. The figures are over a decade old and say nothing about retail today.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer order lines (2009 to 2011)
+        joins:
+          - join: dim_products
+            sql_on: ${fct_order_lines.stock_code} = ${dim_products.stock_code}
+            relationship: many-to-one
+          - join: dim_customers
+            sql_on: ${fct_order_lines.customer_id} = ${dim_customers.customer_id}
+            relationship: many-to-one
+    columns:
+      - name: line_id
+        description: The publisher's sheet (a or b) and the row number within it.
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: invoice
+        description: Invoice number. One invoice is one order. A number starting with C is a cancellation.
+        data_tests: [not_null]
+        config:
+          meta:
+            dimension: {label: Invoice}
+            metrics:
+              orders:
+                type: count_distinct
+                label: Orders
+                description: Number of invoices with at least one product sold on them. Cancellations are left out.
+                format: '#,##0'
+                filters:
+                  - is_sale: true
+      - name: invoice_at
+        description: Date and time the invoice was raised.
+        config: {meta: {dimension: {label: Invoice time, type: timestamp, time_intervals: [RAW, DAY, WEEK, MONTH, YEAR]}}}
+      - name: invoice_date
+        description: Day the invoice was raised. The retailer did not trade on Saturdays.
+        config: {meta: {dimension: {label: Invoice date, type: date, time_intervals: [DAY, WEEK, MONTH, YEAR]}}}
+      - name: year
+        description: Calendar year of the invoice, 2009 to 2011. 2009 holds December only and 2011 stops on 9 December.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: stock_code
+        description: The retailer's code for the product.
+        config: {meta: {dimension: {label: Stock code}}}
+      - name: description
+        description: Product description as it appeared on the invoice.
+        config: {meta: {dimension: {label: Product}}}
+      - name: quantity
+        description: Units on the line. Negative on a cancellation.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              units_sold:
+                type: sum
+                label: Units sold
+                description: Units of products sold. Cancellations are left out.
+                format: '#,##0'
+                filters:
+                  - is_sale: true
+      - name: unit_price_gbp
+        description: Price of one unit in pounds.
+        config: {meta: {dimension: {label: Unit price, format: '[$£]#,##0.00'}}}
+      - name: line_value_gbp
+        description: Units times unit price, in pounds. Negative on a cancellation.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              revenue:
+                type: sum
+                label: Revenue
+                description: Value of products sold, in pounds, before any later cancellations. Postage, fees and sales cancelled the same day are left out.
+                format: '[$£]#,##0'
+                filters:
+                  - is_sale: true
+              christmas_product_revenue:
+                type: sum
+                label: Christmas product revenue
+                description: Value of Christmas products sold, in pounds. A Christmas product is one whose description names Christmas, advent, Santa, reindeer, snowmen, baubles and the like.
+                format: '[$£]#,##0'
+                filters:
+                  - is_sale: true
+                  - is_christmas_product: true
+              cancelled_value:
+                type: number
+                sql: -1 * sum(if(${TABLE}.is_cancelled_product, ${TABLE}.line_value_gbp, 0))
+                label: Cancelled value
+                description: Value of products on cancellation invoices, in pounds, counted on the day of the cancellation. A sale cancelled the same day is treated as a mistake and left out.
+                format: '[$£]#,##0'
+      - name: customer_id
+        description: The retailer's id for the customer. Missing on about a quarter of lines, which were sold without an account.
+        config:
+          meta:
+            dimension: {label: Customer id}
+            metrics:
+              customers:
+                type: count_distinct
+                label: Customers
+                description: Number of different customers who bought. Sales with no customer id are not counted.
+                format: '#,##0'
+                filters:
+                  - is_sale: true
+      - name: country
+        description: Country the customer is in.
+        config: {meta: {dimension: {label: Country}}}
+      - name: is_uk
+        description: True when the customer is in the United Kingdom.
+        config: {meta: {dimension: {label: Is in the UK}}}
+      - name: is_cancellation
+        description: True when the line is on a cancellation invoice.
+        config: {meta: {dimension: {label: Is a cancellation}}}
+      - name: is_product
+        description: False for postage, carriage, fees, manual adjustments, samples, gift vouchers and test rows.
+        config: {meta: {dimension: {label: Is a product}}}
+      - name: is_cancelled_same_day
+        description: True for a sale that the same customer cancelled the same day, for the same product, quantity and price, and for the cancellation that undid it. These are treated as mistakes, not trade, and count as neither. Two of them are larger than any real day's sales.
+        config: {meta: {dimension: {label: Was cancelled the same day}}}
+      - name: is_sale
+        description: True for a product sold, at a price above zero, that was not cancelled the same day. Revenue, orders and units count these lines only.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Is a sale}}}
+      - name: is_cancelled_product
+        description: True for a product on a cancellation invoice, unless it undid a sale made the same day.
+        config: {meta: {dimension: {label: Is a cancelled product}}}
+      - name: is_christmas_product
+        description: True when the description names Christmas, advent, Santa, reindeer, snowmen, snowflakes, baubles, mistletoe, wreaths or stockings.
+        config: {meta: {dimension: {label: Is a Christmas product}}}
+      - name: days_to_christmas
+        description: Days from the invoice to 25 December of the same year.
+        config: {meta: {dimension: {label: Days to Christmas, format: '0'}}}
+
+  - name: fct_orders
+    description: Orders placed with a real UK online giftware retailer from December 2009 to 9 December 2011, one row per invoice. Sales and cancellations are separate invoices. Most customers were other businesses, so a typical order is about 150 items. The figures are over a decade old.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer orders (2009 to 2011)
+        joins:
+          - join: dim_customers
+            sql_on: ${fct_orders.customer_id} = ${dim_customers.customer_id}
+            relationship: many-to-one
+    columns:
+      - name: invoice
+        description: Invoice number. A number starting with C is a cancellation.
+        data_tests: [not_null, unique]
+        config:
+          meta:
+            dimension: {label: Invoice}
+            metrics:
+              order_count:
+                type: count_distinct
+                label: Orders
+                description: Number of invoices. Filter order type to Sale to leave cancellations out.
+                format: '#,##0'
+      - name: invoice_at
+        description: Date and time the invoice was raised.
+        config: {meta: {dimension: {label: Invoice time, type: timestamp, time_intervals: [RAW, DAY, WEEK, MONTH, YEAR]}}}
+      - name: invoice_date
+        description: Day the invoice was raised.
+        config: {meta: {dimension: {label: Invoice date, type: date, time_intervals: [DAY, WEEK, MONTH, YEAR]}}}
+      - name: year
+        description: Calendar year of the invoice, 2009 to 2011. 2009 holds December only and 2011 stops on 9 December.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: month_name
+        description: Month name of the invoice.
+        config: {meta: {dimension: {label: Month name}}}
+      - name: month_of_year
+        description: Month number of the invoice, 1 to 12.
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: customer_id
+        description: The retailer's id for the customer. Missing when the order was placed without an account.
+        config: {meta: {dimension: {label: Customer id}}}
+      - name: country
+        description: Country the customer is in.
+        config: {meta: {dimension: {label: Country}}}
+      - name: is_cancellation
+        description: True for a cancellation invoice.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: order_type
+        description: Sale or Cancellation.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Sale, Cancellation]
+        config: {meta: {dimension: {label: Order type}}}
+      - name: lines
+        description: Number of product lines on the invoice.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              average_lines:
+                type: average
+                label: Average products per order
+                description: Average number of different product lines on an order.
+                format: '#,##0.0'
+      - name: units
+        description: Units on the invoice, as a positive number.
+        config:
+          meta:
+            dimension: {label: Units on the order, format: '#,##0'}
+            metrics:
+              average_basket_units:
+                type: average
+                label: Average items per order
+                description: Average number of items on an order.
+                format: '#,##0'
+              median_basket_units:
+                type: median
+                label: Typical items per order
+                description: The middle order by number of items. Half of orders are bigger and half are smaller.
+                format: '#,##0'
+      - name: order_value_gbp
+        description: Value of the products on the invoice in pounds, as a positive number. Postage and fees are left out.
+        config:
+          meta:
+            dimension: {label: Order value, format: '[$£]#,##0.00'}
+            metrics:
+              order_value:
+                type: sum
+                label: Order value
+                description: Value of the products on the orders in view, in pounds.
+                format: '[$£]#,##0'
+              average_order_value:
+                type: average
+                label: Average order value
+                description: Average value of the products on an order, in pounds.
+                format: '[$£]#,##0'
+              median_order_value:
+                type: median
+                label: Typical order value
+                description: The middle order by value. Half of orders are worth more and half are worth less.
+                format: '[$£]#,##0'
+      - name: is_bulk_order
+        description: True for an order of 200 items or more.
+        config: {meta: {dimension: {label: Is a bulk order}}}
+      - name: is_peak_season
+        description: True for an invoice raised from October to December.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: time_of_year
+        description: October to December, the peak season, or January to September.
+        config: {meta: {dimension: {label: Time of year}}}
+      - name: days_to_christmas
+        description: Days from the invoice to 25 December of the same year.
+        config: {meta: {dimension: {label: Days to Christmas, format: '0'}}}
+      - name: is_run_up
+        description: True from 3 September to 9 December, the 14 weeks before Christmas that both 2010 and 2011 cover in full. The data stops on 9 December 2011.
+        config: {meta: {dimension: {label: Is in the run-up to Christmas}}}
+      - name: run_up_week
+        description: Week of the run-up to Christmas. Week 1 starts on 3 September and week 14 ends on 9 December. Empty outside those weeks.
+        config: {meta: {dimension: {label: Week of the run-up, format: '0'}}}
+
+  - name: fct_daily_sales
+    description: Daily sales of a real UK online giftware retailer from December 2009 to 9 December 2011, split by kind of customer. It did not trade on Saturdays. The figures are over a decade old.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer daily sales (2009 to 2011)
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [invoice_date, customer_type]
+    columns:
+      - name: invoice_date
+        description: The trading day.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Date, type: date, time_intervals: [DAY, WEEK, MONTH, YEAR]}}}
+      - name: customer_type
+        description: Bulk buyer (a customer whose typical order is 200 items or more), Smaller buyer, or No customer id for sales made without an account.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Bulk buyer, Smaller buyer, No customer id]
+        config: {meta: {dimension: {label: Kind of customer}}}
+      - name: year
+        description: Calendar year, 2009 to 2011.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: year_label
+        description: Calendar year as text, for splitting a chart into one line per year.
+        config: {meta: {dimension: {label: Year (text)}}}
+      - name: month_of_year
+        description: Month number, 1 to 12.
+        config: {meta: {dimension: {label: Month number, format: '0'}}}
+      - name: month_name
+        description: Month name.
+        config: {meta: {dimension: {label: Month name}}}
+      - name: day_name
+        description: Day of the week.
+        config: {meta: {dimension: {label: Day of the week}}}
+      - name: days_to_christmas
+        description: Days from the trading day to 25 December of the same year.
+        config: {meta: {dimension: {label: Days to Christmas, format: '0'}}}
+      - name: is_run_up
+        description: True from 3 September to 9 December, the 14 weeks before Christmas that both 2010 and 2011 cover in full. The data stops on 9 December 2011.
+        config: {meta: {dimension: {label: Is in the run-up to Christmas}}}
+      - name: run_up_week
+        description: Week of the run-up to Christmas. Week 1 starts on 3 September and week 14 ends on 9 December. Empty outside those weeks.
+        config: {meta: {dimension: {label: Week of the run-up, format: '0'}}}
+      - name: orders
+        description: Orders with at least one product sold.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_orders:
+                type: sum
+                label: Orders
+                description: Number of orders with at least one product sold. Cancellations are left out.
+                format: '#,##0'
+      - name: revenue_gbp
+        description: Value of products sold in pounds, before later cancellations.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Value of products sold, in pounds, before any later cancellations. Postage, fees and sales cancelled the same day are left out.
+                format: '[$£]#,##0'
+      - name: units
+        description: Units of products sold.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_units:
+                type: sum
+                label: Units sold
+                description: Units of products sold. Cancellations are left out.
+                format: '#,##0'
+      - name: christmas_product_revenue_gbp
+        description: Value of Christmas products sold in pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_christmas_product_revenue:
+                type: sum
+                label: Christmas product revenue
+                description: Value of Christmas products sold, in pounds. A Christmas product is one whose description names Christmas, advent, Santa, reindeer, snowmen, baubles and the like.
+                format: '[$£]#,##0'
+              christmas_product_share:
+                type: number
+                sql: safe_divide(sum(${TABLE}.christmas_product_revenue_gbp), sum(${TABLE}.revenue_gbp))
+                label: Christmas products as a share of revenue
+                description: Share of revenue that came from Christmas products.
+                format: '0.0%'
+              christmas_product_share_points:
+                type: number
+                sql: safe_divide(sum(${TABLE}.christmas_product_revenue_gbp), sum(${TABLE}.revenue_gbp)) * 100
+                label: Christmas products as a share of revenue (points)
+                description: The same share as a plain number, where 10.8 means 10.8%. Use it when comparing two periods, so the difference reads in percentage points.
+                format: '0.0"%"'
+      - name: cancelled_value_gbp
+        description: Value of products on cancellation invoices raised that day, in pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_cancelled_value:
+                type: sum
+                label: Cancelled value
+                description: Value of products on cancellation invoices, in pounds, counted on the day of the cancellation. A sale cancelled the same day is treated as a mistake and left out.
+                format: '[$£]#,##0'
+              cancellation_rate:
+                type: number
+                sql: safe_divide(sum(${TABLE}.cancelled_value_gbp), sum(${TABLE}.revenue_gbp))
+                label: Cancelled value as a share of revenue
+                description: Value cancelled in the period divided by revenue in the same period. A cancellation counts when it was raised, which can be weeks after the sale.
+                format: '0.0%'
+
+  - name: dim_customers
+    description: Customers of a real UK online giftware retailer who had an account and bought at least once between December 2009 and 9 December 2011. Sales made without an account are not here. The figures are over a decade old.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer customers (2009 to 2011)
+    columns:
+      - name: customer_id
+        description: The retailer's id for the customer.
+        data_tests: [not_null, unique]
+        config:
+          meta:
+            dimension: {label: Customer id}
+            metrics:
+              customer_count:
+                type: count_distinct
+                label: Customers
+                description: Number of customers.
+                format: '#,##0'
+      - name: country
+        description: Country the customer is in.
+        config: {meta: {dimension: {label: Country}}}
+      - name: first_order_date
+        description: Day of the customer's first sale in the data.
+        config: {meta: {dimension: {label: First order, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: last_order_date
+        description: Day of the customer's last sale in the data.
+        config: {meta: {dimension: {label: Last order, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: orders
+        description: Number of sale orders the customer placed.
+        config:
+          meta:
+            dimension: {label: Orders placed, format: '#,##0'}
+            metrics:
+              average_orders_per_customer:
+                type: average
+                label: Average orders per customer
+                description: Average number of orders a customer placed over the two years.
+                format: '#,##0.0'
+      - name: spend_gbp
+        description: Value of products the customer bought, in pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_spend:
+                type: sum
+                label: Customer spend
+                description: Value of products bought by the customers in view, in pounds.
+                format: '[$£]#,##0'
+      - name: typical_order_units
+        description: The customer's middle order by number of items.
+        config: {meta: {dimension: {label: Typical items per order, format: '#,##0'}}}
+      - name: customer_type
+        description: Bulk buyer when the customer's typical order is 200 items or more, otherwise Smaller buyer. The retailer did not record which customers were businesses, so order size stands in for it.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Bulk buyer, Smaller buyer]
+        config: {meta: {dimension: {label: Kind of customer}}}
+      - name: is_christmas_only
+        description: True when every order the customer placed was between October and December.
+        config: {meta: {dimension: {label: Only bought in October to December}}}
+      - name: bought_for_christmas_2010
+        description: True when the customer bought between October and December 2010.
+        config: {meta: {dimension: {label: Bought for Christmas 2010}}}
+      - name: was_new_for_christmas_2010
+        description: True when the customer's first order was between October and December 2010.
+        config: {meta: {dimension: {label: First bought for Christmas 2010}}}
+      - name: came_back_in_2011
+        description: True when the customer bought again at any time in 2011, up to 9 December.
+        config:
+          meta:
+            dimension: {label: Came back in 2011}
+            metrics:
+              share_came_back_in_2011:
+                type: number
+                sql: safe_divide(countif(${TABLE}.came_back_in_2011), count(*))
+                label: Share who came back in 2011
+                description: Share of the customers in view who bought again at any time in 2011, up to 9 December.
+                format: '0%'
+      - name: came_back_for_christmas_2011
+        description: True when the customer bought again between October and 9 December 2011.
+        config:
+          meta:
+            dimension: {label: Came back for Christmas 2011}
+            metrics:
+              share_came_back_for_christmas_2011:
+                type: number
+                sql: safe_divide(countif(${TABLE}.came_back_for_christmas_2011), count(*))
+                label: Share who came back for Christmas 2011
+                description: Share of the customers in view who bought again between October and 9 December 2011.
+                format: '0%'
+
+  - name: dim_products
+    description: Products sold by a real UK online giftware retailer between December 2009 and 9 December 2011, one row per stock code.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer products (2009 to 2011)
+    columns:
+      - name: stock_code
+        description: The retailer's code for the product.
+        data_tests: [not_null, unique]
+        config:
+          meta:
+            dimension: {label: Stock code}
+            metrics:
+              product_count:
+                type: count_distinct
+                label: Products
+                description: Number of different products.
+                format: '#,##0'
+      - name: description
+        description: The description the product carried most recently.
+        config: {meta: {dimension: {label: Product}}}
+      - name: is_christmas_product
+        description: True when the description names Christmas, advent, Santa, reindeer, snowmen, snowflakes, baubles, mistletoe, wreaths or stockings.
+        config: {meta: {dimension: {label: Is a Christmas product}}}
+      - name: first_sold_date
+        description: Day the product was first sold in the data.
+        config: {meta: {dimension: {label: First sold, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: last_sold_date
+        description: Day the product was last sold in the data.
+        config: {meta: {dimension: {label: Last sold, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: peak_month_of_year
+        description: Month number in which the product earned the most, 1 to 12.
+        config: {meta: {dimension: {label: Best month, format: '0'}}}
+      - name: units_sold
+        description: Units sold over the two years.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: revenue_gbp
+        description: Value sold over the two years, in pounds.
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: fct_product_run_up
+    description: How each Christmas product of a real UK online giftware retailer sold in each week of the run-up to Christmas, in 2010 and 2011. Week 1 starts on 3 September and week 14 ends on 9 December. The figures are over a decade old.
+    config:
+      meta:
+        spotlight:
+          categories: [gift_retailer]
+        label: Gift retailer Christmas products by week (2010 and 2011)
+    columns:
+      - name: product_week_id
+        description: Stock code, year and week joined.
+        data_tests: [not_null, unique]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: stock_code
+        description: The retailer's code for the product.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Stock code}}}
+      - name: description
+        description: The product's name as the retailer wrote it most recently.
+        config: {meta: {dimension: {label: Product}}}
+      - name: year
+        description: The season, 2010 or 2011.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+      - name: run_up_week
+        description: Week of the run-up to Christmas, from 1 (starting 3 September) to 14 (ending 9 December).
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Week of the run-up}}}
+      - name: units
+        description: Units of the product sold that week.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_units:
+                type: sum
+                label: Units sold
+                description: Units of the product sold. Sales cancelled the same day are left out.
+                format: '#,##0'
+      - name: revenue_gbp
+        description: Value of the product sold that week, in pounds.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Value of the product sold, in pounds, before any later cancellations.
+                format: '[$£]#,##0'
+      - name: orders
+        description: Orders that included the product that week.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_orders:
+                type: sum
+                label: Orders
+                description: Orders that included the product. An order with two products counts once for each.
+                format: '#,##0'
+      - name: first_time_buyers
+        description: Customers with an account who bought the product for the first time that season in this week.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_first_time_buyers:
+                type: sum
+                label: Customers buying it for the first time that season
+                description: Customers with an account whose first order of the product in that season fell in the week. Added up across the weeks, it is the number of customers who bought the product that season.
+                format: '#,##0'

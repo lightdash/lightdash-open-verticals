@@ -1,0 +1,12 @@
+codeVersion: 1
+projectUuid: 379b9052-a427-4319-84ba-482ef45886b2
+slug: christmas-order-book
+version: 1
+name: The Christmas order book
+description: Pick a Christmas product, choose the week you would order it, and
+  see how much of the season you would have caught. Built on a real gift
+  retailer's orders from 2010 and 2011.
+template: null
+downloadedAt: 2026-12-02T12:53:08.422Z
+spaceSlug: inside-a-gift-retailers-peak-season
+scaffoldingVersion: 3.240.5

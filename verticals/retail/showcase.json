@@ -1,0 +1,23 @@
+{
+  "adopted": "Built before the showcase factory; only `showcase.py token` and `pending` apply.",
+  "api_keys": [],
+  "chart_types_service_account": {
+    "expires_at": "2027-12-03T11:18:30.000Z",
+    "uuid": "163e2fc7-e2fe-431e-9ef9-92f831f2ce05"
+  },
+  "cron": "15 15 * * 1",
+  "dataset": "lightdash_demo_retail",
+  "github": "lightdash/lightdash-demo-retail",
+  "lightdash_project_uuid": "379b9052-a427-4319-84ba-482ef45886b2",
+  "lightdash_service_account": {
+    "expires_at": "2027-12-03T10:10:03.000Z",
+    "uuid": "e65bfd1e-e569-489d-ab3f-261b9b916209"
+  },
+  "lightdash_url": "https://analytics.lightdash.cloud",
+  "name": "retail",
+  "pending": {},
+  "repo": "lightdash-demo-retail",
+  "service_account": "lightdash-demo-retail@lightdash-analytics.iam.gserviceaccount.com",
+  "slug": "retail",
+  "title": "UK Retail"
+}

@@ -1,0 +1,12 @@
+codeVersion: 1
+projectUuid: 379b9052-a427-4319-84ba-482ef45886b2
+slug: christmas-countdown
+version: 1
+name: The Christmas countdown
+description: Pick something people spend on and scrub from November to January
+  to see how this Christmas compares with every Christmas since 2020. Built on
+  daily Revolut card spending published by ONS.
+template: null
+downloadedAt: 2026-12-02T15:51:47.529Z
+spaceSlug: how-britain-shops-at-christmas
+scaffoldingVersion: 3.240.5

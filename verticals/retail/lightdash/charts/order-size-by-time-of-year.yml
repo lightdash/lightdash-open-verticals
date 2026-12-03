@@ -1,0 +1,65 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_orders_median_order_value
+      splitBy: dim_customers_customer_type
+      x: fct_orders_time_of_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showDataLabels: true
+      showLegend: true
+      splitColorGroups: Bulk buyer=bulk=#5b84b1; Smaller buyer=smaller=#d4a017
+      xName: ''
+      yName: Typical order value
+  type: data_app_viz
+contentType: chart
+dashboardSlug: a-gift-retailers-peak-season
+description: The middle order by value, for orders placed from October to December against the rest of
+  the year, split by kind of customer. A bulk buyer is a customer whose typical order is 200 items or
+  more. Orders with no customer id are left out. Covers December 2009 to 9 December 2011. A real UK online
+  giftware retailer, most of whose customers were other businesses. Data from 2009 to 2011, published
+  by the UCI Machine Learning Repository.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_orders_time_of_year
+  - dim_customers_customer_type
+  exploreName: fct_orders
+  filters:
+    dimensions:
+      and:
+      - id: 17bcb31a-2a7e-54b3-9045-fd55f7a091e3
+        operator: equals
+        target:
+          fieldId: fct_orders_order_type
+        values:
+        - Sale
+      - id: 952e0790-9db8-5b1a-b760-c603038f9556
+        operator: notNull
+        target:
+          fieldId: dim_customers_customer_type
+        values: []
+      id: 9b81eac7-01c7-5c71-971e-25c9dda04239
+  limit: 20
+  metricOverrides: {}
+  metrics:
+  - fct_orders_median_order_value
+  sorts:
+  - descending: false
+    fieldId: fct_orders_time_of_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Typical order value by time of year and kind of customer, 2009 to 2011
+slug: order-size-by-time-of-year
+spaceSlug: inside-a-gift-retailers-peak-season
+tableConfig:
+  columnOrder:
+  - fct_orders_time_of_year
+  - dim_customers_customer_type
+  - fct_orders_median_order_value
+tableName: fct_orders
+verification: null
+version: 1

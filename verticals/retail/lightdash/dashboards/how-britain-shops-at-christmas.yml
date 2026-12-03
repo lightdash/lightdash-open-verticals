@@ -1,0 +1,255 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: How much busier the Christmas weeks are in British shops, which kinds of shop depend on them,
+  how Black Friday has moved spending into November, and how much is bought online. ONS retail sales,
+  updated monthly.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: How Britain shops at Christmas
+ownerEmail: josh@lightdash.com
+slug: how-britain-shops-at-christmas
+spaceSlug: how-britain-shops-at-christmas
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'December is still the biggest month in British shops, but its lead is shrinking. This page
+      shows how much busier the Christmas weeks are than the rest of the year, which kinds of shop depend
+      on them, how Black Friday has pulled spending into November, and how much is now bought online.
+
+
+      Most charts use the Office for National Statistics'' retail sales for Great Britain, updated each
+      month. ONS reporting months are four or five weeks long, so those charts compare **an average week**
+      in each month, not the month''s total. The Christmas countdown uses daily card spending from Revolut,
+      published by ONS about every two weeks.
+
+
+      [How Britain shops at Christmas](../how-britain-shops-at-christmas/view) · [What moves Christmas
+      shopping](../what-moves-christmas-shopping/view) · [Inside a gift retailer''s peak season](../a-gift-retailers-peak-season/view)
+      · [When shops go bust](../when-shops-go-bust/view) · [Britain''s high streets](../britains-high-streets/view)
+      · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: How Britain shops at Christmas
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: How much busier a December week is than a typical week
+    chartSlug: december-uplift-headline
+    hideTitle: false
+    title: A December week against a typical week
+  tabSlug: null
+  tileSlug: december-uplift-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: How much busier a November week is than a typical week
+    chartSlug: november-uplift-headline
+    hideTitle: false
+    title: A November week against a typical week
+  tabSlug: null
+  tileSlug: november-uplift-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: What shops take in an average week, latest month
+    chartSlug: weekly-sales-headline
+    hideTitle: false
+    title: Average weekly sales
+  tabSlug: null
+  tileSlug: weekly-sales-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: Share of retail sales made online, latest month
+    chartSlug: online-share-headline
+    hideTitle: false
+    title: Bought online
+  tabSlug: null
+  tileSlug: online-share-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: How big is Christmas?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: How a week in each month compares with a typical week, four years apart
+    chartSlug: shape-of-the-year
+    hideTitle: false
+    title: How a week in each month compares with a typical week, four years apart
+  tabSlug: null
+  tileSlug: shape-of-the-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+- h: 9
+  properties:
+    chartName: November is catching December up, each year since 1986
+    chartSlug: november-and-december-since-1986
+    hideTitle: false
+    title: November is catching December up, each year since 1986
+  tabSlug: null
+  tileSlug: november-and-december-since-1986
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: Which shops depend on it?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 28
+- h: 12
+  properties:
+    chartName: Which kinds of shop depend on December most
+    chartSlug: december-uplift-by-sector
+    hideTitle: false
+    title: Which kinds of shop depend on December most
+  tabSlug: null
+  tileSlug: december-uplift-by-sector
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 29
+- h: 12
+  properties:
+    chartName: Where November now beats December, by kind of shop
+    chartSlug: november-against-december-by-sector
+    hideTitle: false
+    title: Where November now beats December
+  tabSlug: null
+  tileSlug: november-against-december-by-sector
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 29
+- h: 9
+  properties:
+    chartName: 'Electrical shops: Black Friday now rivals Christmas'
+    chartSlug: electrical-shops-november-and-december
+    hideTitle: false
+    title: 'Electrical shops: Black Friday now rivals Christmas'
+  tabSlug: null
+  tileSlug: electrical-shops-november-and-december
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 41
+- h: 1
+  properties:
+    showDivider: false
+    text: 'Try it: how is this Christmas going?'
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 50
+- h: 26
+  properties:
+    appSlug: christmas-countdown
+    hideTitle: true
+    title: The Christmas countdown
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 51
+- h: 9
+  properties:
+    chartName: 'Shopping: Black Friday week against the week before Christmas, each year'
+    chartSlug: shopping-black-friday-against-christmas
+    hideTitle: false
+    title: 'Shopping: Black Friday week has caught up with the week before Christmas'
+  tabSlug: null
+  tileSlug: shopping-black-friday-against-christmas
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 77
+- h: 1
+  properties:
+    showDivider: false
+    text: How is this year going?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 86
+- h: 9
+  properties:
+    chartName: Average weekly sales by month, each year since 2022
+    chartSlug: this-year-so-far
+    hideTitle: false
+    title: Average weekly sales by month, each year since 2022
+  tabSlug: null
+  tileSlug: this-year-so-far
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 87
+- h: 1
+  properties:
+    showDivider: false
+    text: How much is bought online?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 96
+- h: 9
+  properties:
+    chartName: Share of retail sales made online, each month since 2006
+    chartSlug: online-share-by-month
+    hideTitle: false
+    title: Share of retail sales made online, each month since 2006
+  tabSlug: null
+  tileSlug: online-share-by-month
+  type: saved_chart
+  w: 22
+  x: 0
+  y: 97
+- h: 9
+  properties:
+    chartName: Share of sales made online by kind of shop, latest month
+    chartSlug: online-share-by-sector
+    hideTitle: false
+    title: Share of sales made online by kind of shop
+  tabSlug: null
+  tileSlug: online-share-by-sector
+  type: saved_chart
+  w: 14
+  x: 22
+  y: 97
+verification: null
+verified: true
+version: 1

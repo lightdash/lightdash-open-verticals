@@ -1,0 +1,134 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: ons_retail_sales
+    name: Retail Sales Index time series
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/businessindustryandtrade/retailindustry/datasets/retailsales
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Office for National Statistics, Retail Sales Index. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [ons_series_values]
+    module: loaders.sources.ons_retail_sales
+    stage: 1
+
+  - id: ons_retail_pounds
+    name: Retail sales pounds data
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/businessindustryandtrade/retailindustry/datasets/poundsdatatotalretailsales
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Office for National Statistics, Retail Sales Index pounds data. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [ons_pounds_values]
+    module: loaders.sources.ons_retail_pounds
+    stage: 1
+
+  - id: ons_revolut_spending
+    name: UK spending on Revolut debit cards
+    publisher: Office for National Statistics (data from Revolut)
+    url: https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/revolutspendingondebitcards
+    cadence: fortnightly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Revolut, via Office for National Statistics, UK spending on Revolut debit cards. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [revolut_spending_values]
+    module: loaders.sources.ons_revolut_spending
+    stage: 1
+
+  - id: ons_retail_footfall
+    name: UK retail footfall
+    publisher: Office for National Statistics (data from BT Active Intelligence)
+    url: https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/ukretailfootfall
+    cadence: weekly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: BT Active Intelligence, via Office for National Statistics, UK retail footfall. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [footfall_values]
+    module: loaders.sources.ons_retail_footfall
+    stage: 1
+
+  - id: ons_consumer_prices
+    name: Consumer price inflation (CPI)
+    publisher: Office for National Statistics
+    url: https://www.ons.gov.uk/economy/inflationandpriceindices/timeseries/d7bt/mm23
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Office for National Statistics, consumer price inflation. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [cpi_values]
+    module: loaders.sources.ons_consumer_prices
+    stage: 1
+
+  - id: open_meteo_weather
+    name: Historical weather
+    publisher: Open-Meteo (ERA5 reanalysis from the Copernicus Climate Change Service)
+    url: https://open-meteo.com/en/docs/historical-weather-api
+    cadence: weekly
+    licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    attribution:
+      - "Weather data by Open-Meteo.com (https://open-meteo.com/), licensed under CC BY 4.0. Contains modified Copernicus Climate Change Service information."
+    tables: [weather_daily]
+    module: loaders.sources.open_meteo_weather
+    stage: 1
+
+  - id: govuk_bank_holidays
+    name: UK bank holidays
+    publisher: GOV.UK
+    url: https://www.gov.uk/bank-holidays
+    cadence: yearly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: GOV.UK, UK bank holidays. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [bank_holidays]
+    module: loaders.sources.govuk_bank_holidays
+    stage: 1
+
+  - id: uci_online_retail_ii
+    name: Online Retail II
+    publisher: UCI Machine Learning Repository (Daqing Chen)
+    url: https://archive.ics.uci.edu/dataset/502/online+retail+ii
+    cadence: one-off
+    licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+    attribution:
+      - "Source: Chen, D. (2012). Online Retail II. UCI Machine Learning Repository. https://doi.org/10.24432/C5CG6D. Licensed under CC BY 4.0."
+    tables: [uci_invoice_lines]
+    module: loaders.sources.uci_online_retail_ii
+    stage: 2
+
+  - id: insolvency_service_companies
+    name: Company insolvency statistics
+    publisher: Insolvency Service (with Companies House)
+    url: https://www.gov.uk/government/collections/company-insolvency-statistics-releases
+    cadence: monthly
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Insolvency Service, Company Insolvency Statistics, record-level data. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [company_insolvencies]
+    module: loaders.sources.insolvency_service_companies
+    stage: 1
+
+  - id: boe_consumer_credit
+    name: Consumer credit (Bankstats)
+    publisher: Bank of England
+    url: https://www.bankofengland.co.uk/statistics/money-and-credit
+    cadence: monthly
+    licence: Open Government Licence v3.0 (Bank of England Database)
+    attribution:
+      - "Source: Bank of England Database, consumer credit to individuals (series LPMVZRJ, LPMVZRE, LPMVZQX, LPMVZQS, LPMVZQO, LPMVZQH, LPMBI2O, LPMBI2P, LPMB3PS, LPMB3PT, LPMB3PU, LPMB3PV). Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [boe_consumer_credit]
+    module: loaders.sources.boe_consumer_credit
+    stage: 1
+
+  - id: cdrc_retail_centres
+    name: Retail centre boundaries, typology and open indicators
+    publisher: Consumer Data Research Centre (Geographic Data Service)
+    url: https://data.geods.ac.uk/dataset/retail-centre-boundaries-and-open-indicators
+    cadence: one-off
+    licence: Open Government Licence v3.0
+    attribution:
+      - "Source: Consumer Data Research Centre, Retail Centre Boundaries, Typology and Open Indicators (DOI 10.20390/retailcentres2022). The data for this research have been provided by the Consumer Data Research Centre, an ESRC data investment, under project ID CDRC 498-01, ES/L011840/1; ES/L011891/1. Contains public sector information licensed under the Open Government Licence v3.0."
+    tables: [cdrc_retail_centres, cdrc_typology, cdrc_indicators, cdrc_classification_hierarchy, cdrc_output_area_lookup]
+    module: loaders.sources.cdrc_retail_centres
+    stage: 2
