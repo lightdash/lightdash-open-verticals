@@ -1,0 +1,9 @@
+# gitleaks' default rules plus Lightdash tokens, which the defaults only catch when assigned to a *KEY= variable.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "lightdash-token"
+description = "Lightdash service account or personal access token"
+regex = '''\bld(svc|pat)_[0-9a-f]{32}\b'''
+keywords = ["ldsvc_", "ldpat_"]

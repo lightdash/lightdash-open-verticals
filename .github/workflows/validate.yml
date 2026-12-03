@@ -58,9 +58,9 @@ jobs:
           HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           if [[ "$BASE" =~ ^0+$ ]] || ! git cat-file -e "$BASE" 2>/dev/null; then
-            gitleaks git --redact --exit-code 1 .
+            gitleaks git --config .gitleaks.toml --redact --exit-code 1 .
           else
-            gitleaks git --redact --exit-code 1 --log-opts="$BASE..$HEAD" .
+            gitleaks git --config .gitleaks.toml --redact --exit-code 1 --log-opts="$BASE..$HEAD" .
           fi
 
       - name: Choose the verticals

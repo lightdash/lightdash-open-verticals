@@ -1,37 +1,11 @@
 {
   "about_space": "consultancy-about",
   "api_keys": [],
-  "chart_types_service_account": {
-    "expires_at": "2027-12-03T11:17:59.000Z",
-    "uuid": "04251e29-b0e6-4a3b-9c67-04974f9ef0d4"
-  },
   "cron": "45 17 * * 1",
   "dataset": "lightdash_demo_consultancy",
-  "gcp": {
-    "datasets": [
-      "lightdash_demo_consultancy_raw",
-      "lightdash_demo_consultancy",
-      "lightdash_demo_consultancy_stg",
-      "lightdash_demo_consultancy_dev_raw",
-      "lightdash_demo_consultancy_dev",
-      "lightdash_demo_consultancy_dev_stg"
-    ],
-    "key": "/Users/jelstongreen/.config/lightdash-demo-consultancy/key.json",
-    "workload_identity_provider": null
-  },
-  "github": "lightdash/lightdash-demo-consultancy",
   "lightdash_project_uuid": "15d47cff-3f24-491a-b012-33223c62a359",
-  "lightdash_service_account": {
-    "expires_at": "2027-12-03T09:53:33.000Z",
-    "uuid": "ba26bea3-4ef7-4beb-84c5-d18a1cca4f56"
-  },
   "lightdash_url": "https://analytics.lightdash.cloud",
   "name": "consultancy",
-  "pending": {
-    "workload_identity": "CI still uses a service account key. A GCP admin on lightdash-analytics (iam.workloadIdentityPools.create) runs once: `gcloud iam workload-identity-pools create github-showcases --project lightdash-analytics --location global --display-name 'GitHub showcases'` and `gcloud iam workload-identity-pools providers create-oidc github --project lightdash-analytics --location global --workload-identity-pool github-showcases --issuer-uri https://token.actions.githubusercontent.com --attribute-mapping google.subject=assertion.sub,attribute.repository=assertion.repository --attribute-condition \"assertion.repository_owner_id == '65912827' && assertion.repository.startsWith('lightdash/lightdash-demo-') && assertion.ref == 'refs/heads/main'\"`. Then add GCP_WORKLOAD_IDENTITY_PROVIDER=projects/<project number>/locations/global/workloadIdentityPools/github-showcases/providers/github to ~/.config/lightdash-showcases/env and rerun `showcase.py gcp` and `showcase.py github` for each showcase; the key secret is then deleted from GitHub."
-  },
-  "repo": "lightdash-demo-consultancy",
-  "service_account": "lightdash-demo-consultancy@lightdash-analytics.iam.gserviceaccount.com",
   "slug": "consultancy",
   "title": "Consultancy"
 }
