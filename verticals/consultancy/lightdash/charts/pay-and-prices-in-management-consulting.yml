@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_months_pay_growth
+      m2: fct_industry_months_price_growth
+      x: fct_industry_months_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{yyyy}'
+      yName: Growth on a year before
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: Average hourly pay and the producer price index for management consulting, each against the
+  same month a year before. When prices rise faster than pay, firms' margins tend to widen. Starts in
+  2022 because the BLS price index has a break in January 2021 that would show as a false 18% jump. From
+  the US Bureau of Labor Statistics, not seasonally adjusted; the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: 1e998c7c-24eb-5b41-963a-824aa658786a
+        operator: equals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '5416'
+      - id: 3320175a-1d41-5434-b2c4-260ac7added0
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2022-01-01'
+        - '2100-01-01'
+      - id: f1269192-d502-5d64-af8b-cee5f01c5680
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_producer_price_index
+        values: []
+      id: 4b956bc1-8e29-55bb-8ba7-28b93502c4cb
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_pay_growth
+  - fct_industry_months_price_growth
+  sorts:
+  - descending: false
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Pay growth and price growth in management consulting, since 2022
+slug: pay-and-prices-in-management-consulting
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - fct_industry_months_pay_growth
+  - fct_industry_months_price_growth
+tableName: fct_industry_months
+verification: null
+version: 1

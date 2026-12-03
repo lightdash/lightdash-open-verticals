@@ -1,0 +1,73 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_quarters_revenue_growth
+      splitBy: dim_industries_short_name
+      x: fct_industry_quarters_quarter_quarter
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Growth
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: How much each consulting industry's revenue grew against the same quarter a year before,
+  which removes the seasonal pattern. Growth peaked after the pandemic and has slowed since. Revenue from
+  the US Census Bureau's Quarterly Services Survey, in dollars of the day, not seasonally adjusted.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  exploreName: fct_industry_quarters
+  filters:
+    dimensions:
+      and:
+      - id: e2f9ce44-d655-564a-963d-e62b6f97f362
+        operator: notEquals
+        target:
+          fieldId: fct_industry_quarters_naics
+        values:
+        - '54'
+      - id: 83e1485a-9266-5083-baaf-6a5f903c0751
+        operator: equals
+        target:
+          fieldId: fct_industry_quarters_has_revenue
+        values:
+        - true
+      - id: 78b38b12-8fd1-5b25-8a6b-b786f3c9861d
+        operator: inBetween
+        target:
+          fieldId: fct_industry_quarters_quarter_quarter
+        values:
+        - '2011-01-01'
+        - '2100-01-01'
+      id: eec70b4e-55ef-59cf-92e0-ed56a8673fc3
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_quarters_revenue_growth
+  sorts:
+  - descending: false
+    fieldId: fct_industry_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Revenue growth on the same quarter a year before, by industry
+slug: revenue-growth-by-industry
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_quarters_quarter_quarter
+  - dim_industries_short_name
+  - fct_industry_quarters_revenue_growth
+tableName: fct_industry_quarters
+verification: null
+version: 1

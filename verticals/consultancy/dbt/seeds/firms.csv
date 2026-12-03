@@ -1,0 +1,19 @@
+firm_key,firm,ticker,kind,sort_order
+accenture,Accenture,ACN,IT and management consulting,1
+booz_allen,Booz Allen,BAH,Government consulting,2
+caci,CACI,CACI,Government IT services,3
+icf,ICF,ICFI,Government consulting,4
+fti,FTI,FCN,Advisory,5
+huron,Huron,HURN,Advisory,6
+gartner,Gartner,IT,Research and advisory,7
+epam,EPAM,EPAM,IT consulting,8
+saic,SAIC,SAIC,Government IT services,9
+leidos,Leidos,LDOS,Government IT services,10
+deloitte,Deloitte,,Big Four,11
+kpmg,KPMG,,Big Four,12
+ey,EY,,Big Four,13
+pwc,PwC,,Big Four,14
+mckinsey,McKinsey,,Strategy consulting,15
+bcg,BCG,,Strategy consulting,16
+guidehouse,Guidehouse,,Government consulting,17
+mitre,MITRE,,Federally funded research centre,18

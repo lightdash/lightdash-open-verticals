@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: data_sources
+    description: Where each table comes from, its licence and attribution, and when it was last loaded.
+    config:
+      meta:
+        label: Data sources
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [source_id, table_name]
+    columns:
+      - name: source_id
+        description: Short identifier of the source.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: source_name
+        description: Name of the dataset.
+        config: {meta: {dimension: {label: Source}}}
+      - name: publisher
+        description: Organisation that publishes the data.
+        config: {meta: {dimension: {label: Publisher}}}
+      - name: url
+        description: Where the publisher describes and offers the data.
+        config: {meta: {dimension: {label: Link}}}
+      - name: cadence
+        description: How often the publisher updates it.
+        config: {meta: {dimension: {label: Updated}}}
+      - name: licence
+        description: Licence the data is used under.
+        config: {meta: {dimension: {label: Licence}}}
+      - name: attribution
+        description: Attribution statement the publisher asks for.
+        config: {meta: {dimension: {label: Attribution}}}
+      - name: table_name
+        description: Raw table the data lands in.
+        config: {meta: {dimension: {label: Table}}}
+      - name: stage
+        description: Build stage the source belongs to.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: edition
+        description: Edition of the publisher's file that is currently loaded.
+        config: {meta: {dimension: {label: Edition loaded}}}
+      - name: row_count
+        description: Rows in the loaded table.
+        config:
+          meta:
+            dimension:
+              label: Rows
+              format: '#,##0'
+            metrics:
+              rows_loaded:
+                type: sum
+                label: Rows loaded
+                description: Total rows across the tables in view.
+                format: '#,##0'
+      - name: last_loaded_at
+        description: When the table was last loaded successfully. Empty if the table has never loaded.
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+        config:
+          meta:
+            dimension:
+              type: timestamp
+              label: Last loaded
+              time_intervals: [RAW, DAY]
+      - name: last_attempt_failed
+        description: True if the most recent load attempt for this source failed, so the data shown is from an earlier load.
+        config: {meta: {dimension: {label: Latest load failed}}}

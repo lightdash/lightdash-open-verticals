@@ -1,0 +1,79 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_months_federal_obligations
+      splitBy: dim_industries_short_name
+      x: fct_industry_months_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      stack: normal
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{MMM} {yyyy}'
+      yName: Contract spending
+  type: data_app_viz
+contentType: chart
+dashboardSlug: consulting-for-the-us-government
+description: 'Money committed to consulting contracts each month. September, the last month of the federal
+  year, is always the largest, as agencies commit what is left of their budgets. From USAspending.gov:
+  money federal agencies committed to contracts, by the industry code on the contract.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: 9ba9c0c8-5a87-5c95-89ad-62dc1fd67c80
+        operator: notEquals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '54'
+      - id: e131c703-adc6-5584-99db-62f8dd38ffe8
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2015-01-01'
+        - '2100-01-01'
+      - id: 73c28c2f-4c3f-5488-ba27-1f479d705fc2
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_federal_obligations_usd
+        values: []
+      - id: 86c16238-0c61-552a-a8fd-5db1219444c7
+        operator: equals
+        target:
+          fieldId: fct_industry_months_is_complete_month
+        values:
+        - true
+      id: 7670e73d-c535-5fce-875d-7ee3e1eb14ed
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_federal_obligations
+  sorts:
+  - descending: false
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Federal contract spending on consulting each month, since 2015
+slug: federal-consulting-by-month
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  - fct_industry_months_federal_obligations
+tableName: fct_industry_months
+verification: null
+version: 1

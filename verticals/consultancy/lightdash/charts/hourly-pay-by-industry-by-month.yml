@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_industry_months_hourly_pay
+      splitBy: dim_industries_short_name
+      x: fct_industry_months_month_month
+    optionValues:
+      legendPosition: top
+      seriesType: line
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      xAxisType: time
+      xName: Month
+      xTimeFormat: '{yyyy}'
+      yName: Hourly pay
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: Average hourly earnings of all employees in each consulting industry, in dollars of the day.
+  IT consulting pays the most per hour. From the US Bureau of Labor Statistics, not seasonally adjusted;
+  the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: bf1984d2-152c-5340-acdc-a8cac5bc47d3
+        operator: notEquals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '54'
+      - id: 42065f16-22b4-5719-97a9-7d92f27e48a5
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      - id: e4540554-9009-578a-92fc-a269e7e357d0
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_average_hourly_earnings
+        values: []
+      id: e0f7a690-1023-5a84-bf80-4a1e32cbab62
+  limit: 2000
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_hourly_pay
+  sorts:
+  - descending: false
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average hourly pay by industry, each month
+slug: hourly-pay-by-industry-by-month
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - dim_industries_short_name
+  - fct_industry_months_hourly_pay
+tableName: fct_industry_months
+verification: null
+version: 1

@@ -1,0 +1,106 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: Revenue, growth, margins and federal contract share of ten US-listed consultancies, from
+  SEC filings and USAspending.gov.
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: The listed consultancies
+ownerEmail: josh@lightdash.com
+slug: the-listed-consultancies
+spaceSlug: consultancy-about
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'Revenue, growth and margins of ten US-listed consultancies, from their SEC filings: Accenture,
+      Booz Allen Hamilton, CACI, ICF, FTI Consulting, Huron, Gartner, EPAM, SAIC and Leidos. The last
+      chart joins each firm''s filings to its federal consulting contracts by federal year.
+
+
+      [The consulting market](../the-consulting-market/view) · [Consulting for the US government](../consulting-for-the-us-government/view)
+      · [The listed consultancies](../the-listed-consultancies/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: The listed consultancies
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 10
+  properties:
+    chartName: Revenue of the government consultancies each quarter, since 2012
+    chartSlug: government-consultancies-revenue-by-quarter
+    hideTitle: false
+    title: Government consultancies
+  tabSlug: null
+  tileSlug: government-consultancies-revenue-by-quarter
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 3
+- h: 10
+  properties:
+    chartName: Revenue of the advisory and IT consultancies each quarter, since 2012
+    chartSlug: advisory-consultancies-revenue-by-quarter
+    hideTitle: false
+    title: Advisory and IT consultancies
+  tabSlug: null
+  tileSlug: advisory-consultancies-revenue-by-quarter
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 3
+- h: 10
+  properties:
+    chartName: Revenue growth of the listed consultancies, latest quarter
+    chartSlug: listed-consultancies-growth-latest-quarter
+    hideTitle: false
+    title: Revenue growth, latest quarter
+  tabSlug: null
+  tileSlug: listed-consultancies-growth-latest-quarter
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 13
+- h: 10
+  properties:
+    chartName: Operating margin of the listed consultancies, last four quarters
+    chartSlug: listed-consultancies-operating-margin
+    hideTitle: false
+    title: Operating margin, last four quarters
+  tabSlug: null
+  tileSlug: listed-consultancies-operating-margin
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 13
+- h: 10
+  properties:
+    chartName: Accenture revenue each quarter, since 2012
+    chartSlug: accenture-revenue-by-quarter
+    hideTitle: false
+    title: Accenture revenue each quarter
+  tabSlug: null
+  tileSlug: accenture-revenue-by-quarter
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 23
+- h: 10
+  properties:
+    chartName: Federal consulting contracts as a share of revenue, by firm
+    chartSlug: federal-share-of-revenue-by-firm
+    hideTitle: false
+    title: Federal consulting contracts as a share of revenue
+  tabSlug: null
+  tileSlug: federal-share-of-revenue-by-firm
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 23
+verification: null
+version: 1

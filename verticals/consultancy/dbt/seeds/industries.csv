@@ -1,0 +1,6 @@
+naics,industry,short_name,sort_order
+54,"Professional, scientific and technical services, all",All professional services,0
+5412,"Accounting, tax preparation, bookkeeping and payroll",Accounting,1
+5413,"Architecture, engineering and related services",Engineering,2
+5415,Computer systems design and related services,IT,3
+5416,"Management, scientific and technical consulting",Management,4

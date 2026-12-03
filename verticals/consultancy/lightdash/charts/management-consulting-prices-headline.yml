@@ -1,0 +1,72 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_industry_months_month_month
+      value: fct_industry_months_price_index
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: vs last month
+      comparisonSource: previousPeriod
+      label: Price index, {fct_industry_months_month_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#7b4fa8'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: The BLS producer price index for management consulting services (NAICS 541610), which tracks
+  what firms charge for the same work over time, in the newest month against the month before. The line
+  starts in January 2021, after a break in the BLS series. From the US Bureau of Labor Statistics, not
+  seasonally adjusted; the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: e2549ecb-e5e3-5f1a-b750-23e4314f1526
+        operator: equals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '5416'
+      - id: 8a24cbac-b246-5f2e-9b88-f25905d7dadd
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2021-01-01'
+        - '2100-01-01'
+      - id: 96ba2fb5-bb1b-571c-9068-e22152ab257c
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_producer_price_index
+        values: []
+      id: 420b9f9d-bb97-5810-b0aa-3f4f7e9d946d
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_price_index
+  sorts:
+  - descending: true
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: What management consultants charge, latest month
+slug: management-consulting-prices-headline
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - fct_industry_months_price_index
+tableName: fct_industry_months
+verification: null
+version: 1

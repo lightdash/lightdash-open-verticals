@@ -1,0 +1,51 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_federal_agencies_federal_obligations
+      splitBy: dim_industries_short_name
+      x: fct_federal_agencies_fiscal_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Management=management=#3b6fb6; IT=it=#1a9e8f; Engineering=engineering=#d4a017;
+        Accounting=accounting=#7b4fa8
+      stack: normal
+      xAxisType: category
+      xName: Federal year
+      yName: Contract spending
+  type: data_app_viz
+contentType: chart
+dashboardSlug: consulting-for-the-us-government
+description: 'Money US federal agencies committed each federal year (October to September) to contracts
+  coded to the four consulting industries. The newest year is only part way through. From USAspending.gov:
+  money federal agencies committed to contracts, by the industry code on the contract.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_federal_agencies_fiscal_year
+  - dim_industries_short_name
+  exploreName: fct_federal_agencies
+  filters: {}
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_federal_agencies_federal_obligations
+  sorts:
+  - descending: false
+    fieldId: fct_federal_agencies_fiscal_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Federal contract spending on consulting each year, by industry
+slug: federal-consulting-by-year-by-industry
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_federal_agencies_fiscal_year
+  - dim_industries_short_name
+  - fct_federal_agencies_federal_obligations
+tableName: fct_federal_agencies
+verification: null
+version: 1

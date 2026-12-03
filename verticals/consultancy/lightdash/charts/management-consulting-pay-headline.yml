@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_industry_months_month_month
+      value: fct_industry_months_hourly_pay
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: vs last month
+      comparisonSource: previousPeriod
+      label: Hourly pay, {fct_industry_months_month_month}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#d4a017'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-consulting-market
+description: Average hourly earnings of all employees of US management consulting firms (NAICS 5416) in
+  the newest month, against the month before. From the US Bureau of Labor Statistics, not seasonally adjusted;
+  the newest two months are preliminary.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_industry_months_month_month
+  exploreName: fct_industry_months
+  filters:
+    dimensions:
+      and:
+      - id: 7aa11703-9aad-5e15-b039-449d90e01762
+        operator: equals
+        target:
+          fieldId: fct_industry_months_naics
+        values:
+        - '5416'
+      - id: 78b8dcf8-ac5a-59c1-8e6c-bac0370cc981
+        operator: inBetween
+        target:
+          fieldId: fct_industry_months_month_month
+        values:
+        - '2010-01-01'
+        - '2100-01-01'
+      - id: 9bfeca4f-99d1-5c17-87dd-7961ce8a9478
+        operator: notNull
+        target:
+          fieldId: fct_industry_months_average_hourly_earnings
+        values: []
+      id: 8f4a57e8-6639-5f71-9841-7e1ce7771324
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_industry_months_hourly_pay
+  sorts:
+  - descending: true
+    fieldId: fct_industry_months_month_month
+  tableCalculations: []
+  timezone: project_timezone
+name: Average hourly pay in management consulting, latest month
+slug: management-consulting-pay-headline
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_industry_months_month_month
+  - fct_industry_months_hourly_pay
+tableName: fct_industry_months
+verification: null
+version: 1

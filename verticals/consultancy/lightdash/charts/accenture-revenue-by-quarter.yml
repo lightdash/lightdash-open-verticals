@@ -1,0 +1,60 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_firm_quarters_total_revenue
+      x: fct_firm_quarters_quarter_quarter
+    optionValues:
+      seriesType: bar
+      xAxisType: time
+      xName: Quarter
+      xTimeFormat: '{yyyy}'
+      yName: Revenue
+  type: data_app_viz
+contentType: chart
+dashboardSlug: the-listed-consultancies
+description: Accenture's quarterly revenue. Its fiscal year ends in August, so its quarter to November
+  counts as October to December. From the firms' 10-Q and 10-K filings with the SEC; fiscal quarters are
+  placed in the calendar quarter holding their midpoint.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_firm_quarters_quarter_quarter
+  exploreName: fct_firm_quarters
+  filters:
+    dimensions:
+      and:
+      - id: fdd6d160-dd37-57a5-8578-675e83419ef4
+        operator: equals
+        target:
+          fieldId: dim_firms_firm_key
+        values:
+        - accenture
+      - id: 9db846b7-ae13-58f9-a1bb-bdb2b03e054c
+        operator: inBetween
+        target:
+          fieldId: fct_firm_quarters_quarter_quarter
+        values:
+        - '2012-01-01'
+        - '2100-01-01'
+      id: 41a75f1e-e9dc-5c8a-a7f2-dd2322ea9003
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_firm_quarters_total_revenue
+  sorts:
+  - descending: false
+    fieldId: fct_firm_quarters_quarter_quarter
+  tableCalculations: []
+  timezone: project_timezone
+name: Accenture revenue each quarter, since 2012
+slug: accenture-revenue-by-quarter
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_firm_quarters_quarter_quarter
+  - fct_firm_quarters_total_revenue
+tableName: fct_firm_quarters
+verification: null
+version: 1

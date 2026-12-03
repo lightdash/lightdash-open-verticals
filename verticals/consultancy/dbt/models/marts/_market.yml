@@ -1,0 +1,363 @@
+version: 2
+
+models:
+  - name: dim_quarters
+    description: One row per calendar quarter from 2006, the hub that joins the consulting industries (Census, BLS, USAspending) and the listed consultancies (SEC) on the quarter. Pick the quarter here, then metrics from either side; Lightdash keeps each side's totals right across the joins.
+    config:
+      meta:
+        label: Consulting by quarter
+        primary_key: quarter
+        joins:
+          - join: fct_industry_quarters
+            label: Industries
+            sql_on: ${dim_quarters.quarter} = ${fct_industry_quarters.quarter}
+            relationship: one-to-many
+          - join: dim_industries
+            sql_on: ${fct_industry_quarters.naics} = ${dim_industries.naics}
+            relationship: many-to-one
+          - join: fct_firm_quarters
+            label: Listed consultancies
+            sql_on: ${dim_quarters.quarter} = ${fct_firm_quarters.quarter}
+            relationship: one-to-many
+          - join: dim_firms
+            sql_on: ${fct_firm_quarters.firm_key} = ${dim_firms.firm_key}
+            relationship: many-to-one
+    columns:
+      - name: quarter
+        description: First day of the calendar quarter.
+        data_tests: [unique, not_null]
+        config:
+          meta:
+            dimension: {type: date, label: Quarter, time_intervals: [QUARTER, YEAR]}
+      - name: quarter_label
+        description: The quarter written out, for example 2026 Q3.
+        config: {meta: {dimension: {label: Quarter name}}}
+      - name: year
+        description: Calendar year.
+        config: {meta: {dimension: {label: Year, format: '0'}}}
+
+  - name: dim_industries
+    description: The consulting industries by NAICS code. 54, all professional, scientific and technical services, is the whole sector the four sit in; never add it to the four.
+    config:
+      meta:
+        label: Industries
+        primary_key: naics
+    columns:
+      - name: naics
+        description: North American Industry Classification System code.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: NAICS code}}}
+      - name: industry
+        description: The industry's official name.
+        config: {meta: {dimension: {label: Industry (full name)}}}
+      - name: short_name
+        description: Short plain name used on charts.
+        config: {meta: {dimension: {label: Industry}}}
+      - name: sort_order
+        description: Order to list industries in.
+        config: {meta: {dimension: {hidden: true}}}
+
+  - name: fct_industry_quarters
+    description: One row per consulting industry and calendar quarter. Revenue, expenses and who pays (businesses, governments, households) from the Census Quarterly Services Survey, not seasonally adjusted; jobs, hourly pay and producer prices from BLS, averaged over the quarter; federal contract obligations from USAspending, summed over the quarter. Industry 54 is the whole professional services sector, so filter to one level before adding up.
+    config:
+      meta:
+        label: Consulting industries by quarter
+        primary_key: industry_quarter_key
+        joins:
+          - join: dim_industries
+            sql_on: ${fct_industry_quarters.naics} = ${dim_industries.naics}
+            relationship: many-to-one
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [naics, quarter]
+    columns:
+      - name: industry_quarter_key
+        description: Industry and quarter, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: naics
+        description: NAICS code of the industry.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('dim_industries'), field: naics}
+        config: {meta: {dimension: {label: NAICS code}}}
+      - name: quarter
+        description: First day of the calendar quarter.
+        config:
+          meta:
+            dimension: {type: date, label: Quarter, time_intervals: [QUARTER, YEAR]}
+      - name: has_revenue
+        description: True when Census has published revenue for the quarter.
+        config: {meta: {dimension: {label: Revenue published}}}
+      - name: has_whole_quarter_of_jobs
+        description: True when BLS has published jobs for all three months of the quarter.
+        config: {meta: {dimension: {label: Whole quarter of jobs}}}
+      - name: revenue_usd
+        description: Revenue of the industry's US firms in the quarter, not seasonally adjusted.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue:
+                type: sum
+                label: Revenue
+                description: Revenue of US firms in the industry, from the Census Quarterly Services Survey, in dollars of the day, not seasonally adjusted. Compare a quarter with the same quarter a year before.
+                format: '[$$]#,##0.0,,,"bn"'
+      - name: revenue_year_before_usd
+        description: Revenue in the same quarter a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_revenue_year_before:
+                type: sum
+                label: Revenue a year before
+                description: Revenue in the same quarter one year earlier, for growth.
+                format: '[$$]#,##0.0,,,"bn"'
+              revenue_growth:
+                type: number
+                label: Revenue growth on a year before
+                description: Revenue against the same quarter a year before.
+                sql: ${total_revenue} / nullif(${total_revenue_year_before}, 0) - 1
+                format: '0.0%'
+      - name: expenses_usd
+        description: Total expenses in the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+      - name: revenue_from_businesses_usd
+        description: Revenue from businesses.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              revenue_from_businesses:
+                type: sum
+                label: Revenue from businesses
+                description: Revenue the industry earns from other businesses. Census publishes the split by who pays a quarter later than total revenue.
+                format: '[$$]#,##0.0,,,"bn"'
+      - name: revenue_from_governments_usd
+        description: Revenue from federal, state and local government.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              revenue_from_governments:
+                type: sum
+                label: Revenue from governments
+                description: Revenue the industry earns from federal, state and local governments.
+                format: '[$$]#,##0.0,,,"bn"'
+              government_share_of_revenue:
+                type: number
+                label: Government share of revenue
+                description: Revenue from federal, state and local governments as a share of all revenue in the same quarters. Census publishes who pays a quarter after total revenue, so filter to quarters with both.
+                sql: ${revenue_from_governments} / nullif(sum(case when ${TABLE}.revenue_from_governments_usd is not null then ${TABLE}.revenue_usd end), 0)
+                format: '0.0%'
+      - name: revenue_from_households_usd
+        description: Revenue from households (people paying for themselves).
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              revenue_from_households:
+                type: sum
+                label: Revenue from households
+                description: Revenue the industry earns from people paying for themselves, such as tax preparation.
+                format: '[$$]#,##0.0,,,"bn"'
+      - name: employees
+        description: Average number of employees over the quarter's months.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_employees:
+                type: sum
+                label: Employees
+                description: People employed in the industry in the US, averaged over the quarter, from BLS Current Employment Statistics, not seasonally adjusted.
+                format: '#,##0.0,,"m"'
+              revenue_per_employee:
+                type: number
+                label: Revenue per employee, yearly rate
+                description: The quarter's revenue divided by the average number of employees, multiplied by four.
+                sql: 4 * ${total_revenue} / nullif(${total_employees}, 0)
+                format: '[$$]#,##0,"k"'
+      - name: employees_year_before
+        description: Average employees in the same quarter a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_employees_year_before:
+                type: sum
+                label: Employees a year before
+                description: Employees in the same quarter one year earlier.
+                format: '#,##0.0,,"m"'
+              employee_growth:
+                type: number
+                label: Job growth on a year before
+                description: Employees against the same quarter a year before.
+                sql: ${total_employees} / nullif(${total_employees_year_before}, 0) - 1
+                format: '0.0%'
+      - name: average_hourly_earnings
+        description: Average hourly earnings of all employees, averaged over the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              hourly_pay:
+                type: average
+                label: Average hourly pay
+                description: Average hourly earnings of all employees in the industry, in dollars of the day, from BLS. Show one industry at a time; averaging across industries has no meaning.
+                format: '[$$]#,##0.00'
+      - name: producer_price_index
+        description: Producer price index for the industry's services, averaged over the quarter.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              price_index:
+                type: average
+                label: Producer price index
+                description: What the industry charges, as a BLS producer price index. None is published for IT consulting. The management consulting index steps up 18% between December 2020 and January 2021, a break in the BLS series rather than a price rise.
+                format: '0.0'
+      - name: federal_obligations_usd
+        description: Federal contract obligations under the industry's NAICS code in the quarter; empty until all three months are in.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              federal_obligations:
+                type: sum
+                label: Federal contract spending
+                description: Money US federal agencies committed to contracts under the industry's NAICS code, from USAspending.gov.
+                format: '[$$]#,##0.0,,,"bn"'
+
+  - name: fct_industry_months
+    description: One row per consulting industry and month. Jobs, hourly pay and producer prices from BLS (not seasonally adjusted; the newest months are preliminary) and federal contract obligations from USAspending, with the same month a year before for growth.
+    config:
+      meta:
+        label: Consulting industries by month
+        primary_key: industry_month_key
+        joins:
+          - join: dim_industries
+            sql_on: ${fct_industry_months.naics} = ${dim_industries.naics}
+            relationship: many-to-one
+    columns:
+      - name: industry_month_key
+        description: Industry and month, the row's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: naics
+        description: NAICS code of the industry.
+        config: {meta: {dimension: {label: NAICS code}}}
+      - name: month
+        description: First day of the month.
+        config:
+          meta:
+            dimension: {type: date, label: Month, time_intervals: [MONTH, QUARTER, YEAR]}
+      - name: quarter
+        description: First day of the month's quarter.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: is_complete_month
+        description: True for months that have ended; the current month's federal spending is still coming in.
+        config: {meta: {dimension: {label: Complete month}}}
+      - name: is_preliminary
+        description: True when BLS still marks the month's figure as preliminary.
+        config: {meta: {dimension: {label: Preliminary}}}
+      - name: employees
+        description: Employees in the month.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_employees:
+                type: sum
+                label: Employees
+                description: People employed in the industry in the US, from BLS Current Employment Statistics, not seasonally adjusted.
+                format: '#,##0.0,,"m"'
+      - name: employees_year_before
+        description: Employees in the same month a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_employees_year_before:
+                type: sum
+                label: Employees a year before
+                description: Employees in the same month one year earlier.
+                format: '#,##0.0,,"m"'
+              employee_growth:
+                type: number
+                label: Job growth on a year before
+                description: Employees against the same month a year before.
+                sql: ${total_employees} / nullif(${total_employees_year_before}, 0) - 1
+                format: '0.0%'
+      - name: average_hourly_earnings
+        description: Average hourly earnings of all employees.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              hourly_pay:
+                type: average
+                label: Average hourly pay
+                description: Average hourly earnings of all employees in the industry, in dollars of the day, from BLS. Show one industry at a time.
+                format: '[$$]#,##0.00'
+      - name: average_hourly_earnings_year_before
+        description: Average hourly earnings a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              hourly_pay_year_before:
+                type: average
+                label: Average hourly pay a year before
+                description: Average hourly earnings in the same month one year earlier.
+                format: '[$$]#,##0.00'
+              pay_growth:
+                type: number
+                label: Pay growth on a year before
+                description: Average hourly pay against the same month a year before.
+                sql: ${hourly_pay} / nullif(${hourly_pay_year_before}, 0) - 1
+                format: '0.0%'
+      - name: producer_price_index
+        description: Producer price index.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              price_index:
+                type: average
+                label: Producer price index
+                description: What the industry charges, as a BLS producer price index. None is published for IT consulting. The management consulting index steps up 18% between December 2020 and January 2021, a break in the BLS series rather than a price rise.
+                format: '0.0'
+      - name: producer_price_index_year_before
+        description: Producer price index a year earlier.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              price_index_year_before:
+                type: average
+                label: Producer price index a year before
+                description: The producer price index in the same month one year earlier.
+                format: '0.0'
+              price_growth:
+                type: number
+                label: Price growth on a year before
+                description: What the industry charges against the same month a year before.
+                sql: ${price_index} / nullif(${price_index_year_before}, 0) - 1
+                format: '0.0%'
+      - name: federal_obligations_usd
+        description: Federal contract obligations in the month.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              federal_obligations:
+                type: sum
+                label: Federal contract spending
+                description: Money US federal agencies committed to contracts under the industry's NAICS code, from USAspending.gov. Corrections can make a month negative. September, the end of the federal year, is always the largest.
+                format: '[$$]#,##0.0,,,"bn"'

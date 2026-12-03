@@ -1,0 +1,53 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_federal_agencies_federal_obligations
+      x: fct_federal_agencies_agency
+    optionValues:
+      orientation: horizontal
+      seriesType: bar
+      xAxisType: category
+      xName: Agency
+      yName: Contract spending
+  type: data_app_viz
+contentType: chart
+dashboardSlug: consulting-for-the-us-government
+description: 'The departments and agencies that committed the most money to consulting contracts (all
+  four industries) in the last complete federal year. Defense buys the most. From USAspending.gov: money
+  federal agencies committed to contracts, by the industry code on the contract.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_federal_agencies_agency
+  exploreName: fct_federal_agencies
+  filters:
+    dimensions:
+      and:
+      - id: 513836d2-f4d1-5dbd-a02d-cc5b3cd60c49
+        operator: equals
+        target:
+          fieldId: fct_federal_agencies_is_last_full_fiscal_year
+        values:
+        - true
+      id: 40da164e-54be-5abf-a8ee-38328e879b7c
+  limit: 12
+  metricOverrides: {}
+  metrics:
+  - fct_federal_agencies_federal_obligations
+  sorts:
+  - descending: true
+    fieldId: fct_federal_agencies_federal_obligations
+  tableCalculations: []
+  timezone: project_timezone
+name: Agencies buying the most consulting, last full federal year
+slug: agencies-buying-consulting-last-year
+spaceSlug: consultancy-about
+tableConfig:
+  columnOrder:
+  - fct_federal_agencies_agency
+  - fct_federal_agencies_federal_obligations
+tableName: fct_federal_agencies
+verification: null
+version: 1

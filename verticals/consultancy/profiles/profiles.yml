@@ -1,0 +1,22 @@
+consultancy:
+  target: "{{ env_var('DBT_TARGET', 'dev') }}"
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: lightdash-analytics
+      # local builds go to their own dataset so they never overwrite the live demo
+      dataset: lightdash_demo_consultancy_dev
+      location: US
+      threads: 8
+      maximum_bytes_billed: 200000000000
+    ci:
+      type: bigquery
+      # Application default credentials: GOOGLE_APPLICATION_CREDENTIALS names the service account key locally, and
+      # the short-lived Workload Identity Federation credentials (or the key fallback) in CI.
+      method: oauth
+      project: lightdash-analytics
+      dataset: lightdash_demo_consultancy
+      location: US
+      threads: 8
+      maximum_bytes_billed: 200000000000

@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+  - name: raw
+    description: Publisher data loaded as it arrives by the loaders in this repo.
+    database: lightdash-analytics
+    schema: lightdash_demo_consultancy_raw
+    tables:
+      - name: census_qss
+        description: Census Quarterly Services Survey estimates for NAICS 54 and below, in millions of dollars, by measure, quarter and seasonal adjustment.
+      - name: bls_industry
+        description: BLS employees, average hourly earnings and producer price indexes for the consulting industries, by series and month.
+      - name: usaspending_months
+        description: Federal contract obligations by NAICS industry and month.
+      - name: usaspending_recipients
+        description: The 100 largest federal contract recipients by obligations for each NAICS industry and federal fiscal year.
+      - name: usaspending_agencies
+        description: Federal contract obligations by awarding agency, NAICS industry and federal fiscal year.
+      - name: sec_consultancies
+        description: Revenue and operating income figures from listed consultancies' 10-Q and 10-K filings, one row per figure as filed.
+      - name: _load_log
+        description: One row per load attempt.

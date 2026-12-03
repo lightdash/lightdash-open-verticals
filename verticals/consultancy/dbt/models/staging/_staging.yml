@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_load_log
+    description: Every load attempt, as the loaders logged it.
+  - name: stg_census_qss
+    description: Quarterly Services Survey estimates in dollars, one row per industry, measure, quarter and adjustment.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [naics, measure, quarter, is_adjusted]
+  - name: stg_bls_industry
+    description: BLS series values by month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [series_id, month]
+  - name: stg_usaspending_months
+    description: Federal contract obligations by industry and month.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [naics, month]
+  - name: stg_usaspending_agencies
+    description: Federal contract obligations by agency, industry and fiscal year.
+  - name: stg_usaspending_recipients
+    description: The largest federal contract recipients by industry and fiscal year, with their firm. A recipient matching two firm patterns would repeat, which the test catches.
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [naics, fiscal_year, recipient_id]
+  - name: stg_sec_consultancies
+    description: Listed consultancies' figures as filed.
