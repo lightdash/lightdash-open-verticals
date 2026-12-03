@@ -269,6 +269,12 @@ models:
       - name: is_preliminary
         description: True when BLS still marks the month's figure as preliminary.
         config: {meta: {dimension: {label: Preliminary}}}
+      - name: jobs_month
+        description: The month, left empty until BLS has published its jobs figure, so a headline compares the two newest published months.
+        config: {meta: {dimension: {label: Month with jobs published, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
+      - name: pay_month
+        description: The month, left empty until BLS has published its hourly pay figure (a month after jobs), so a headline compares the two newest published months.
+        config: {meta: {dimension: {label: Month with pay published, type: date, time_intervals: [DAY, MONTH, YEAR]}}}
       - name: employees
         description: Employees in the month.
         config:
@@ -281,6 +287,9 @@ models:
                 description: People employed in the industry in the US, from BLS Current Employment Statistics, not seasonally adjusted.
                 format: '#,##0.0,,"m"'
               management_consulting_jobs:
+                default_time_dimension:
+                  field: jobs_month
+                  interval: MONTH
                 type: sum
                 label: Management consulting jobs
                 description: People employed in management consulting (NAICS 5416) in the US, from BLS Current Employment Statistics, not seasonally adjusted. The newest months are preliminary.
@@ -288,6 +297,9 @@ models:
                 filters:
                   - naics: '5416'
               it_consulting_jobs:
+                default_time_dimension:
+                  field: jobs_month
+                  interval: MONTH
                 type: sum
                 label: IT consulting jobs
                 description: People employed in computer systems design and related services (NAICS 5415) in the US, from BLS Current Employment Statistics, not seasonally adjusted. The newest months are preliminary.
@@ -323,6 +335,9 @@ models:
                 description: Average hourly earnings of all employees in the industry, in dollars of the day, from BLS. Show one industry at a time.
                 format: '[$$]#,##0.00'
               management_consulting_hourly_pay:
+                default_time_dimension:
+                  field: pay_month
+                  interval: MONTH
                 type: average
                 label: Management consulting hourly pay
                 description: Average hourly earnings of all employees in management consulting (NAICS 5416), in dollars of the day, from BLS. Published a month after jobs.
