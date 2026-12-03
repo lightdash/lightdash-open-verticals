@@ -31,7 +31,8 @@ def test_about_page_names_every_source_loaded_by_hand():
     assert "energy performance certificates" in text.split("**Loaded by hand.**", 1)[1].split("**Attribution.**", 1)[0]
 
 
-WORKFLOW = Path(".github/workflows/refresh.yml")
+# The shared Refresh at the repository root (this vertical lives in verticals/housing).
+WORKFLOW = Path(__file__).resolve().parents[3] / ".github/workflows/refresh.yml"
 
 
 def _load_step():
