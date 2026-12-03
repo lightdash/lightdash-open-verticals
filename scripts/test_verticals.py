@@ -141,3 +141,12 @@ def test_unsafe_api_key_name_is_refused(root):
     vertical(root, "a", api_keys=["BAD }} ${{ x"])
     with pytest.raises(SystemExit):
         v.main(["--root", str(root), "render-secrets"])
+
+
+def test_admin_demo_needs_a_demo_project(root, capsys):
+    for name, state in (("ondemo", {"demo": {"project_uuid": "p"}}), ("offdemo", {})):
+        home = vertical(root, name, **state) / "lightdash" / "homepages"
+        home.mkdir(parents=True)
+        (home / "x.yml").write_text("name: x\n")
+    assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin") == ["offdemo", "ondemo"]
+    assert matrix(root, capsys, "--event", "workflow_dispatch", "--kind", "admin-demo") == ["ondemo"]

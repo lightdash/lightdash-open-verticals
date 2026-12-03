@@ -4,7 +4,7 @@
     verticals.py matrix --event schedule --cron "45 10 * * 1"            verticals on that schedule
     verticals.py matrix --event push --changed-file verticals/a/x.sql   verticals a push touched
     verticals.py matrix --event workflow_dispatch [--only <name>]       one vertical, or every shared one
-    verticals.py matrix ... --kind admin|validate                       Admin keeps those with chart types,
+    verticals.py matrix ... --kind admin|admin-demo|validate                      Admin keeps those with chart types,
                                                                         homepages or app thumbnails; Validate
                                                                         also covers verticals with their own
                                                                         workflows
@@ -66,8 +66,10 @@ def matrix(root: Path, event: str, cron: str, changed: list[str], only: str, kin
         chosen = verticals(root)
     if kind != "validate":
         chosen = [n for n in chosen if n in shared(root)]
-    if kind == "admin":
+    if kind in ("admin", "admin-demo"):
         chosen = [n for n in chosen if has_admin_content(root, n)]
+    if kind == "admin-demo":  # only verticals with a demo project; a job naming an absent environment would create it
+        chosen = [n for n in chosen if state(root, n).get("demo")]
     return chosen
 
 
@@ -123,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--cron", default="")
     m.add_argument("--changed-file", action="append", default=[])
     m.add_argument("--only", default="")
-    m.add_argument("--kind", choices=("refresh", "admin", "validate"), default="refresh")
+    m.add_argument("--kind", choices=("refresh", "admin", "admin-demo", "validate"), default="refresh")
     sub.add_parser("render-schedules")
     sub.add_parser("render-secrets")
     sub.add_parser("check")
