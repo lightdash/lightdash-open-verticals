@@ -1,0 +1,36 @@
+# Every data source the project loads. Attribution lines are shown on the
+# "About the data" dashboard exactly as written here.
+sources:
+  - id: yc_companies
+    name: Y Combinator companies by batch
+    publisher: Y Combinator, via the yc-oss API
+    url: https://github.com/yc-oss/api
+    cadence: daily
+    licence: No licence stated; used for a non-commercial showcase with attribution
+    attribution:
+      - "Source: Y Combinator's public company directory (https://www.ycombinator.com/companies), as copied daily by the community yc-oss API (https://github.com/yc-oss/api). Not endorsed by Y Combinator."
+    tables: [yc_companies]
+    module: loaders.sources.yc_companies
+    stage: 1
+  - id: hn_launches
+    name: Launch HN posts on Hacker News
+    publisher: Hacker News, via the HN Algolia search API
+    url: https://hn.algolia.com/api
+    cadence: daily
+    licence: Public posts, read through the public API
+    attribution:
+      - "Source: Hacker News (https://news.ycombinator.com), through the HN Search API by Algolia."
+    tables: [hn_launches]
+    module: loaders.sources.hn_launches
+    stage: 1
+  - id: sec_form_d
+    name: Private fundraises filed on SEC Form D
+    publisher: US Securities and Exchange Commission
+    url: https://www.sec.gov/dera/data/form-d
+    cadence: quarterly
+    licence: Public records, free to reuse
+    attribution:
+      - "Source: US Securities and Exchange Commission, Form D data sets (https://www.sec.gov/dera/data/form-d)."
+    tables: [sec_form_d_issuers, sec_form_d_offerings]
+    module: loaders.sources.sec_form_d
+    stage: 1

@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: big-number-with-sparkline-trend
+    fieldMapping:
+      time: fct_yc_companies_batch_year
+      value: fct_yc_companies_total_companies
+    optionValues:
+      colorSparklineByTrend: false
+      comparisonDecimals: 1
+      comparisonFormat: percentage
+      comparisonLabel: on the year before
+      comparisonSource: previousPeriod
+      label: Companies funded in {fct_yc_companies_batch_year}
+      labelTransform: none
+      showCardBorder: false
+      showCardShadow: false
+      sparklineColor: '#1a9e8f'
+      valueAggregation: latest
+  type: data_app_viz
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: How many companies are listed across all of a year's batches, for the latest year, against
+  the year before. 2026 is the largest year on record, with about 850 companies across four batches. From
+  Y Combinator's public company directory, as copied daily by the yc-oss API. It lists only companies
+  with a public page on YC's site, so companies that never launched publicly are missing and older batches
+  look smaller and more successful than they were.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_batch_year
+  exploreName: fct_yc_companies
+  filters:
+    dimensions:
+      and:
+      - id: 2e6feca9-18f7-5480-94bf-a6afb8f008b5
+        operator: equals
+        target:
+          fieldId: fct_yc_companies_is_upcoming
+        values:
+        - false
+      id: 44508d99-7531-51be-861f-223028d10918
+  limit: 500
+  metricOverrides: {}
+  metrics:
+  - fct_yc_companies_total_companies
+  sorts:
+  - descending: true
+    fieldId: fct_yc_companies_batch_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Companies YC funded each year
+slug: companies-each-year-headline
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_batch_year
+  - fct_yc_companies_total_companies
+tableName: fct_yc_companies
+verification: null
+version: 1

@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_yc_companies
+    description: Launched Y Combinator companies, one row per company, as the yc-oss API lists them.
+    columns:
+      - name: company_id
+        data_tests: [unique, not_null]
+  - name: stg_yc_company_names
+    description: Every name a YC company has gone by (its name, its page slug and former names), normalised for matching against other sources.
+  - name: stg_hn_launches
+    description: Launch HN posts, with the company name and batch code read from the title.
+    columns:
+      - name: post_id
+        data_tests: [unique, not_null]
+  - name: stg_load_log
+    description: One row per load attempt.

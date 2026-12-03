@@ -1,0 +1,71 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_form_d_raises_median_sold
+      splitBy: fct_form_d_raises_issuer_group
+      x: fct_form_d_raises_filed_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 3
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      splitColorGroups: YC company=yc company=#f26522; Other company=other=#9aa5b1
+      xAxisType: category
+      xName: Year filed
+      yName: Median raise
+  type: data_app_viz
+contentType: chart
+dashboardSlug: raising-money-after-yc
+description: The middle amount sold per raise each year, for YC companies and for every other company
+  filing in the technology industry groups. Other tech raises sat around $1 million until 2018 and about
+  $2 million since; YC companies' raises are usually two to four times that. From the SEC's quarterly
+  Form D data sets. A US company selling shares or notes privately files Form D within 15 days of the
+  first sale; many early rounds on SAFEs are never filed, so this undercounts. A raise is matched to a
+  YC company when the issuer's name is one only that company has used, it is a corporation, and its timing
+  fits the batch. Amounts are what had been sold on the latest filing.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_form_d_raises_filed_year
+  - fct_form_d_raises_issuer_group
+  exploreName: fct_form_d_raises
+  filters:
+    dimensions:
+      and:
+      - id: e3ca6b9b-e290-5ad1-8050-896614082b3d
+        operator: equals
+        target:
+          fieldId: fct_form_d_raises_industry_group
+        values:
+        - Other Technology
+        - Computers
+      - id: cab42508-7adc-57e6-a8d3-9b59ff858d69
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_form_d_raises_filed_year
+        values:
+        - 2010
+      id: b6ae9634-cf77-5a97-89d7-2a0563143613
+  limit: 200
+  metricOverrides: {}
+  metrics:
+  - fct_form_d_raises_median_sold
+  sorts:
+  - descending: false
+    fieldId: fct_form_d_raises_filed_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Median Form D raise, YC companies against other US tech companies
+slug: median-raise-yc-vs-other-tech
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_form_d_raises_filed_year
+  - fct_form_d_raises_issuer_group
+  - fct_form_d_raises_median_sold
+tableName: fct_form_d_raises
+verification: null
+version: 1

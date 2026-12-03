@@ -1,0 +1,420 @@
+version: 2
+
+models:
+  - name: dim_batches
+    description: One row per Y Combinator batch, with its season, year and an approximate start date (winter January, spring April, summer June, fall September; YC does not publish exact dates). YC ran two batches a year until 2024 and four since. Joins companies and Launch HN posts in the semantic layer.
+    config:
+      meta:
+        label: YC batches
+        primary_key: batch
+        joins:
+          - join: fct_yc_companies
+            label: YC companies
+            sql_on: ${dim_batches.batch} = ${fct_yc_companies.batch}
+            relationship: one-to-many
+          - join: fct_hn_launches
+            label: Launch HN posts
+            sql_on: ${fct_yc_companies.company_id} = ${fct_hn_launches.company_id}
+            relationship: one-to-many
+          - join: fct_form_d_raises
+            label: Form D raises
+            sql_on: ${fct_yc_companies.company_id} = ${fct_form_d_raises.company_id}
+            relationship: one-to-many
+    columns:
+      - name: batch
+        description: The batch as YC names it, such as Winter 2024.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {label: Batch}}}
+      - name: season
+        description: Winter, Spring, Summer or Fall.
+        config: {meta: {dimension: {label: Season}}}
+      - name: year
+        description: Year of the batch.
+        config: {meta: {dimension: {label: Batch year, format: '0'}}}
+      - name: batch_code
+        description: YC's short code for the batch, such as W24. Spring batches are X.
+        config: {meta: {dimension: {label: Batch code}}}
+      - name: batch_start
+        description: The first day of the batch's starting month (approximate).
+        config: {meta: {dimension: {label: Batch start, type: date, time_intervals: [DAY, YEAR]}}}
+      - name: batch_order
+        description: Sorts batches in time.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: is_upcoming
+        description: True for batches that have not started yet. YC lists some of their companies early, so their counts are incomplete.
+        config: {meta: {dimension: {label: Is upcoming}}}
+      - name: is_four_batches_a_year
+        description: True from 2024, when YC moved from two batches a year to four.
+        config: {meta: {dimension: {label: Is four batches a year}}}
+
+  - name: fct_yc_companies
+    description: One row per Y Combinator company with a public page on YC's site, from the yc-oss copy of YC's directory. Companies that never launched publicly are missing, so older batches look smaller and more successful than they were.
+    config:
+      meta:
+        label: YC companies
+        primary_key: company_id
+        joins:
+          - join: fct_hn_launches
+            label: Launch HN posts
+            sql_on: ${fct_yc_companies.company_id} = ${fct_hn_launches.company_id}
+            relationship: one-to-many
+        metrics:
+          share_active:
+            type: number
+            label: Share still active
+            description: Companies YC lists as active, as a share of all companies in view.
+            sql: ${active_companies} / nullif(${total_companies}, 0)
+            format: '0%'
+          share_acquired_or_public:
+            type: number
+            label: Share acquired or public
+            description: Companies YC lists as acquired or public, as a share of all companies in view.
+            sql: (${acquired_companies} + ${public_companies}) / nullif(${total_companies}, 0)
+            format: '0%'
+          share_inactive:
+            type: number
+            label: Share shut down
+            description: Companies YC lists as inactive, as a share of all companies in view.
+            sql: ${inactive_companies} / nullif(${total_companies}, 0)
+            format: '0%'
+          share_ai:
+            type: number
+            label: Share working on AI
+            description: Companies with an AI tag or AI words in their one-line description, as a share of all companies in view.
+            sql: ${ai_companies} / nullif(${total_companies}, 0)
+            format: '0%'
+          share_launched_on_hn:
+            type: number
+            label: Share that launched on Hacker News
+            description: Companies with at least one Launch HN post matched to them, as a share of all companies in view.
+            sql: ${companies_launched_on_hn_flag} / nullif(${total_companies}, 0)
+            format: '0%'
+          share_with_form_d:
+            type: number
+            label: Share with a Form D raise
+            description: Companies with at least one SEC Form D raise matched to them, as a share of all companies in view.
+            sql: ${companies_with_form_d} / nullif(${total_companies}, 0)
+            format: '0%'
+    columns:
+      - name: company_id
+        description: YC's id for the company.
+        data_tests: [unique, not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_companies:
+                type: count_distinct
+                label: Companies
+                description: Number of YC companies.
+                format: '#,##0'
+      - name: company
+        description: The company's name today.
+        data_tests: [not_null]
+        config: {meta: {dimension: {label: Company}}}
+      - name: one_liner
+        description: The company's one-line description on YC's site.
+        config: {meta: {dimension: {label: What it does}}}
+      - name: batch
+        description: The batch the company went through.
+        config: {meta: {dimension: {label: Batch}}}
+      - name: batch_code
+        description: YC's short code for the batch, such as W24.
+        config: {meta: {dimension: {label: Batch code}}}
+      - name: batch_year
+        description: Year of the batch.
+        config: {meta: {dimension: {label: Batch year, format: '0'}}}
+      - name: season
+        description: Season of the batch.
+        config: {meta: {dimension: {label: Season}}}
+      - name: batch_start
+        description: Approximate first day of the batch.
+        config: {meta: {dimension: {label: Batch start, type: date, time_intervals: [DAY, YEAR]}}}
+      - name: batch_order
+        description: Sorts batches in time.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: is_upcoming
+        description: True if the company's batch has not started yet.
+        config: {meta: {dimension: {label: Batch is upcoming}}}
+      - name: status
+        description: What YC lists the company as today. Active, Acquired, Public or Inactive (shut down).
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [Active, Acquired, Public, Inactive]
+        config:
+          meta:
+            dimension: {label: Status}
+            metrics:
+              active_companies:
+                type: count_distinct
+                label: Active companies
+                sql: if(${TABLE}.status = 'Active', ${TABLE}.company_id, null)
+                format: '#,##0'
+              acquired_companies:
+                type: count_distinct
+                label: Acquired companies
+                sql: if(${TABLE}.status = 'Acquired', ${TABLE}.company_id, null)
+                format: '#,##0'
+              public_companies:
+                type: count_distinct
+                label: Public companies
+                sql: if(${TABLE}.status = 'Public', ${TABLE}.company_id, null)
+                format: '#,##0'
+              inactive_companies:
+                type: count_distinct
+                label: Shut down companies
+                sql: if(${TABLE}.status = 'Inactive', ${TABLE}.company_id, null)
+                format: '#,##0'
+      - name: status_order
+        description: Sorts statuses.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: industry
+        description: YC's top-level industry, such as B2B, Consumer or Fintech.
+        config: {meta: {dimension: {label: Industry}}}
+      - name: subindustry
+        description: YC's industry and subindustry, such as "B2B -> Engineering, Product and Design".
+        config: {meta: {dimension: {label: Subindustry}}}
+      - name: is_ai
+        description: True if the company has an AI tag (AI, Generative AI, Machine Learning, AI Assistant and similar) or AI words in its one-line description.
+        config:
+          meta:
+            dimension: {label: Works on AI}
+            metrics:
+              ai_companies:
+                type: count_distinct
+                label: AI companies
+                sql: if(${TABLE}.is_ai, ${TABLE}.company_id, null)
+                format: '#,##0'
+      - name: team_size
+        description: Number of people YC lists for the company today.
+        config:
+          meta:
+            dimension: {label: Team size, format: '#,##0'}
+            metrics:
+              median_team_size:
+                type: median
+                label: Median team size
+                description: The middle team size among the companies in view, as YC lists them today.
+                format: '#,##0'
+              total_people:
+                type: sum
+                label: People employed
+                description: Team sizes added up, as YC lists them today.
+                format: '#,##0'
+      - name: team_size_band
+        description: Team size grouped into bands.
+        config: {meta: {dimension: {label: Team size band}}}
+      - name: team_size_band_order
+        description: Sorts team size bands.
+        config: {meta: {dimension: {hidden: true}}}
+      - name: location
+        description: The company's first listed location.
+        config: {meta: {dimension: {label: Location}}}
+      - name: country
+        description: Country of the company's first listed location.
+        config: {meta: {dimension: {label: Country}}}
+      - name: city
+        description: City of the company's first listed location.
+        config: {meta: {dimension: {label: City}}}
+      - name: stage
+        description: YC's stage label, Early or Growth.
+        config: {meta: {dimension: {label: Stage}}}
+      - name: is_top_company
+        description: True for the companies YC lists among its top companies.
+        config: {meta: {dimension: {label: Is a YC top company}}}
+      - name: is_hiring
+        description: True if the company is hiring on YC's job board.
+        config: {meta: {dimension: {label: Is hiring}}}
+      - name: is_nonprofit
+        description: True for non-profits.
+        config: {meta: {dimension: {label: Is a non-profit}}}
+      - name: launched_at
+        description: When the company's page went up on YC's site, not when the company started.
+        config: {meta: {dimension: {label: Page published, type: timestamp, time_intervals: [DAY, YEAR]}}}
+      - name: website
+        description: The company's website.
+        config: {meta: {dimension: {label: Website}}}
+      - name: yc_url
+        description: The company's page on YC's site.
+        config: {meta: {dimension: {label: YC page}}}
+      - name: tags
+        description: The tags YC lists, joined with " | ".
+        config: {meta: {dimension: {label: Tags}}}
+      - name: hn_launches
+        description: Launch HN posts matched to the company. Most companies have none or one.
+        config: {meta: {dimension: {label: Launch HN posts, format: '#,##0'}}}
+      - name: has_launched_on_hn
+        description: True if at least one Launch HN post is matched to the company.
+        config:
+          meta:
+            dimension: {label: Launched on Hacker News}
+            metrics:
+              companies_launched_on_hn_flag:
+                type: count_distinct
+                label: Companies launched on Hacker News
+                sql: if(${TABLE}.has_launched_on_hn, ${TABLE}.company_id, null)
+                format: '#,##0'
+      - name: hn_launch_group
+        description: Launched on Hacker News or No Launch HN post, for comparing the two groups.
+        config: {meta: {dimension: {label: Launch HN group}}}
+      - name: form_d_raises
+        description: Private fundraises the company filed on SEC Form D, as matched by name. Only US raises sold under the exemptions that need Form D appear, so many funded companies have none.
+        config: {meta: {dimension: {label: Form D raises, format: '#,##0'}}}
+      - name: has_filed_form_d
+        description: True if at least one Form D raise is matched to the company.
+        config:
+          meta:
+            dimension: {label: Filed a Form D}
+            metrics:
+              companies_with_form_d:
+                type: count_distinct
+                label: Companies with a Form D raise
+                sql: if(${TABLE}.has_filed_form_d, ${TABLE}.company_id, null)
+                format: '#,##0'
+      - name: form_d_amount_sold
+        description: Total sold across the company's matched Form D raises, in US dollars, as last reported.
+        config: {meta: {dimension: {label: Raised on Form D, format: '$#,##0'}}}
+      - name: form_d_group
+        description: Filed a Form D or No Form D raise, for comparing the two groups.
+        config: {meta: {dimension: {label: Form D group}}}
+
+  - name: fct_company_tags
+    description: One row per YC company and tag on its directory page. A company has several tags, so add up companies, not rows.
+    config:
+      meta:
+        label: YC company tags
+        primary_key: company_tag_id
+        joins:
+          - join: fct_yc_companies
+            label: YC companies
+            sql_on: ${fct_company_tags.company_id} = ${fct_yc_companies.company_id}
+            relationship: many-to-one
+    columns:
+      - name: company_tag_id
+        description: Company and tag, the table's key.
+        data_tests: [unique, not_null]
+        config: {meta: {dimension: {hidden: true}}}
+      - name: company_id
+        description: YC's id for the company.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              companies_with_tag:
+                type: count_distinct
+                label: Companies with the tag
+                format: '#,##0'
+      - name: tag
+        description: A tag the company lists, such as Developer Tools or Fintech.
+        config: {meta: {dimension: {label: Tag}}}
+
+  - name: fct_hn_launches
+    description: One row per Hacker News post whose title starts with "Launch HN", matched to the YC company it launched where the name (and batch, when the title gives one) match one company. YC companies get one Launch HN post each, pinned near the top of the front page. Points and comments are how readers received it.
+    config:
+      meta:
+        label: Launch HN posts
+        primary_key: post_id
+        joins:
+          - join: fct_yc_companies
+            label: YC companies
+            sql_on: ${fct_hn_launches.company_id} = ${fct_yc_companies.company_id}
+            relationship: many-to-one
+        metrics:
+          share_matched:
+            type: number
+            label: Share matched to a YC company
+            sql: ${matched_posts} / nullif(${total_posts}, 0)
+            format: '0%'
+    columns:
+      - name: post_id
+        description: Hacker News's id for the post.
+        data_tests: [unique, not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_posts:
+                type: count_distinct
+                label: Launch HN posts
+                format: '#,##0'
+              matched_posts:
+                type: count_distinct
+                label: Posts matched to a YC company
+                sql: if(${TABLE}.is_matched, ${TABLE}.post_id, null)
+                format: '#,##0'
+      - name: title
+        description: The post's title.
+        config: {meta: {dimension: {label: Title}}}
+      - name: launched_name
+        description: The company name read from the title.
+        config: {meta: {dimension: {label: Name in title}}}
+      - name: batch_code_in_title
+        description: The batch code in the title, such as W25. Spring batches are X or P. Empty for posts before about 2017.
+        config: {meta: {dimension: {label: Batch code in title}}}
+      - name: company_id
+        description: The YC company the post launched. Empty when no single company matches.
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              companies_launched_on_hn:
+                type: count_distinct
+                label: Companies that launched on Hacker News
+                format: '#,##0'
+      - name: is_matched
+        description: True if the post is matched to one YC company.
+        config: {meta: {dimension: {label: Is matched to a YC company}}}
+      - name: match_group
+        description: YC company, or Not matched to a YC company, for charts that compare the two.
+        config: {meta: {dimension: {label: Matched to YC}}}
+      - name: points
+        description: The post's points (upvotes).
+        config:
+          meta:
+            dimension: {label: Points, format: '#,##0'}
+            metrics:
+              median_points:
+                type: median
+                label: Median points
+                description: The middle number of points among the posts in view.
+                format: '#,##0'
+              total_points:
+                type: sum
+                label: Points
+                format: '#,##0'
+      - name: comments
+        description: Comments on the post.
+        config:
+          meta:
+            dimension: {label: Comments, format: '#,##0'}
+            metrics:
+              median_comments:
+                type: median
+                label: Median comments
+                format: '#,##0'
+      - name: posted_at
+        description: When the post went up.
+        config: {meta: {dimension: {label: Posted, type: timestamp, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: posted_year
+        description: Year of the post.
+        config: {meta: {dimension: {label: Year posted, format: '0'}}}
+      - name: days_after_batch_start
+        description: Days from the approximate start of the company's batch to the post. Negative if the post came before.
+        config:
+          meta:
+            dimension: {label: Days after batch start, format: '#,##0'}
+            metrics:
+              median_days_after_batch_start:
+                type: median
+                label: Median days after batch start
+                format: '#,##0'
+      - name: author
+        description: Hacker News user who posted it, usually a founder.
+        config: {meta: {dimension: {label: Posted by}}}
+      - name: link
+        description: The link the post points to, if any.
+        config: {meta: {dimension: {label: Link}}}
+      - name: hn_url
+        description: The post on Hacker News.
+        config: {meta: {dimension: {label: Hacker News page}}}

@@ -1,0 +1,70 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_hn_launches_median_points
+      m2: fct_hn_launches_median_comments
+      x: fct_hn_launches_posted_year
+    optionValues:
+      legendPosition: top
+      lineWidth: 3
+      m1Color: '#f26522'
+      m1Name: Median points
+      m2Color: '#3b6fb6'
+      m2Name: Median comments
+      seriesType: line
+      showLegend: true
+      showSymbols: true
+      xAxisType: category
+      xName: Year posted
+      yName: Per post
+  type: data_app_viz
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: The middle number of points and comments YC companies' Launch HN posts received each year.
+  Median points rose from about 80 in 2017 to a peak of about 160 in 2023, and have fallen since to about
+  70. From Hacker News, through the HN Algolia search API. Posts are matched to a YC company on the name
+  and batch in the title; posts by people outside YC who borrowed the Launch HN name are left unmatched.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_hn_launches_posted_year
+  exploreName: fct_hn_launches
+  filters:
+    dimensions:
+      and:
+      - id: c79b4694-7185-5e7f-8277-b53768a9f6be
+        operator: equals
+        target:
+          fieldId: fct_hn_launches_is_matched
+        values:
+        - true
+      - id: 549a84ad-e7fa-5aa0-a667-987d0186a57d
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_hn_launches_posted_year
+        values:
+        - 2017
+      id: 9d81b121-1a2b-574d-a686-15323571a36b
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_hn_launches_median_points
+  - fct_hn_launches_median_comments
+  sorts:
+  - descending: false
+    fieldId: fct_hn_launches_posted_year
+  tableCalculations: []
+  timezone: project_timezone
+name: How YC launches were received on Hacker News, each year
+slug: launch-reception-each-year
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_hn_launches_posted_year
+  - fct_hn_launches_median_points
+  - fct_hn_launches_median_comments
+tableName: fct_hn_launches
+verification: null
+version: 1

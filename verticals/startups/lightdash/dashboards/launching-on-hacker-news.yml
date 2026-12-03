@@ -1,0 +1,166 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Launch HN posts on Hacker News matched to YC companies: how many launch, how they are received,
+  when in the batch they launch and how launching companies have fared. From the HN Algolia search API
+  and YC''s directory.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Launching on Hacker News
+ownerEmail: josh@lightdash.com
+slug: launching-on-hacker-news
+spaceSlug: y-combinator
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'Most YC companies get one Launch HN post, pinned near the top of Hacker News, usually a
+      couple of months into their batch. This page reads every post titled Launch HN, matches it to the
+      YC company on the name and batch in the title, and compares the companies that launched with those
+      that did not.
+
+
+      **Posts by people outside YC who borrowed the name are kept but left unmatched**, and charts of
+      reception count YC launches only.
+
+
+      [Y Combinator, batch by batch](../y-combinator-batch-by-batch/view) · [Launching on Hacker News](../launching-on-hacker-news/view)
+      · [Raising money after YC](../raising-money-after-yc/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Launching on Hacker News
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: YC launches on Hacker News this year
+    chartSlug: yc-launches-this-year-headline
+    hideTitle: false
+    title: YC launches this year
+  tabSlug: null
+  tileSlug: yc-launches-this-year-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Median points for a YC launch this year
+    chartSlug: median-points-headline
+    hideTitle: false
+    title: Median points
+  tabSlug: null
+  tileSlug: median-points-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: Share of YC companies that launched on Hacker News
+    chartSlug: share-of-batch-launched-headline
+    hideTitle: false
+    title: Share of companies that launched
+  tabSlug: null
+  tileSlug: share-of-batch-launched-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: Median days from batch start to a YC launch
+    chartSlug: median-days-headline
+    hideTitle: false
+    title: Days after batch start
+  tabSlug: null
+  tileSlug: median-days-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: How many launch, and how are they received?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: Launch HN posts each year, by whether they are a YC company
+    chartSlug: launch-posts-each-year
+    hideTitle: false
+    title: Launch HN posts each year
+  tabSlug: null
+  tileSlug: launch-posts-each-year
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: How YC launches were received on Hacker News, each year
+    chartSlug: launch-reception-each-year
+    hideTitle: false
+    title: Median points and comments, each year
+  tabSlug: null
+  tileSlug: launch-reception-each-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 9
+- h: 10
+  properties:
+    chartName: Share of each year's YC companies that launched on Hacker News
+    chartSlug: share-launched-by-batch-year
+    hideTitle: false
+    title: Share of each year's companies that launched
+  tabSlug: null
+  tileSlug: share-launched-by-batch-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: Does launching go with doing well?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 8
+  properties:
+    chartName: What happened to YC companies from 2017 to 2022, by whether they launched on Hacker News
+    chartSlug: outcomes-by-launch
+    hideTitle: false
+    title: Status today, 2017 to 2022 batches, by Launch HN
+  tabSlug: null
+  tileSlug: outcomes-by-launch
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+- h: 14
+  properties:
+    chartName: The 25 most upvoted YC launches on Hacker News
+    chartSlug: most-upvoted-yc-launches
+    hideTitle: false
+    title: The 25 most upvoted YC launches
+  tabSlug: null
+  tileSlug: most-upvoted-yc-launches
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 38
+verification: null
+version: 1

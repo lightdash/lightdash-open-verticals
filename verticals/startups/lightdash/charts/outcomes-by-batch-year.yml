@@ -1,0 +1,63 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_yc_companies_total_companies
+      splitBy: fct_yc_companies_status
+      x: fct_yc_companies_batch_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: Active=active=#1a9e8f; Acquired=acquired=#3b6fb6; Public=public=#7b4fa8; Inactive=inactive=#9aa5b1
+      stack: percent
+      xAxisType: category
+      xName: Batch year
+      yName: Share of companies
+  type: data_app_viz
+contentType: chart
+dashboardSlug: y-combinator-batch-by-batch
+description: 'For each batch year, the share of companies YC lists today as active, acquired, public or
+  shut down. About a third of the companies from 2010 to 2015 were acquired and a third shut down. Recent
+  years look healthier mostly because their companies have not had time to fail or sell. Status is what
+  YC lists today: Active, Acquired, Public, or Inactive (shut down). From Y Combinator''s public company
+  directory, as copied daily by the yc-oss API. It lists only companies with a public page on YC''s site,
+  so companies that never launched publicly are missing and older batches look smaller and more successful
+  than they were.'
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_batch_year
+  - fct_yc_companies_status
+  exploreName: fct_yc_companies
+  filters:
+    dimensions:
+      and:
+      - id: a9ff807b-d3db-59f0-9b32-76439a327707
+        operator: equals
+        target:
+          fieldId: fct_yc_companies_is_upcoming
+        values:
+        - false
+      id: f5b00cd9-fc89-5105-99c9-5917b0fdcd3b
+  limit: 1000
+  metricOverrides: {}
+  metrics:
+  - fct_yc_companies_total_companies
+  sorts:
+  - descending: false
+    fieldId: fct_yc_companies_batch_year
+  tableCalculations: []
+  timezone: project_timezone
+name: What happened to each year's YC companies
+slug: outcomes-by-batch-year
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_batch_year
+  - fct_yc_companies_status
+  - fct_yc_companies_total_companies
+tableName: fct_yc_companies
+verification: null
+version: 1

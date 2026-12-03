@@ -1,0 +1,76 @@
+chartConfig:
+  config:
+    columns:
+      fct_hn_launches_comments:
+        name: Comments
+        visible: true
+      fct_hn_launches_points:
+        name: Points
+        visible: true
+      fct_hn_launches_posted_at_day:
+        name: Posted
+        visible: true
+      fct_hn_launches_title:
+        name: Launch HN post
+        visible: true
+      fct_yc_companies_batch:
+        name: Batch
+        visible: true
+      fct_yc_companies_status:
+        name: Status today
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: The Launch HN posts by YC companies with the most points, with when they were posted, the
+  company's batch and its status today. Hardware, climate and justice companies top the list more often
+  than software. From Hacker News, through the HN Algolia search API. Posts are matched to a YC company
+  on the name and batch in the title; posts by people outside YC who borrowed the Launch HN name are left
+  unmatched.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_hn_launches_title
+  - fct_hn_launches_posted_at_day
+  - fct_yc_companies_batch
+  - fct_yc_companies_status
+  - fct_hn_launches_points
+  - fct_hn_launches_comments
+  exploreName: fct_hn_launches
+  filters:
+    dimensions:
+      and:
+      - id: 0428b385-7afb-599a-96af-cda6a24b92f9
+        operator: equals
+        target:
+          fieldId: fct_hn_launches_is_matched
+        values:
+        - true
+      id: ccebd286-ab16-539c-a307-0693011e69d6
+  limit: 25
+  metricOverrides: {}
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: fct_hn_launches_points
+  tableCalculations: []
+  timezone: project_timezone
+name: The 25 most upvoted YC launches on Hacker News
+slug: most-upvoted-yc-launches
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_hn_launches_title
+  - fct_hn_launches_posted_at_day
+  - fct_yc_companies_batch
+  - fct_yc_companies_status
+  - fct_hn_launches_points
+  - fct_hn_launches_comments
+tableName: fct_hn_launches
+verification: null
+version: 1

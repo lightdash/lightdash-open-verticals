@@ -1,0 +1,209 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Every launched Y Combinator company since 2005: companies per batch, what happened to them,
+  the rise of AI, industries, tags, locations and team sizes. From YC''s public directory via the yc-oss
+  API, updated daily.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Y Combinator, batch by batch
+ownerEmail: josh@lightdash.com
+slug: y-combinator-batch-by-batch
+spaceSlug: y-combinator
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'Every company Y Combinator has funded and launched publicly, from the first batch in 2005
+      to the batches starting now: how many, what they work on, where they are and what happened to them.
+
+
+      Status is what YC lists today. **Companies that never launched publicly are not in YC''s directory**,
+      so older batches look smaller and more successful than they were.
+
+
+      [Y Combinator, batch by batch](../y-combinator-batch-by-batch/view) · [Launching on Hacker News](../launching-on-hacker-news/view)
+      · [Raising money after YC](../raising-money-after-yc/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Y Combinator, batch by batch
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Companies in YC's latest batch
+    chartSlug: latest-batch-headline
+    hideTitle: false
+    title: Companies in the latest batch
+  tabSlug: null
+  tileSlug: latest-batch-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Share of YC's latest batch working on AI
+    chartSlug: ai-share-latest-batch-headline
+    hideTitle: false
+    title: Working on AI, latest batch
+  tabSlug: null
+  tileSlug: ai-share-latest-batch-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: Companies YC funded each year
+    chartSlug: companies-each-year-headline
+    hideTitle: false
+    title: Companies funded this year
+  tabSlug: null
+  tileSlug: companies-each-year-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: YC companies acquired, all batches
+    chartSlug: acquired-headline
+    hideTitle: false
+    title: Acquired
+  tabSlug: null
+  tileSlug: acquired-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: How many, and what happened to them?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: Companies in each YC batch, by what happened to them
+    chartSlug: companies-per-batch-by-status
+    hideTitle: false
+    title: Companies in each batch, by status today
+  tabSlug: null
+  tileSlug: companies-per-batch-by-status
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: What happened to each year's YC companies
+    chartSlug: outcomes-by-batch-year
+    hideTitle: false
+    title: What happened to each year's companies
+  tabSlug: null
+  tileSlug: outcomes-by-batch-year
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: What do they work on?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 10
+  properties:
+    chartName: Share of YC companies working on AI, by batch year
+    chartSlug: ai-share-by-batch-year
+    hideTitle: false
+    title: Share working on AI, by batch year
+  tabSlug: null
+  tileSlug: ai-share-by-batch-year
+  type: saved_chart
+  w: 16
+  x: 0
+  y: 30
+- h: 10
+  properties:
+    chartName: YC companies by industry, by batch year
+    chartSlug: industries-by-batch-year
+    hideTitle: false
+    title: Industry mix, by batch year
+  tabSlug: null
+  tileSlug: industries-by-batch-year
+  type: saved_chart
+  w: 20
+  x: 16
+  y: 30
+- h: 10
+  properties:
+    chartName: What YC companies since 2025 say they do
+    chartSlug: top-tags-since-2025
+    hideTitle: false
+    title: What companies since 2025 say they do
+  tabSlug: null
+  tileSlug: top-tags-since-2025
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 40
+- h: 10
+  properties:
+    chartName: Where YC companies are based
+    chartSlug: where-yc-companies-are
+    hideTitle: false
+    title: Where YC companies are based
+  tabSlug: null
+  tileSlug: where-yc-companies-are
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 40
+- h: 1
+  properties:
+    showDivider: false
+    text: How big are they?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 50
+- h: 9
+  properties:
+    chartName: How big YC companies are today, by status
+    chartSlug: team-size-by-status
+    hideTitle: false
+    title: Team size today, by status
+  tabSlug: null
+  tileSlug: team-size-by-status
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 51
+- h: 14
+  properties:
+    chartName: The 25 largest YC companies by team size
+    chartSlug: largest-yc-companies
+    hideTitle: false
+    title: The 25 largest YC companies
+  tabSlug: null
+  tileSlug: largest-yc-companies
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 60
+verification: null
+version: 1

@@ -1,0 +1,82 @@
+chartConfig:
+  config:
+    columns:
+      fct_form_d_raises_amount_sold:
+        name: Amount sold
+        visible: true
+      fct_form_d_raises_filed_on_day:
+        name: Filed
+        visible: true
+      fct_form_d_raises_industry_group:
+        name: Industry on Form D
+        visible: true
+      fct_form_d_raises_investors:
+        name: Investors
+        visible: true
+      fct_form_d_raises_security_type:
+        name: Security
+        visible: true
+      fct_yc_companies_batch:
+        name: Batch
+        visible: true
+      fct_yc_companies_company:
+        name: Company
+        visible: true
+    hideRowNumbers: true
+    showColumnCalculation: false
+    showResultsTotal: false
+    showTableNames: false
+  type: table
+contentType: chart
+dashboardSlug: raising-money-after-yc
+description: YC companies' Form D raises with the most sold, with the company's batch, when it filed,
+  the industry it gave and how many investors bought in. Rappi, Relativity Space and Legora lead. From
+  the SEC's quarterly Form D data sets. A US company selling shares or notes privately files Form D within
+  15 days of the first sale; many early rounds on SAFEs are never filed, so this undercounts. A raise
+  is matched to a YC company when the issuer's name is one only that company has used, it is a corporation,
+  and its timing fits the batch. Amounts are what had been sold on the latest filing.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_yc_companies_company
+  - fct_yc_companies_batch
+  - fct_form_d_raises_filed_on_day
+  - fct_form_d_raises_industry_group
+  - fct_form_d_raises_security_type
+  - fct_form_d_raises_investors
+  - fct_form_d_raises_amount_sold
+  exploreName: fct_form_d_raises
+  filters:
+    dimensions:
+      and:
+      - id: f920d713-a2b2-5579-b175-63e1e09dead1
+        operator: equals
+        target:
+          fieldId: fct_form_d_raises_is_yc
+        values:
+        - true
+      id: 9673705c-82a2-584f-8a17-f5ecfaa557f1
+  limit: 25
+  metricOverrides: {}
+  metrics: []
+  sorts:
+  - descending: true
+    fieldId: fct_form_d_raises_amount_sold
+  tableCalculations: []
+  timezone: project_timezone
+name: The 25 largest Form D raises by YC companies
+slug: largest-yc-raises
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_yc_companies_company
+  - fct_yc_companies_batch
+  - fct_form_d_raises_filed_on_day
+  - fct_form_d_raises_industry_group
+  - fct_form_d_raises_security_type
+  - fct_form_d_raises_investors
+  - fct_form_d_raises_amount_sold
+tableName: fct_form_d_raises
+verification: null
+version: 1

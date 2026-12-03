@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: fct_form_d_raises
+    description: One row per private fundraise filed with the SEC on Form D by an operating company (investment funds left out), from 2008. A raise is a company's first filing and its amendments; amounts are as last reported. Matched to a YC company where the issuer's name is one only that company has used and the timing fits its batch.
+    config:
+      meta:
+        label: Form D raises
+        primary_key: raise_id
+        joins:
+          - join: fct_yc_companies
+            label: YC companies
+            sql_on: ${fct_form_d_raises.company_id} = ${fct_yc_companies.company_id}
+            relationship: many-to-one
+        metrics:
+          share_yc:
+            type: number
+            label: Share by YC companies
+            sql: ${yc_raises} / nullif(${total_raises}, 0)
+            format: '0.0%'
+    columns:
+      - name: raise_id
+        description: The company's SEC id (CIK) and the raise's date of first sale.
+        data_tests: [unique, not_null]
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              total_raises:
+                type: count_distinct
+                label: Raises
+                format: '#,##0'
+              yc_raises:
+                type: count_distinct
+                label: Raises by YC companies
+                sql: if(${TABLE}.is_yc, ${TABLE}.raise_id, null)
+                format: '#,##0'
+      - name: cik
+        description: The issuer's SEC id (Central Index Key).
+        config:
+          meta:
+            dimension: {label: SEC id (CIK)}
+            metrics:
+              issuers:
+                type: count_distinct
+                label: Companies raising
+                format: '#,##0'
+      - name: issuer
+        description: The company's legal name on its latest filing for the raise.
+        config: {meta: {dimension: {label: Issuer}}}
+      - name: company_id
+        description: The YC company that filed, when the match is clear.
+        data_tests:
+          - relationships: {arguments: {to: ref("fct_yc_companies"), field: company_id}}
+        config:
+          meta:
+            dimension: {hidden: true}
+            metrics:
+              yc_companies_raising:
+                type: count_distinct
+                label: YC companies raising
+                format: '#,##0'
+      - name: is_yc
+        description: True if the raise is matched to a YC company.
+        config: {meta: {dimension: {label: Is a YC company}}}
+      - name: issuer_group
+        description: YC company or Other company, for charts that compare the two.
+        config: {meta: {dimension: {label: YC or other}}}
+      - name: filed_on
+        description: Date of the raise's first Form D filing, due within 15 days of the first sale.
+        config: {meta: {dimension: {label: Filed, type: date, time_intervals: [DAY, MONTH, QUARTER, YEAR]}}}
+      - name: filed_year
+        description: Year of the first filing.
+        config: {meta: {dimension: {label: Year filed, format: '0'}}}
+      - name: first_sale_on
+        description: Date of first sale given on the filing. Empty when the sale had yet to happen.
+        config: {meta: {dimension: {label: First sale, type: date, time_intervals: [MONTH, YEAR]}}}
+      - name: days_after_batch_start
+        description: Days from the YC company's batch start (approximate) to the first filing. Negative when it filed before the batch.
+        config:
+          meta:
+            dimension: {label: Days after batch start, format: '#,##0'}
+            metrics:
+              median_days_to_raise:
+                type: median
+                label: Median days from batch start to raise
+                format: '#,##0'
+      - name: amendments
+        description: Amendments filed for the raise.
+        config: {meta: {dimension: {label: Amendments, format: '#,##0'}}}
+      - name: industry_group
+        description: The industry the company chose on the form, such as Other Technology or Biotechnology.
+        config: {meta: {dimension: {label: Industry on Form D}}}
+      - name: revenue_range
+        description: Revenue band the company chose. Most choose Decline to Disclose.
+        config: {meta: {dimension: {label: Revenue range}}}
+      - name: is_equity
+        description: True if the raise sells shares.
+        config: {meta: {dimension: {label: Is equity}}}
+      - name: is_debt
+        description: True if the raise sells debt, such as convertible notes.
+        config: {meta: {dimension: {label: Is debt}}}
+      - name: security_type
+        description: Equity, Debt or Other. A raise that sells both counts as Equity.
+        config: {meta: {dimension: {label: Security}}}
+      - name: is_indefinite
+        description: True if the amount offered is open-ended.
+        config: {meta: {dimension: {label: Amount offered is open-ended}}}
+      - name: amount_offered
+        description: Total the company set out to raise, in US dollars. Empty when open-ended.
+        config: {meta: {dimension: {label: Amount offered, format: '$#,##0'}}}
+      - name: amount_sold
+        description: Total sold so far, in US dollars, on the latest filing.
+        config:
+          meta:
+            dimension: {label: Amount sold, format: '$#,##0'}
+            metrics:
+              total_sold:
+                type: sum
+                label: Amount raised
+                format: '$#,##0,,"M"'
+              median_sold:
+                type: median
+                label: Median raise
+                description: The middle amount sold among the raises in view.
+                format: '$#,##0.0,,"M"'
+      - name: investors
+        description: Investors who had bought in, on the latest filing.
+        config:
+          meta:
+            dimension: {label: Investors, format: '#,##0'}
+            metrics:
+              median_investors:
+                type: median
+                label: Median investors
+                format: '#,##0'
+      - name: city
+        config: {meta: {dimension: {label: City}}}
+      - name: state_or_country
+        description: Two-letter US state (or country code) of the company's address.
+        config: {meta: {dimension: {label: State or country code}}}
+      - name: state_or_country_name
+        config: {meta: {dimension: {label: State or country}}}
+      - name: entity_type
+        description: Legal form, such as Corporation or Limited Liability Company.
+        config: {meta: {dimension: {label: Legal form}}}
+      - name: year_of_incorporation
+        config: {meta: {dimension: {label: Year incorporated, format: '0'}}}

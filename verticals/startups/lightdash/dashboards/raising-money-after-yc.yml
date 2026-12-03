@@ -1,0 +1,177 @@
+config:
+  isAddFilterDisabled: false
+  isDateZoomDisabled: true
+contentType: dashboard
+description: 'Private raises filed with the SEC on Form D, matched to YC companies: how many raise, how
+  much, against other US tech companies, and how they have fared. From the SEC''s Form D data sets and
+  YC''s directory.'
+filters:
+  dimensions: []
+  metrics: []
+  tableCalculations: []
+name: Raising money after YC
+ownerEmail: josh@lightdash.com
+slug: raising-money-after-yc
+spaceSlug: y-combinator
+tabs: []
+tiles:
+- h: 3
+  properties:
+    content: 'Every private raise filed with the SEC on Form D since 2008, matched to the YC company that
+      filed it: how many raise, how much, how that compares with other US tech companies, and how companies
+      that raised have fared.
+
+
+      **Form D undercounts early rounds.** Many seed rounds are sold on SAFEs that are never filed, and
+      companies outside the US file elsewhere, so recent batches show few raises.
+
+
+      [Y Combinator, batch by batch](../y-combinator-batch-by-batch/view) · [Launching on Hacker News](../launching-on-hacker-news/view)
+      · [Raising money after YC](../raising-money-after-yc/view) · [About the data](../about-the-data/view)'
+    hideFrame: false
+    title: Raising money after YC
+  tabSlug: null
+  type: markdown
+  w: 36
+  x: 0
+  y: 0
+- h: 5
+  properties:
+    chartName: Form D raises by YC companies this year
+    chartSlug: yc-raises-this-year-headline
+    hideTitle: false
+    title: YC raises filed this year
+  tabSlug: null
+  tileSlug: yc-raises-this-year-headline
+  type: saved_chart
+  w: 9
+  x: 0
+  y: 3
+- h: 5
+  properties:
+    chartName: Amount raised on Form D by YC companies this year
+    chartSlug: yc-amount-raised-headline
+    hideTitle: false
+    title: Raised by YC companies this year
+  tabSlug: null
+  tileSlug: yc-amount-raised-headline
+  type: saved_chart
+  w: 9
+  x: 9
+  y: 3
+- h: 5
+  properties:
+    chartName: Median Form D raise by a YC company this year
+    chartSlug: yc-median-raise-headline
+    hideTitle: false
+    title: Median YC raise
+  tabSlug: null
+  tileSlug: yc-median-raise-headline
+  type: saved_chart
+  w: 9
+  x: 18
+  y: 3
+- h: 5
+  properties:
+    chartName: YC companies' share of US tech raises on Form D this year
+    chartSlug: yc-share-of-tech-raises-headline
+    hideTitle: false
+    title: YC share of US tech raises
+  tabSlug: null
+  tileSlug: yc-share-of-tech-raises-headline
+  type: saved_chart
+  w: 9
+  x: 27
+  y: 3
+- h: 1
+  properties:
+    showDivider: false
+    text: How many raise, and how much?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 8
+- h: 10
+  properties:
+    chartName: Form D raises by YC companies each year
+    chartSlug: yc-raises-each-year
+    hideTitle: false
+    title: Raises by YC companies each year
+  tabSlug: null
+  tileSlug: yc-raises-each-year
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 9
+- h: 10
+  properties:
+    chartName: Amount YC companies raised on Form D each year
+    chartSlug: yc-amount-raised-each-year
+    hideTitle: false
+    title: Amount raised each year
+  tabSlug: null
+  tileSlug: yc-amount-raised-each-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 9
+- h: 10
+  properties:
+    chartName: Median Form D raise, YC companies against other US tech companies
+    chartSlug: median-raise-yc-vs-other-tech
+    hideTitle: false
+    title: Median raise, YC against other US tech
+  tabSlug: null
+  tileSlug: median-raise-yc-vs-other-tech
+  type: saved_chart
+  w: 18
+  x: 0
+  y: 19
+- h: 10
+  properties:
+    chartName: Share of each year's YC companies with a Form D raise
+    chartSlug: share-with-form-d-by-batch-year
+    hideTitle: false
+    title: Share of each year's companies with a raise
+  tabSlug: null
+  tileSlug: share-with-form-d-by-batch-year
+  type: saved_chart
+  w: 18
+  x: 18
+  y: 19
+- h: 1
+  properties:
+    showDivider: false
+    text: Does raising go with doing well?
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 29
+- h: 8
+  properties:
+    chartName: What happened to YC companies from 2012 to 2020, by whether they filed a Form D
+    chartSlug: outcomes-by-form-d
+    hideTitle: false
+    title: Status today, 2012 to 2020 batches, by Form D
+  tabSlug: null
+  tileSlug: outcomes-by-form-d
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 30
+- h: 14
+  properties:
+    chartName: The 25 largest Form D raises by YC companies
+    chartSlug: largest-yc-raises
+    hideTitle: false
+    title: The 25 largest raises by YC companies
+  tabSlug: null
+  tileSlug: largest-yc-raises
+  type: saved_chart
+  w: 36
+  x: 0
+  y: 38
+verification: null
+version: 1

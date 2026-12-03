@@ -1,0 +1,61 @@
+chartConfig:
+  config:
+    dataAppVizSlug: customizable-cartesian-chart
+    fieldMapping:
+      m1: fct_hn_launches_total_posts
+      splitBy: fct_hn_launches_match_group
+      x: fct_hn_launches_posted_year
+    optionValues:
+      legendPosition: top
+      seriesType: bar
+      showLegend: true
+      splitColorGroups: YC company=yc company=#f26522; Not matched to a YC company=not matched=#9aa5b1
+      stack: normal
+      xAxisType: category
+      xName: Year posted
+      yName: Posts
+  type: data_app_viz
+contentType: chart
+dashboardSlug: launching-on-hacker-news
+description: Every Hacker News post titled Launch HN, by year, split by whether it is matched to a YC
+  company. YC launches peaked at about 175 in 2021. Most unmatched posts are from 2019 and 2020, when
+  people outside YC used the name for their own launches; they got few points. From Hacker News, through
+  the HN Algolia search API. Posts are matched to a YC company on the name and batch in the title; posts
+  by people outside YC who borrowed the Launch HN name are left unmatched.
+metricQuery:
+  additionalMetrics: []
+  customDimensions: []
+  dimensions:
+  - fct_hn_launches_posted_year
+  - fct_hn_launches_match_group
+  exploreName: fct_hn_launches
+  filters:
+    dimensions:
+      and:
+      - id: 5e0948f2-14ed-51b0-8e65-4b993663a747
+        operator: greaterThanOrEqual
+        target:
+          fieldId: fct_hn_launches_posted_year
+        values:
+        - 2017
+      id: be9bd1f5-065a-57c1-b1e0-6163bd3cdad2
+  limit: 100
+  metricOverrides: {}
+  metrics:
+  - fct_hn_launches_total_posts
+  sorts:
+  - descending: false
+    fieldId: fct_hn_launches_posted_year
+  tableCalculations: []
+  timezone: project_timezone
+name: Launch HN posts each year, by whether they are a YC company
+slug: launch-posts-each-year
+spaceSlug: y-combinator
+tableConfig:
+  columnOrder:
+  - fct_hn_launches_posted_year
+  - fct_hn_launches_match_group
+  - fct_hn_launches_total_posts
+tableName: fct_hn_launches
+verification: null
+version: 1
