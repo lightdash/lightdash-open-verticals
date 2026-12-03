@@ -37,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       verticals: ${{ steps.plan.outputs.verticals }}
+      demo: ${{ steps.plan.outputs.demo }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
@@ -58,24 +59,29 @@ jobs:
           VERTICAL_INPUT: ${{ inputs.vertical }}
         run: |
           if [[ ! "$VERTICAL_INPUT" =~ ^[a-z0-9-]*$ ]]; then echo "invalid vertical" >&2; exit 1; fi
-          if [ "$EVENT" = workflow_run ]; then
-            # The verticals the refresh ran, kept to those with Admin content.
-            all="$(python3 scripts/verticals.py matrix --event workflow_dispatch --kind admin)"
-            verticals="$(python3 -c 'import json,sys; ran=json.load(open("verticals.json")); print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' "$all")"
-          else
-            args=(matrix --event "$EVENT" --only "$VERTICAL_INPUT" --kind admin)
-            if [ "$EVENT" = push ]; then
-              if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
-                changed="$(git ls-files verticals)"
-              else
-                changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA")"
-              fi
-              while IFS= read -r f; do [ -n "$f" ] && args+=(--changed-file "$f"); done <<< "$changed"
+          choose() {  # $1: admin or admin-demo
+            if [ "$EVENT" = workflow_run ]; then
+              # The verticals the refresh ran, kept to those this leg covers.
+              python3 -c 'import json,sys; ran=json.load(open("verticals.json")); print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' \
+                "$(python3 scripts/verticals.py matrix --event workflow_dispatch --kind "$1")"
+            else
+              python3 scripts/verticals.py "${args[@]}" --kind "$1"
             fi
-            verticals="$(python3 scripts/verticals.py "${args[@]}")"
+          }
+          args=(matrix --event "$EVENT" --only "$VERTICAL_INPUT")
+          if [ "$EVENT" = push ]; then
+            if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              changed="$(git ls-files verticals)"
+            else
+              changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA")"
+            fi
+            while IFS= read -r f; do [ -n "$f" ] && args+=(--changed-file "$f"); done <<< "$changed"
           fi
+          verticals="$(choose admin)"
+          demo="$(choose admin-demo)"
           echo "verticals=$verticals" >> "$GITHUB_OUTPUT"
-          echo "Admin uploads for: $verticals" >> "$GITHUB_STEP_SUMMARY"
+          echo "demo=$demo" >> "$GITHUB_OUTPUT"
+          echo "Admin uploads for: $verticals; on the demo: $demo" >> "$GITHUB_STEP_SUMMARY"
 
   analytics:
     needs: plan
@@ -133,14 +139,14 @@ jobs:
 
   demo:
     needs: plan
-    if: needs.plan.outputs.verticals != '[]'
+    if: needs.plan.outputs.demo != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     continue-on-error: true
     strategy:
       fail-fast: false
       matrix:
-        vertical: ${{ fromJSON(needs.plan.outputs.verticals) }}
+        vertical: ${{ fromJSON(needs.plan.outputs.demo) }}
     environment: ${{ matrix.vertical }}-admin-demo
     concurrency:
       group: admin-demo-${{ matrix.vertical }}
