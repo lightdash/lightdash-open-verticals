@@ -114,11 +114,13 @@ class Dash:
             x += w
         self.y += h
 
-    def save(self, slug, name, desc, space_slug):
+    def save(self, slug, name, desc, space_slug, verified=False):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard",
                "description": desc, "filters": {"dimensions": [], "metrics": [], "tableCalculations": []},
                "name": name, "slug": slug, "spaceSlug": space_slug, "tabs": [],
                "tiles": self.tiles, "verification": None, "version": 1}
+        if verified:  # the story dashboards carry the verified badge; upload applies it
+            doc["verified"] = True
         (OUT / "dashboards" / f"{slug}.yml").write_text(
             yaml.safe_dump(doc, sort_keys=True, allow_unicode=True, width=100))
 
