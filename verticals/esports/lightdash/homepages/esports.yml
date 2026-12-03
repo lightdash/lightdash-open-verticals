@@ -24,18 +24,21 @@ config:
               | Defenders on the best map for them | win 59% |
 
               6,508 rounds from 318 professional matches across 8 maps.
-        - id: watch
-          type: resources
+        - id: start-here
+          type: collection
           config:
-            title: Watch a round
-            layout: card
-            showDescriptions: true
+            title: Study the game
+            source: manual
+            layout: list
             items:
-              - kind: data-app
-                appSlug: round-replay
-                title: Round replay
-                description: Pick a map, a match and a round, press play and watch all ten players from above, with every kill, grenade and bomb plant.
-                url: lightdash://apps/round-replay/view
+              - contentType: dashboard
+                slug: how-rounds-are-won
+              - contentType: dashboard
+                slug: economy-and-buys
+              - contentType: dashboard
+                slug: weapons-and-utility
+              - contentType: dashboard
+                slug: teams-and-the-older-game
     - id: hero
       blocks:
         - id: ask
@@ -59,23 +62,20 @@ config:
               - type: dashboard
                 dashboardSlug: about-the-data
                 label: About the data
-    - id: story
+    - id: watch-and-sources
       blocks:
-        - id: start-here
-          type: collection
+        - id: watch
+          type: resources
           config:
-            title: Study the game
-            source: manual
-            layout: list
+            title: Watch a round
+            layout: card
+            showDescriptions: true
             items:
-              - contentType: dashboard
-                slug: how-rounds-are-won
-              - contentType: dashboard
-                slug: economy-and-buys
-              - contentType: dashboard
-                slug: weapons-and-utility
-              - contentType: dashboard
-                slug: teams-and-the-older-game
+              - kind: data-app
+                appSlug: round-replay
+                title: Round replay
+                description: Pick a map, a match and a round, press play and watch all ten players from above, with every kill, grenade and bomb plant.
+                url: lightdash://apps/round-replay/view
         - id: sources
           type: resources
           config:
