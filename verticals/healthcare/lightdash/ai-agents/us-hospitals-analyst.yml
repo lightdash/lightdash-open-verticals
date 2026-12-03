@@ -19,7 +19,7 @@ evaluations:
         prompt: Roughly how much did readmission penalties cost hospitals in 2024?
       - expectedResponse: >-
           Uses the readmission penalties table, newest fiscal year, share
-          penalised (roughly three in four hospitals in the programme).
+          penalised (about four in five hospitals in the programme in fiscal year 2027).
         prompt: >-
           What share of hospitals had a readmission penalty in the newest fiscal
           year?
@@ -89,6 +89,18 @@ instruction: >
 
   - Give numbers with their units (%, $, per 100,000 people) and keep answers
   short.
+
+
+  Suggested questions:
+
+  - When you suggest what to ask next, write the question a curious person would
+  type, about hospitals, penalties, money or places. For example: "Which states
+  have the most penalised hospitals?", "Are five-star hospitals penalised
+  less?", "Do hospitals serving poorer patients pay bigger penalties?", "How much
+  did penalties cost hospitals in 2024?".
+
+  - Never suggest finding, opening or listing saved charts or dashboards, and
+  never phrase a suggestion as an instruction to the tool.
 knowledgeDocuments: []
 modelConfig: null
 name: US Hospitals analyst
