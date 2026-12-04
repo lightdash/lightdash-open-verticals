@@ -83,8 +83,8 @@ export function WorldMap({ sites, view, selected, onSelect, quarter }) {
                         <path d={geo.borders} className="tl-borders" />
                         <path d={geo.states} className={`tl-states ${view === 'us' ? 'is-on' : ''}`} />
                         <g className="tl-glows" filter="url(#tl-glow)">
-                            {placed.filter((p) => p.built > 0).map((p) => (
-                                <circle key={p.site.name} cx={p.x} cy={p.y} style={{ r: (p.rBuilt * 1.25) / k }} className="tl-glow" />
+                            {placed.map((p) => (
+                                <circle key={p.site.name} cx={p.x} cy={p.y} style={{ r: p.built > 0 ? (p.rBuilt * 1.25) / k : 0 }} className="tl-glow" />
                             ))}
                         </g>
                         {placed.map((p) => {
@@ -95,9 +95,9 @@ export function WorldMap({ sites, view, selected, onSelect, quarter }) {
                                     onMouseEnter={() => setHover(p)} onMouseLeave={() => setHover(null)}>
                                     <circle cx={p.x} cy={p.y} style={{ r: Math.max(p.r, 7) / k }} className="tl-hit" />
                                     {p.power > p.built && <circle cx={p.x} cy={p.y} style={{ r: p.r / k, strokeWidth: 1.3 / k }} className="tl-plan" />}
-                                    {p.built > 0
-                                        ? <circle cx={p.x} cy={p.y} style={{ r: p.rBuilt / k }} className="tl-core" fill="url(#tl-core)" />
-                                        : p.power <= 0 && <circle cx={p.x} cy={p.y} style={{ r: 1.8 / k }} className="tl-seed" />}
+                                    {p.power <= 0 && <circle cx={p.x} cy={p.y} style={{ r: 1.8 / k }} className="tl-seed" />}
+                                    {/* Always drawn, at 0 until the site switches on, so it grows in rather than appearing. */}
+                                    <circle cx={p.x} cy={p.y} style={{ r: p.built > 0 ? p.rBuilt / k : 0 }} className="tl-core" fill="url(#tl-core)" />
                                     {p.isNew && <circle key={quarter} cx={p.x} cy={p.y} style={{ r: (p.r + 6) / k, strokeWidth: 1.5 / k }} className="tl-pulse" />}
                                     {isSel && <circle cx={p.x} cy={p.y} style={{ r: (Math.max(p.r, 4) + 5) / k, strokeWidth: 1.5 / k }} className="tl-sel" />}
                                 </g>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useAppState } from '@lightdash/query-sdk';
 import { useTimeline } from './useTimeline';
 import { WorldMap } from './WorldMap';
@@ -6,7 +6,29 @@ import { SiteCard } from './SiteCard';
 import { Scrubber } from './Scrubber';
 import { clampIndex, frame, homes, power, quarterLabel } from './logic';
 
-const STEP_MS = 650;
+export const STEP_MS = 650;
+
+/** A number that glides to each new value over `ms`, so the clock counts up instead of jumping. */
+function useGlide(value, ms) {
+    const [shown, setShown] = useState(value);
+    const from = useRef(value);
+    useEffect(() => {
+        const start = performance.now();
+        const a = from.current;
+        if (a === value || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) { from.current = value; setShown(value); return undefined; }
+        let frame;
+        const tick = (now) => {
+            const t = Math.min(1, (now - start) / ms);
+            const v = a + (value - a) * t;
+            from.current = v;
+            setShown(v);
+            if (t < 1) frame = requestAnimationFrame(tick);
+        };
+        frame = requestAnimationFrame(tick);
+        return () => cancelAnimationFrame(frame);
+    }, [value, ms]);
+    return shown;
+}
 
 export function Timelapse() {
     const { timeline, loading, error, lineage } = useTimeline();
@@ -41,6 +63,7 @@ export function Timelapse() {
     }, [playing, index]);
 
     const sites = useMemo(() => (timeline && index !== null ? frame(timeline, index) : []), [timeline, index]);
+    const shownPower = useGlide(timeline && index !== null ? timeline.totals[index].power : 0, playing ? STEP_MS : 400);
     const selected = useMemo(() => timeline?.sites.find((s) => s.name === savedSite) ?? null, [timeline, savedSite]);
 
     if (error) return <p className="tl-message">The data did not load: {error.message}</p>;
@@ -57,7 +80,7 @@ export function Timelapse() {
     const pick = (i) => { setPlaying(false); setIndex(i); };
 
     return (
-        <div className="tl-body" {...lineage}>
+        <div className={`tl-body ${playing ? 'is-playing' : ''}`} style={{ '--tl-step': `${STEP_MS}ms` }} {...lineage}>
             <WorldMap sites={sites} view={view === 'us' ? 'us' : 'world'} selected={selected?.name ?? null}
                 onSelect={(name) => setSavedSite(name === savedSite ? null : name)} quarter={quarter} />
 
@@ -73,7 +96,7 @@ export function Timelapse() {
             <div className="tl-clock" aria-live="polite">
                 <p className={`tl-clock-state ${isPlan ? 'is-plan' : ''}`}>{isPlan ? 'Planned' : index === timeline.today ? 'Now' : 'Built'}</p>
                 <p className="tl-clock-quarter">{quarterLabel(quarter)}</p>
-                <p className="tl-clock-power">{power(total.power)}</p>
+                <p className="tl-clock-power">{power(shownPower)}</p>
                 <p className="tl-clock-sub">
                     {isPlan ? 'planned at' : 'drawn by'} {total.running} {total.running === 1 ? 'site' : 'sites'}, about the power used by {homes(total.power)} US homes
                 </p>
