@@ -25,3 +25,6 @@ service-account-*.json
 gha-creds-*.json
 lightdash-token
 .user.yml
+
+# Claude Code sessions and their worktrees
+.claude/

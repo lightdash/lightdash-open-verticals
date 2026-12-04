@@ -5,7 +5,7 @@ name: Healthcare admin
 # published homepages. Runs in the `healthcare-admin` environment, whose token is an Admin service account on the
 # "US Hospitals" project only (main only); the refresh keeps its Developer token. Also runs after every Healthcare
 # refresh on main, so a homepage lands after the dashboards it links to. The demo leg mirrors it on the demo admin copy
-# (`healthcare-admin-demo`) and never fails the run.
+# (`healthcare-admin-demo`) and fails the run without affecting the analytics leg.
 
 on:
   push:
@@ -104,7 +104,6 @@ jobs:
         contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    continue-on-error: true
     environment: healthcare-admin-demo
     defaults:
       run:

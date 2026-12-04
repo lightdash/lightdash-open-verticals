@@ -42,7 +42,7 @@ Everything a visitor sees is generated and committed under `lightdash/`.
 The logs and the two instances below are for Lightdash staff. Anyone else checks the same things on their own Lightdash project after `make deploy` and `make upload`.
 
 A green workflow does not mean the page is right.
-- **Read the logs:** after merging, read the Refresh and Admin logs for each instance. The demo upload step does not fail the run when it errors, so read its log rather than trusting the green tick.
+- **Read the logs:** after merging, read the Refresh and Admin logs for each instance. A failed demo step lets the analytics steps finish, then marks the run failed; read the failed step's log.
 - **Open the real pages:** in a browser at 1440px wide, check the homepage and every dashboard you changed, on both the analytics instance and the demo. View them as a visitor would, and look for empty cards, truncated titles, missing units, colours that make a value judgement, and verified ticks.
 - **Check the values:** compare every headline number against the warehouse before calling it done.
 
