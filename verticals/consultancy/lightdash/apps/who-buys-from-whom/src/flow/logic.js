@@ -63,13 +63,23 @@ export function firmName(recipient) {
 /**
  * One entry per federal year: what each agency committed under each industry's code, and the largest
  * contractors in each industry. A firm in the showcase is counted under its own name across its companies.
+ * `totals` (year and industry) gives the whole bill; without it the agency rows are added up instead.
  */
-export function buildYears({ agencies = [], recipients = [] }) {
+export function buildYears({ totals = [], agencies = [], recipients = [] }) {
     const years = new Map();
     const year = (y) => {
         if (!years.has(y)) years.set(y, { year: y, total: 0, byIndustry: {}, agencies: new Map(), firms: new Map() });
         return years.get(y);
     };
+    const fromTotals = totals.length > 0;
+    for (const row of totals) {
+        const naics = String(row.naics);
+        const value = num(row.federal_obligations);
+        if (!INDUSTRY[naics] || value <= 0) continue;
+        const y = year(num(row.fiscal_year));
+        y.total += value;
+        y.byIndustry[naics] = (y.byIndustry[naics] ?? 0) + value;
+    }
     for (const row of agencies) {
         const naics = String(row.naics);
         if (!INDUSTRY[naics]) continue;
@@ -77,8 +87,10 @@ export function buildYears({ agencies = [], recipients = [] }) {
         if (value <= 0) continue;
         const y = year(num(row.fiscal_year));
         const name = agencyName(row.agency);
-        y.total += value;
-        y.byIndustry[naics] = (y.byIndustry[naics] ?? 0) + value;
+        if (!fromTotals) {
+            y.total += value;
+            y.byIndustry[naics] = (y.byIndustry[naics] ?? 0) + value;
+        }
         const a = y.agencies.get(name) ?? { name, total: 0, byIndustry: {} };
         a.total += value;
         a.byIndustry[naics] = (a.byIndustry[naics] ?? 0) + value;
@@ -121,13 +133,12 @@ export function flowFor(y, { agencies: topA = 7, firms: topF = 8 } = {}) {
         if (value > 0) links.push({ source, target, value, naics });
     };
     const leftTop = y.agencies.slice(0, topA);
-    const leftRest = y.agencies.slice(topA);
     for (const a of leftTop) {
         for (const [naics, v] of Object.entries(a.byIndustry)) add(nodeId('a', a.name), nodeId('i', naics), v, naics);
     }
     for (const ind of INDUSTRIES) {
-        const rest = leftRest.reduce((s, a) => s + (a.byIndustry[ind.naics] ?? 0), 0);
-        add(nodeId('a', OTHER_AGENCIES), nodeId('i', ind.naics), rest, ind.naics);
+        const named = leftTop.reduce((s, a) => s + (a.byIndustry[ind.naics] ?? 0), 0);
+        add(nodeId('a', OTHER_AGENCIES), nodeId('i', ind.naics), (y.byIndustry[ind.naics] ?? 0) - named, ind.naics);
     }
     const rightTop = y.firms.slice(0, topF);
     for (const ind of INDUSTRIES) {
@@ -219,9 +230,8 @@ export function story(y, picked) {
     }
     const name = picked.slice(2);
     if (name === OTHER_AGENCIES) {
-        const rest = y.agencies.slice(7);
-        const v = rest.reduce((s, a) => s + a.total, 0);
-        return `${rest.length} smaller agencies together: ${money(v)}, ${share(v)} of the year.`;
+        const v = y.total - y.agencies.slice(0, 7).reduce((s, a) => s + a.total, 0);
+        return `All the smaller agencies together: ${money(v)}, ${share(v)} of the year.`;
     }
     if (name === OTHER_FIRMS) {
         const v = y.total - y.firms.slice(0, 8).reduce((s, f) => s + f.total, 0);
