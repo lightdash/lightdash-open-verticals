@@ -131,7 +131,14 @@
 .tl-credits .tl-ld { color: #a79dff; }
 .tl-credits .tl-ld::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ld); margin-right: 6px; vertical-align: 1px; }
 
+/* While playing, every change lasts exactly one step and runs at an even pace, so the growth never pauses between quarters. */
+.is-playing .tl-core, .is-playing .tl-glow, .is-playing .tl-plan { transition: r var(--tl-step) linear; }
+.is-playing .tl-head-mark { transition: left var(--tl-step) linear; }
+.tl-played { transition: width 300ms ease; }
+.is-playing .tl-played { transition: width var(--tl-step) linear; }
+
 @media (prefers-reduced-motion: reduce) {
     .tl-zoom, .tl-core, .tl-glow, .tl-plan, .tl-head-mark { transition: none; }
     .tl-pulse { animation: none; opacity: 0; }
+    .is-playing .tl-core, .is-playing .tl-glow, .is-playing .tl-plan, .is-playing .tl-head-mark, .is-playing .tl-played { transition: none; }
 }

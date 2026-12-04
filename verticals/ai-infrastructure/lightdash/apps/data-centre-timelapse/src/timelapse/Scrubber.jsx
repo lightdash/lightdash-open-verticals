@@ -34,7 +34,7 @@ export function Scrubber({ timeline, index, playing, onPick, onToggle }) {
                     <polygon className="is-built" points={`${base(0)}${built} ${((today + 0.5) * step).toFixed(2)},100`} />
                     <polyline className="is-built" points={built} />
                     <polyline className="is-planned" points={planned} />
-                    <rect className="tl-played" x="0" y="0" width={((index + 1) * step).toFixed(2)} height="100" />
+                    <rect className="tl-played" x="0" y="0" height="100" style={{ width: `${((index + 1) * step).toFixed(2)}px` }} />
                 </svg>
                 <div className="tl-today" style={{ left: `${(today + 0.5) * step}%` }}><span>Today</span></div>
                 <div className="tl-head-mark" style={{ left: `${(index + 0.5) * step}%` }} />
