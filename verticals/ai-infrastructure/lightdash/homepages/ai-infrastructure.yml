@@ -10,9 +10,9 @@ config:
           type: markdown
           config:
             content: |-
-              # $240 billion
+              # Where is the AI money going?
 
-              **What the cloud companies spent on buildings and equipment in three months, July to September 2026. Three years earlier it was $38 billion a quarter.**
+              **$240 billion: what the cloud companies spent on buildings and equipment in three months, July to September 2026. Three years earlier it was $38 billion a quarter.**
     - id: hero
       blocks:
         - id: ask
