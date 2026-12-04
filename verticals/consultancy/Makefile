@@ -40,8 +40,9 @@ auth: ## Sign in to Google Cloud (opens a browser)
 	gcloud auth application-default login
 
 .PHONY: test
-test: ## Run the loader unit tests
+test: ## Run the loader and data app unit tests
 	uv run pytest -q
+	node --test lightdash/apps/*/tests/*.test.mjs
 
 .PHONY: load
 load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchanged)
@@ -94,7 +95,7 @@ deploy: require-project ## Deploy the semantic layer to Lightdash
 
 .PHONY: upload
 upload: require-project ## Upload charts and dashboards to Lightdash
-	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
+	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --include-apps --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 
 .PHONY: check
 check: require-project ## Run every dashboard chart with the cache cleared; fails on errors or empty charts

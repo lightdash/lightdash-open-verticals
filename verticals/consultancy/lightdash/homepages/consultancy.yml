@@ -70,6 +70,20 @@ config:
                 slug: the-listed-consultancies
               - contentType: dashboard
                 slug: about-the-data
+    - id: play-row
+      blocks:
+        - id: play
+          type: resources
+          config:
+            title: Play with the data
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: who-buys-from-whom
+                title: Who buys from whom
+                description: Follow each year's federal consulting money from agency to industry to firm.
+                url: lightdash://apps/who-buys-from-whom/view
     - id: numbers
       blocks:
         - id: headline-numbers

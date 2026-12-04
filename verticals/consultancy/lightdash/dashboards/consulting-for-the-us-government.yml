@@ -115,6 +115,25 @@ tiles:
   w: 36
   x: 0
   y: 35
+- h: 1
+  properties:
+    showDivider: false
+    text: Follow the money
+  tabSlug: null
+  type: heading
+  w: 36
+  x: 0
+  y: 47
+- h: 30
+  properties:
+    appSlug: who-buys-from-whom
+    hideTitle: false
+    title: 'Who buys from whom: each year''s money from agency to industry to contractor'
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 48
 verification: null
 verified: true
 version: 1
