@@ -104,6 +104,8 @@ class Dash:
             name = yaml.safe_load((OUT / "charts" / f"{slug}.yml").read_text())["name"]
             self.tiles.append({"h": h, "properties": {"chartName": name, "chartSlug": slug, "hideTitle": False, "title": title}, "tabSlug": None, "tileSlug": slug, "type": "saved_chart", "w": w, "x": x, "y": self.y}); x += w
         self.y += h
+    def app(self, slug, title, h):  # a data app in lightdash/apps/<slug>; upload pushes the apps its dashboards use
+        self.tiles.append({"h": h, "properties": {"appSlug": slug, "hideTitle": True, "title": title}, "tabSlug": None, "type": "data_app", "w": 36, "x": 0, "y": self.y}); self.y += h
     def save(self, slug, name, desc):
         doc = {"config": {"isAddFilterDisabled": False, "isDateZoomDisabled": True}, "contentType": "dashboard", "description": desc,
                "filters": {"dimensions": [], "metrics": [], "tableCalculations": []}, "name": name, "slug": slug, "spaceSlug": SPACE,
@@ -312,6 +314,8 @@ d.md("Y Combinator, batch by batch",
      "Status is what YC lists today. **Companies that never launched publicly are not in YC's directory**, so older batches look smaller and more successful than they were.\n\n" + LINKS, 3)
 d.row(5, ("latest-batch-headline", "Companies in the latest batch", 9), ("ai-share-latest-batch-headline", "Working on AI, latest batch", 9),
       ("companies-each-year-headline", "Companies funded this year", 9), ("acquired-headline", "Acquired", 9))
+d.heading("Turn to any class in the yearbook")
+d.app("yc-yearbook", "The YC yearbook", 22)
 d.heading("How many, and what happened to them?")
 d.row(10, ("companies-per-batch-by-status", "Companies in each batch, by status today", 36))
 d.row(10, ("outcomes-by-batch-year", "What happened to each year's companies", 36))
