@@ -212,6 +212,8 @@ d.row(10, ("federal-consulting-by-month", "Contract spending each month", 36))
 d.heading("Who wins the work?")
 d.row(10, ("federal-consulting-by-firm-by-year", "The largest firms each federal year", 18), ("big-four-and-strategy-firms-federal-consulting", "The Big Four and strategy firms", 18))
 d.row(12, ("largest-federal-consulting-contractors", "The 25 largest contractors, last full federal year", 36))
+d.heading("Follow the money")
+d.app("who-buys-from-whom", "Who buys from whom: each year's money from agency to industry to contractor", 30)
 d.save(D_GOV, "Consulting for the US government",
        "What federal agencies commit to consulting contracts, by industry, month, agency and firm, from USAspending.gov.", SPACE, verified=True)
 

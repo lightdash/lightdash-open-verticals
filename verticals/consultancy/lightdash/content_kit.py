@@ -103,6 +103,12 @@ class Dash:
                            "type": "heading", "w": 36, "x": 0, "y": self.y})
         self.y += 1
 
+    def app(self, slug, title, h):
+        """A data app across the full width; make upload pushes only apps that sit on a tile."""
+        self.tiles.append({"h": h, "properties": {"appSlug": slug, "hideTitle": False, "title": title},
+                           "tabSlug": None, "type": "data_app", "w": 36, "x": 0, "y": self.y})
+        self.y += h
+
     def row(self, h, *charts):
         """Each chart is (slug, tile title, width); widths in a row add up to 36."""
         x = 0

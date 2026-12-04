@@ -1,0 +1,11 @@
+codeVersion: 1
+slug: who-buys-from-whom
+version: 1
+name: Who buys from whom
+description: Follow a year of federal consulting money from the agencies that buy
+  it, through the four consulting industries, to the firms that win the work.
+  Pick a year, press play, click any agency or firm to trace its money.
+template: null
+downloadedAt: 2026-12-04T12:00:00.000Z
+spaceSlug: consultancy-about
+scaffoldingVersion: 3.240.5

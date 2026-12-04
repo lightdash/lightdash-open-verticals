@@ -49,6 +49,10 @@ make upload               # upload charts and dashboards
 | `lightdash-analytics.lightdash_demo_consultancy`, `_stg` | Models Lightdash reads and the staging views under them (the `ci` target) |
 | `lightdash-analytics.lightdash_demo_consultancy_dev`, `_dev_stg`, `_dev_raw` | The same from a local `make build` |
 
+## Data app
+
+Who buys from whom (`lightdash/apps/who-buys-from-whom`) follows each federal year's consulting money from the agencies that buy it, through the four industries, to the contractors that win it. It sits on a tile of the Consulting for the US government dashboard, so `make upload` pushes it with the dashboards, and the homepage links it under "Play with the data". Its pure logic is in `src/flow/logic.js`, with `node --test` tests run by `make test`. `thumbnail.png` is the picture on the homepage card; the Admin workflow uploads it.
+
 ## Sources
 
 `sources.yml` lists each source with its publisher, licence and attribution.
