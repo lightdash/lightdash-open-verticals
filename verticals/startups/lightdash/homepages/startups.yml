@@ -38,6 +38,20 @@ config:
               - type: dashboard
                 dashboardSlug: about-the-data
                 label: About the data
+    - id: play
+      blocks:
+        - id: apps
+          type: resources
+          config:
+            title: Play with the data
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: yc-yearbook
+                title: The YC yearbook
+                description: Turn to any class since 2005 and see what became of every company in it.
+                url: lightdash://apps/yc-yearbook/view
     - id: yearbook
       blocks:
         - id: class-of-2016

@@ -1,0 +1,11 @@
+codeVersion: 1
+slug: yc-yearbook
+version: 1
+name: The YC yearbook
+description: Turn to any Y Combinator class since 2005 and see every company in it, sized by its team today and
+  grouped by what became of it. Pick a company for its entry; highlight the ones working on AI, launched on Hacker
+  News or with a raise filed with the SEC.
+template: null
+downloadedAt: 2026-12-04T12:00:00.000Z
+spaceSlug: y-combinator
+scaffoldingVersion: 3.240.5

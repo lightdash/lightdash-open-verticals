@@ -98,6 +98,11 @@ The SEC refuses requests without a contact in the User-Agent. The loader reads i
 
 One space, Y Combinator, with four dashboards: Y Combinator, batch by batch; Launching on Hacker News; Raising money after YC; About the data. The chart and dashboard files in `lightdash/charts` and `lightdash/dashboards` are written by `lightdash/build_content.py` (`uv run python lightdash/build_content.py`), so change the script, not the files. The one exception is `charts/data-sources-and-loads.yml`, which is kept by hand.
 
+One data app in `lightdash/apps`, placed on Y Combinator, batch by batch so `make upload` pushes it (the upload includes the app folders, and new apps land in the Y Combinator space), and listed on the homepage:
+- **The YC yearbook**: turn to any class since 2005 and see every company in it as a card, sized by its team today and grouped by what became of it (listed, acquired, still running, shut down), under a chart of every class. Pick a company for its entry, or highlight the ones working on AI, launched on Hacker News, with a Form D raise or on YC's top companies list. The class, company and highlight are kept in the page address.
+
+Its data shaping is unit tested with `node --test` (part of `make test`). Its `thumbnail.png` is uploaded by the Refresh and Admin workflows.
+
 `make upload` needs Node 24 and the 3.240.5 CLI. The two custom chart types in `lightdash/chart-types` are uploaded with `make upload-chart-types`. Do not change the `vite` pin or lock file of a chart type: the server build fails.
 
 ## Refresh
