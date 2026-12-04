@@ -74,6 +74,17 @@ test('a firm never takes more from an industry than the agencies spent on it', (
     assert.equal(flow.links.some((l) => l.target === `f:${OTHER_FIRMS}`), false);
 });
 
+test('the year and industry totals set the bill, and thin agency slices fall to every other agency', () => {
+    const totals = [{ fiscal_year: 2025, naics: '5413', federal_obligations: 60 }, { fiscal_year: 2025, naics: '5415', federal_obligations: 40 }];
+    const [y] = buildYears({ totals, agencies: rows.agencies, recipients: [] });
+    assert.equal(y.total, 100);
+    assert.equal(y.byIndustry['5413'], 60, 'from the totals, not the agency rows');
+    const flow = flowFor(y, { agencies: 1 });
+    const into = (naics) => flow.links.filter((l) => l.target === `i:${naics}`).reduce((s, l) => s + l.value, 0);
+    assert.equal(into('5413'), 60);
+    assert.equal(flow.links.find((l) => l.key === `a:${OTHER_AGENCIES}>i:5413`).value, 10);
+});
+
 test('blending eases link values and keeps links on either side', () => {
     const [a, b] = buildYears(rows).map((y) => flowFor(y));
     const half = blend(a, b, 0.5);

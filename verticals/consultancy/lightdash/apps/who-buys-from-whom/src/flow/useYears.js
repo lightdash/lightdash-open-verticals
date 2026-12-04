@@ -2,41 +2,45 @@ import { useMemo } from 'react';
 import { query, useLightdash } from '@lightdash/query-sdk';
 import { buildYears } from './logic';
 
-const SPLIT = 2018; // two halves keep each agency query well under the row limit
 const complete = { field: 'is_current_fiscal_year', operator: 'equals', value: false };
+const atLeast = (dollars) => ({ field: 'federal_obligations', operator: 'greaterThanOrEqual', value: dollars });
 
+// The year's whole bill by industry, so both sides of the flow add up exactly.
+const totals = query('fct_federal_agencies')
+    .label('Federal consulting spending by industry and year')
+    .dimensions(['fiscal_year', 'naics'])
+    .metrics(['federal_obligations'])
+    .filters([complete])
+    .limit(500);
+
+// What each agency spends on each industry. Slices under $10m are too thin to draw, and leaving them out
+// halves the rows; they are counted in "every other agency".
 const agencies = query('fct_federal_agencies')
+    .label('Federal consulting spending by agency, industry and year')
     .dimensions(['fiscal_year', 'agency', 'naics'])
-    .metrics(['federal_obligations']);
-
-const earlyAgencies = agencies
-    .label('Federal consulting spending by agency and industry, to 2017')
-    .filters([complete, { field: 'fiscal_year', operator: 'lessThan', value: SPLIT }])
+    .metrics(['federal_obligations'])
+    .filters([complete])
+    .metricFilters([atLeast(10_000_000)])
     .limit(5000);
 
-const lateAgencies = agencies
-    .label('Federal consulting spending by agency and industry, from 2018')
-    .filters([complete, { field: 'fiscal_year', operator: 'greaterThanOrEqual', value: SPLIT }])
-    .limit(5000);
-
-// The 30 largest contractors in each industry each year are plenty to find the eight largest overall.
+// The 20 largest contractors in each industry each year are plenty to find the eight largest overall.
 const recipients = query('fct_federal_recipients')
     .label('Largest federal consulting contractors by industry and year')
     .dimensions(['fiscal_year', 'naics', 'recipient', 'dim_firms.firm'])
     .metrics(['federal_obligations'])
-    .filters([complete, { field: 'rank', operator: 'lessThanOrEqual', value: 30 }])
+    .filters([complete, { field: 'rank', operator: 'lessThanOrEqual', value: 20 }])
     .limit(5000);
 
 export function useYears() {
-    const early = useLightdash(earlyAgencies);
-    const late = useLightdash(lateAgencies);
-    const firms = useLightdash(recipients);
-    const all = [early, late, firms];
-    const loading = all.some((r) => r.loading);
-    const error = all.find((r) => r.error)?.error ?? null;
+    const t = useLightdash(totals);
+    const a = useLightdash(agencies);
+    const r = useLightdash(recipients);
+    const all = [t, a, r];
+    const loading = all.some((x) => x.loading);
+    const error = all.find((x) => x.error)?.error ?? null;
     const years = useMemo(
-        () => (loading ? [] : buildYears({ agencies: [...(early.data ?? []), ...(late.data ?? [])], recipients: firms.data ?? [] })),
-        [loading, early.data, late.data, firms.data],
+        () => (loading ? [] : buildYears({ totals: t.data ?? [], agencies: a.data ?? [], recipients: r.data ?? [] })),
+        [loading, t.data, a.data, r.data],
     );
-    return { years, loading, error, lineage: late.lineage };
+    return { years, loading, error, lineage: a.lineage };
 }
