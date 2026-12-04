@@ -218,20 +218,23 @@ export function layout(flow, { width, height, scale, nodeWidth = 14, gap = 10, c
     }
     for (const l of links) { l.x0 = placed[l.source].x + nodeWidth; l.x1 = placed[l.target].x; }
 
-    // Taiwan's revenue is not traced to a designer, so it fans out from the middle of the chip stack instead.
+    // Taiwan's revenue is not traced to a designer, so it fans out from the chip stack instead. Taiwan's revenue can be
+    // larger than the chips, so each ribbon starts squeezed into the chip stack (`width0`) and widens to its own bar.
     const chipNodes = CHIPS.filter((n) => n.kind === 'chip' && placed[n.id].visible).map((n) => placed[n.id]);
     const bridges = [];
     if (chipNodes.length && flow.taiwan) {
         const top = chipNodes[0].y;
         const bottom = chipNodes[chipNodes.length - 1].y + chipNodes[chipNodes.length - 1].height;
         const fan = TAIWAN.reduce((a, n) => a + placed[n.id].height, 0);
-        let y = (top + bottom) / 2 - fan / 2;
+        const squeeze = fan > 0 ? Math.min(1, (bottom - top) / fan) : 1;
+        let y = (top + bottom) / 2 - (fan * squeeze) / 2;
         for (const n of TAIWAN) {
             const node = placed[n.id];
             if (!node.visible) continue;
-            bridges.push({ source: 'chips', target: n.id, value: node.value, width: node.height, estimated: false, untraced: true,
-                x0: xs[1] + nodeWidth, y0: y + node.height / 2, x1: node.x, y1: node.y + node.height / 2 });
-            y += node.height;
+            const width0 = node.height * squeeze;
+            bridges.push({ source: 'chips', target: n.id, value: node.value, width: node.height, width0, estimated: false, untraced: true,
+                x0: xs[1] + nodeWidth, y0: y + width0 / 2, x1: node.x, y1: node.y + node.height / 2 });
+            y += width0;
         }
     }
     return { nodes: placed, links, bridges, nodeWidth };
@@ -249,6 +252,21 @@ export function pointOn(link, t) {
 export function linkPath(link) {
     const mx = (link.x0 + link.x1) / 2;
     return `M${link.x0},${link.y0}C${mx},${link.y0} ${mx},${link.y1} ${link.x1},${link.y1}`;
+}
+
+/** A ribbon's width at `t` (0 to 1): constant for a link, widening from `width0` to `width` for a bridge. */
+export function widthAt(link, t) {
+    return link.width0 === undefined ? link.width : link.width0 + (link.width - link.width0) * t;
+}
+
+/** A filled ribbon from a band `width0` tall at the start to one `width` tall at the end, same S-curve as linkPath. */
+export function ribbonPath(link) {
+    const mx = (link.x0 + link.x1) / 2;
+    const a = link.width0 / 2;
+    const b = link.width / 2;
+    const { x0, y0, x1, y1 } = link;
+    return `M${x0},${y0 - a}C${mx},${y0 - a} ${mx},${y1 - b} ${x1},${y1 - b}`
+        + `L${x1},${y1 + b}C${mx},${y1 + b} ${mx},${y0 + a} ${x0},${y0 + a}Z`;
 }
 
 export function billions(value) {

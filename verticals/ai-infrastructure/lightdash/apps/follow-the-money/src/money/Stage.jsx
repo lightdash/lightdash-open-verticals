@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { billions, layout, linkPath, pointOn, spreadLabels, TAIWAN } from './logic';
+import { billions, layout, linkPath, pointOn, ribbonPath, spreadLabels, TAIWAN, widthAt } from './logic';
 
 // Space for the labels either side of the outer columns, and for the column headings above.
 const LEFT = 168;
@@ -78,7 +78,7 @@ export function Stage({ flow, target, scale, playing }) {
                     const fade = Math.sin(Math.PI * d.t);
                     ctx.fillStyle = `rgba(${colour},${(link.untraced ? 0.45 : 0.95) * fade})`;
                     ctx.beginPath();
-                    ctx.arc(x, y + d.off * link.width * 0.8, link.untraced ? 1.2 : 1.7, 0, Math.PI * 2);
+                    ctx.arc(x, y + d.off * widthAt(link, d.t) * 0.8, link.untraced ? 1.2 : 1.7, 0, Math.PI * 2);
                     ctx.fill();
                 }
             }
@@ -125,8 +125,8 @@ export function Stage({ flow, target, scale, playing }) {
                     </g>
                     <g transform={`translate(${LEFT},${TOP})`}>
                         {geo.bridges.map((l) => (
-                            <path key={keyOf(l)} d={linkPath(l)} className={`fm-bridge ${hover && keyOf(hover) === keyOf(l) ? 'is-hover' : ''}`}
-                                strokeWidth={Math.max(l.width, 1)} stroke={`url(#g-${slug(keyOf(l))})`}
+                            <path key={keyOf(l)} d={ribbonPath(l)} className={`fm-bridge ${hover && keyOf(hover) === keyOf(l) ? 'is-hover' : ''}`}
+                                fill={`url(#g-${slug(keyOf(l))})`} stroke="none"
                                 onMouseMove={(e) => setHover({ ...l, mx: e.nativeEvent.offsetX, my: e.nativeEvent.offsetY })} />
                         ))}
                         {geo.links.map((l) => (

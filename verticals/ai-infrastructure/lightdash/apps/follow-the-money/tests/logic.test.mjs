@@ -86,6 +86,20 @@ test('node heights match the flows through them at a fixed scale', () => {
     assert.equal(bridges[0].width, 60);
 });
 
+test("Taiwan's ribbons start inside the chip stack even when Taiwan's revenue is larger than the chips", () => {
+    const flows = buildFlows({ ...rows, taiwan: [taiwan(Q1, 'TSMC', 300), taiwan(Q1, 'AI server makers', 100)] });
+    const { nodes, bridges } = layout(flows[0], { width: 600, height: 1200, scale: 2 });
+    const top = nodes.Nvidia.y;
+    const bottom = nodes['Chinese chips'].y + nodes['Chinese chips'].height;
+    const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+    near(bridges[0].y0 - bridges[0].width0 / 2, top);
+    near(bridges.at(-1).y0 + bridges.at(-1).width0 / 2, bottom);
+    for (const b of bridges) {
+        near(b.y1 - b.width / 2, nodes[b.target].y);
+        assert.equal(b.width, nodes[b.target].height, 'each ribbon ends the full height of its bar');
+    }
+});
+
 test('every quarter is drawn on the scale of the biggest column', () => {
     const flows = buildFlows(rows);
     assert.equal(largestColumn(flows), 180, "the second quarter's spenders, 120 + 60");
