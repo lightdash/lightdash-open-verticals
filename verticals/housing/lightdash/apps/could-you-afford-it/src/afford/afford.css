@@ -1,0 +1,131 @@
+/* Could you afford it?: an estate agent's window on paper. Greens where the average home is in reach, warming to deep
+   red as it runs away. Always light, on purpose. */
+@font-face { font-family: 'Instrument Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('./fonts/jetbrains-mono-latin-600-normal.woff2') format('woff2'); }
+
+.af {
+    --background: #f4efe6;
+    --foreground: #1d1a16;
+    --border: #ddd4c4;
+    --paper: #f4efe6;
+    --card: #fbf8f2;
+    --ink: #1d1a16;
+    --muted: #6b6357;
+    --faint: #a39a8b;
+    --line: #ddd4c4;
+    --green: #0f6e5a;
+    --red: #ae3423;
+    --ld: #7262ff;
+    --serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+    --sans: system-ui, -apple-system, 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    color: var(--ink);
+    background: var(--paper);
+    font-family: var(--sans);
+}
+.af-message { font-family: var(--serif); font-size: 26px; color: var(--muted); padding: 160px 0; text-align: center; }
+.af-loading { animation: af-breathe 1.6s ease-in-out infinite; }
+@keyframes af-breathe { 50% { opacity: 0.4; } }
+
+.af-body { display: grid; grid-template-columns: minmax(360px, 430px) 1fr; height: 100vh; min-height: 760px; }
+
+/* The panel */
+.af-panel { padding: 26px 30px 24px; border-right: 1px solid var(--line); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; background: var(--card); }
+.af-kicker { margin: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); }
+.af-panel h1 { margin: -6px 0 0; font-family: var(--serif); font-weight: 400; font-size: 52px; line-height: 0.95; letter-spacing: -0.01em; }
+.af-lede { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
+
+.af-slider label { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+.af-slider output { font-family: var(--mono); font-weight: 600; font-size: 19px; color: var(--ink); }
+.af-slider input[type='range'] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 3px; margin: 8px 0; cursor: pointer;
+    background: linear-gradient(to right, var(--ink) 0 var(--af-fill), var(--line) var(--af-fill) 100%);
+}
+.af-slider input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+.af-slider input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 2px solid var(--ink); }
+.af-slider input[type='range']:focus-visible { outline: 2px solid var(--ld); outline-offset: 4px; }
+.af-hint { margin: 0; font-size: 12px; color: var(--faint); }
+
+.af-types { display: flex; flex-wrap: wrap; gap: 6px; }
+.af-types button {
+    font-family: var(--mono); font-size: 12px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; color: var(--ink); cursor: pointer; transition: background 150ms, color 150ms;
+}
+.af-types button:hover { border-color: var(--ink); }
+.af-types button.is-on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+
+.af-result { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; }
+.af-result-lead { margin: 0; font-size: 14px; color: var(--muted); }
+.af-result-big { margin: 0; display: flex; align-items: baseline; gap: 12px; }
+.af-result-big > span:first-child { font-family: var(--serif); font-size: 104px; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.af-result-big .is-in { color: var(--green); }
+.af-result-big .is-out { color: var(--red); }
+.af-result-of { font-family: var(--serif); font-size: 26px; }
+.af-bar { height: 6px; border-radius: 3px; background: #e7c9b7; margin: 10px 0 12px; overflow: hidden; }
+.af-bar i { display: block; height: 100%; background: var(--green); transition: width 300ms ease-out; }
+.af-budget, .af-fact { margin: 0 0 4px; font-size: 13.5px; line-height: 1.45; }
+.af-fact { color: var(--muted); }
+.af-fact b, .af-budget b { color: var(--ink); font-weight: 600; }
+.af-prompt { margin: 0; max-width: 210px; font-size: 12.5px; line-height: 1.45; color: var(--ink); }
+
+/* The council card */
+.af-card {
+    position: absolute; top: 20px; right: 22px; width: min(340px, calc(100% - 44px)); z-index: 1; padding: 14px 16px; border-radius: 10px;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--faint); box-shadow: 0 8px 28px rgb(29 26 22 / 0.12);
+}
+.af-card.is-in { border-left-color: var(--green); }
+.af-card.is-out { border-left-color: var(--red); }
+.af-card-close { position: absolute; top: 6px; right: 8px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--muted); cursor: pointer; }
+.af-card-place { margin: 0; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.af-card h2 { margin: 2px 0 6px; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.05; }
+.af-card-price { margin: 0; font-family: var(--mono); font-weight: 600; font-size: 20px; }
+.af-card-price span { display: block; font-family: var(--sans); font-weight: 400; font-size: 13px; color: var(--muted); }
+.af-card-verdict { margin: 2px 0 8px; font-size: 14px; font-weight: 600; }
+.af-card-verdict.is-in { color: var(--green); }
+.af-card-verdict.is-out { color: var(--red); }
+.af-card-lines { margin: 0; padding: 0 0 0 16px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.af-card-lines li { margin-bottom: 4px; }
+.af-card-lines b { color: var(--ink); font-weight: 600; }
+.af-card-line { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* The map */
+.af-stage { position: relative; min-width: 0; }
+.af-map { position: absolute; inset: 0; }
+.af-map svg { display: block; }
+.af-council { stroke: var(--paper); stroke-width: 0.5; cursor: pointer; transition: fill 350ms ease; }
+.af-council:hover { stroke: var(--ink); stroke-width: 1.2; }
+.af-council.is-selected { stroke: var(--ink); stroke-width: 2; }
+.af-london-mark { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 2 2; pointer-events: none; }
+.af-inset-box { fill: var(--card); stroke: var(--line); }
+.af-inset-label { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--muted); }
+
+.af-tip { position: absolute; pointer-events: none; padding: 8px 10px; border-radius: 8px; background: var(--ink); color: var(--card); box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); z-index: 2; max-width: 240px; }
+.af-tip p { margin: 0; }
+.af-tip-name { font-family: var(--serif); font-size: 18px; line-height: 1.1; }
+.af-tip-price { font-family: var(--mono); font-weight: 600; font-size: 14px; }
+.af-tip-verdict { font-size: 12px; }
+.af-tip-verdict.is-in { color: #8fe0c3; }
+.af-tip-verdict.is-out { color: #ffb59c; }
+
+.af-legend { position: absolute; left: 22px; top: 20px; max-width: 300px; pointer-events: none; }
+.af-legend-title { margin: 0 0 6px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.af-legend ul { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 3px; font-size: 12px; }
+.af-legend li { display: flex; align-items: center; gap: 8px; }
+.af-legend i { width: 14px; height: 10px; border-radius: 2px; display: inline-block; }
+.af-credits { margin: 0; font-size: 10.5px; line-height: 1.45; color: var(--faint); }
+.af-panel > .af-credits { border-top: 1px solid var(--line); padding-top: 10px; }
+.af-ld { color: var(--ld); }
+
+@media (max-width: 900px) {
+    .af-body { grid-template-columns: 1fr; height: auto; }
+    .af-panel { border-right: 0; border-bottom: 1px solid var(--line); }
+    .af-stage { height: 760px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .af-council, .af-bar i { transition: none; }
+}

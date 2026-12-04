@@ -84,6 +84,8 @@ This folder contains code, not data: the loaders download each source from its p
   Attribution: Contains public sector information licensed under the Open Government Licence v3.0.; Source: Welsh Government, StatsWales, new house building
 - [Airbnb listings in London, Bristol, Greater Manchester and Edinburgh (the newest scrape of each)](https://insideairbnb.com/get-the-data/), Inside Airbnb. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0). A scraped, independent source, not Airbnb's own data (https://insideairbnb.com/data-policies/).
   Attribution: Source: Inside Airbnb (insideairbnb.com), licensed under CC BY 4.0. Listing titles and host details removed.
+- Council boundaries in the Could you afford it? data app (`lightdash/apps/could-you-afford-it/src/afford/councils.json`): [Local Authority Districts (May 2025) Boundaries UK BUC](https://geoportal.statistics.gov.uk/), Office for National Statistics, thinned once and bundled with the app. Licence: Open Government Licence v3.0.
+  Attribution: Source: Office for National Statistics licensed under the Open Government Licence v.3.0; Contains OS data © Crown copyright and database right 2025; Contains LPS Intellectual Property © Crown copyright and database right 2025.
 
 If you publish charts or screenshots made from this project, keep these attribution lines with them.
 
@@ -137,7 +139,7 @@ export LIGHTDASH_API_KEY=<your personal access token>
 cd dbt && lightdash deploy --create "UK housing" --profiles-dir ../profiles --select tag:lightdash && cd ..
 export LIGHTDASH_PROJECT=<uuid of the project you just created>
 lightdash upload --chart-types-only --allow-custom-dependencies --project "$LIGHTDASH_PROJECT" -p ./lightdash   # the custom chart types
-make upload   # charts, dashboards and the AI agent, then pins the lead dashboards to the home page
+make upload   # charts, dashboards, the data app and the AI agent, then pins the lead dashboards to the home page
 lightdash upload --homepages housing --publish --project "$LIGHTDASH_PROJECT" -p ./lightdash   # the project homepage
 ```
 
@@ -148,6 +150,11 @@ The spaces in `lightdash/spaces` are open to everyone in the project and name no
 ## How it fits together
 
 Each loader pulls one publisher's file into a holding table and swaps it in only if it is not much smaller than the table it replaces, so a truncated download never wipes good data. If one source fails, the others still load. dbt builds staging views, intermediate models that map old local authority codes to today's, one fact table per source, and roll-ups by local authority and neighbourhood. Charts and dashboards in `lightdash/` are kept as code.
+
+One data app sits in `lightdash/apps`, placed on the Across the UK dashboard so `make upload` pushes it, and listed on the homepage under Play with the data:
+- **Could you afford it?** Set a household income and deposit and pick a kind of home; a map of every UK council turns green where the average home is within 4.5 times the income plus the deposit, and warms to red as the price runs away from it. Click a council for the income or deposit it would take, the monthly repayment at the Bank of England's newest five-year fixed rate, and how many years of local pay the home costs. Prices come from the UK House Price Index, so every council in all four nations is covered; Northern Ireland has no figures by kind of home, and no council pay figures.
+
+The council boundaries are bundled in the app, so it needs no external connection. Its sums are unit tested with `node --test` (part of `make test`), and its `thumbnail.png` is uploaded by the Admin workflow.
 
 [How it works](docs/how-it-works.md) has the detail: what fails the weekly run and why, the sources left out, the by-hand loads, and notes on every table and model.
 

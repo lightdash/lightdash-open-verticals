@@ -63,6 +63,20 @@ config:
               - type: dashboard
                 dashboardSlug: about-the-data
                 label: About the data
+    - id: play-row
+      blocks:
+        - id: play
+          type: resources
+          config:
+            title: Play with the data
+            layout: card
+            showDescriptions: true
+            items:
+              - kind: data-app
+                appSlug: could-you-afford-it
+                title: Could you afford it?
+                description: Set your income and deposit and see which councils' average home is in reach.
+                url: lightdash://apps/could-you-afford-it/view
     - id: story
       blocks:
         - id: start-here

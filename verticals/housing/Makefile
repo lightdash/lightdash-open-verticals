@@ -39,8 +39,9 @@ auth: ## Sign in to Google Cloud (opens a browser)
 	gcloud auth application-default login
 
 .PHONY: test
-test: ## Run the loader unit tests
+test: ## Run the loader unit tests, then the data apps' own tests
 	uv run pytest -q
+	node --test lightdash/apps/*/tests/*.test.mjs
 
 .PHONY: load
 load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchanged)
@@ -98,8 +99,8 @@ deploy: require-project ## Deploy the semantic layer to Lightdash
 # Dashboards pinned to the project homepage, lead first (lightdash/pin_home.py).
 PINNED := prices-and-sales market-health across-the-uk
 
-upload: require-project ## Upload charts and dashboards to Lightdash, then pin the lead dashboards
-	$(LD_AUTH)$(LD) upload --force --skip-homepages --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)
+upload: require-project ## Upload charts, dashboards and data apps to Lightdash, then pin the lead dashboards
+	$(LD_AUTH)$(LD) upload --force --skip-homepages --allow-custom-dependencies --include-apps --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR)
 	$(LD_AUTH)python3 lightdash/pin_home.py $(PINNED)
 
 .PHONY: validate
