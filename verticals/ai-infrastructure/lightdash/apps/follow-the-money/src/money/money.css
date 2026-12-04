@@ -51,7 +51,7 @@
 .fm-link.is-rest { stroke-opacity: 0.2; }
 .fm-link.is-dim { stroke-opacity: 0.12; }
 .fm-link.is-hover { stroke-opacity: 0.75; }
-.fm-bridge { fill: none; cursor: pointer; transition: opacity 160ms; }
+.fm-bridge { cursor: pointer; transition: opacity 160ms; }
 .fm-bridge.is-hover { opacity: 1; filter: brightness(1.6); }
 .fm-node { cursor: default; }
 .fm-label { font-size: 12.5px; fill: var(--paper); paint-order: stroke; stroke: var(--ink); stroke-width: 4px; stroke-linejoin: round; }
