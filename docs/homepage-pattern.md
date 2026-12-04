@@ -10,7 +10,7 @@ Each showcase's project homepage is a homepage as code in `lightdash/homepages/<
 4. **The numbers right now** (metrics): three or four KPIs a visitor should remember.
 5. **Start with the story** (collection, manual, card): the three or four lead dashboards in story order, all verified or none.
 6. **Answer a real question** (collection, manual, list) beside **Where the data comes from** (resources, links to the publishers). If the showcase has data apps, add a resources block with `kind: data-app` items for live thumbnails.
-7. **See this on your own data** (cta): button "Talk to our team" linking to https://www.lightdash.com/start, `theme: dark`, `background: theme`.
+7. **See this on your own data** (cta): identical on every homepage. Title "See this on your own data", the same description, button "Talk to our team" linking to https://www.lightdash.com/start, `theme: custom`, `customColor: "#7262FF"` (Lightdash purple), `background: theme`, alone in the last row so it runs full width.
 
 ## Rules
 
@@ -29,7 +29,7 @@ Each showcase's project homepage is a homepage as code in `lightdash/homepages/<
 - **Dashboard thumbnails:** collections can't show them. Card layout also truncates long titles and shows view counts, so the list layout usually reads better.
 - **No static images:** don't put pictures in homepage markdown or picture cards (`imageUrl`). A static PNG reads as foreign next to the product's own charts and goes stale when the data refreshes. Show visuals with native blocks: `metrics` for headline numbers with sparklines, a `collection` of dashboards (it keeps verified ticks and view counts) and `resources` items of `kind: data-app`, whose thumbnails are native.
 - **Data-app thumbnails:** Lightdash no longer captures them. Commit `lightdash/apps/<app>/thumbnail.png` (PNG, under 10 MB, cropped to the homepage card's 4:1 shape, showing the app mid-use); the Admin workflow uploads it to each app on both instances.
-- **CTA theme:** the `brand` theme makes the button text unreadable; use `dark`.
-- **Personality:** every homepage keeps an Ask AI entry, a "Where the data comes from" list and the "Talk to our team" CTA, and varies the rest: the opening (a fact, numbers or an app first), block order, layouts, a showcase-specific quick action (Housing's "Find your area" opens the dashboard with the council filter) and the CTA colour (`theme: custom`, `customColor`, `background: theme`).
+- **CTA theme:** the `brand` theme makes the button text unreadable; use `custom` with `#7262FF`.
+- **Personality:** every homepage keeps an Ask AI entry, a "Where the data comes from" list and the "Talk to our team" CTA, and varies the rest: the opening (a fact, numbers or an app first), block order, layouts, a showcase-specific quick action (Housing's "Find your area" opens the dashboard with the council filter). The CTA bar never varies: same text, colour and full-width last row on every showcase.
 - **Spacing:** the ask block keeps product spacing above and below it (32px and 56px in compact), and the headline markdown is always a bordered card. Neither can be configured.
 - **Admin upload:** homepages need project Admin. The Refresh uploads with `--skip-homepages`; the Admin workflow uploads and publishes them with the Admin service accounts on analytics and the demo, after every Refresh. To test locally: `lightdash upload --homepages <name> --publish --project <uuid> -p ./lightdash`.

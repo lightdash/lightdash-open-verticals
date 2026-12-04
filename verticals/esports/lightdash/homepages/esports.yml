@@ -111,7 +111,7 @@ config:
               type: link
               url: https://www.lightdash.com/start
             theme: custom
-            customColor: "#831843"
+            customColor: "#7262FF"
             background: theme
 publication:
   isDefault: true

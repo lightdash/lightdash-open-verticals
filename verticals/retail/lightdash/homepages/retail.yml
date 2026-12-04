@@ -128,6 +128,8 @@ config:
                 title: Consumer Data Research Centre
                 description: Every UK retail centre and how exposed it is to online shopping.
                 url: https://data.geods.ac.uk/dataset/retail-centre-boundaries-and-open-indicators
+    - id: talk-to-us
+      blocks:
         - id: own-data
           type: cta
           config:
@@ -138,7 +140,7 @@ config:
               type: link
               url: https://www.lightdash.com/start
             theme: custom
-            customColor: "#8B1E2D"
+            customColor: "#7262FF"
             background: theme
 publication:
   isDefault: true

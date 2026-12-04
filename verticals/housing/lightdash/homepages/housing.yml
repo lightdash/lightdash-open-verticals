@@ -118,6 +118,8 @@ config:
                 slug: where-to-invest
               - contentType: dashboard
                 slug: what-makes-a-place-expensive
+    - id: talk-to-us
+      blocks:
         - id: own-data
           type: cta
           config:
@@ -128,7 +130,7 @@ config:
               type: link
               url: https://www.lightdash.com/start
             theme: custom
-            customColor: "#A4472F"
+            customColor: "#7262FF"
             background: theme
 publication:
   isDefault: true
