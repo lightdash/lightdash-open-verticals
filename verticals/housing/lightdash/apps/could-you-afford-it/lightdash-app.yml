@@ -1,0 +1,11 @@
+codeVersion: 1
+slug: could-you-afford-it
+version: 1
+name: Could you afford it?
+description: Set your household income and deposit, pick a kind of home, and watch
+  the map of every UK council turn green where the average one is in reach and red
+  where the price gap bites. From the UK House Price Index.
+template: null
+downloadedAt: 2026-12-04T14:00:00.000Z
+spaceSlug: home-truths
+scaffoldingVersion: 3.240.5

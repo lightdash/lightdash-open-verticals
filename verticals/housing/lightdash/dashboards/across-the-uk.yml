@@ -115,6 +115,16 @@ tiles:
   w: 36
   x: 0
   y: 21
+- h: 18
+  properties:
+    appSlug: could-you-afford-it
+    hideTitle: true
+    title: Could you afford it?
+  tabSlug: null
+  type: data_app
+  w: 36
+  x: 0
+  y: 22
 - h: 8
   properties:
     chartName: Median yearly pay of residents by nation, since 2016
@@ -126,7 +136,7 @@ tiles:
   type: saved_chart
   w: 12
   x: 0
-  y: 22
+  y: 40
 - h: 8
   properties:
     chartName: Years of pay to buy a home in the typical council, by nation
@@ -138,7 +148,7 @@ tiles:
   type: saved_chart
   w: 12
   x: 12
-  y: 22
+  y: 40
 - h: 8
   properties:
     chartName: Average private rent by nation, monthly since 2015
@@ -150,7 +160,7 @@ tiles:
   type: saved_chart
   w: 12
   x: 24
-  y: 22
+  y: 40
 - h: 1
   properties:
     showDivider: false
@@ -159,7 +169,7 @@ tiles:
   type: heading
   w: 36
   x: 0
-  y: 30
+  y: 48
 - h: 8
   properties:
     chartName: New homes completed per 1,000 people, by nation and year
@@ -171,6 +181,6 @@ tiles:
   type: saved_chart
   w: 36
   x: 0
-  y: 31
+  y: 49
 verification: null
 version: 1
