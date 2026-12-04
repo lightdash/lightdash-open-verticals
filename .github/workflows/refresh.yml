@@ -191,8 +191,9 @@ jobs:
           python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
 
       # The same deploy and upload to the vertical's copy on demo.lightdash.com, through the demo's admin copy.
-      # A demo-side failure must not fail the analytics refresh; demo-thyme's checks catch demo breakage.
+      # A demo-side failure must not stop the analytics refresh; the last step then marks the run failed.
       - name: Deploy semantic layer to the public demo
+        id: demo_deploy
         if: steps.demo.outputs.on == 'true'
         continue-on-error: true
         env:
@@ -202,6 +203,7 @@ jobs:
         run: make deploy
 
       - name: Upload charts and dashboards to the public demo
+        id: demo_upload
         if: steps.demo.outputs.on == 'true'
         continue-on-error: true
         env:
@@ -213,6 +215,7 @@ jobs:
       # A data app upload makes a new app version without a thumbnail, so post them straight away instead of waiting
       # for Admin, which runs only after every vertical in this run has finished. The refresh token can edit apps.
       - name: Set data app thumbnails on the public demo
+        id: demo_thumbnails
         if: steps.demo.outputs.on == 'true'
         continue-on-error: true
         env:
@@ -248,4 +251,12 @@ jobs:
         if: always() && steps.load.outcome == 'failure'
         run: |
           echo "One or more sources failed to load. See the Source loads table in the run summary." >&2
+          exit 1
+
+      # The demo steps above may fail without stopping the analytics work; once that is done, a demo failure marks
+      # the run failed, so a broken or stale demo is seen on scheduled runs too.
+      - name: Fail the run if a demo step failed
+        if: always() && (steps.demo_deploy.outcome == 'failure' || steps.demo_upload.outcome == 'failure' || steps.demo_thumbnails.outcome == 'failure')
+        run: |
+          echo "A step for the public demo failed. Read its log above; the analytics steps ran." >&2
           exit 1

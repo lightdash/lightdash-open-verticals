@@ -6,7 +6,8 @@ name: Esports admin
 # service account on the "Esports" project only (main only); the refresh keeps its Developer token. Runs after every
 # Esports refresh on main, and every change under verticals/esports/ starts one, so a change to the chart types or the
 # app lands here too. The demo leg mirrors it on esports' copy on demo.lightdash.com (`esports-admin-demo`), runs
-# only when verticals/esports/showcase.json has a `demo` block, and never fails the run.
+# only when verticals/esports/showcase.json has a `demo` block, and fails the run without
+# affecting the analytics leg.
 
 on:
   push:
@@ -112,7 +113,6 @@ jobs:
   demo:
     needs: plan
     if: needs.plan.outputs.demo == 'true'
-    continue-on-error: true
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: esports-admin-demo
