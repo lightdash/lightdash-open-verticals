@@ -23,24 +23,33 @@ const agencies = query('fct_federal_agencies')
     .metricFilters([atLeast(10_000_000)])
     .limit(5000);
 
-// The 20 largest contractors in each industry each year are plenty to find the eight largest overall.
+// Contractors: every federal company of a firm in the showcase (Booz Allen, Deloitte, Leidos and the rest), so
+// their totals are whole, and the 20 largest other contractors in each industry each year, plenty to find the
+// eight largest overall.
 const recipients = query('fct_federal_recipients')
-    .label('Largest federal consulting contractors by industry and year')
     .dimensions(['fiscal_year', 'naics', 'recipient', 'dim_firms.firm'])
     .metrics(['federal_obligations'])
-    .filters([complete, { field: 'rank', operator: 'lessThanOrEqual', value: 20 }])
     .limit(5000);
+
+const showcaseFirms = recipients
+    .label('Federal consulting contracts of the showcase firms by industry and year')
+    .filters([complete, { field: 'dim_firms.firm', operator: 'notNull' }]);
+
+const otherContractors = recipients
+    .label('Largest other federal consulting contractors by industry and year')
+    .filters([complete, { field: 'dim_firms.firm', operator: 'isNull' }, { field: 'rank', operator: 'lessThanOrEqual', value: 20 }]);
 
 export function useYears() {
     const t = useLightdash(totals);
     const a = useLightdash(agencies);
-    const r = useLightdash(recipients);
-    const all = [t, a, r];
+    const f = useLightdash(showcaseFirms);
+    const o = useLightdash(otherContractors);
+    const all = [t, a, f, o];
     const loading = all.some((x) => x.loading);
     const error = all.find((x) => x.error)?.error ?? null;
     const years = useMemo(
-        () => (loading ? [] : buildYears({ totals: t.data ?? [], agencies: a.data ?? [], recipients: r.data ?? [] })),
-        [loading, t.data, a.data, r.data],
+        () => (loading ? [] : buildYears({ totals: t.data ?? [], agencies: a.data ?? [], recipients: [...(f.data ?? []), ...(o.data ?? [])] })),
+        [loading, t.data, a.data, f.data, o.data],
     );
     return { years, loading, error, lineage: a.lineage };
 }
