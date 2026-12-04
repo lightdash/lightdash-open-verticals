@@ -113,6 +113,8 @@ config:
                 title: EIA electricity sales
                 description: Power sold in every US state.
                 url: https://www.eia.gov/electricity/data/eia861m/
+    - id: talk-to-us
+      blocks:
         - id: own-data
           type: cta
           config:
@@ -122,7 +124,8 @@ config:
             target:
               type: link
               url: https://www.lightdash.com/start
-            theme: dark
+            theme: custom
+            customColor: "#7262FF"
             background: theme
 publication:
   isDefault: true
