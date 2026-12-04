@@ -25,7 +25,7 @@ So:
 1. `cd verticals/<name>` and read its `README.md` (sources, licences, what each dashboard answers) and `make help` (every command).
 2. `make install`, then `make test` and `make validate`. These three are exactly what a pull request's CI runs, with no credentials, so green here means green there.
 3. Anything that reads the warehouse or a Lightdash project (`make load`, `build`, `deploy`, `upload`, `check`) needs credentials (see above for whose): Google credentials for BigQuery (`GOOGLE_APPLICATION_CREDENTIALS`, and `GCP_PROJECT`) and `LIGHTDASH_URL`, `LIGHTDASH_PROJECT`, `LIGHTDASH_API_KEY` for Lightdash. Without them, stop at step 2; the real run happens on main (below).
-4. Before committing, run `python3 scripts/verticals.py check` from the repository root. It fails on any file you could commit under `verticals/` that holds a local path or private host, and on `showcase.json` fields that are not public.
+4. Before committing, run `python3 scripts/verticals.py check` from the repository root. It fails on any file you could commit under `verticals/` that holds a local path or private host, on `showcase.json` fields that are not public, and on a showcase on the demo that the demo's project picker cannot give a card (see "The demo's project picker" in [docs/homepage-pattern.md](docs/homepage-pattern.md)).
 
 ## Add data and content
 
@@ -43,6 +43,7 @@ So:
 
 - `scripts/verticals.py` decides which verticals a run covers and generates two blocks of `.github/workflows/refresh.yml` from each `showcase.json`. After changing a `cron` or `api_keys` there, run `python3 scripts/verticals.py render-schedules && python3 scripts/verticals.py render-secrets` and commit the workflow too. Its tests: `uvx pytest scripts -q`.
 - `showcase.json` holds only public fields; `verticals.py check` rejects anything else.
+- A new showcase does not appear in the demo's project picker on its own. Once it is live on the demo, staff add its project to the picker list in the demo instance's settings; when a showcase is removed or renamed, they take it out or update it there. An agent hands the project UUID to the staff member it works for rather than changing the demo instance.
 - A vertical whose `showcase.json` says `"workflows": "own"` (healthcare, esports) runs its own `.github/workflows/<name>-*.yml` instead of the shared Refresh and Admin; Validate still covers it.
 
 ## Secrets

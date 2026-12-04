@@ -222,3 +222,80 @@ def test_check_refuses_an_app_manifest_missing_a_field_the_upload_needs(root, ca
     assert "downloadedAt" in capsys.readouterr().out
     (app / "lightdash-app.yml").write_text(manifest + "downloadedAt: '2026-12-03T00:00:00.000Z'\n")
     assert v.main(["--root", str(root), "check"]) == 0
+
+
+def png(width: int, height: int) -> bytes:
+    import struct
+    return b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + struct.pack(">II", width, height) + b"\x08\x06\x00\x00\x00"
+
+
+HOMEPAGE = """contentType: homepage
+name: a
+config:
+  rows:
+    - id: intro
+      blocks:
+        - id: headline
+          type: markdown
+          config:
+            content: |-
+              {first}
+
+              More words.
+publication:
+  isDefault: {default}
+"""
+
+
+def demo_vertical(root: Path, heading="# What wins a round?", default="true", thumbnail=(1600, 400)) -> Path:
+    folder = vertical(root, "a", demo={"project_uuid": "p"})
+    (folder / "lightdash" / "homepages").mkdir(parents=True)
+    (folder / "lightdash" / "homepages" / "a.yml").write_text(HOMEPAGE.format(first=heading, default=default))
+    if thumbnail:
+        (folder / "lightdash" / "apps" / "app").mkdir(parents=True)
+        (folder / "lightdash" / "apps" / "app" / "thumbnail.png").write_bytes(png(*thumbnail))
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    return folder
+
+
+def test_check_passes_a_demo_showcase_ready_for_the_picker(root, capsys):
+    demo_vertical(root)
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 0, capsys.readouterr().out
+
+
+def test_check_refuses_a_demo_showcase_whose_homepage_does_not_open_with_a_heading(root, capsys):
+    demo_vertical(root, heading="Some words first")
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "heading" in capsys.readouterr().out
+
+
+def test_check_refuses_a_demo_showcase_without_a_default_homepage(root, capsys):
+    demo_vertical(root, default="false")
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "homepage" in capsys.readouterr().out
+
+
+def test_check_refuses_a_demo_showcase_without_a_data_app_thumbnail(root, capsys):
+    demo_vertical(root, thumbnail=None)
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "thumbnail" in capsys.readouterr().out
+
+
+def test_check_refuses_a_thumbnail_of_the_wrong_size(root, capsys):
+    demo_vertical(root, thumbnail=(1200, 630))
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 1
+    assert "1600x400" in capsys.readouterr().out
+
+
+def test_check_leaves_showcases_off_the_demo_alone(root, capsys):
+    vertical(root, "a")
+    v.main(["--root", str(root), "render-schedules"])
+    v.main(["--root", str(root), "render-secrets"])
+    capsys.readouterr()
+    assert v.main(["--root", str(root), "check"]) == 0

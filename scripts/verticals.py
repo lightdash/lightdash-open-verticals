@@ -34,6 +34,10 @@ LOCAL_ONLY = re.compile(r"/Users/[A-Za-z]|onrender\.com")
 # Top-level fields the Lightdash upload API requires in every lightdash-app.yml (DataAppManifest in
 # @lightdash/common); a missing one passes lint and only fails at upload with HTTP 422.
 APP_MANIFEST_FIELDS = ("codeVersion", "version", "name", "description", "template", "downloadedAt")
+# The demo's project picker builds each showcase's card from the default homepage's first "# " heading and a data
+# app's thumbnail, so a showcase on the demo needs both.
+THUMBNAIL_SIZE = (1600, 400)
+FIRST_CONTENT = re.compile(r"^\s*content: \|-?\n((?:\s*\n)*)\s*(\S.*)$", re.M)
 
 
 def public_state(full: dict) -> dict:
@@ -69,6 +73,42 @@ def private_findings(root: Path) -> list[str]:
         for number, line in enumerate(text.splitlines(), 1):
             if LOCAL_ONLY.search(line):
                 found.append(f"{path.relative_to(root)}:{number}: a local path or private host")
+    return found
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    head = path.read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def picker_findings(root: Path) -> list[str]:
+    """Showcases on the demo that the demo's project picker cannot give a proper card."""
+    found = []
+    for name in verticals(root):
+        if not state(root, name).get("demo"):
+            continue
+        lightdash = root / "verticals" / name / "lightdash"
+        homepages = [p for p in sorted((lightdash / "homepages").glob("*.yml"))
+                     if re.search(r"^\s*isDefault: true\s*$", p.read_text(), re.M)]
+        if not homepages:
+            found.append(f"verticals/{name}: on the demo but no homepage has publication.isDefault: true; "
+                         "the demo's project picker takes its card text from the default homepage")
+        for page in homepages:
+            first = FIRST_CONTENT.search(page.read_text())
+            if not first or not first.group(2).startswith("# "):
+                found.append(f"{page.relative_to(root)}: the first markdown block must open with a '# ' heading; "
+                             "the demo's project picker shows it as the showcase's one-line pitch")
+        thumbnails = sorted((lightdash / "apps").glob("*/thumbnail.png"))
+        if not thumbnails:
+            found.append(f"verticals/{name}: on the demo but no lightdash/apps/<app>/thumbnail.png; "
+                         "the demo's project picker shows a data app thumbnail on the showcase's card")
+        for thumb in thumbnails:
+            size = png_size(thumb)
+            if size != THUMBNAIL_SIZE:
+                found.append(f"{thumb.relative_to(root)}: must be a 1600x400 PNG, found "
+                             f"{'x'.join(map(str, size)) if size else 'not a PNG'}")
     return found
 
 
@@ -198,7 +238,7 @@ def main(argv: list[str] | None = None) -> int:
         stale = [w for w in ("schedules", "secrets") if rendered(a.root, w) != refresh_file(a.root).read_text()]
         for w in stale:
             print(f"refresh.yml {w} are out of date with showcase.json: run python3 scripts/verticals.py render-{w}")
-        private = private_findings(a.root)
+        private = private_findings(a.root) + picker_findings(a.root)
         for line in private:
             print(line)
         return 1 if stale or private else 0

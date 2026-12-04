@@ -35,7 +35,7 @@ Everything a visitor sees is generated and committed under `lightdash/`.
 - **AI agents:** live in `lightdash/ai-agents/<name>.yml`. The CLI requires `enableSelfImprovement`, though it is not documented. The project's default agent powers the homepage's ask box.
 - **Pins:** `lightdash/pin_home.py` pins dashboards after upload. Pin dashboards only: a chart saved inside a dashboard accepts a pin but never shows on the home page.
 - **Homepages:** see [homepage-pattern.md](homepage-pattern.md).
-- **Data-app thumbnails:** commit `lightdash/apps/<app>/thumbnail.png`, cropped to the homepage card's 4:1 shape. The Admin workflow uploads it, because Lightdash no longer captures app thumbnails itself.
+- **Data-app thumbnails:** commit `lightdash/apps/<app>/thumbnail.png`, a 1600x400 PNG (the homepage card's 4:1 shape). The Admin workflow uploads it, because Lightdash no longer captures app thumbnails itself. The demo's project picker also uses it: its card shows roughly the middle 40% of the width at 16:10, so put the subject in the middle and no essential text near the left or right edge. Every showcase on the demo needs at least one data app with a thumbnail; `verticals.py check` enforces this and the size.
 
 ## 4. Check it as a visitor
 

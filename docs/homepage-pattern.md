@@ -12,6 +12,15 @@ Each showcase's project homepage is a homepage as code in `lightdash/homepages/<
 6. **Answer a real question** (collection, manual, list) beside **Where the data comes from** (resources, links to the publishers). If the showcase has data apps, add a resources block with `kind: data-app` items for live thumbnails.
 7. **See this on your own data** (cta): identical on every homepage. Title "See this on your own data", the same description, button "Talk to our team" linking to https://www.lightdash.com/start, `theme: custom`, `customColor: "#7262FF"` (Lightdash purple), `background: theme`, alone in the last row so it runs full width.
 
+## The demo's project picker
+
+The first time a visitor reaches a showcase on demo.lightdash.com, a picker offers one card per showcase. Each card is built from this repository's content, so a showcase on the demo needs:
+
+- **A published homepage whose first heading pitches the showcase.** The card's text is the first `# ` heading in the homepage's first markdown block (the headline above). Make it read well on its own as a one-line pitch. Without a published homepage or that heading, the card shows the project name only.
+- **At least one data app with a thumbnail.** The card's picture is the thumbnail of the project's most-viewed data app (custom chart types do not count). Thumbnails are 1600x400 and the card shows roughly the middle 40% of the width at 16:10, so keep the subject in the middle and no essential text near the left or right edge. Without one, the card is a plain coloured tile.
+
+`python3 scripts/verticals.py check` fails on a showcase on the demo that has no default homepage, a homepage that does not open with a `# ` heading, no data-app thumbnail, or a thumbnail that is not 1600x400. Adding the showcase to the picker list is a separate step for Lightdash staff (see AGENTS.md).
+
 ## Rules
 
 - **Nothing per viewer.** No greeting, recent, favorites or most-viewed blocks: every demo visitor is the same user.
