@@ -92,7 +92,7 @@ function Receipt({ product, year, chosen }) {
     const peak = s.peakWeek ? weekStart(year, s.peakWeek) : null;
     return (
         <section className="book-receipt" aria-live="polite">
-            <div className="book-stamp" data-tone={stamp.tone}>{stamp.label}</div>
+            <div className="book-stamp">{stamp.label}</div>
             <p className="book-receipt-lead">
                 You order <strong>{product.name}</strong> in the week of <strong>{shortDate(start)} {year}</strong>,{' '}
                 {weeksToChristmas(chosen)} weeks before Christmas.

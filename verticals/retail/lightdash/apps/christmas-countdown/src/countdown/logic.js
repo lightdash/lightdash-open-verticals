@@ -5,6 +5,7 @@ export const FIRST_DAY = 54;
 export const LAST_DAY = -12;
 
 const DAY_MS = 86400000;
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -27,7 +28,9 @@ export function buildSeries(rows) {
         if (!bySeries.has(name)) bySeries.set(name, { name, group: row.series_group, order: num(row.series_order), seasons: new Map() });
         const series = bySeries.get(name);
         const season = num(row.season);
-        if (!series.seasons.has(season)) series.seasons.set(season, { season, blackFriday: isoDay(row.black_friday), byDay: new Map() });
+        if (!series.seasons.has(season)) {
+            series.seasons.set(season, { season, blackFriday: isoDay(row.black_friday), complete: row.is_complete_season === true || row.is_complete_season === 'true', byDay: new Map() });
+        }
         const days = num(row.days_to_christmas);
         series.seasons.get(season).byDay.set(days, { days, date: isoDay(row.spend_date), value: num(row.average_against_october) });
     }
@@ -76,10 +79,53 @@ export function dateFor(season, days) {
 
 export const times = (value) => (value === null || value === undefined ? '–' : `${value.toFixed(2)}×`);
 
+/** Where a day sits against Christmas, in words. A day of the run-up, not a live countdown from today. */
 export function countdownWords(days) {
-    if (days > 1) return `${days} days to Christmas`;
+    if (days > 1) return `${days} days before Christmas`;
     if (days === 1) return 'Christmas Eve';
     if (days === 0) return 'Christmas Day';
     if (days === -1) return 'Boxing Day';
     return `${-days} days after Christmas`;
+}
+
+/** A date as `23 November 2026`. */
+export function longDate(iso) {
+    return `${Number(iso.slice(8, 10))} ${MONTH_NAMES[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}`;
+}
+
+/** Today's local date as `YYYY-MM-DD`. */
+export function todayIso(now = new Date()) {
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+/**
+ * The Christmas we are in or heading for on `today`: 1 to 6 January still belong to the Christmas before, as in
+ * the model; from 7 January the next Christmas is this year's.
+ */
+export function currentSeason(today) {
+    const year = Number(today.slice(0, 4));
+    return today.slice(5, 7) === '01' && Number(today.slice(8, 10)) <= 6 ? year - 1 : year;
+}
+
+/** The newest day with spending in any series, as `YYYY-MM-DD`, or null when nothing has loaded. */
+export function newestDate(series) {
+    let newest = null;
+    for (const s of series) for (const season of s.seasons) for (const point of season.byDay.values()) {
+        if (!newest || point.date > newest) newest = point.date;
+    }
+    return newest;
+}
+
+/**
+ * The line under the headline: how far the data runs, and whether this Christmas has any data yet.
+ * `newest` is the newest data day, `season` this Christmas by today's date, `hasSeason` whether it has rows.
+ */
+export function dataNote(newest, season, hasSeason) {
+    if (!newest) return 'No spending data has been loaded yet.';
+    const days = daysBetween(newest, dateFor(currentSeason(newest), 0));
+    const runsTo = `Data runs to ${longDate(newest)}`;
+    const where = currentSeason(newest) === season && days >= LAST_DAY && days <= FIRST_DAY ? `, ${countdownWords(days)}` : '';
+    if (!hasSeason) return `${runsTo}. Christmas ${season} has no spending published yet, so every line here is an earlier Christmas.`;
+    return `${runsTo}${where}. Revolut's figures are published a few weeks behind.`;
 }

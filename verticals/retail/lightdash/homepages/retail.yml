@@ -34,8 +34,6 @@ config:
               - contentType: dashboard
                 slug: what-moves-christmas-shopping
               - contentType: dashboard
-                slug: a-gift-retailers-peak-season
-              - contentType: dashboard
                 slug: when-shops-go-bust
               - contentType: dashboard
                 slug: britains-high-streets

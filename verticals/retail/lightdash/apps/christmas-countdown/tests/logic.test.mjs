@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { FIRST_DAY, LAST_DAY, buildSeries, clampDay, dayName, peakOf, weekOf, times } from '../src/countdown/logic.js';
+import {
+    FIRST_DAY, LAST_DAY, buildSeries, clampDay, countdownWords, currentSeason, dataNote, dayName, longDate, newestDate, peakOf,
+    todayIso, weekOf, times,
+} from '../src/countdown/logic.js';
 
 const row = (series, season, date, days, value, bf) => ({
     series, series_group: 'category', series_order: 1, season, spend_date: date, days_to_christmas: days,
@@ -63,4 +66,45 @@ test('a chosen day outside the window falls back to the given default', () => {
 test('days and multiples read as plain words', () => {
     assert.equal(dayName('2025-12-01'), 'Mon 1 Dec');
     assert.equal(times(1.512), '1.51×');
+});
+
+test('a season is complete only when the model says it reaches Christmas Day', () => {
+    const [shopping] = buildSeries([
+        { ...row('Shopping', 2025, '2025-12-24', 1, 1.4, '2025-11-28'), is_complete_season: true },
+        { ...row('Shopping', 2026, '2026-11-23', 32, 1.1, '2026-11-27'), is_complete_season: false },
+    ]);
+    assert.deepEqual(shopping.seasons.map((s) => s.complete), [true, false]);
+});
+
+test('this Christmas comes from today, not from the newest season in the data', () => {
+    assert.equal(currentSeason('2026-12-05'), 2026);
+    assert.equal(currentSeason('2026-10-15'), 2026);
+    assert.equal(currentSeason('2027-01-06'), 2026);
+    assert.equal(currentSeason('2027-01-07'), 2027);
+    assert.equal(todayIso(new Date(2026, 11, 5, 23, 30)), '2026-12-05');
+});
+
+test('the newest date is the latest day in any series', () => {
+    const series = buildSeries([
+        row('Shopping', 2025, '2025-12-24', 1, 1.4, '2025-11-28'),
+        row('Shopping', 2026, '2026-11-20', 35, 1.1, '2026-11-27'),
+        row('Groceries', 2026, '2026-11-23', 32, 1.0, '2026-11-27'),
+    ]);
+    assert.equal(newestDate(series), '2026-11-23');
+    assert.equal(newestDate([]), null);
+});
+
+test('the data note says how far the data runs, counted against Christmas', () => {
+    assert.equal(longDate('2026-11-23'), '23 November 2026');
+    assert.equal(countdownWords(32), '32 days before Christmas');
+    assert.equal(dataNote('2026-11-23', 2026, true),
+        "Data runs to 23 November 2026, 32 days before Christmas. Revolut's figures are published a few weeks behind.");
+    assert.equal(dataNote('2027-01-03', 2026, true),
+        "Data runs to 3 January 2027, 9 days after Christmas. Revolut's figures are published a few weeks behind.");
+});
+
+test('a Christmas with no rows yet is said plainly, not drawn as last year', () => {
+    assert.equal(dataNote('2026-10-20', 2026, false),
+        'Data runs to 20 October 2026. Christmas 2026 has no spending published yet, so every line here is an earlier Christmas.');
+    assert.equal(dataNote(null, 2026, false), 'No spending data has been loaded yet.');
 });

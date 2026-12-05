@@ -45,10 +45,11 @@ export function summarise(weeks, chosen) {
 
 // A stamp for the order, from the share of shops that had already placed their first order.
 export function verdict(buyerShareBefore) {
-    if (buyerShareBefore < 0.25) return { label: 'Ahead of the rush', tone: 'green' };
-    if (buyerShareBefore < 0.6) return { label: 'With the crowd', tone: 'gold' };
-    if (buyerShareBefore < 0.9) return { label: 'Cutting it fine', tone: 'red' };
-    return { label: 'Last through the door', tone: 'red' };
+    // Words only: the stamp is always ink, so no colour tells the reader an order week was good or bad.
+    if (buyerShareBefore < 0.25) return { label: 'Ahead of the rush' };
+    if (buyerShareBefore < 0.6) return { label: 'With the crowd' };
+    if (buyerShareBefore < 0.9) return { label: 'Cutting it fine' };
+    return { label: 'Last through the door' };
 }
 
 // The retailer wrote product names in capitals. Lower them, keeping Christmas as a proper noun.

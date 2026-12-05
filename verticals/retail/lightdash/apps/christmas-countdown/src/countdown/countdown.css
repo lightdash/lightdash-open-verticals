@@ -33,6 +33,7 @@
 .cd-legend { display: flex; gap: 16px; margin: 0; font-size: 13px; color: var(--snow-soft); }
 .cd-legend span::before { content: ''; display: inline-block; width: 16px; height: 3px; margin-right: 6px; vertical-align: middle; background: var(--line); }
 .cd-legend .cd-legend-dot::before { width: 8px; height: 8px; border-radius: 50%; background: var(--snow); }
+.cd-data-note { margin: 8px 0 0; font-size: 15px; color: var(--snow); }
 .cd-hint { margin: 8px 0 10px; color: var(--snow-soft); font-size: 14px; max-width: 80ch; }
 
 .cd-chart { width: 100%; height: auto; display: block; cursor: crosshair; }

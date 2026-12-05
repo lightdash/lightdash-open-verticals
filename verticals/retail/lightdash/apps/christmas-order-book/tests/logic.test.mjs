@@ -47,6 +47,8 @@ test('verdict follows how many shops ordered first', () => {
     assert.equal(verdict(0.5).label, 'With the crowd');
     assert.equal(verdict(0.8).label, 'Cutting it fine');
     assert.equal(verdict(0.95).label, 'Last through the door');
+    // No colour judges the week: every verdict is words only.
+    for (const share of [0.1, 0.5, 0.8, 0.95]) assert.deepEqual(Object.keys(verdict(share)), ['label']);
 });
 
 test('product names are tidied from capitals', () => {

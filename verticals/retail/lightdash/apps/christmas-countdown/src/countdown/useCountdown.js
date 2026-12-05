@@ -5,7 +5,7 @@ import { buildSeries } from './logic';
 // Every series, Christmas and day in one go (about 6,500 rows), so switching series or day is instant.
 const countdownQuery = query('fct_christmas_spending')
     .label('Daily card spending around each Christmas')
-    .dimensions(['series', 'series_group', 'series_order', 'season', 'spend_date', 'days_to_christmas', 'black_friday'])
+    .dimensions(['series', 'series_group', 'series_order', 'season', 'spend_date', 'days_to_christmas', 'black_friday', 'is_complete_season'])
     .metrics(['average_against_october'])
     .sorts([{ field: 'spend_date', direction: 'asc' }])
     .limit(10000);

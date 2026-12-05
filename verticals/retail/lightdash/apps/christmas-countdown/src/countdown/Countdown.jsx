@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useAppState } from '@lightdash/query-sdk';
 import { useCountdown } from './useCountdown';
-import { FIRST_DAY, LAST_DAY, clampDay, countdownWords, dateFor, dayName, peakOf, times } from './logic';
+import { FIRST_DAY, LAST_DAY, clampDay, countdownWords, currentSeason, dataNote, dateFor, dayName, newestDate, peakOf, times, todayIso } from './logic';
 import './countdown.css';
 
 const W = 900, H = 380, PAD = { top: 24, right: 20, bottom: 34, left: 46 };
@@ -63,15 +63,15 @@ function Receipt({ series, day, latest }) {
     const rows = [...series.seasons].reverse().map((s) => {
         const point = s.byDay.get(day);
         const peak = peakOf(s);
-        return { season: s.season, date: dateFor(s.season, day), value: point?.value ?? null, peak, notYet: !point && s.season === latest };
+        return { season: s.season, date: dateFor(s.season, day), value: point?.value ?? null, peak, complete: s.complete, notYet: !point && s.season === latest };
     });
     const top = Math.max(...rows.map((r) => r.value ?? 0), ...rows.map((r) => r.peak?.value ?? 0));
-    const complete = rows.filter((r) => r.season !== latest && r.peak);
+    const complete = rows.filter((r) => r.complete && r.peak);
     const bfWins = complete.filter((r) => r.peak.week === 'Black Friday week').length;
     return (
         <section className="cd-receipt" aria-label="This day in each year">
             <p className="cd-lead">
-                <strong>{countdownWords(day)}.</strong>{' '}
+                <strong>{dayName(dateFor(latest, day))}, {countdownWords(day)}.</strong>{' '}
                 {complete.length > 0 && (bfWins === 0
                     ? `${series.name}: the run-up peaked in the week before Christmas every year.`
                     : `${series.name}: Black Friday week was the peak in ${bfWins} of the last ${complete.length} Christmases.`)}
@@ -89,10 +89,10 @@ function Receipt({ series, day, latest }) {
                             <td className="cd-bar-col">
                                 <span className="cd-track">
                                     <span className="cd-bar" style={{ width: `${r.value ? (r.value / top) * 100 : 0}%` }} />
-                                    {r.peak && r.season !== latest && <span className="cd-peak-mark" style={{ left: `${(r.peak.value / top) * 100}%` }} title="The season's peak" />}
+                                    {r.peak && r.complete && <span className="cd-peak-mark" style={{ left: `${(r.peak.value / top) * 100}%` }} title="The season's peak" />}
                                 </span>
                             </td>
-                            <td>{r.season === latest ? 'still to come' : r.peak ? <>{dayName(r.peak.date)} at {times(r.peak.value)} <span className="cd-tag" data-week={r.peak.week}>{r.peak.week}</span></> : '–'}</td>
+                            <td>{!r.complete ? (r.season === latest ? 'still to come' : 'no data to Christmas') : r.peak ? <>{dayName(r.peak.date)} at {times(r.peak.value)} <span className="cd-tag" data-week={r.peak.week}>{r.peak.week}</span></> : '–'}</td>
                         </tr>
                     ))}
                 </tbody>
@@ -104,8 +104,12 @@ function Receipt({ series, day, latest }) {
 export function Countdown() {
     const { series, loading, error } = useCountdown();
     const [savedName, setName] = useAppState('spending', 'Shopping', { scope: 'url' });
-    const latest = useMemo(() => Math.max(0, ...series.flatMap((s) => s.seasons.map((x) => x.season))), [series]);
+    // "This Christmas" comes from today's date, not from the newest season in the data, so a year with no rows
+    // yet is never drawn as last year's line relabelled.
+    const latest = currentSeason(todayIso());
+    const newest = useMemo(() => newestDate(series), [series]);
     const chosen = series.find((s) => s.name === savedName) ?? series.find((s) => s.name === 'Shopping') ?? series[0];
+    const hasLatest = Boolean(chosen?.seasons.some((s) => s.season === latest));
     const newestDay = chosen?.seasons.find((s) => s.season === latest)?.lastDay ?? 24;
     const [savedDay, setDay] = useAppState('day', null, { scope: 'url' });
     const day = clampDay(savedDay, newestDay);
@@ -135,12 +139,13 @@ export function Countdown() {
                 <div className="cd-head">
                     <h2 className="cd-series">{chosen.name}</h2>
                     <p className="cd-legend">
-                        <span style={{ '--line': 'var(--red)' }}>{latest}</span>
+                        <span style={{ '--line': 'var(--red)' }}>{hasLatest ? latest : `${latest}, no data yet`}</span>
                         <span style={{ '--line': 'var(--gold)' }}>{latest - 1}</span>
                         <span style={{ '--line': 'var(--snow)' }}>earlier years</span>
                         <span className="cd-legend-dot">Black Friday</span>
                     </p>
                 </div>
+                <p className="cd-data-note">{dataNote(newest, latest, hasLatest)}</p>
                 <p className="cd-hint">Each line is one Christmas, lined up on the days before it. 1.0× is a normal day in that year's October. Drag the slider or click the chart to pick a day.</p>
                 <Chart series={chosen} day={day} latest={latest} onDay={setDay} />
                 <input className="cd-slider" type="range" min={-FIRST_DAY} max={-LAST_DAY} step={1} value={-day}
