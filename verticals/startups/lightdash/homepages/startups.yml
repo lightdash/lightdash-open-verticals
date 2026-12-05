@@ -12,7 +12,7 @@ config:
             content: |-
               # What happens to a Y Combinator startup?
 
-              **204 of the 238 companies in the Fall 2026 batch work on AI. In 2020 it was one in four.**
+              **Most companies in Y Combinator's newest batches work on AI. In 2020 it was one in four.**
 
               Every company Y Combinator has funded and launched publicly since 2005, class by class: what became of it, how it launched on Hacker News and what it raised, from YC's company directory, Hacker News and SEC filings, refreshed every week.
     - id: hero
@@ -54,32 +54,20 @@ config:
                 url: lightdash://apps/yc-yearbook/view
     - id: yearbook
       blocks:
-        - id: class-of-2016
+        - id: class-ten-years-on
           type: markdown
           config:
             content: |-
-              ### The class of 2016, ten years on
+              ### An old class, ten years on
 
-              | 224 companies | |
-              |---|---|
-              | Still running | **100** (45%) |
-              | Sold or listed | **48** (21%) |
-              | Shut down | **76** (34%) |
-
-              Their median team is now 12 people.
-        - id: class-of-2026
+              Open the YC yearbook at a class from about ten years ago and count its fates: the companies still running, the ones sold or listed, and the ones that shut down.
+        - id: class-this-year
           type: markdown
           config:
             content: |-
-              ### The class of 2026, just starting
+              ### This year's class, just starting
 
-              | 852 companies | |
-              |---|---|
-              | Working on AI | **653** (77%) |
-              | Launched on Hacker News | **58** (7%) |
-              | Shut down already | **8** (1%) |
-
-              Their median team is 3 people.
+              Turn to the newest class to see a different shape: most work on AI, few have launched on Hacker News yet, and teams are a handful of people. The figures change every week as YC adds companies.
     - id: story
       blocks:
         - id: start-here
