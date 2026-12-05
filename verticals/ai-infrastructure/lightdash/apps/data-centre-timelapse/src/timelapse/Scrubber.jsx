@@ -1,4 +1,4 @@
-import { power, quarterLabel } from './logic';
+import { quarterLabel, scrubCaption } from './logic';
 
 /** Play button and a track of every quarter, with the total power drawn behind it: solid to today, faint for plans. */
 export function Scrubber({ timeline, index, playing, onPick, onToggle }) {
@@ -44,7 +44,7 @@ export function Scrubber({ timeline, index, playing, onPick, onToggle }) {
                     ) : null))}
                 </div>
             </div>
-            <p className="tl-scrub-caption">Power drawn by all the sites each quarter: {power(totals[today].power)} now, {power(totals[totals.length - 1].power)} planned by {quarterLabel(quarters[quarters.length - 1])}</p>
+            <p className="tl-scrub-caption">{scrubCaption(timeline)}</p>
         </div>
     );
 }

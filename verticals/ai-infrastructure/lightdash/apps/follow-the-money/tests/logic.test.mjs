@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    billions, blend, buildFlows, chipsOfCloud, clampIndex, largestColumn, layout, nodeValues, pointOn, quarterLabel, spreadLabels,
+    billions, blend, buildFlows, chipsOfCloud, clampIndex, coverageNote, largestColumn, latestFiled, layout, MAX_ASPECT, nodeValues,
+    pointOn, quarterLabel, ribbonPath, spreadLabels, stageFrame, wrapLabel,
 } from '../src/money/logic.js';
 
 const company = (quarter, name, capex, reported = true) => ({
@@ -135,4 +136,63 @@ test('money reads in billions and a quarter in the link is checked', () => {
     assert.equal(clampIndex(3, 5, 4), 3);
     assert.equal(clampIndex(-1, 5, 4), 4);
     assert.equal(clampIndex('x', 5, 4), 4);
+});
+
+// The x and y of every point in an SVG path made of M, C, L and Z commands, in order.
+const points = (d) => [...d.matchAll(/-?\d+(?:\.\d+)?(?:e-?\d+)?/g)].map(Number).reduce((out, v, i, all) => (i % 2 ? out : [...out, [v, all[i + 1]]]), []);
+
+test('a flow is drawn as a filled ribbon with vertical ends that never reaches past its two nodes', () => {
+    // A steep link, as on a tall, narrow screen: 300px across, 900px down, 120px thick.
+    const link = { x0: 12, x1: 312, y0: 60, y1: 960, width: 120 };
+    const d = ribbonPath(link);
+    assert.match(d, /^M[^MZ]*C[^MZ]*L[^MZ]*C[^MZ]*Z$/, 'one closed shape: curve, straight end, curve back, close');
+    const pts = points(d);
+    const xs = pts.map(([x]) => x);
+    assert.ok(Math.min(...xs) >= link.x0 && Math.max(...xs) <= link.x1, 'no point left of the source or right of the target');
+    const [start] = pts;
+    const endTop = pts[3];
+    const endBottom = pts[4];
+    const startBottom = pts[pts.length - 1];
+    assert.deepEqual(start, [12, 0], 'the start is the band top at the source');
+    assert.deepEqual(startBottom, [12, 120], 'and closes straight down to the band bottom: a vertical end');
+    assert.deepEqual(endTop, [312, 900]);
+    assert.deepEqual(endBottom, [312, 1020], 'the target end is vertical too, the band the full width');
+});
+
+test("a ribbon can narrow from one end to the other, as Taiwan's bridges do, and has a minimum thickness", () => {
+    const pts = points(ribbonPath({ x0: 0, x1: 100, y0: 50, y1: 50, width0: 10, width: 40 }));
+    assert.deepEqual([pts[0], pts[pts.length - 1]], [[0, 45], [0, 55]]);
+    assert.deepEqual([pts[3], pts[4]], [[100, 30], [100, 70]]);
+    const thin = points(ribbonPath({ x0: 0, x1: 100, y0: 50, y1: 50, width: 0.1 }, 0.6));
+    assert.ok(Math.abs(thin[4][1] - thin[3][1] - 0.6) < 1e-9, 'a tiny flow is still drawn 0.6px thick');
+});
+
+test('the chart is never much taller than it is wide, and a phone drops the Taiwan column', () => {
+    const tall = stageFrame(916, 1700);
+    assert.equal(tall.narrow, false);
+    assert.ok(tall.innerH <= tall.innerW * MAX_ASPECT, 'a tall window does not stretch the chart');
+    assert.equal(tall.maxHeight, tall.innerH + tall.top + tall.bottom, 'the stage shrinks to the chart');
+    const wide = stageFrame(1376, 640);
+    assert.equal(wide.innerH, 640 - wide.top - wide.bottom, 'a wide window uses all its height');
+    assert.equal(stageFrame(1376, 400).maxHeight, stageFrame(1376, 1400).maxHeight, 'the cap depends on the width only');
+    const phone = stageFrame(398, 440);
+    assert.equal(phone.narrow, true);
+    assert.ok(phone.innerW >= 100 && phone.left + phone.innerW + phone.right <= 398);
+});
+
+test('a long label wraps at spaces to fit its room', () => {
+    assert.deepEqual(wrapLabel('Nvidia chips $46.8bn', 400, 7.6), ['Nvidia chips $46.8bn']);
+    assert.deepEqual(wrapLabel('Buildings, power and everything else $160bn', 200, 7.6), ['Buildings, power and', 'everything else $160bn']);
+    for (const line of wrapLabel('Buildings, power and everything else $160bn', 138, 6.8)) assert.ok(line.length * 6.8 <= 138, line);
+});
+
+test('the note says the flows stop at the newest quarter with chip sales, and why', () => {
+    const flows = buildFlows(rows);
+    const filed = latestFiled([...rows.companies, company('2025-07-01', 'Microsoft', 130e9), company('2025-07-01', 'Meta', 70e9)]);
+    assert.deepEqual(filed, { quarter: '2025-07-01', label: '2025 Q3', cloudTotal: 200e9 });
+    const note = coverageNote(flows, filed);
+    assert.match(note, /run to 2025 Q2, the newest quarter with Epoch AI's chip sales/);
+    assert.match(note, /since reported 2025 Q3 \(\$200bn\)/);
+    assert.doesNotMatch(coverageNote(flows, latestFiled(rows.companies)), /since reported/, 'nothing to explain when the filings stop there too');
+    assert.equal(latestFiled([company(Q1, 'Microsoft', 1, false)]), null, 'a quarter not every company has filed does not count');
 });

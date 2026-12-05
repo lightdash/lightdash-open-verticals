@@ -127,6 +127,7 @@
 .tl-dot { width: 11px; height: 11px; background: radial-gradient(#fff4d6, #ffc35c 45%, #ff8a2a); box-shadow: 0 0 8px #ff9d2e; }
 .tl-ring { width: 11px; height: 11px; border: 1px dashed var(--cyan); }
 .tl-seed { width: 5px; height: 5px; background: #5d6b88; }
+.tl-missing { color: var(--muted); }
 .tl-credits { margin-left: auto; color: var(--faint); }
 .tl-credits .tl-ld { color: #a79dff; }
 .tl-credits .tl-ld::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--ld); margin-right: 6px; vertical-align: 1px; }

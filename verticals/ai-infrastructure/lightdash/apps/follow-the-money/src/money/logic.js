@@ -131,6 +131,30 @@ export function buildFlows({ companies = [], sales = [], purchases = [], taiwan 
     });
 }
 
+/**
+ * The newest quarter the six cloud companies have all reported, and what they spent in it. The flows can stop earlier:
+ * a quarter is drawn only once Epoch AI has counted its chip sales too.
+ */
+export function latestFiled(companies = []) {
+    const totals = new Map();
+    for (const row of companies) {
+        if (row.kind !== 'Cloud companies' || !truthy(row.all_big_five_reported)) continue;
+        const q = isoDay(row.quarter);
+        if (CLOUD.includes(row.company)) totals.set(q, (totals.get(q) ?? 0) + (num(row.total_capital_spending) ?? 0));
+    }
+    const quarter = [...totals.keys()].sort().pop();
+    return quarter ? { quarter, label: quarterLabel(quarter), cloudTotal: totals.get(quarter) } : null;
+}
+
+/** Visitor copy saying how far the flows run and why they stop there, from the data. */
+export function coverageNote(flows, filed) {
+    const last = flows[flows.length - 1];
+    if (!last) return '';
+    const runs = `The flows run to ${last.label}, the newest quarter with Epoch AI's chip sales.`;
+    if (!filed || filed.quarter <= last.quarter) return runs;
+    return `${runs} The cloud companies have since reported ${filed.label} (${billions(filed.cloudTotal)}), but Epoch AI has not published that quarter's chip sales yet.`;
+}
+
 function mergeLinks(links) {
     const byKey = new Map();
     for (const link of links) {
@@ -249,21 +273,20 @@ export function pointOn(link, t) {
     return [x, y];
 }
 
-export function linkPath(link) {
-    const mx = (link.x0 + link.x1) / 2;
-    return `M${link.x0},${link.y0}C${mx},${link.y0} ${mx},${link.y1} ${link.x1},${link.y1}`;
-}
-
 /** A ribbon's width at `t` (0 to 1): constant for a link, widening from `width0` to `width` for a bridge. */
 export function widthAt(link, t) {
     return link.width0 === undefined ? link.width : link.width0 + (link.width - link.width0) * t;
 }
 
-/** A filled ribbon from a band `width0` tall at the start to one `width` tall at the end, same S-curve as linkPath. */
-export function ribbonPath(link) {
+/**
+ * A filled ribbon along the same S-curve as pointOn: a band `width0` tall at the start (the link's own `width` when it
+ * has no `width0`) to one `width` tall at the end. Both ends are vertical edges at exactly x0 and x1, so a ribbon never
+ * pokes past the nodes it joins, however steep the curve. (A thick stroke would: its thickness runs across the curve.)
+ */
+export function ribbonPath(link, minWidth = 0) {
     const mx = (link.x0 + link.x1) / 2;
-    const a = link.width0 / 2;
-    const b = link.width / 2;
+    const a = Math.max(link.width0 ?? link.width, minWidth) / 2;
+    const b = Math.max(link.width, minWidth) / 2;
     const { x0, y0, x1, y1 } = link;
     return `M${x0},${y0 - a}C${mx},${y0 - a} ${mx},${y1 - b} ${x1},${y1 - b}`
         + `L${x1},${y1 + b}C${mx},${y1 + b} ${mx},${y0 + a} ${x0},${y0 + a}Z`;
@@ -291,6 +314,40 @@ export function narrate(flow) {
 
 export function chipsOfCloud(flow) {
     return flow.links.filter((l) => CLOUD.includes(l.source) && l.target !== 'Everything else').reduce((a, l) => a + l.value, 0);
+}
+
+/**
+ * Where the chart sits in the stage, in pixels: the margins kept for labels and headings, and the size of the chart
+ * between them. Below `NARROW` pixels wide the chart drops Taiwan's column and the spenders' values, so the flows keep
+ * some width on a phone. The chart is never taller than `MAX_ASPECT` times its width (or `MIN_HEIGHT`, whichever is
+ * more, so the labels fit), so on a tall, narrow window the curves stay gentle instead of plunging. `maxHeight` is the
+ * tallest the stage needs to be at this width, whatever the window's height.
+ */
+export const NARROW = 800;
+export const MAX_ASPECT = 1;
+export const MIN_HEIGHT = 360;
+export function stageFrame(width, height) {
+    const narrow = width < NARROW;
+    const margin = narrow ? { left: 124, right: 150, top: 30, bottom: 8 } : { left: 200, right: 236, top: 56, bottom: 8 };
+    const innerW = Math.max(width - margin.left - margin.right, 80);
+    const tallest = Math.max(innerW * MAX_ASPECT, MIN_HEIGHT);
+    const innerH = Math.max(Math.min(height - margin.top - margin.bottom, tallest), 200);
+    return { narrow, ...margin, innerW, innerH, maxHeight: tallest + margin.top + margin.bottom };
+}
+
+/**
+ * A label broken into lines of at most `room` pixels at `charWidth` pixels a character (the labels are set in a
+ * monospaced font), at spaces, filling each line as far as it goes. A single word longer than `room` keeps its own line.
+ */
+export function wrapLabel(text, room, charWidth) {
+    const most = Math.max(1, Math.floor(room / charWidth));
+    const lines = [];
+    for (const word of text.split(' ')) {
+        const last = lines[lines.length - 1];
+        if (last !== undefined && last.length + 1 + word.length <= most) lines[lines.length - 1] = `${last} ${word}`;
+        else lines.push(word);
+    }
+    return lines;
 }
 
 /** Push label positions apart so none sit closer than `gap`, keeping their order and centring the shift. */

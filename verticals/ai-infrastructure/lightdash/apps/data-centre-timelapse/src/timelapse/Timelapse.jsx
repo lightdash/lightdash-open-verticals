@@ -4,7 +4,7 @@ import { useTimeline } from './useTimeline';
 import { WorldMap } from './WorldMap';
 import { SiteCard } from './SiteCard';
 import { Scrubber } from './Scrubber';
-import { clampIndex, frame, homes, power, quarterLabel } from './logic';
+import { clampIndex, frame, homes, missingNote, power, quarterLabel } from './logic';
 
 export const STEP_MS = 650;
 
@@ -115,6 +115,7 @@ export function Timelapse() {
                     <span><i className="tl-dot" /> Drawing power, sized by megawatts</span>
                     <span><i className="tl-ring" /> Planned</span>
                     <span><i className="tl-seed" /> Being built</span>
+                    {timeline.missing > 0 && <span className="tl-missing">{missingNote(timeline.missing)}</span>}
                     <span className="tl-credits">
                         Epoch AI, Frontier Data Centers (CC BY 4.0). Locations: US Census Bureau geocoder, © OpenStreetMap contributors.{' '}
                         <span className="tl-ld">Live from the Lightdash semantic layer</span>
