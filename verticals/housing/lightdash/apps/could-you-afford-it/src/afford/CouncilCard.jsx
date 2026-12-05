@@ -39,7 +39,7 @@ export function CouncilCard({ council, type, income, deposit, budget, rate, onCl
                         )}
                         {pay ? (
                             <li>
-                                Half the people who live here earn less than <b>{money(pay.value)}</b> a year ({pay.year}
+                                Half the employees who live here earn less than <b>{money(pay.value)}</b> a year ({pay.year}
                                 {pay.provisional ? ', first estimate' : ''}), so this home costs{' '}
                                 <b>{(v.price / pay.value).toFixed(1)} years</b> of that pay.
                             </li>
