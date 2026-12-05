@@ -16,7 +16,9 @@
     background: var(--paper);
     font-family: var(--sans);
 }
-.wb-frame { height: 100vh; min-height: 660px; max-width: 1560px; margin: 0 auto; padding: 20px 32px 12px; display: flex; flex-direction: column; box-sizing: border-box; }
+/* The frame fills the screen, but no taller than a chart three quarters as tall as it is wide needs, so a tall,
+   narrow screen does not stretch the flow into steep curves. */
+.wb-frame { height: min(100vh, calc(0.75 * min(100vw, 1560px) + 300px)); min-height: 660px; max-width: 1560px; margin: 0 auto; padding: 20px 32px 12px; display: flex; flex-direction: column; box-sizing: border-box; container-type: inline-size; }
 .wb-message { font-family: var(--serif); font-size: 26px; font-style: italic; color: var(--muted); padding: 120px 0; text-align: center; }
 .wb-loading { animation: wb-breathe 1.6s ease-in-out infinite; }
 @keyframes wb-breathe { 50% { opacity: 0.45; } }
@@ -30,17 +32,15 @@
 .wb-total { display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
 .wb-total-label { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
 .wb-total-value { font-family: var(--serif); font-weight: 700; font-size: 84px; line-height: 0.95; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.wb-total-change { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.wb-total-change.is-down { color: #b8321b; }
-.wb-total-change.is-up { color: #0f6e57; }
+.wb-total-change { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
 
-.wb-stage { position: relative; flex: 1; min-height: 380px; margin: 10px 0 6px; }
+.wb-stage { position: relative; flex: 1; min-height: 380px; max-height: max(380px, 75cqw); margin: 10px 0 6px; }
 .wb-svg { position: absolute; inset: 0; overflow: visible; }
 .wb-headings text { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; fill: var(--muted); }
-.wb-link { fill: none; stroke-opacity: 0.42; mix-blend-mode: multiply; transition: stroke-opacity 160ms; cursor: pointer; }
-.wb-link.is-lit { stroke-opacity: 0.62; }
-.wb-link.is-dim { stroke-opacity: 0.07; }
-.wb-link.is-hover { stroke-opacity: 0.85; }
+.wb-link { stroke: none; fill-opacity: 0.42; mix-blend-mode: multiply; transition: fill-opacity 160ms; cursor: pointer; }
+.wb-link.is-lit { fill-opacity: 0.62; }
+.wb-link.is-dim { fill-opacity: 0.07; }
+.wb-link.is-hover { fill-opacity: 0.85; }
 .wb-node { cursor: pointer; outline: none; transition: opacity 160ms; }
 .wb-node.is-dim { opacity: 0.3; }
 .wb-node:focus-visible { outline: none; }
@@ -83,4 +83,20 @@
     .wb-total-value { font-size: 56px; }
     .wb-years { grid-template-columns: auto 1fr; }
     .wb-key { display: none; }
+}
+
+/* A phone: the page scrolls, the headline figures stack, and the flow is drawn in two steps (who buys what,
+   then who wins it), each with room for its labels. */
+@media (max-width: 640px) {
+    .wb-frame { height: auto; min-height: 100vh; padding: 16px 16px 12px; }
+    .wb-title-row { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .wb-headline h1 { font-size: 32px; }
+    .wb-lede { font-size: 15px; min-height: 0; }
+    .wb-total { align-items: flex-start; }
+    .wb-total-value { font-size: 44px; }
+    .wb-stage.is-narrow { flex: none; height: 520px; min-height: 0; max-height: none; margin: 14px 0 4px; }
+    .wb-stage.is-narrow .wb-headings text { letter-spacing: 0.08em; }
+    .wb-stage.is-narrow .wb-label { font-size: 11px; }
+    .wb-tip { width: 210px; }
+    .wb-years { gap: 12px; }
 }
