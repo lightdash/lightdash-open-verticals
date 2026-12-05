@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    bestAndWorst, buildPeers, conditionsFromRows, displayName, ordinal, peerSets, placeOf, scoreText, searchHospitals,
+    bestAndWorst, buildPeers, conditionsFromRows, displayName, ordinal, peerSets, penaltyNote, placeOf, scoreText, searchHospitals,
     sizeBand, sizeCuts, standfirst, standing, stateName,
 } from '../src/card/logic.js';
 
@@ -106,3 +106,19 @@ test('the standfirst reads as one plain sentence pair', () => {
     assert.match(standfirst({ name: 'X', me: { penalty: 0, fiscalYear: 2027 }, hac: { penalised: true, fiscalYear: 2026 } }), /it is among the quarter/);
 });
 
+
+test('penaltyNote: never prints a missing count', () => {
+    const cut = { penalty: 0.74, conditionsPenalised: 3, fiscalYear: 2027 };
+    assert.equal(
+        penaltyNote(cut, { yearsPenalised: 7, yearsInProgramme: 9 }),
+        'Cut from base Medicare payments, out of a possible 3%. Penalised on 3 of 6 conditions. Penalised in 7 of 9 years since 2019.',
+    );
+    const noCount = penaltyNote({ ...cut, conditionsPenalised: null }, { yearsPenalised: null, yearsInProgramme: 9 });
+    assert.equal(noCount, 'Cut from base Medicare payments, out of a possible 3%.');
+    assert.doesNotMatch(noCount, /null|undefined/);
+    assert.equal(penaltyNote({ ...cut, penalty: 0 }, null), 'No cut: no condition above its peers.');
+    assert.equal(
+        penaltyNote({ penalty: null, conditionsPenalised: null, fiscalYear: 2027 }, undefined),
+        'CMS reported no readmissions penalty for it in fiscal year 2027.',
+    );
+});

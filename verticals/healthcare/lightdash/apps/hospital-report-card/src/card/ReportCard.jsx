@@ -103,8 +103,8 @@ export function ReportCard() {
                 <footer className="rc-colophon">
                     <p>
                         <b>Sources.</b> CMS Hospital Readmissions Reduction Program supplemental data file (fiscal year {me.fiscalYear});
-                        Hospital-Acquired Condition Reduction Program and Hospital Value-Based Purchasing Program (fiscal year{' '}
-                        {programme.programmes.hacYear}); Care Compare hospital general information and quality measures; Medicare
+                        Hospital-Acquired Condition Reduction Program (fiscal year {programme.programmes.hacYear}); Hospital
+                        Value-Based Purchasing Program (fiscal year {programme.programmes.vbpYear}); Care Compare hospital general information and quality measures; Medicare
                         Inpatient Hospitals by Provider ({programme.programmes.sizeYear}) for hospital size. All CMS data is in the
                         public domain. The star rating is today's. Maryland, critical access, children's and psychiatric hospitals are
                         not in the readmissions programme, so they are not listed here.

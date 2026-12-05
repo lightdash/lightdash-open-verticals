@@ -24,7 +24,8 @@ export function WhatIf() {
     const marks = useMemo(() => landmarks(roster), [roster]);
     const current = roster.find((h) => h.facilityId === picked) ?? marks.under ?? roster[0] ?? null;
     const facilityId = current?.facilityId ?? '';
-    const { conditions, payments, loading, error, lineage, paymentsLineage } = useHospital(facilityId);
+    const { conditions, payments, status, error, lineage, paymentsLineage } = useHospital(facilityId);
+    const ready = status === 'ready';
 
     const nm = current?.neutralityModifier ?? null;
     const actual = useMemo(() => penaltyFor(conditions, nm), [conditions, nm]);
@@ -53,19 +54,32 @@ export function WhatIf() {
                     <p className="wi-kicker">{placeOf(current.hospital)} · CMS number {current.facilityId}</p>
                     <h2>{displayName(current.hospital)}</h2>
                     <p className="wi-hospital-sub">
-                        Penalised on {actual.terms.filter((t) => t.counted).length} of 6 conditions in fiscal year {current.fiscalYear}.
-                        {' '}CMS cut its Medicare payments by {(actual.penalty * 100).toFixed(2)}%.
+                        {ready ? (
+                            <>
+                                Penalised on {actual.terms.filter((t) => t.counted).length} of 6 conditions in fiscal year {current.fiscalYear}.
+                                {' '}CMS cut its Medicare payments by {(actual.penalty * 100).toFixed(2)}%.
+                            </>
+                        ) : status === 'empty' ? (
+                            `CMS published no condition figures for it in fiscal year ${current.fiscalYear}.`
+                        ) : (
+                            `Loading its penalty for fiscal year ${current.fiscalYear}…`
+                        )}
                     </p>
                 </div>
                 <HospitalPicker roster={roster} current={current} onPick={pick} suggestions={suggestions} />
             </div>
 
-            {error ? (
+            {status === 'error' ? (
                 <p className="wi-message">This hospital's conditions did not load: {error.message}</p>
+            ) : status === 'empty' ? (
+                <p className="wi-message">
+                    CMS published no condition figures for this hospital in fiscal year {current.fiscalYear}, so there is
+                    nothing to move. Pick another hospital.
+                </p>
             ) : (
                 <div className="wi-desk">
                     <div className="wi-strips" {...lineage}>
-                        {loading ? (
+                        {!ready ? (
                             <p className="wi-message">Loading its six conditions…</p>
                         ) : (
                             scenarioConditions.map((c, i) => (
@@ -79,8 +93,8 @@ export function WhatIf() {
                     </div>
                     <div {...paymentsLineage}>
                         <Meter
-                            scenario={scenario}
-                            actual={actual}
+                            scenario={ready ? scenario : null}
+                            actual={ready ? actual : null}
                             fiscalYear={current.fiscalYear}
                             payments={payments}
                             moved={moved}
@@ -91,7 +105,7 @@ export function WhatIf() {
                 </div>
             )}
 
-            {!loading && !error && <Workings scenario={scenario} neutralityModifier={nm} fiscalYear={current.fiscalYear} />}
+            {ready && <Workings scenario={scenario} neutralityModifier={nm} fiscalYear={current.fiscalYear} />}
         </>
     );
 }

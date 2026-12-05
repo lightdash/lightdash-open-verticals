@@ -224,6 +224,30 @@ export function scoreText(score, unit) {
     return `${score.toFixed(digits)} ${u}`;
 }
 
+/**
+ * The note under the readmissions penalty mark. Leaves out any count CMS did not report, so it never prints
+ * "null of 6".
+ */
+export function penaltyNote(me, detail) {
+    const parts = [];
+    if (me.penalty === null || me.penalty === undefined) {
+        parts.push(`CMS reported no readmissions penalty for it in fiscal year ${me.fiscalYear}.`);
+    } else if (me.penalty === 0) {
+        parts.push('No cut: no condition above its peers.');
+    } else {
+        parts.push('Cut from base Medicare payments, out of a possible 3%.');
+        if (me.conditionsPenalised !== null && me.conditionsPenalised !== undefined) {
+            parts.push(`Penalised on ${me.conditionsPenalised} of 6 conditions.`);
+        }
+    }
+    const years = detail?.yearsInProgramme;
+    const penalised = detail?.yearsPenalised;
+    if (years && penalised !== null && penalised !== undefined) {
+        parts.push(`Penalised in ${penalised} of ${years} years since 2019.`);
+    }
+    return parts.join(' ');
+}
+
 /** One sentence, like a newspaper standfirst, that sums the report card up. */
 export function standfirst({ name, me, state, hac, vbp }) {
     const parts = [];

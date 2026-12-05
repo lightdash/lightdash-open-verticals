@@ -70,12 +70,12 @@ config:
             items:
               - kind: data-app
                 appSlug: hospital-report-card
-                title: Look up a hospital
+                title: Hospital report card
                 description: A one-page report card for any hospital in the programme.
                 url: lightdash://apps/hospital-report-card/view
               - kind: data-app
                 appSlug: penalty-what-if
-                title: Penalty what-if
+                title: Readmissions penalty what-if
                 description: Move a hospital's readmissions and watch its cut recalculate.
                 url: lightdash://apps/penalty-what-if/view
     - id: story

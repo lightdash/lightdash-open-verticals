@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { query, useLightdash } from '@lightdash/query-sdk';
-import { conditionsFromRows, num, rosterFromRows } from './logic';
+import { conditionsFromRows, conditionsStatus, num, rosterFromRows } from './logic';
 
 const PENALTIES = 'fct_readmission_penalties';
 const CONDITIONS = 'fct_readmission_conditions';
@@ -17,12 +17,12 @@ const rosterQuery = query(PENALTIES)
 
 const conditionsBase = query(CONDITIONS)
     .label("The hospital's six conditions, newest fiscal year")
-    .dimensions(['condition_code', 'eligible_discharges', 'has_enough_cases', 'excess_readmission_ratio', 'peer_group_median_ratio', 'is_penalised', 'share_of_payments_pct'])
+    .dimensions(['facility_id', 'condition_code', 'eligible_discharges', 'has_enough_cases', 'excess_readmission_ratio', 'peer_group_median_ratio', 'is_penalised', 'share_of_payments_pct'])
     .limit(20);
 
 const paymentsBase = query(PAYMENTS)
     .label("What Medicare paid the hospital for inpatient stays, newest calendar year")
-    .dimensions(['year', 'medicare_payments'])
+    .dimensions(['facility_id', 'year', 'medicare_payments'])
     .limit(5);
 
 export function useRoster() {
@@ -44,13 +44,20 @@ export function useHospital(facilityId) {
     const paymentsResult = useLightdash(paymentsQuery);
     const conditions = useMemo(() => conditionsFromRows(conditionsResult.data), [conditionsResult.data]);
     const payments = useMemo(() => {
-        const row = paymentsResult.data?.[0];
-        return row ? { year: num(row.year), amount: num(row.medicare_payments) } : null;
-    }, [paymentsResult.data]);
+        const row = paymentsResult.loading ? null : paymentsResult.data?.[0];
+        return row && String(row.facility_id) === String(facilityId) ? { year: num(row.year), amount: num(row.medicare_payments) } : null;
+    }, [paymentsResult.data, paymentsResult.loading, facilityId]);
+    // The query result keeps the last hospital's rows until the new ones arrive, so readiness checks whose rows they are.
+    const status = conditionsStatus({
+        facilityId,
+        rows: conditionsResult.data,
+        loading: conditionsResult.loading,
+        error: conditionsResult.error,
+    });
     return {
         conditions,
         payments,
-        loading: conditionsResult.loading,
+        status,
         error: conditionsResult.error,
         lineage: conditionsResult.lineage,
         paymentsLineage: paymentsResult.lineage,
