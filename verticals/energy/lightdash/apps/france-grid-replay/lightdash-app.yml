@@ -6,6 +6,6 @@ description: "Press play on a day of France's electricity grid: watch each
   region's mix change and power move across the borders."
 template: null
 downloadedAt: 2026-12-01T20:39:59.826Z
-scaffoldingVersion: 3.159.2
+scaffoldingVersion: 3.240.5
 spaceSlug: french-grid
 externalConnections: []

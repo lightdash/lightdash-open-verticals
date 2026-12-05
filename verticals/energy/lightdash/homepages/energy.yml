@@ -105,7 +105,7 @@ config:
                 url: https://www.neso.energy/data-portal/historic-generation-mix
               - kind: link
                 title: RTE éCO2mix
-                description: France's grid, every 15 minutes.
+                description: France's grid, every half hour.
                 url: https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
               - kind: link
                 title: Ember electricity data

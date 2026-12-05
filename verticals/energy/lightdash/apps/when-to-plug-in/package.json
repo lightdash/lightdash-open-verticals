@@ -9,7 +9,7 @@
         "preview": "vite preview"
     },
     "dependencies": {
-        "@lightdash/query-sdk": "3.159.2",
+        "@lightdash/query-sdk": "3.240.5",
         "@radix-ui/react-avatar": "1.2.2",
         "@radix-ui/react-checkbox": "1.3.7",
         "@radix-ui/react-dialog": "1.1.15",

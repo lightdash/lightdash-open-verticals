@@ -64,3 +64,12 @@ export function dayLabel(iso) {
     const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     return `${d} ${months[m - 1]} ${y}`;
 }
+
+// The day picker lists every complete day since January 2023, newest first. Lightdash will not return more than 5,000
+// rows, which covers the data to 2036. If the list ever fills the limit, the oldest days are missing: say so.
+export const DAY_LIMIT = 5000;
+
+export function dayList(rows, limit = DAY_LIMIT) {
+    const days = (rows ?? []).map((r) => String(r.local_date));
+    return { days, earliest: days[days.length - 1] ?? null, truncated: (rows ?? []).length >= limit };
+}

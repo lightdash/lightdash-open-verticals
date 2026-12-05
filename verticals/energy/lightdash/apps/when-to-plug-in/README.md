@@ -1,4 +1,4 @@
-# When to Plug In — Lightdash data app (local copy)
+# When to plug in — Lightdash data app (local copy)
 
 Created or downloaded with the Lightdash CLI.
 

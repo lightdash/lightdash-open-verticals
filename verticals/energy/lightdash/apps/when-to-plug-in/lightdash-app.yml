@@ -1,10 +1,11 @@
 codeVersion: 1
 slug: when-to-plug-in
 version: 3
-name: When to Plug In
-description: An interactive France electricity tool that shows the CO2 cost of
-  running an appliance at different times of day and finds the cleanest window.
+name: When to plug in
+description: Pick an appliance and see the CO2 cost of running it at different
+  times of day in France or one of its regions, on any day since 2023, and find
+  the cleanest window.
 template: null
 downloadedAt: 2026-12-01T20:58:53.857Z
-scaffoldingVersion: 3.159.2
+scaffoldingVersion: 3.240.5
 spaceSlug: french-grid

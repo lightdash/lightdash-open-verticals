@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { query, useLightdash } from '@lightdash/query-sdk';
-import { NATIONAL_SOURCES, REGIONAL_SOURCES } from './constants';
+import { DAY_LIMIT, NATIONAL_SOURCES, REGIONAL_SOURCES } from './constants';
 import { isoDay, num } from './format';
 
 const nationalBase = query('fct_fr_grid')
@@ -39,7 +39,7 @@ const daysQuery = query('fct_fr_grid_daily')
         { field: 'is_complete_day', operator: 'equals', value: true },
     ])
     .sorts([{ field: 'local_date', direction: 'desc' }])
-    .limit(2000);
+    .limit(DAY_LIMIT);
 
 // With no day chosen, ask for the newest complete day directly, so the first load does not wait to learn its date.
 const onDay = (base, day) => base.filters([
@@ -149,6 +149,7 @@ export function useDays() {
             latest: days[0] ?? null,
             earliest: days[days.length - 1] ?? null,
             known: new Set(days),
+            truncated: (result.data ?? []).length >= DAY_LIMIT,
             loading: result.loading,
             error: result.error,
             lineage: result.lineage,
