@@ -6,7 +6,7 @@ function App() {
         <div className="book">
             <div className="book-frame">
                 <header className="book-header">
-                    <p className="book-label">A gift wholesaler's ledger, 2010 and 2011</p>
+                    <p className="book-label">A gift retailer's ledger, 2010 and 2011</p>
                     <h1>The Christmas order book</h1>
                     <p className="book-intro">
                         You run a gift shop. Pick something to stock for Christmas, choose the week you order it,

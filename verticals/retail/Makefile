@@ -40,8 +40,9 @@ auth: ## Sign in to Google Cloud (opens a browser)
 	gcloud auth application-default login
 
 .PHONY: test
-test: ## Run the loader unit tests
+test: ## Run the loader unit tests, then the data apps' own tests
 	uv run pytest -q
+	node --test lightdash/apps/*/tests/*.test.mjs
 
 .PHONY: load
 load: ## Load sources into BigQuery (SOURCE=id for one, FORCE=1 to reload unchanged)
