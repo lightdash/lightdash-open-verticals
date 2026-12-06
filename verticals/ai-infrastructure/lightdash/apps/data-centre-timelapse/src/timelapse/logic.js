@@ -65,6 +65,36 @@ export function buildTimeline(rows, todayIso = new Date().toISOString().slice(0,
     return { quarters, sites: located, totals, today: Math.max(today, 0), missing };
 }
 
+/** Visitor copy for sites left off the map because they have no location; empty when every site has one. */
+export function missingNote(missing) {
+    if (!missing) return '';
+    return missing === 1
+        ? '1 site has no known location, so it is not on the map or in the totals.'
+        : `${missing.toLocaleString('en-US')} sites have no known location, so they are not on the map or in the totals.`;
+}
+
+/**
+ * The line under the track: power now and in the last quarter. Each site's row carries its latest figure dated by the
+ * quarter's end, so a site whose reports and plans stop earlier is carried forward at its last figure: say how many.
+ */
+export function scrubCaption(timeline) {
+    const { quarters, totals, today, sites } = timeline;
+    const last = quarters[quarters.length - 1];
+    let counted = 0;
+    let held = 0;
+    for (const site of sites) {
+        const at = site.byQuarter.get(last);
+        if (!at || !(at.power > 0)) continue;
+        counted += 1;
+        if (!at.asOf || at.asOf < last) held += 1;
+    }
+    const head = `Power drawn by all the sites each quarter: ${power(totals[today].power)} now, ${power(totals[totals.length - 1].power)} by ${quarterLabel(last)}`;
+    if (!held) return `${head}, from the plans Epoch AI has found.`;
+    if (held === counted) return `${head} if every site stays at its latest report or plan. None has a figure that far ahead.`;
+    const one = held === 1;
+    return `${head}. ${held} of ${counted} sites ${one ? 'has' : 'have'} no figure that far ahead, so ${one ? 'it stays' : 'they stay'} at ${one ? 'its' : 'their'} latest report or plan.`;
+}
+
 /** Every located site as it stands in one quarter, biggest first so small ones are drawn on top. */
 export function frame(timeline, index) {
     const quarter = timeline.quarters[index];

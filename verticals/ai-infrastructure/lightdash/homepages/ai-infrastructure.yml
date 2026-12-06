@@ -12,7 +12,7 @@ config:
             content: |-
               # Where is the AI money going?
 
-              **$240 billion: what the cloud companies spent on buildings and equipment in three months, July to September 2026. Three years earlier it was $38 billion a quarter.**
+              What the cloud companies spend on buildings and equipment, the AI chips it buys, the data centres and power plants going up, and what Taiwan's chip makers and server makers earn, quarter by quarter. All public data from company filings with the SEC, the US Census Bureau, Epoch AI, the Taiwan Stock Exchange, the US Energy Information Administration and TOP500, refreshed every week.
     - id: hero
       blocks:
         - id: ask

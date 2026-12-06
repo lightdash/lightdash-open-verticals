@@ -1,11 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { billions, layout, linkPath, pointOn, ribbonPath, spreadLabels, TAIWAN, widthAt } from './logic';
+import { billions, layout, pointOn, ribbonPath, spreadLabels, stageFrame, TAIWAN, widthAt, wrapLabel } from './logic';
 
-// Space for the labels either side of the outer columns, and for the column headings above.
-const LEFT = 168;
-const RIGHT = 236;
-const TOP = 34;
-const BOTTOM = 8;
+// Monospaced label text: pixels per character at the wide and narrow label sizes in money.css.
+const CHAR = { wide: 7.6, narrow: 6.8 };
 
 const COLOURS = {
     Microsoft: '#8fb7ff', Amazon: '#7fd1c7', Alphabet: '#b9a6ff', Meta: '#6fa8ff', Oracle: '#e7a3c4', CoreWeave: '#9fe2ff',
@@ -37,12 +34,17 @@ export function Stage({ flow, target, scale, playing }) {
     const box = useRef(null);
     const canvas = useRef(null);
     const { width, height } = useSize(box);
-    const innerW = Math.max(width - LEFT - RIGHT, 200);
-    const innerH = Math.max(height - TOP - BOTTOM, 200);
+    const frame = stageFrame(width, height);
+    const { narrow, left, top, innerW, innerH } = frame;
     const px = scale > 0 ? (innerH - 9 * 8) / scale : 0;
-    const geo = useMemo(() => layout(flow, { width: innerW, height: innerH, scale: px, gap: 8, nodeWidth: 12 }), [flow, innerW, innerH, px]);
+    // On a narrow screen Taiwan's column is left out and the chips sit at the right edge, so the flows keep some width.
+    const geo = useMemo(
+        () => layout(narrow ? { ...flow, taiwan: null } : flow,
+            { width: innerW, height: innerH, scale: px, gap: 8, nodeWidth: 12, columns: narrow ? [0, 1, 1] : [0, 0.5, 1] }),
+        [flow, innerW, innerH, px, narrow],
+    );
     const geoRef = useRef(geo);
-    geoRef.current = geo;
+    geoRef.current = { ...geo, left, top };
     const [hover, setHover] = useState(null);
 
     // Gold dust moving along every flow; more dust on bigger flows. Paused when the viewer asks for less motion.
@@ -62,7 +64,7 @@ export function Stage({ flow, target, scale, playing }) {
             lastTime = now;
             ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
             ctx.clearRect(0, 0, width, height);
-            ctx.translate(LEFT, TOP);
+            ctx.translate(geoRef.current.left, geoRef.current.top);
             const { links, bridges } = geoRef.current;
             for (const link of [...links, ...bridges]) {
                 const key = keyOf(link);
@@ -90,7 +92,10 @@ export function Stage({ flow, target, scale, playing }) {
 
     const targetLinks = useMemo(() => new Map(target.links.map((l) => [keyOf(l), l])), [target]);
     const tip = hover && tipFor(hover, target, targetLinks);
-    const nodes = Object.values(geo.nodes).filter((n) => n.visible && n.height > 0.5);
+    const nodes = Object.values(geo.nodes).filter((n) => n.visible && n.height > 0.5 && !(narrow && n.column === 2));
+    const charWidth = narrow ? CHAR.narrow : CHAR.wide;
+    // Room for a middle label: up to Taiwan's column, or to the edge of the stage on a narrow screen.
+    const midRoom = narrow ? frame.right - 12 : geo.nodes.TSMC.x - geo.nodes.Nvidia.x - geo.nodeWidth - 20;
     const labelY = {};
     for (const column of [0, 1, 2]) {
         const inColumn = nodes.filter((n) => n.column === column);
@@ -99,9 +104,9 @@ export function Stage({ flow, target, scale, playing }) {
     }
 
     return (
-        <div className="fm-stage" ref={box} onMouseLeave={() => setHover(null)}>
+        <div className="fm-stage" ref={box} style={{ maxHeight: frame.maxHeight }} onMouseLeave={() => setHover(null)}>
             {width > 0 && (
-                <svg width={width} height={height} className="fm-svg" role="img" aria-label={`Money flowing in ${target.label}`}>
+                <svg width={width} height={height} className={`fm-svg ${narrow ? 'is-narrow' : ''}`} role="img" aria-label={`Money flowing in ${target.label}`}>
                     <defs>
                         {geo.links.map((l) => (
                             <linearGradient key={keyOf(l)} id={`g-${slug(keyOf(l))}`} gradientUnits="userSpaceOnUse" x1={l.x0} x2={l.x1} y1="0" y2="0">
@@ -117,28 +122,38 @@ export function Stage({ flow, target, scale, playing }) {
                             </linearGradient>
                         ))}
                     </defs>
-                    <g className="fm-headings" transform={`translate(${LEFT},14)`}>
-                        <text x={geo.nodes.Microsoft.x}>Who spends</text>
-                        <text x={geo.nodes.Nvidia.x}>What it buys</text>
-                        <text x={geo.nodes.TSMC.x + geo.nodeWidth} textAnchor="end">Taiwan, same quarter</text>
-                        <text x={geo.nodes.TSMC.x + geo.nodeWidth} y="14" textAnchor="end" className="fm-subheading">revenue from every product, not traced to a chip</text>
+                    <g className="fm-headings" transform={`translate(${left},14)`}>
+                        {narrow ? (
+                            <>
+                                <text x={geo.nodeWidth} textAnchor="end">Who spends</text>
+                                <text x={geo.nodes.Nvidia.x}>What it buys</text>
+                            </>
+                        ) : (
+                            <>
+                                <text x={geo.nodes.Microsoft.x}>Who spends</text>
+                                <text x={geo.nodes.Nvidia.x}>What it buys</text>
+                                <text x={geo.nodes.TSMC.x}>Taiwan, same quarter</text>
+                                <text x={geo.nodes.TSMC.x} y="16" className="fm-subheading">revenue from every product,</text>
+                                <text x={geo.nodes.TSMC.x} y="30" className="fm-subheading">not traced to a chip</text>
+                            </>
+                        )}
                     </g>
-                    <g transform={`translate(${LEFT},${TOP})`}>
+                    <g transform={`translate(${left},${top})`}>
                         {geo.bridges.map((l) => (
                             <path key={keyOf(l)} d={ribbonPath(l)} className={`fm-bridge ${hover && keyOf(hover) === keyOf(l) ? 'is-hover' : ''}`}
                                 fill={`url(#g-${slug(keyOf(l))})`} stroke="none"
                                 onMouseMove={(e) => setHover({ ...l, mx: e.nativeEvent.offsetX, my: e.nativeEvent.offsetY })} />
                         ))}
                         {geo.links.map((l) => (
-                            <path key={keyOf(l)} d={linkPath(l)}
+                            <path key={keyOf(l)} d={ribbonPath(l, 0.6)}
                                 className={`fm-link ${l.target === 'Everything else' ? 'is-rest' : ''} ${hover && keyOf(hover) === keyOf(l) ? 'is-hover' : ''} ${hover && keyOf(hover) !== keyOf(l) ? 'is-dim' : ''}`}
-                                strokeWidth={Math.max(l.width, 0.6)} stroke={`url(#g-${slug(keyOf(l))})`}
+                                fill={`url(#g-${slug(keyOf(l))})`} stroke="none"
                                 onMouseMove={(e) => setHover({ ...l, mx: e.nativeEvent.offsetX, my: e.nativeEvent.offsetY })} />
                         ))}
                         {nodes.map((n) => (
                             <g key={n.id} className="fm-node" onMouseMove={(e) => setHover({ node: n, mx: e.nativeEvent.offsetX, my: e.nativeEvent.offsetY })}>
                                 <rect x={n.x} y={n.y} width={geo.nodeWidth} height={Math.max(n.height, 1)} rx="2" fill={colourOf(n.id)} />
-                                <NodeLabel node={n} y={labelY[n.id]} nodeWidth={geo.nodeWidth} target={target} />
+                                <NodeLabel node={n} y={labelY[n.id]} nodeWidth={geo.nodeWidth} target={target} narrow={narrow} room={midRoom} charWidth={charWidth} />
                             </g>
                         ))}
                     </g>
@@ -157,14 +172,15 @@ export function Stage({ flow, target, scale, playing }) {
     );
 }
 
-function NodeLabel({ node, y, nodeWidth, target }) {
+function NodeLabel({ node, y, nodeWidth, target, narrow, room, charWidth }) {
     const value = valueFor(node, target);
     const small = node.height < 14;
     if (node.column === 0) {
+        // On a narrow screen the spenders show their names only: their values are in the tooltip.
         return (
             <text x={node.x - 10} y={y} textAnchor="end" className="fm-label" dominantBaseline="middle">
                 <tspan className="fm-label-name">{node.label}</tspan>
-                {!small && <tspan className="fm-label-value" dx="8">{billions(value)}</tspan>}
+                {!small && !narrow && <tspan className="fm-label-value" dx="8">{billions(value)}</tspan>}
             </text>
         );
     }
@@ -176,10 +192,22 @@ function NodeLabel({ node, y, nodeWidth, target }) {
             </text>
         );
     }
+    // A middle label that would run into Taiwan's column (or off a narrow screen) wraps onto more lines.
+    const shown = small ? '' : billions(value);
+    const lines = wrapLabel(shown ? `${node.label} ${shown}` : node.label, room, charWidth);
+    const x = node.x + nodeWidth + 8;
     return (
-        <text x={node.x + nodeWidth + 8} y={y} className="fm-label fm-label-mid" dominantBaseline="middle">
-            <tspan className="fm-label-name">{node.label}</tspan>
-            {!small && <tspan className="fm-label-value" dx="8">{billions(value)}</tspan>}
+        <text x={x} y={y} className="fm-label fm-label-mid" dominantBaseline="middle">
+            {lines.map((line, i) => {
+                const hasValue = shown && line.endsWith(shown);
+                const name = hasValue ? line.slice(0, line.length - shown.length).trimEnd() : line;
+                return (
+                    <tspan key={line} x={x} dy={i === 0 ? `${-0.6 * (lines.length - 1)}em` : '1.2em'}>
+                        {name && <tspan className="fm-label-name">{name}</tspan>}
+                        {hasValue && <tspan className="fm-label-value" dx={name ? 8 : 0}>{shown}</tspan>}
+                    </tspan>
+                );
+            })}
         </text>
     );
 }

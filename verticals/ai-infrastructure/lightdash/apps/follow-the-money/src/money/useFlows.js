@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { query, useLightdash } from '@lightdash/query-sdk';
-import { buildFlows } from './logic';
+import { buildFlows, latestFiled } from './logic';
 
 // Date dimensions are queried at quarter grain (`quarter_quarter`); the shaping code reads `quarter`.
 const withQuarter = (rows) => (rows ?? []).map((row) => ({ ...row, quarter: row.quarter_quarter }));
@@ -48,5 +48,6 @@ export function useFlows() {
         () => (loading ? [] : buildFlows({ companies: withQuarter(companies.data), sales: withQuarter(sales.data), purchases: withQuarter(purchases.data), taiwan: withQuarter(taiwan.data) })),
         [loading, companies.data, sales.data, purchases.data, taiwan.data],
     );
-    return { flows, loading, error, lineage: companies.lineage };
+    const filed = useMemo(() => (loading ? null : latestFiled(withQuarter(companies.data))), [loading, companies.data]);
+    return { flows, filed, loading, error, lineage: companies.lineage };
 }

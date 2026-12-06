@@ -3,14 +3,14 @@ import { useAppState } from '@lightdash/query-sdk';
 import { useFlows } from './useFlows';
 import { Stage } from './Stage';
 import { Scrubber } from './Scrubber';
-import { billions, blend, chipsOfCloud, clampIndex, largestColumn } from './logic';
+import { billions, blend, chipsOfCloud, clampIndex, coverageNote, largestColumn } from './logic';
 
 const STEP_MS = 1500;
 const TWEEN_MS = 950;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 export function Money() {
-    const { flows, loading, error, lineage } = useFlows();
+    const { flows, filed, loading, error, lineage } = useFlows();
     const [savedQuarter, setSavedQuarter] = useAppState('quarter', null, { scope: 'url' });
     const [index, setIndex] = useState(null);
     const [playing, setPlaying] = useState(false);
@@ -87,7 +87,7 @@ export function Money() {
                         <strong className="fm-gold">{billions(current.cloudTotal)}</strong> on buildings and equipment. By Epoch AI's
                         estimate, about <strong className="fm-gold">{share}%</strong> of it went on AI chips.
                         {current.taiwan && (
-                            <> The same quarter TSMC took in <strong className="fm-red">{billions(current.taiwan.TSMC)}</strong>.</>
+                            <> The same quarter TSMC took in <strong>{billions(current.taiwan.TSMC)}</strong>.</>
                         )}
                     </p>
                 </div>
@@ -100,8 +100,9 @@ export function Money() {
             <Scrubber flows={flows} index={index} playing={playing} onPick={pick} onToggle={togglePlay} />
             <p className="fm-note">
                 {current.splitFrom
-                    ? `Epoch AI is still counting who bought the chips in ${current.label}, so they are split between buyers as in ${flows.find((f) => f.quarter === current.splitFrom)?.label ?? 'the latest counted quarter'}.`
-                    : '\u00a0'}
+                    ? `Epoch AI is still counting who bought the chips in ${current.label}, so they are split between buyers as in ${flows.find((f) => f.quarter === current.splitFrom)?.label ?? 'the latest counted quarter'}. `
+                    : ''}
+                {coverageNote(flows, filed)}
             </p>
         </div>
     );

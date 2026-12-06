@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-    buildTimeline, chips, clampIndex, cleanStatus, frame, historyOf, homes, money, pickLabels, power, quarterLabel, quarterOf, radius,
+    buildTimeline, chips, clampIndex, cleanStatus, frame, historyOf, homes, missingNote, money, pickLabels, power, quarterLabel, quarterOf, radius,
+    scrubCaption,
 } from '../src/timelapse/logic.js';
 
 const row = (name, quarter, mw, extra = {}) => ({
@@ -86,4 +87,25 @@ test('labels skip any that would overlap one already placed', () => {
     const picked = pickLabels([{ x: 0, y: 0, r: 5 }, { x: 0, y: 4, r: 5 }, { x: 0, y: 100, r: 5 }], 5, { w: 100, h: 16 });
     assert.deepEqual(picked.map((p) => p.y), [0, 100]);
     assert.equal(pickLabels([{ x: 0, y: 0, r: 1 }, { x: 0, y: 50, r: 1 }], 1).length, 1);
+});
+
+test('sites dropped for having no location are counted in a note, and only when there are any', () => {
+    assert.equal(missingNote(0), '');
+    assert.equal(missingNote(1), '1 site has no known location, so it is not on the map or in the totals.');
+    assert.equal(missingNote(3), '3 sites have no known location, so they are not on the map or in the totals.');
+    assert.match(missingNote(buildTimeline(rows, '2026-12-03').missing), /^1 site has no known location/);
+    assert.equal(missingNote(buildTimeline(rows.filter((r) => r.data_centre !== 'Nowhere'), '2026-12-03').missing), '');
+});
+
+test('the caption says which end-of-timeline figures are carried forward, not planned', () => {
+    // Prometheus has a plan dated in the last quarter; Abilene's last figure is from the quarter before, carried forward.
+    const held = buildTimeline(rows.map((r) => (r.data_centre === 'Abilene' && r.quarter === '2027-01-01' ? { ...r, figures_as_of: '2026-11-15' } : r)), '2026-12-03');
+    const caption = scrubCaption(held);
+    assert.match(caption, /^Power drawn by all the sites each quarter: 800 MW now, 1.20 GW by 2027 Q1\./);
+    assert.match(caption, /1 of 2 sites has no figure that far ahead, so it stays at its latest report or plan\./);
+    const allHeld = buildTimeline(rows.map((r) => ({ ...r, figures_as_of: '2026-07-01' })), '2026-12-03');
+    assert.match(scrubCaption(allHeld), /by 2027 Q1 if every site stays at its latest report or plan\. None has a figure that far ahead\.$/);
+    assert.doesNotMatch(caption, /planned by/);
+    const planned = scrubCaption(buildTimeline(rows, '2026-12-03'));
+    assert.match(planned, /1.20 GW by 2027 Q1, from the plans Epoch AI has found\.$/);
 });
