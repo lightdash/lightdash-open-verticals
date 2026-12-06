@@ -1,5 +1,16 @@
 export const ATTRIBUTION = 'Source: RTE éCO2mix, via ODRÉ. Licence Ouverte v2.0.';
 
+// What the data does and does not cover, said under the replay.
+export const COVERAGE_NOTES = [
+    'The last three months are RTE\'s real-time estimates, which RTE checks and revises later.',
+    'Border flows are commercial exchanges, the power bought and sold across each border, which can differ from the power that physically crossed it.',
+    'Regional CO2 figures are estimates.',
+];
+
+// Every complete day since January 2023 is listed, newest first. Lightdash returns at most 5,000 rows, which covers the
+// data to 2036. If the list ever fills the limit, the oldest days are missing, and the page says so.
+export const DAY_LIMIT = 5000;
+
 export const SOURCE_STYLE = {
     nuclear: { label: 'Nuclear', color: '#8f7cf7' },
     hydro: { label: 'Hydro', color: '#3f8cff' },

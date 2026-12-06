@@ -3,7 +3,7 @@ import { Loader2, RotateCcw } from 'lucide-react';
 import { Pickers, useDays } from './components/Pickers';
 import { Planner } from './components/Planner';
 import { ErrorBoundary } from '@/lib/ErrorBoundary';
-import { APPLIANCES, FRANCE } from '@/lib/plugin';
+import { APPLIANCES, DAY_LIMIT, FRANCE, dayLabel, dayList } from '@/lib/plugin';
 
 function App() {
     const [place, setPlace] = useAppState('place', FRANCE);
@@ -11,7 +11,7 @@ function App() {
     const [dayPick, setDay] = useAppState('day', null, { url: true });
     const daysQ = useDays();
 
-    const days = daysQ.data.map((r) => String(r.local_date));
+    const { days, earliest, truncated } = dayList(daysQ.data);
     const latest = daysQ.data.find((r) => r.is_latest_day)?.local_date ?? days[0];
     const day = days.includes(dayPick) ? dayPick : latest;
     const appliance = APPLIANCES.find((a) => a.id === applianceId) ?? APPLIANCES[0];
@@ -22,8 +22,15 @@ function App() {
             <div data-screenshot-bounds className="mx-auto max-w-5xl px-5 pb-10 pt-10 sm:px-8" {...daysQ.lineage}>
                 <h1 className="text-4xl font-semibold sm:text-5xl">When to plug in</h1>
                 <p className="mt-2 max-w-xl text-muted-foreground">
-                    Slide your appliance along the day and watch its CO2 change. The grid is cleaner at some hours than others.
+                    Slide your appliance along a day in France and watch its CO2 change. The grid is cleaner at some hours than others.
                 </p>
+                {days.length > 0 && (
+                    <p className="mt-2 max-w-xl text-xs text-muted-foreground">
+                        Every day from {dayLabel(earliest)} to {dayLabel(days[0])}, in French time.
+                        {truncated && ` Only the newest ${DAY_LIMIT.toLocaleString('en-GB')} days are listed.`}
+                        {' '}The last three months are RTE's real-time estimates, which RTE checks and revises later.
+                    </p>
+                )}
                 <div className="mt-8">
                     <Pickers place={safePlace} setPlace={setPlace} day={day} setDay={setDay} days={days}
                         applianceId={appliance.id} setApplianceId={setApplianceId} />

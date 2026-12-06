@@ -17,7 +17,7 @@ sources:
     name: éCO2mix
     publisher: RTE
     url: https://odre.opendatasoft.com/explore/dataset/eco2mix-national-cons-def/
-    cadence: every 15 minutes (loaded weekly)
+    cadence: every half hour (loaded weekly)
     licence: Licence Ouverte v2.0 (Etalab)
     attribution:
       - "Source: RTE éCO2mix, via ODRÉ. Licence Ouverte v2.0."

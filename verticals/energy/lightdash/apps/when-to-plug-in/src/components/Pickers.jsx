@@ -1,5 +1,5 @@
 import { query, useLightdash } from '@lightdash/query-sdk';
-import { APPLIANCES, FRANCE, dayLabel } from '@/lib/plugin';
+import { APPLIANCES, DAY_LIMIT, FRANCE, dayLabel } from '@/lib/plugin';
 import { cn } from '@/lib/utils';
 
 const daysQuery = query('fct_fr_grid_daily')
@@ -10,7 +10,7 @@ const daysQuery = query('fct_fr_grid_daily')
         { field: 'is_complete_day', operator: 'equals', value: true },
     ])
     .sorts([{ field: 'local_date', direction: 'desc' }])
-    .limit(1500);
+    .limit(DAY_LIMIT);
 
 const regionsQuery = query('fct_fr_grid_daily')
     .label('Regions for the place picker')

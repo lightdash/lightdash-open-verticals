@@ -5,8 +5,8 @@ import { useDays } from './grid/useDayData';
 import { useRegionShapes } from './grid/useRegionShapes';
 import { DayShelf } from './grid/DayShelf';
 import { Replay } from './grid/Replay';
-import { ATTRIBUTION, REGIONS } from './grid/constants';
-import { isoDay } from './grid/format';
+import { ATTRIBUTION, COVERAGE_NOTES, DAY_LIMIT, REGIONS } from './grid/constants';
+import { dayInWords, isoDay } from './grid/format';
 import './grid/replay.css';
 
 function App() {
@@ -48,7 +48,16 @@ function App() {
                         onRegion={setRegion} onSlot={setSlot} onJump={jump} shapes={features} simplified={simplified}
                     />
                 </ErrorBoundary>
-                <footer className="pb-2 text-xs text-[#6f7a99]">{ATTRIBUTION} Regional CO2 figures are estimates.</footer>
+                <footer className="space-y-1 pb-2 text-xs text-[#6f7a99]">
+                    {days.earliest && (
+                        <p>
+                            Every day in France from {dayInWords(days.earliest, { weekday: false })} to {dayInWords(days.latest, { weekday: false })}, in French time.
+                            {days.truncated && ` Only the newest ${DAY_LIMIT.toLocaleString('en-GB')} days can be picked.`}
+                        </p>
+                    )}
+                    <p>{COVERAGE_NOTES.join(' ')}</p>
+                    <p>{ATTRIBUTION}</p>
+                </footer>
             </div>
         </div>
     );
