@@ -62,9 +62,7 @@
 .af-result { margin-top: auto; border-top: 1px solid var(--line); padding-top: 14px; }
 .af-result-lead { margin: 0; font-size: 14px; color: var(--muted); }
 .af-result-big { margin: 0; display: flex; align-items: baseline; gap: 12px; }
-.af-result-big > span:first-child { font-family: var(--serif); font-size: 104px; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.af-result-big .is-in { color: var(--green); }
-.af-result-big .is-out { color: var(--red); }
+.af-result-big > span:first-child { color: var(--ink); font-family: var(--serif); font-size: 104px; line-height: 0.95; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .af-result-of { font-family: var(--serif); font-size: 26px; }
 .af-bar { height: 6px; border-radius: 3px; background: #e7c9b7; margin: 10px 0 12px; overflow: hidden; }
 .af-bar i { display: block; height: 100%; background: var(--green); transition: width 300ms ease-out; }

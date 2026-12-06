@@ -89,12 +89,15 @@ export function Afford() {
                 <div className="af-result" aria-live="polite">
                     <p className="af-result-lead">You could buy {type.noun} in</p>
                     <p className="af-result-big">
-                        <span className={share >= 0.5 ? 'is-in' : 'is-out'}>{summary.within}</span>
+                        <span>{summary.within}</span>
                         <span className="af-result-of">of {summary.priced} councils</span>
                     </p>
                     <div className="af-bar" aria-hidden="true"><i style={{ width: `${share * 100}%` }} /></div>
                     <p className="af-budget">
                         Your budget is <b>{money(budget)}</b>: a {money(income * LENDING_MULTIPLE)} mortgage plus your {money(deposit)} deposit.
+                    </p>
+                    <p className="af-fact">
+                        It leaves out stamp duty, legal fees and moving costs, which come out of the same savings.
                     </p>
                     {summary.dearestInReach && (
                         <p className="af-fact">
