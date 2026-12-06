@@ -30,7 +30,7 @@ make auth
 Run `make` to list everything. The common ones:
 
 ```bash
-make test       # loader unit tests
+make test       # loader unit tests and the round replay app's tests
 make load       # load the dataset, if it has changed since the last load
 make load FORCE=1
 make load SOURCE=counterstrike_1k_poses_thin   # one source only

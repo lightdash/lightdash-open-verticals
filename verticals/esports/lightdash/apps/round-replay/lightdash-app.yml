@@ -3,8 +3,11 @@ projectUuid: 8722b7a9-f2e8-4c31-af55-20252da1f5d1
 slug: round-replay
 version: 1
 name: Round replay
-description: "Play any round from 318 professional Counter-Strike matches from
-  above: ten players moving, fighting and planting the bomb."
+description: "Play any round from 318 professional Counter-Strike 2 matches from
+  above: ten players moving, fighting and planting the bomb. CounterStrike-1K
+  does not date them or name their events; they were played after Counter-Strike 2
+  came out in September 2023."
 template: null
 downloadedAt: 2026-12-01T21:42:50.840Z
+spaceSlug: esports
 scaffoldingVersion: 3.240.5

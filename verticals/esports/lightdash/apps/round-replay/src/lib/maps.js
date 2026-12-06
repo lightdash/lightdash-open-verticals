@@ -35,10 +35,4 @@ export function radarBox(mapName) {
     return { key: radar.key, src: radar.src, minX: radar.x, maxY: radar.y, size, floors: radar.floors || null };
 }
 
-/** How far sideways the lower floor is drawn from the upper one, so the two sit side by side. */
-export const FLOOR_GAP = 1.04;
-
-/** True when a height is on the lower floor of a map that has two. */
-export function isLower(floors, z) {
-    return Boolean(floors) && z !== null && z !== undefined && z < floors.split;
-}
+export { FLOOR_GAP, isLower } from './logic.js';
