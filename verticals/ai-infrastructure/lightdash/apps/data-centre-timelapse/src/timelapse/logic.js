@@ -90,8 +90,9 @@ export function scrubCaption(timeline) {
     }
     const head = `Power drawn by all the sites each quarter: ${power(totals[today].power)} now, ${power(totals[totals.length - 1].power)} by ${quarterLabel(last)}`;
     if (!held) return `${head}, from the plans Epoch AI has found.`;
+    if (held === counted) return `${head} if every site stays at its latest report or plan. None has a figure that far ahead.`;
     const one = held === 1;
-    return `${head}. ${held} of ${counted} ${counted === 1 ? 'site' : 'sites'} ${one ? 'is' : 'are'} carried forward from ${one ? 'its' : 'their'} last report or plan, with no figure that late.`;
+    return `${head}. ${held} of ${counted} sites ${one ? 'has' : 'have'} no figure that far ahead, so ${one ? 'it stays' : 'they stay'} at ${one ? 'its' : 'their'} latest report or plan.`;
 }
 
 /** Every located site as it stands in one quarter, biggest first so small ones are drawn on top. */

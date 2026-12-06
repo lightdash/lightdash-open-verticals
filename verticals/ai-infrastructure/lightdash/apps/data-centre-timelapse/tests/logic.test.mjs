@@ -102,7 +102,9 @@ test('the caption says which end-of-timeline figures are carried forward, not pl
     const held = buildTimeline(rows.map((r) => (r.data_centre === 'Abilene' && r.quarter === '2027-01-01' ? { ...r, figures_as_of: '2026-11-15' } : r)), '2026-12-03');
     const caption = scrubCaption(held);
     assert.match(caption, /^Power drawn by all the sites each quarter: 800 MW now, 1.20 GW by 2027 Q1\./);
-    assert.match(caption, /1 of 2 sites is carried forward from its last report or plan/);
+    assert.match(caption, /1 of 2 sites has no figure that far ahead, so it stays at its latest report or plan\./);
+    const allHeld = buildTimeline(rows.map((r) => ({ ...r, figures_as_of: '2026-07-01' })), '2026-12-03');
+    assert.match(scrubCaption(allHeld), /by 2027 Q1 if every site stays at its latest report or plan\. None has a figure that far ahead\.$/);
     assert.doesNotMatch(caption, /planned by/);
     const planned = scrubCaption(buildTimeline(rows, '2026-12-03'));
     assert.match(planned, /1.20 GW by 2027 Q1, from the plans Epoch AI has found\.$/);
