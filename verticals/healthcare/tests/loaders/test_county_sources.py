@@ -1,13 +1,14 @@
 import pytest
 
 from loaders.sources import (
+    cdc_places,
     census_counties,
     census_sahie,
     census_saipe,
-    cdc_places,
     chr_rankings,
     cms_clinicians,
     cms_geographic_variation,
+    http,
     usda_ers_county,
 )
 
@@ -178,3 +179,33 @@ def test_chr_finds_the_newest_analytic_file():
             'href="/sites/default/files/media/document/analytic_data2025_v2.csv" '
             'href="/sites/default/files/media/document/analytic_data2025_v3.csv"')
     assert chr_rankings.newest(page).endswith("analytic_data2025_v3.csv")
+
+
+class _Head:
+    def __init__(self, status, content_type):
+        self.status_code, self.headers = status, {"Content-Type": content_type}
+
+
+def _census(files):
+    """A fake HEAD: published years answer with their file; the Census Bureau answers any other with a 200 HTML page."""
+    def head(url, **kwargs):
+        for year, content_type in files.items():
+            if str(year) in url:
+                return _Head(200, content_type)
+        return _Head(200, "text/html; charset=utf-8")
+    return head
+
+
+@pytest.mark.parametrize("module, content_type", [(census_saipe, "text/plain"), (census_sahie, "application/zip")])
+def test_newest_year_skips_years_answered_with_an_html_page(monkeypatch, module, content_type):
+    from datetime import date
+    monkeypatch.setattr(http.requests, "head", _census({2023: content_type, 2024: content_type}))
+    assert module.newest_year(date(2026, 12, 6)) == 2024
+
+
+@pytest.mark.parametrize("module", [census_saipe, census_sahie])
+def test_newest_year_fails_when_no_year_has_a_file(monkeypatch, module):
+    from datetime import date
+    monkeypatch.setattr(http.requests, "head", _census({}))
+    with pytest.raises(ValueError):
+        module.newest_year(date(2026, 12, 6))
