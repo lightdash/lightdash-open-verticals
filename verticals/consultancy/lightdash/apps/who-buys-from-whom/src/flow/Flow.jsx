@@ -8,6 +8,20 @@ import { blend, flowFor, money, orderFor, story } from './logic';
 const STEP_MS = 1400;
 const TWEEN_MS = 800;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+// Below this width three columns and their labels do not fit side by side, so the flow is drawn in two steps.
+const NARROW = '(max-width: 1000px)';
+
+function useNarrow() {
+    const get = () => typeof window !== 'undefined' && window.matchMedia(NARROW).matches;
+    const [narrow, setNarrow] = useState(get);
+    useEffect(() => {
+        const mq = window.matchMedia(NARROW);
+        const on = () => setNarrow(mq.matches);
+        mq.addEventListener('change', on);
+        return () => mq.removeEventListener('change', on);
+    }, []);
+    return narrow;
+}
 
 export function Flow() {
     const { years, loading, error, lineage } = useYears();
@@ -17,6 +31,7 @@ export function Flow() {
     const [playing, setPlaying] = useState(false);
     const [shown, setShown] = useState(null);
     const fromRef = useRef(null);
+    const narrow = useNarrow();
 
     const flows = useMemo(() => years.map((y) => flowFor(y)), [years]);
     const last = years.length - 1;
@@ -93,13 +108,20 @@ export function Flow() {
                     <span className="wb-total-label">Fiscal {year.year} consulting bill</span>
                     <span className="wb-total-value">{money(year.total)}</span>
                     {change !== null && (
-                        <span className={`wb-total-change ${change < 0 ? 'is-down' : 'is-up'}`}>
+                        <span className="wb-total-change">
                             {change < 0 ? '▼' : '▲'} {Math.abs(change)}% on fiscal {before.year}
                         </span>
                     )}
                 </div>
             </div>
-            <Stage flow={shown} target={target} order={order} picked={pickedHere} onPick={setPicked} />
+            {narrow ? (
+                <>
+                    <Stage flow={shown} target={target} order={order} picked={pickedHere} onPick={setPicked} columns={[0, 1]} narrow />
+                    <Stage flow={shown} target={target} order={order} picked={pickedHere} onPick={setPicked} columns={[1, 2]} narrow />
+                </>
+            ) : (
+                <Stage flow={shown} target={target} order={order} picked={pickedHere} onPick={setPicked} />
+            )}
             <Years years={years} index={index} playing={playing} onPick={pickYear} onToggle={togglePlay} />
         </div>
     );
