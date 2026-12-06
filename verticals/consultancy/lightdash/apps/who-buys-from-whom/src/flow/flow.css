@@ -87,7 +87,7 @@
 
 /* A phone: the page scrolls, the headline figures stack, and the flow is drawn in two steps (who buys what,
    then who wins it), each with room for its labels. */
-@media (max-width: 640px) {
+@media (max-width: 1000px) {
     .wb-frame { height: auto; min-height: 100vh; padding: 16px 16px 12px; }
     .wb-title-row { flex-direction: column; align-items: flex-start; gap: 10px; }
     .wb-headline h1 { font-size: 32px; }

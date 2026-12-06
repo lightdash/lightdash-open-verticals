@@ -32,9 +32,12 @@ export function Stage({ flow, target, order, picked, onPick, columns = [0, 1, 2]
     const [hover, setHover] = useState(null);
     const first = columns[0];
     const lastCol = columns[columns.length - 1];
-    const side = narrow ? Math.round(width * 0.36) : Math.max(150, Math.min(250, width * 0.2));
-    // About 5.8px a character at the narrow label size.
-    const fit = (name) => (narrow ? shorten(name, Math.floor((side - 8) / 5.8)) : name);
+    const side = narrow ? Math.round(width * 0.36) : Math.max(150, Math.min(250, width * 0.25));
+    // About 5.8px a character at the narrow label size; on wider screens a name shares its line with its value
+    // at about 6.5px a character, so a long name is shortened to what is left of its side.
+    const fit = (name, value) => (narrow
+        ? shorten(name, Math.floor((side - 8) / 5.8))
+        : shorten(name, Math.floor((side - 14 - 6.5 * money(value).length) / 6.5)));
 
     const graph = useMemo(() => {
         const nodes = nodesOf(flow, order).filter((n) => columns.includes(n.column));
@@ -101,7 +104,7 @@ export function Stage({ flow, target, order, picked, onPick, columns = [0, 1, 2]
                                         textAnchor={right ? 'start' : 'end'}
                                         className={`wb-label ${n.column === 1 ? 'wb-label-mid' : ''}`}
                                     >
-                                        <tspan className="wb-label-name" x={right ? n.x1 + 6 : n.x0 - 6} dy="-0.15em">{fit(n.label)}</tspan>
+                                        <tspan className="wb-label-name" x={right ? n.x1 + 6 : n.x0 - 6} dy="-0.15em">{fit(n.label, n.value)}</tspan>
                                         <tspan className="wb-label-value" x={right ? n.x1 + 6 : n.x0 - 6} dy="1.1em">{money(n.value)}</tspan>
                                     </text>
                                 ) : h > 3 || n.column === 1 ? (
@@ -112,7 +115,7 @@ export function Stage({ flow, target, order, picked, onPick, columns = [0, 1, 2]
                                         textAnchor={right ? 'start' : 'end'}
                                         className={`wb-label ${n.column === 1 ? 'wb-label-mid' : ''}`}
                                     >
-                                        <tspan className="wb-label-name">{n.label}</tspan>
+                                        <tspan className="wb-label-name">{n.column === 1 ? n.label : fit(n.label, n.value)}</tspan>
                                         <tspan className="wb-label-value" dx="6">{money(n.value)}</tspan>
                                     </text>
                                 ) : null}

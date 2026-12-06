@@ -9,7 +9,7 @@ const STEP_MS = 1400;
 const TWEEN_MS = 800;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 // Below this width three columns and their labels do not fit side by side, so the flow is drawn in two steps.
-const NARROW = '(max-width: 640px)';
+const NARROW = '(max-width: 1000px)';
 
 function useNarrow() {
     const get = () => typeof window !== 'undefined' && window.matchMedia(NARROW).matches;
