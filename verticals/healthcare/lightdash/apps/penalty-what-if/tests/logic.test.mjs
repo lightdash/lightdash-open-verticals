@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
-    CAP, CONDITIONS, cleanOverrides, conditionTerm, conditionsFromRows, displayName, money, penaltyFor, placeOf,
+    CAP, CONDITIONS, cleanOverrides, conditionTerm, conditionsFromRows, conditionsStatus, displayName, money, penaltyFor, placeOf,
     pointsChange, ratioForCap, round4, searchHospitals, withOverrides,
 } from '../src/whatif/logic.js';
 
@@ -104,4 +104,24 @@ test('search finds hospitals by name, town or CMS number', () => {
     assert.equal(searchHospitals(roster, 'cleveland oh')[0].facilityId, '360180');
     assert.equal(searchHospitals(roster, '450010')[0].facilityId, '450010');
     assert.deepEqual(searchHospitals(roster, '   '), []);
+});
+
+test('no figures until the conditions query has answered for this hospital', () => {
+    const rows = hospital('450010').conditions.map((c) => ({ ...c, facility_id: '450010' }));
+    // On first visit the query has not answered: its rows are an empty list and it is loading.
+    assert.equal(conditionsStatus({ facilityId: '450010', rows: [], loading: true, error: null }), 'loading');
+    // An empty, pending list would otherwise come to a false 0% cut on 0 of 6 conditions.
+    assert.equal(penaltyFor(conditionsFromRows([]), NM).penalty, 0);
+    assert.equal(conditionsStatus({ facilityId: '450010', rows: undefined, loading: false, error: null }), 'loading');
+    assert.equal(conditionsStatus({ facilityId: '', rows: [], loading: false, error: null }), 'loading');
+    // Rows still from the last hospital, before the new query starts, are not this hospital's figures.
+    const other = hospital('050030').conditions.map((c) => ({ ...c, facility_id: '050030' }));
+    assert.equal(conditionsStatus({ facilityId: '450010', rows: other, loading: false, error: null }), 'loading');
+    assert.equal(conditionsStatus({ facilityId: '450010', rows, loading: true, error: null }), 'loading');
+    assert.equal(conditionsStatus({ facilityId: '450010', rows, loading: false, error: null }), 'ready');
+    assert.equal(conditionsStatus({ facilityId: '450010', rows: [], loading: false, error: null }), 'empty');
+    assert.equal(conditionsStatus({ facilityId: '450010', rows: [], loading: false, error: new Error('x') }), 'error');
+    // Once ready, the headline figure is the warehouse's cut, not 0.
+    const result = penaltyFor(conditionsFromRows(rows), NM);
+    assert.ok(result.penalty > 0.029 && result.penalty < CAP);
 });

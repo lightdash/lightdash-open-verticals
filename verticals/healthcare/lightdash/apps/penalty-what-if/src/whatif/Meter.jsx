@@ -2,6 +2,15 @@ import { CAP, money, pct, pointsChange } from './logic';
 
 /** The output: the cut this scenario gives against CMS's actual cut, on a scale with the 3% cap marked. */
 export function Meter({ scenario, actual, fiscalYear, payments, moved, onReset, onMedian }) {
+    // No figures until the hospital's conditions have loaded: worked out from none, the cut would read a false 0%.
+    if (!scenario || !actual) {
+        return (
+            <section className="wi-meter" aria-busy="true">
+                <p className="wi-kicker">Medicare payment cut, fiscal year {fiscalYear}</p>
+                <p className="wi-message">Working out the cut from its six conditions…</p>
+            </section>
+        );
+    }
     const top = Math.max(0.04, Math.ceil((scenario.uncapped + 0.002) * 100) / 100);
     const x = (v) => `${(Math.min(v, top) / top) * 100}%`;
     const ticks = [];

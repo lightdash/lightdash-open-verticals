@@ -1,4 +1,4 @@
-import { num } from './logic';
+import { num, penaltyNote } from './logic';
 
 const QUARTERS = { 1: 'lowest quarter', 2: 'second-lowest quarter', 3: 'second-highest quarter', 4: 'highest quarter' };
 
@@ -31,8 +31,7 @@ export function Marks({ me, hacRow, vbpRow, hacYear, vbpYear, detail, lineage })
                 <h3>Readmissions penalty <small>Fiscal year {me.fiscalYear}</small></h3>
                 <p className={`rc-mark-value ${penaltyTone}`}>{me.penalty === null ? 'n/a' : `${me.penalty.toFixed(2)}%`}</p>
                 <p className="rc-mark-note">
-                    {me.penalty === 0 ? 'No cut: no condition above its peers.' : `Cut from base Medicare payments, out of a possible 3%. Penalised on ${me.conditionsPenalised} of 6 conditions.`}
-                    {detail?.yearsInProgramme ? ` Penalised in ${detail.yearsPenalised} of ${detail.yearsInProgramme} years since 2019.` : ''}
+                    {penaltyNote(me, detail)}
                 </p>
             </div>
             <div className="rc-mark">

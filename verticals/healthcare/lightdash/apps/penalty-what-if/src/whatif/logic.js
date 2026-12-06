@@ -93,6 +93,19 @@ export function conditionsFromRows(rows) {
     });
 }
 
+/**
+ * Whether the conditions query has answered for this hospital, so its figures can be shown.
+ * 'error' when it failed; 'loading' while it runs, before it starts, or while the rows are still another
+ * hospital's; 'empty' when CMS published no conditions for it; 'ready' otherwise. Until 'ready' the app shows
+ * no cut: worked out from no conditions, the formula would give a false 0%.
+ */
+export function conditionsStatus({ facilityId, rows, loading, error }) {
+    if (error) return 'error';
+    if (loading || !facilityId || !Array.isArray(rows)) return 'loading';
+    if (rows.some((row) => String(row.facility_id) !== String(facilityId))) return 'loading';
+    return rows.length === 0 ? 'empty' : 'ready';
+}
+
 /** Apply the slider values in `overrides` ({ code: ratio }) to the actual conditions. */
 export function withOverrides(conditions, overrides) {
     return conditions.map((c) => {
