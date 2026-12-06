@@ -74,9 +74,7 @@ def _fetch(year: int) -> str | None:
 def newest_year(today: date | None = None) -> int:
     year = (today or date.today()).year
     for candidate in range(year, year - 4, -1):
-        response = requests.head(URL.format(year=candidate, yy=f"{candidate % 100:02d}"), headers=http.BROWSER_HEADERS,
-                                 timeout=http.TIMEOUT, allow_redirects=True)
-        if response.status_code == 200:
+        if http.published(URL.format(year=candidate, yy=f"{candidate % 100:02d}")):
             return candidate
     raise ValueError(f"no SAIPE county file for {year - 3} to {year}")
 

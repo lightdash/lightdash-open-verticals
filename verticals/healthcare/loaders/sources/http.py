@@ -19,6 +19,14 @@ BROWSER_HEADERS = {
 }
 
 
+def published(url: str) -> bool:
+    """Whether a file is at `url`. The Census Bureau answers a file it has not published with 200 and an HTML
+    "Request Rejected" page rather than 404, so an HTML answer counts as no file."""
+    response = requests.head(url, headers=BROWSER_HEADERS, timeout=TIMEOUT, allow_redirects=True)
+    content_type = response.headers.get("Content-Type", "").lower()
+    return response.status_code == 200 and not content_type.startswith("text/html")
+
+
 def download(url: str, target: Path, **kwargs) -> Path:
     """Stream `url` to `target` without holding the file in memory.
 
