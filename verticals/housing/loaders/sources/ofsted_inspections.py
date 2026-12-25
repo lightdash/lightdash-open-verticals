@@ -8,7 +8,8 @@ state-funded schools - latest inspections as at " with the newest date at the en
 
 The CSV is UTF-8 with a byte order mark, one row per open state-funded school in England (independent schools
 are not in it), 76 columns, `URN` unique. Every column is loaded as text, names from the published headers
-(`ons.raw_name`), and the header is checked exactly. It sits two inspection regimes side by side: the report
+(`ons.raw_name`), and the header is checked exactly. The first header became `Web Link (opens in new window)` with
+the 30 November 2026 file; its raw column stays `web_link` (`RAW_NAMES`). It sits two inspection regimes side by side: the report
 card framework from November 2025 (evaluation areas graded `Exceptional` to `Urgent improvement`, no overall
 grade) and the previous framework (grades `1` to `4`, `Not judged`), plus the latest ungraded inspection.
 Inspection columns can describe a predecessor school (the "relate to the URN of the current school?" columns).
@@ -41,7 +42,7 @@ NONE_RECORDED = "none recorded"
 
 HEADER = [
     # The school
-    "Web Link", "URN", "LAESTAB", "School name", "Ofsted phase", "Type of education", "School open date",
+    "Web Link (opens in new window)", "URN", "LAESTAB", "School name", "Ofsted phase", "Type of education", "School open date",
     "Admissions policy", "Sixth form", "Designated religious character", "Religious ethos", "Faith grouping",
     "Ofsted region", "Region", "Local authority", "Parliamentary constituency", "Postcode",
     "Multi-academy trust UID", "Multi-academy trust name", "Academy sponsor UID", "Academy sponsor name",
@@ -74,7 +75,9 @@ HEADER = [
     "School type at time of ungraded inspection", "Ungraded inspection overall outcome",
     "Most recent category of concern",
 ]
-COLUMNS = [ons.raw_name(h) for h in HEADER]
+# Headers whose raw column keeps an earlier name, so a reworded header does not rename a loaded column.
+RAW_NAMES = {"Web Link (opens in new window)": "web_link"}
+COLUMNS = [RAW_NAMES.get(h) or ons.raw_name(h) for h in HEADER]
 if len(set(COLUMNS)) != len(COLUMNS):
     raise ValueError("two Ofsted headers give the same raw column name")
 SCHEMA = [(c, "STRING") for c in COLUMNS]

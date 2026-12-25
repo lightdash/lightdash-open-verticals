@@ -5,15 +5,17 @@ page `government/statistical-data-sets/live-tables-on-dwelling-stock-including-v
 API (see `govuk.py`) by the start of the attachment title ("Table 615:"). Read with calamine (`sheets.read_sheet`).
 
 Two sheets are loaded, both wide by the date councils counted their empty homes for council tax (the first Monday in
-October since 2013; 1 November in 2004), one column per year `01/11/2004` ... `06/10/2025`:
+October since 2013; 1 November in 2004), one column per year `01/11/2004` ... `05/10/2026`:
 
   `All_vacants`             every empty home on the council tax list, short and long term
   `All_long_term_vacants`   homes empty and substantially unfurnished for more than six months
 
 The other sheets (empty homes owned by councils or housing associations, and a discontinued public sector sheet) are
-not loaded. Header row 3 (`ONS code`, `Area`), data from row 4: England, the nine regions and every local authority
-that existed at some point since 2004 under the code it had then. `[x]` (the authority did not exist that year) becomes
-an empty value.
+not loaded. Header row 3 (`Geography type`, `ONS code`, `Area`), data from row 4: England, the nine regions and every
+local authority that existed at some point since 2004 under the code it had then. `Geography type` (`Country`,
+`Region`, `Non-metropolitan district` ...) leads each row since the October 2026 count was added; it is not loaded,
+the level comes from the code (`mhclg.area_level`). `[x]` (the authority did not exist that year) becomes an empty
+value.
 
 Raw columns: `area_code, area_name, area_level, count_date, measure, value`, one row per area, count date and measure
 (`all_vacant` or `long_term_vacant`). Abolished authorities keep their old code; the models roll them forward.
@@ -51,6 +53,9 @@ SHEETS = {
                               "All long-term vacants: All long-term vacant dwellings by local authority district, England, from 2004"),
 }
 HEADER_ROW = 2
+# The columns before the first year: geography type, ONS code, area.
+LEAD = ["Geography type", "ONS code", "Area"]
+_CODE, _NAME = LEAD.index("ONS code"), LEAD.index("Area")
 FIRST_YEAR = 2004
 # Local authorities with a figure in every year. 354 before the 2009 changes and 296 in 2025; the floor sits under that.
 MIN_YEAR_VALUES = 290
@@ -89,21 +94,21 @@ def read_vacants(rows: list[list], sheet: str) -> list[list]:
     """Long rows [code, name, level, count date, measure, value] from one sheet."""
     measure, title = SHEETS[sheet]
     sheets.expect_prefix(rows, 0, 0, title, where=sheet)
-    sheets.expect(rows, HEADER_ROW, 0, "ONS code", where=sheet)
-    sheets.expect(rows, HEADER_ROW, 1, "Area", where=sheet)
+    for col, heading in enumerate(LEAD):
+        sheets.expect(rows, HEADER_ROW, col, heading, where=sheet)
     header = [sheets.clean(c) for c in rows[HEADER_ROW]]
-    dates = {i: parse_date(h, where=sheet) for i, h in enumerate(header) if i > 1 and h}
+    dates = {i: parse_date(h, where=sheet) for i, h in enumerate(header) if i >= len(LEAD) and h}
     checks.check_periods(sorted(d.year for d in dates.values()), noun="year", show=str, first=FIRST_YEAR)
     out = []
     for number, raw in enumerate(rows[HEADER_ROW + 1:], start=HEADER_ROW + 2):
         cells = [sheets.clean(c) for c in raw]
         if not any(cells):
             continue
-        code, name = cells[0], cells[1]
+        code, name = cells[_CODE], cells[_NAME]
         if not name:
             raise ValueError(f"{sheet} row {number}: no area name (code {code!r})")
         level = mhclg.area_level(code, name)
-        for col, cell in enumerate(cells[2:], start=2):
+        for col, cell in enumerate(cells[len(LEAD):], start=len(LEAD)):
             if col not in dates:
                 if cell:
                     raise ValueError(f"{sheet} {sheets.cell_ref(number - 1, col)}: a value under no year heading; the layout has moved")

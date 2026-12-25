@@ -17,13 +17,13 @@ def small_fixture(monkeypatch):
 
 def _sheet(title, england, a, b):
     return [
-        [title, "", "", "", ""],
-        ["This worksheet contains one table.", "", "", "", ""],
-        ["ONS code", "Area", *DATES],
-        ["E92000001", "England", *england],
-        ["E12000001", "North East", *england],
-        ["E06000001", "Hartlepool", *a],
-        ["E07000157", "Alnwick", *b],
+        [title, "", "", "", "", ""],
+        ["This worksheet contains one table.", "", "", "", "", ""],
+        ["Geography type", "ONS code", "Area", *DATES],
+        ["Country", "E92000001", "England", *england],
+        ["Region", "E12000001", "North East", *england],
+        ["Unitary authority", "E06000001", "Hartlepool", *a],
+        ["Non-metropolitan district", "E07000157", "Alnwick", *b],
     ]
 
 
@@ -45,9 +45,17 @@ def test_reads_long_rows():
 def test_not_available_is_empty(monkeypatch):
     monkeypatch.setattr(vd, "MIN_YEAR_VALUES", 1)
     sheet = _all()
-    sheet[6][4] = "[x]"
+    sheet[6][5] = "[x]"
     rows = vd.read_vacants(sheet, "All_vacants")
     assert ["E07000157", "Alnwick", "local_authority", "2006-10-09", "all_vacant", ""] in rows
+
+
+def test_the_columns_before_the_years_are_checked():
+    # The layout before the October 2026 count had no geography type column; a sheet shaped like that must not load.
+    sheet = _all()
+    old = sheet[:2] + [row[1:] for row in sheet[2:]]
+    with pytest.raises(ValueError, match="Geography type"):
+        vd.read_vacants(old, "All_vacants")
 
 
 def test_title_must_match():
@@ -59,21 +67,21 @@ def test_title_must_match():
 
 def test_year_gap_raises():
     sheet = _all()
-    sheet[2][4] = "01/10/2008"
+    sheet[2][5] = "01/10/2008"
     with pytest.raises(ValueError, match="year"):
         vd.read_vacants(sheet, "All_vacants")
 
 
 def test_bad_date_heading_raises():
     sheet = _all()
-    sheet[2][3] = "2005"
+    sheet[2][4] = "2005"
     with pytest.raises(ValueError, match="count date"):
         vd.read_vacants(sheet, "All_vacants")
 
 
 def test_text_value_raises():
     sheet = _all()
-    sheet[5][2] = "lots"
+    sheet[5][3] = "lots"
     with pytest.raises(ValueError):
         vd.read_vacants(sheet, "All_vacants")
 
@@ -87,7 +95,7 @@ def test_too_few_authorities_raises(monkeypatch):
 def test_long_term_above_all_raises():
     rows = vd.read_vacants(_all(), "All_vacants")
     long = _long()
-    long[5][2] = 99.0
+    long[5][3] = 99.0
     rows += vd.read_vacants(long, "All_long_term_vacants")
     with pytest.raises(ValueError, match="long-term"):
         vd.check_long_term_within_all(rows)
@@ -97,7 +105,7 @@ def test_england_must_add_up():
     rows = vd.read_vacants(_all(), "All_vacants")
     vd.check_england_adds_up(rows)
     sheet = _all()
-    sheet[3][2] = 300.0
+    sheet[3][3] = 300.0
     with pytest.raises(ValueError, match="add up"):
         vd.check_england_adds_up(vd.read_vacants(sheet, "All_vacants"))
 
