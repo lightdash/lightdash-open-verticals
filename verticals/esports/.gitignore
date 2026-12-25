@@ -7,7 +7,6 @@ logs/
 dbt/target/
 dbt/dbt_packages/
 dbt/logs/
-dbt/seeds/source_registry.csv
 .work/
 .claude/
 .superpowers/
