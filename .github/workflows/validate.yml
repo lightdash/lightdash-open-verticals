@@ -101,6 +101,14 @@ jobs:
         run: make test
       - name: Validate
         run: make validate
+      # `make validate` rewrites the source registry seed from sources.yml. The seed is committed so that Lightdash can
+      # compile the project straight from GitHub, so a change to sources.yml has to come with the rewritten seed.
+      - name: The committed source registry seed is up to date
+        run: |
+          git diff --exit-code -- '*source_registry.csv' || {
+            echo "sources.yml changed without its seed: run make registry and commit the source_registry.csv it writes." >&2
+            exit 1
+          }
 
   # The one required check: fails when the repository checks or any vertical's checks failed or were cancelled.
   all-checks:
