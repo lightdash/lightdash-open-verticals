@@ -11,11 +11,11 @@ it is downloaded once.
 The zip holds `RoFRS_Properties_in_Areas_at_Risk/DATA/RoFRS_PropertiesAtRisk.csv` (about 104 MB, streamed from the
 zip, never unzipped to disk) and a product description PDF. The CSV is UTF-8 with a byte order mark, CRLF, the header
 on row 1, upper case as published (`HEADER`, checked exactly; the PDF spells two columns `Property_Type` and
-`Risk_Band` and omits `CONFIDENCE`). One row per property at risk, about 2.5 million (2,491,374 in the zip of
-3 November 2026). Only properties in an area at risk are listed, so the file has no denominator.
+`Risk_Band`). One row per property at risk, about 2.5 million (2,491,404 in the zip of 30 November 2026). Only properties in an area at risk are listed, so the file has no denominator.
 
 Three columns are kept, under lower-case names (`COLUMNS`): `UPRN`, `PROPERTY_TYPE` and `RISK_BAND`. `TOPO_TOID`
-(the OS building identifier) is dropped, and so is `CONFIDENCE`, empty on every row (scores are in development).
+(the OS building identifier) is dropped. A fifth column, `CONFIDENCE`, empty on every row, was in the file until
+the zip of 30 November 2026 left it out.
 `UPRN` is empty on about 242,000 rows, almost all non-residential or unclassified; those rows are kept so band totals
 reconcile with the Environment Agency's national summary. `PROPERTY_TYPE` is `RES` (residential), `NRP`
 (non-residential) or `UNC` (unclassified); `RISK_BAND` is one of four, note the lower-case "low" in `Very low`:
@@ -50,7 +50,7 @@ SLUG = "risk-of-flooding-from-rivers-and-sea-properties-in-areas-at-risk2"
 CATALOGUE = f"https://ckan.publishing.service.gov.uk/api/action/package_show?id={SLUG}"
 FILE_NAME = "RoFRS_Properties_in_Areas_at_Risk.zip"
 MEMBER = "RoFRS_PropertiesAtRisk.csv"
-HEADER = ["UPRN", "TOPO_TOID", "PROPERTY_TYPE", "RISK_BAND", "CONFIDENCE"]
+HEADER = ["UPRN", "TOPO_TOID", "PROPERTY_TYPE", "RISK_BAND"]
 COLUMNS = ["uprn", "property_type", "risk_band"]
 SCHEMA = [("uprn", "INT64"), ("property_type", "STRING"), ("risk_band", "STRING")]
 BANDS = ("Very low", "Low", "Medium", "High")

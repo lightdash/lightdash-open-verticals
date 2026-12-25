@@ -98,9 +98,16 @@ def test_a_run_downloads_the_zip_once(served, tmp_path):
 
 
 def test_header_is_upper_case_as_published():
-    assert _published()[0] == ["UPRN", "TOPO_TOID", "PROPERTY_TYPE", "RISK_BAND", "CONFIDENCE"] == flood.HEADER
+    assert _published()[0] == ["UPRN", "TOPO_TOID", "PROPERTY_TYPE", "RISK_BAND"] == flood.HEADER
     text = CSV.read_bytes().decode("utf-8-sig").replace("PROPERTY_TYPE,RISK_BAND", "Property_Type,Risk_Band", 1)
     with pytest.raises(ValueError, match=r"properties at risk: header differs at position 3: found 'Property_Type'"):
+        _rows(text)
+
+
+def test_the_confidence_column_is_no_longer_expected():
+    # The file carried an empty fifth column, CONFIDENCE, until the zip of 30 November 2026.
+    text = CSV.read_bytes().decode("utf-8-sig").replace("RISK_BAND\r\n", "RISK_BAND,CONFIDENCE\r\n", 1)
+    with pytest.raises(ValueError, match=r"header differs at position 5: found 'CONFIDENCE', expected ''"):
         _rows(text)
 
 
@@ -112,7 +119,7 @@ def test_rows_keep_uprn_type_and_band():
 
 def test_band_values_are_the_four_known():
     assert {r[2] for r in _rows()} == set(flood.BANDS) == {"Very low", "Low", "Medium", "High"}
-    text = CSV.read_bytes().decode("utf-8-sig").replace(",RES,High,", ",RES,Very high,", 1)
+    text = CSV.read_bytes().decode("utf-8-sig").replace(",RES,High\r\n", ",RES,Very high\r\n", 1)
     with pytest.raises(ValueError, match=r"properties at risk line 3: new risk band 'Very high'"):
         _rows(text)
 
@@ -128,7 +135,7 @@ def test_rows_without_a_uprn_are_kept():
 
 def test_property_types_are_the_three_known():
     assert {r[1] for r in _rows()} == set(flood.PROPERTY_TYPES) == {"RES", "NRP", "UNC"}
-    text = CSV.read_bytes().decode("utf-8-sig").replace(",UNC,High,", ",MIX,High,", 1)
+    text = CSV.read_bytes().decode("utf-8-sig").replace(",UNC,High\r\n", ",MIX,High\r\n", 1)
     with pytest.raises(ValueError, match=r"properties at risk line 18: new property type 'MIX'"):
         _rows(text)
 
