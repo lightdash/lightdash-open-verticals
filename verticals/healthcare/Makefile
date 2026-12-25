@@ -15,6 +15,9 @@ LD_AUTH = if [ -z "$$LIGHTDASH_API_KEY" ]; then \
 export PATH := $(CURDIR)/.venv/bin:$(PATH)
 
 LIGHTDASH_CLI_VERSION ?= 3.240.5
+# Extra flags for `lightdash upload`. The sales copy passes --skip-space-access: the space file grants access to people
+# of the analytics organization, who are not members of the organization that copy lives in.
+UPLOAD_FLAGS ?=
 DBT := uv run dbt
 DBT_FLAGS := --project-dir . --profiles-dir profiles
 # Only the readmissions models are built from here. The charges models are views that Lightdash reads as they are.
@@ -85,7 +88,7 @@ deploy: ## Deploy the semantic layer to Lightdash
 
 .PHONY: upload
 upload: ## Upload charts and dashboards to Lightdash
-	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
+	@$(LD_AUTH) if ls $(LIGHTDASH_DIR)/*/*.yml >/dev/null 2>&1; then $(LD) upload --force --skip-homepages --allow-custom-dependencies $(UPLOAD_FLAGS) --project $(LIGHTDASH_PROJECT) -p ./$(LIGHTDASH_DIR); else echo "no Lightdash content yet"; fi
 	@# Pinning is not part of content as code, so pin the lead dashboard to the home page through the API.
 	@$(LD_AUTH) python3 $(LIGHTDASH_DIR)/pin_home.py $(LIGHTDASH_PROJECT)
 

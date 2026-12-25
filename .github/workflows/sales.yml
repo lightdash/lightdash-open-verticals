@@ -213,7 +213,10 @@ jobs:
         if: steps.sales.outputs.on == 'true'
         env:
           LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
-        run: make upload
+        # A space file can grant access to people of the analytics organization. They are not members of this copy's
+        # organization, and the upload fails on the first one, so spaces go up without the access list and keep the
+        # access they have here. Only healthcare's file names anyone, and only its Makefile reads UPLOAD_FLAGS.
+        run: make upload UPLOAD_FLAGS=--skip-space-access
 
       # From here to the homepage announcements: the Admin uploads, as in admin.yml, esports-admin.yml and
       # healthcare-chart-types.yml, with the CLI version they use.
