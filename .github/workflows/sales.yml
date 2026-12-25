@@ -1,10 +1,11 @@
 name: Sales refresh
 
-# The weekly refresh again, for each vertical's copy on the sales instance. That copy reads its own BigQuery project,
-# so this loads the sources and builds the models there, then deploys, uploads and does the Admin uploads (custom
-# chart types, data app thumbnails, homepages, announcements) on the copy's Lightdash project. Starts when Refresh,
-# Healthcare refresh or Esports refresh finishes on main, for the verticals that run covered: after it, so a source is
-# never fetched twice at once and nothing here can stop the analytics refresh. Or start it by hand for one vertical.
+# The weekly refresh for each vertical's copy on the sales instance. That copy reads its own BigQuery project, so
+# this loads the sources and builds the models there, then deploys, uploads and does the Admin uploads (custom chart
+# types, data app thumbnails, homepages, announcements) on the copy's Lightdash project. It runs on its own: every
+# vertical on Tuesdays, the day after the analytics refreshes so a source is not fetched twice at once; a push to main
+# that changes verticals/<name>/ refreshes only that vertical; or start it by hand for one vertical. It reads nothing
+# from Refresh, Healthcare refresh or Esports refresh, and neither side can stop the other.
 # Each vertical runs in its own GitHub Environment (`<name>`, main only) and reads five more secrets from it:
 #   SALES_LIGHTDASH_URL, SALES_LIGHTDASH_PROJECT_UUID, SALES_LIGHTDASH_API_KEY (a token with Admin on that project),
 #   SALES_GCP_PROJECT (the copy's BigQuery project) and SALES_GCP_SERVICE_ACCOUNT_KEY (a key that can write to it).
@@ -13,10 +14,11 @@ name: Sales refresh
 # secrets are set. One token does the refresh and the Admin uploads here, so this copy has no `-admin` environment.
 
 on:
-  workflow_run:
-    workflows: [Refresh, Healthcare refresh, Esports refresh]
-    types: [completed]
+  schedule:
+    - cron: "17 6 * * 2" # Tuesdays 06:17 UTC
+  push:
     branches: [main]
+    paths: ["verticals/**"]
   workflow_dispatch:
     inputs:
       vertical:
@@ -33,7 +35,6 @@ on:
 
 permissions:
   contents: read
-  actions: read
 
 env:
   # The CLI the Admin workflows use for their uploads; scripts/test_workflows.py keeps it in step with admin.yml.
@@ -43,50 +44,36 @@ env:
 
 jobs:
   plan:
-    # A workflow_run event fires for any workflow with one of these names, including one a fork's pull request adds.
-    # Only this repository's own refresh workflows, run on main by a push, schedule or dispatch, may start this.
-    if: >-
-      github.event_name != 'workflow_run' || (
-        github.event.workflow_run.head_repository.full_name == github.repository &&
-        contains(fromJSON('[".github/workflows/refresh.yml", ".github/workflows/healthcare-readmissions-refresh.yml", ".github/workflows/esports-refresh.yml"]'), github.event.workflow_run.path) &&
-        github.event.workflow_run.head_branch == 'main' &&
-        contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-latest
     outputs:
       verticals: ${{ steps.plan.outputs.verticals }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
-
-      - name: Read which verticals the refresh covered
-        if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/refresh.yml'
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: refreshed
-          # Outside the checkout, so nothing in the artifact can replace a file this job runs.
-          path: ${{ runner.temp }}/refreshed
-          run-id: ${{ github.event.workflow_run.id }}
-          github-token: ${{ github.token }}
+          fetch-depth: 0
 
       - name: Choose the verticals
         id: plan
         env:
           EVENT: ${{ github.event_name }}
-          UPSTREAM: ${{ github.event.workflow_run.path }}
+          BEFORE: ${{ github.event.before }}
           VERTICAL_INPUT: ${{ inputs.vertical }}
         run: |
           if [[ ! "$VERTICAL_INPUT" =~ ^[a-z0-9-]*$ ]]; then echo "invalid vertical" >&2; exit 1; fi
-          if [ "$EVENT" != workflow_run ]; then
-            verticals="$(python3 scripts/verticals.py matrix --event workflow_dispatch --only "$VERTICAL_INPUT" --kind validate)"
-          elif [ "$UPSTREAM" = .github/workflows/healthcare-readmissions-refresh.yml ]; then
-            verticals='["healthcare"]'
-          elif [ "$UPSTREAM" = .github/workflows/esports-refresh.yml ]; then
-            verticals='["esports"]'
+          # --kind validate keeps healthcare and esports, which the shared Refresh leaves to their own workflows.
+          if [ "$EVENT" = push ]; then
+            args=(matrix --event push --kind validate)
+            if [[ "$BEFORE" =~ ^0+$ ]] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+              changed="$(git ls-files verticals)"
+            else
+              changed="$(git diff --name-only "$BEFORE" "$GITHUB_SHA")"
+            fi
+            while IFS= read -r f; do [ -n "$f" ] && args+=(--changed-file "$f"); done <<< "$changed"
           else
-            # The verticals the refresh ran. Only names that are already shared verticals here survive, so the
-            # artifact cannot add one.
-            verticals="$(python3 -c 'import json,sys; ran=json.load(open(sys.argv[2])); ran=ran if isinstance(ran, list) else []; print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' \
-              "$(python3 scripts/verticals.py matrix --event workflow_dispatch)" "$RUNNER_TEMP/refreshed/verticals.json")"
+            # The schedule names no vertical, so it refreshes every one; a run started by hand refreshes the one named.
+            args=(matrix --event workflow_dispatch --only "$VERTICAL_INPUT" --kind validate)
           fi
+          verticals="$(python3 scripts/verticals.py "${args[@]}")"
           echo "verticals=$verticals" >> "$GITHUB_OUTPUT"
           echo "Sales refresh for: $verticals" >> "$GITHUB_STEP_SUMMARY"
 
@@ -194,7 +181,7 @@ jobs:
           # The source keys of refresh.yml; scripts/test_workflows.py fails when one there is missing here.
           CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
-          UPSTREAM_EVENT: ${{ github.event.workflow_run.event }}
+          EVENT: ${{ github.event_name }}
           SOURCE_INPUT: ${{ inputs.source }}
           FORCE_INPUT: ${{ inputs.force && '1' || '' }}
         run: |
@@ -204,7 +191,7 @@ jobs:
             exit 0
           fi
           # Esports, as in esports-refresh.yml: a push loads nothing, and the one-off sets load only when named.
-          if [ "$UPSTREAM_EVENT" = push ]; then echo "the esports refresh this follows was a push, which loads nothing"; exit 0; fi
+          if [ "$EVENT" = push ]; then echo "a push loads nothing for esports"; exit 0; fi
           failed=0
           for source in ${SOURCE_INPUT:-$ESPORTS_WEEKLY_SOURCES}; do
             make load SOURCE="$source" FORCE="$FORCE_INPUT" || failed=1
