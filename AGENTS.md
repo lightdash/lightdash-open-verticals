@@ -48,7 +48,7 @@ So:
 
 ## Secrets
 
-Credentials live only in GitHub Environments: `<name>` for the refresh, `<name>-admin` and `<name>-admin-demo` for Admin uploads. Each is limited to main. Workflows pass a secret to the single step that uses it, never to an install step, and npm install scripts stay off. Keep new workflow code to that pattern. Commit no keys, tokens, personal emails, customer names or machine paths; Validate runs gitleaks on every pull request.
+Credentials live only in GitHub Environments: `<name>` for the refresh, `<name>-admin` and `<name>-admin-demo` for Admin uploads. `Sales refresh` (`.github/workflows/sales.yml`) repeats the refresh and the Admin uploads for a vertical's copy on the sales instance, with the `SALES_*` secrets of `<name>`; a vertical without them is skipped. Each is limited to main. Workflows pass a secret to the single step that uses it, never to an install step, and npm install scripts stay off. Keep new workflow code to that pattern. Commit no keys, tokens, personal emails, customer names or machine paths; Validate runs gitleaks on every pull request.
 
 ## Data from the web
 

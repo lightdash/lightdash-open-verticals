@@ -1,0 +1,301 @@
+name: Sales refresh
+
+# The weekly refresh again, for each vertical's copy on the sales instance. That copy reads its own BigQuery project,
+# so this loads the sources and builds the models there, then deploys, uploads and does the Admin uploads (custom
+# chart types, data app thumbnails, homepages, announcements) on the copy's Lightdash project. Starts when Refresh,
+# Healthcare refresh or Esports refresh finishes on main, for the verticals that run covered: after it, so a source is
+# never fetched twice at once and nothing here can stop the analytics refresh. Or start it by hand for one vertical.
+# Each vertical runs in its own GitHub Environment (`<name>`, main only) and reads five more secrets from it:
+#   SALES_LIGHTDASH_URL, SALES_LIGHTDASH_PROJECT_UUID, SALES_LIGHTDASH_API_KEY (a token with Admin on that project),
+#   SALES_GCP_PROJECT (the copy's BigQuery project) and SALES_GCP_SERVICE_ACCOUNT_KEY (a key that can write to it).
+# To go keyless instead of the last one, set the environment variables SALES_GCP_WORKLOAD_IDENTITY_PROVIDER and
+# SALES_GCP_SERVICE_ACCOUNT. A vertical with no SALES_LIGHTDASH_API_KEY is skipped, so nothing happens until its
+# secrets are set. One token does the refresh and the Admin uploads here, so this copy has no `-admin` environment.
+
+on:
+  workflow_run:
+    workflows: [Refresh, Healthcare refresh, Esports refresh]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      vertical:
+        description: "The vertical to refresh (its folder name under verticals/)"
+        required: true
+      source:
+        description: "Load only this source id (blank for the ones the weekly refresh loads)"
+        required: false
+        default: ""
+      force:
+        description: "Reload even if the edition is unchanged"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  # The CLI the Admin workflows use for their uploads; scripts/test_workflows.py keeps it in step with admin.yml.
+  ADMIN_LIGHTDASH_CLI_VERSION: "3.507.1"
+  # The sources esports loads every week; scripts/test_workflows.py keeps it in step with esports-refresh.yml.
+  ESPORTS_WEEKLY_SOURCES: valve_standings cs2_weapon_stats
+
+jobs:
+  plan:
+    # A workflow_run event fires for any workflow with one of these names, including one a fork's pull request adds.
+    # Only this repository's own refresh workflows, run on main by a push, schedule or dispatch, may start this.
+    if: >-
+      github.event_name != 'workflow_run' || (
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        contains(fromJSON('[".github/workflows/refresh.yml", ".github/workflows/healthcare-readmissions-refresh.yml", ".github/workflows/esports-refresh.yml"]'), github.event.workflow_run.path) &&
+        github.event.workflow_run.head_branch == 'main' &&
+        contains(fromJSON('["push", "schedule", "workflow_dispatch"]'), github.event.workflow_run.event))
+    runs-on: ubuntu-latest
+    outputs:
+      verticals: ${{ steps.plan.outputs.verticals }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      - name: Read which verticals the refresh covered
+        if: github.event_name == 'workflow_run' && github.event.workflow_run.path == '.github/workflows/refresh.yml'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: refreshed
+          # Outside the checkout, so nothing in the artifact can replace a file this job runs.
+          path: ${{ runner.temp }}/refreshed
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Choose the verticals
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          UPSTREAM: ${{ github.event.workflow_run.path }}
+          VERTICAL_INPUT: ${{ inputs.vertical }}
+        run: |
+          if [[ ! "$VERTICAL_INPUT" =~ ^[a-z0-9-]*$ ]]; then echo "invalid vertical" >&2; exit 1; fi
+          if [ "$EVENT" != workflow_run ]; then
+            verticals="$(python3 scripts/verticals.py matrix --event workflow_dispatch --only "$VERTICAL_INPUT" --kind validate)"
+          elif [ "$UPSTREAM" = .github/workflows/healthcare-readmissions-refresh.yml ]; then
+            verticals='["healthcare"]'
+          elif [ "$UPSTREAM" = .github/workflows/esports-refresh.yml ]; then
+            verticals='["esports"]'
+          else
+            # The verticals the refresh ran. Only names that are already shared verticals here survive, so the
+            # artifact cannot add one.
+            verticals="$(python3 -c 'import json,sys; ran=json.load(open(sys.argv[2])); ran=ran if isinstance(ran, list) else []; print(json.dumps([v for v in json.loads(sys.argv[1]) if v in ran]))' \
+              "$(python3 scripts/verticals.py matrix --event workflow_dispatch)" "$RUNNER_TEMP/refreshed/verticals.json")"
+          fi
+          echo "verticals=$verticals" >> "$GITHUB_OUTPUT"
+          echo "Sales refresh for: $verticals" >> "$GITHUB_STEP_SUMMARY"
+
+  refresh:
+    needs: plan
+    if: needs.plan.outputs.verticals != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # Read the code, and mint a short-lived Google token when Workload Identity Federation is set up.
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      fail-fast: false
+      matrix:
+        vertical: ${{ fromJSON(needs.plan.outputs.verticals) }}
+    environment: ${{ matrix.vertical }}
+    concurrency:
+      group: sales-refresh-${{ matrix.vertical }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: verticals/${{ matrix.vertical }}
+    # GCP_PROJECT points the loaders, the dbt profile and the dbt sources at the copy's BigQuery project. The token
+    # and the Google key are passed only to the steps that use them, never to the install step.
+    env:
+      DBT_TARGET: ci
+      GCP_PROJECT: ${{ secrets.SALES_GCP_PROJECT }}
+      LIGHTDASH_URL: ${{ secrets.SALES_LIGHTDASH_URL }}
+      LIGHTDASH_PROJECT: ${{ secrets.SALES_LIGHTDASH_PROJECT_UUID }}
+      VERTICAL: ${{ matrix.vertical }}
+      CI: true
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+
+      # Every later step runs only when this says so. A half-configured vertical fails here, before anything loads.
+      - name: Is this vertical on sales
+        id: sales
+        env:
+          SALES_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+          HAS_GOOGLE: ${{ (vars.SALES_GCP_WORKLOAD_IDENTITY_PROVIDER != '' || secrets.SALES_GCP_SERVICE_ACCOUNT_KEY != '') && '1' || '' }}
+        run: |
+          if [ -z "$SALES_KEY" ]; then
+            echo "$VERTICAL is not on sales: its environment has no SALES_LIGHTDASH_API_KEY." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          missing=""
+          [ -n "$GCP_PROJECT" ] || missing="$missing SALES_GCP_PROJECT"
+          [ -n "$LIGHTDASH_URL" ] || missing="$missing SALES_LIGHTDASH_URL"
+          [ -n "$LIGHTDASH_PROJECT" ] || missing="$missing SALES_LIGHTDASH_PROJECT_UUID"
+          [ -n "$HAS_GOOGLE" ] || missing="$missing SALES_GCP_SERVICE_ACCOUNT_KEY"
+          if [ -n "$missing" ]; then echo "SALES_LIGHTDASH_API_KEY is set but these are not:$missing" >&2; exit 1; fi
+          if [ "$GCP_PROJECT" = lightdash-analytics ]; then
+            echo "SALES_GCP_PROJECT must be the copy's own BigQuery project, not the one the analytics refresh builds." >&2
+            exit 1
+          fi
+          echo "on=true" >> "$GITHUB_OUTPUT"
+
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+        if: steps.sales.outputs.on == 'true'
+
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        if: steps.sales.outputs.on == 'true'
+        with:
+          node-version: "24"
+
+      # Before any credential exists in the job. npm install scripts are off (the Lightdash CLI runs without them).
+      - name: Install
+        if: steps.sales.outputs.on == 'true'
+        env:
+          npm_config_ignore_scripts: "true"
+        run: make install
+
+      # Keyless once the environment has the Workload Identity Federation variables; the key secret is the fallback.
+      - name: Authenticate to Google Cloud (Workload Identity Federation)
+        if: steps.sales.outputs.on == 'true' && vars.SALES_GCP_WORKLOAD_IDENTITY_PROVIDER != ''
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.SALES_GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.SALES_GCP_SERVICE_ACCOUNT }}
+
+      - name: Authenticate to Google Cloud (service account key)
+        if: steps.sales.outputs.on == 'true' && vars.SALES_GCP_WORKLOAD_IDENTITY_PROVIDER == ''
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          credentials_json: ${{ secrets.SALES_GCP_SERVICE_ACCOUNT_KEY }}
+
+      # Housing's energy certificate zip is 8.3 GB, close to what a runner has free, so a run that loads it first
+      # removes toolchains this job never uses.
+      - name: Free disk space for the energy certificate file
+        if: steps.sales.outputs.on == 'true' && inputs.source == 'energy_certificates'
+        run: |
+          df -h /
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      # The same loads as the refresh this follows. Each BigQuery project keeps its own load log, so a source is
+      # loaded here when its edition is newer than this copy's last good one.
+      - name: Load sources
+        id: load
+        if: steps.sales.outputs.on == 'true'
+        continue-on-error: true
+        env:
+          EPC_API_TOKEN: ${{ inputs.source == 'energy_certificates' && secrets.EPC_API_TOKEN || '' }}
+          # The source keys of refresh.yml; scripts/test_workflows.py fails when one there is missing here.
+          CENSUS_API_KEY: ${{ secrets.CENSUS_API_KEY }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          UPSTREAM_EVENT: ${{ github.event.workflow_run.event }}
+          SOURCE_INPUT: ${{ inputs.source }}
+          FORCE_INPUT: ${{ inputs.force && '1' || '' }}
+        run: |
+          if [[ ! "$SOURCE_INPUT" =~ ^[a-z0-9_-]*$ ]]; then echo "invalid source id" >&2; exit 1; fi
+          if [ "$VERTICAL" != esports ]; then
+            make load SOURCE="$SOURCE_INPUT" FORCE="$FORCE_INPUT"
+            exit 0
+          fi
+          # Esports, as in esports-refresh.yml: a push loads nothing, and the one-off sets load only when named.
+          if [ "$UPSTREAM_EVENT" = push ]; then echo "the esports refresh this follows was a push, which loads nothing"; exit 0; fi
+          failed=0
+          for source in ${SOURCE_INPUT:-$ESPORTS_WEEKLY_SOURCES}; do
+            make load SOURCE="$source" FORCE="$FORCE_INPUT" || failed=1
+          done
+          exit $failed
+
+      # Esports builds everything except the four models that read the 500M-row states table, as its own refresh does.
+      - name: Build models
+        if: steps.sales.outputs.on == 'true'
+        run: if [ "$VERTICAL" = esports ]; then make build-light; else make build; fi
+
+      - name: Deploy semantic layer
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: make deploy
+
+      - name: Upload charts and dashboards
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: make upload
+
+      # From here to the homepage announcements: the Admin uploads, as in admin.yml, esports-admin.yml and
+      # healthcare-chart-types.yml, with the CLI version they use.
+      - name: Install the Lightdash CLI for the Admin uploads
+        if: steps.sales.outputs.on == 'true'
+        run: npm install -g --ignore-scripts "@lightdash/cli@${ADMIN_LIGHTDASH_CLI_VERSION}"
+
+      - name: Upload chart types
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: |
+          # Official chart types (installed from Lightdash's registry) cannot be uploaded over; send only our own.
+          [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
+          own="$(python3 lightdash/check_chart_types.py --uploadable "$LIGHTDASH_PROJECT")"
+          if [ -z "$own" ]; then echo "every chart type here is an official one; nothing to upload"; exit 0; fi
+          read -ra slugs <<< "$own"
+          lightdash upload --chart-types-only --chart-types "${slugs[@]}" --allow-custom-dependencies --project "$LIGHTDASH_PROJECT" -p ./lightdash
+
+      - name: Wait for every build
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: |
+          [ -d lightdash/chart-types ] || { echo "no chart types"; exit 0; }
+          python3 lightdash/check_chart_types.py "$LIGHTDASH_PROJECT"
+
+      # Esports' upload leaves its data app out (see esports-admin.yml), so it is sent here.
+      - name: Upload the round replay app
+        if: steps.sales.outputs.on == 'true' && matrix.vertical == 'esports'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: lightdash upload --apps-only --allow-custom-dependencies --app-space esports --project "$LIGHTDASH_PROJECT" -p ./lightdash
+
+      - name: Set data app thumbnails
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: |
+          if ! ls lightdash/apps/*/thumbnail.png >/dev/null 2>&1; then echo "no thumbnails"; exit 0; fi
+          python3 lightdash/check_chart_types.py --thumbnails "$LIGHTDASH_PROJECT"
+
+      - name: Upload and publish homepages
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: |
+          mapfile -t names < <(python3 lightdash/check_chart_types.py --homepage-names)
+          if [ ${#names[@]} -eq 0 ]; then echo "no homepages"; exit 0; fi
+          lightdash upload --homepages "${names[@]}" --publish --project "$LIGHTDASH_PROJECT" -p ./lightdash
+
+      # Announcements live on the server, not in the homepage upload: make the project's feed match the file.
+      - name: Set homepage announcements
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: |
+          [ -f lightdash/announcements.yml ] || { echo "no announcements"; exit 0; }
+          uv run --no-project --with pyyaml==6.0.2 python lightdash/announcements.py "$LIGHTDASH_PROJECT"
+
+      # Only for verticals whose Makefile has the target.
+      - name: Run every dashboard chart fresh
+        if: steps.sales.outputs.on == 'true'
+        env:
+          LIGHTDASH_API_KEY: ${{ secrets.SALES_LIGHTDASH_API_KEY }}
+        run: if grep -q '^check:' Makefile; then make check; else echo "no check target"; fi
+
+      - name: Fail the run if a source failed to load
+        if: always() && steps.load.outcome == 'failure'
+        run: |
+          echo "One or more sources failed to load. See the Source loads table in the run summary." >&2
+          exit 1
