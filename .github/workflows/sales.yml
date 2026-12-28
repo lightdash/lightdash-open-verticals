@@ -3,9 +3,10 @@ name: Sales refresh
 # The weekly refresh for each vertical's copy on the sales instance. That copy reads its own BigQuery project, so
 # this loads the sources and builds the models there, then deploys, uploads and does the Admin uploads (custom chart
 # types, data app thumbnails, homepages, announcements) on the copy's Lightdash project. It runs on its own: every
-# vertical on Tuesdays, the day after the analytics refreshes so a source is not fetched twice at once; a push to main
-# that changes verticals/<name>/ refreshes only that vertical; or start it by hand for one vertical. It reads nothing
-# from Refresh, Healthcare refresh or Esports refresh, and neither side can stop the other.
+# vertical early on Monday morning, London time, so the week starts with fresh data and before the analytics refreshes
+# of that day, so a source is not fetched twice at once; a push to main that changes verticals/<name>/ refreshes only
+# that vertical; or start it by hand for one vertical. It reads nothing from Refresh, Healthcare refresh or Esports
+# refresh, and neither side can stop the other.
 # Each vertical runs in its own GitHub Environment (`<name>`, main only) and reads five more secrets from it:
 #   SALES_LIGHTDASH_URL, SALES_LIGHTDASH_PROJECT_UUID, SALES_LIGHTDASH_API_KEY (a token with Admin on that project),
 #   SALES_GCP_PROJECT (the copy's BigQuery project) and SALES_GCP_SERVICE_ACCOUNT_KEY (a key that can write to it).
@@ -15,7 +16,7 @@ name: Sales refresh
 
 on:
   schedule:
-    - cron: "17 6 * * 2" # Tuesdays 06:17 UTC
+    - cron: "17 5 * * 1" # Mondays 05:17 UTC: early morning in London all year (05:17 GMT, 06:17 BST)
   push:
     branches: [main]
     paths: ["verticals/**"]
