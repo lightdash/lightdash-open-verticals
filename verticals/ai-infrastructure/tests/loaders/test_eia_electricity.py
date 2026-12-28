@@ -47,3 +47,24 @@ def test_a_missing_state_or_month_stops_the_load(monkeypatch):
         check_coverage(full[:3])
     with pytest.raises(ValueError, match="gap"):
         check_coverage(full[:2] + [["2010-03-01", "AK"], ["2010-03-01", "AL"]])
+
+
+def test_the_file_is_not_requested_as_a_browser(monkeypatch, tmp_path):
+    from openpyxl import Workbook
+
+    asked = {}
+
+    def download(url, target, **kwargs):
+        asked.update(url=url, kwargs=kwargs)
+        book = Workbook()
+        page = book.active
+        page.title = eia_electricity.SHEET
+        for row in sheet(month(2010, 1, "AK")):
+            page.append(row)
+        book.save(target)
+        return target
+
+    monkeypatch.setattr(eia_electricity, "download", download)
+    rows = eia_electricity._read(tmp_path)
+    assert asked == {"url": eia_electricity.URL, "kwargs": {}}  # eia.gov refuses a script with a browser User-Agent
+    assert len(rows) == 5

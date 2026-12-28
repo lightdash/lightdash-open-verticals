@@ -27,7 +27,7 @@ from pathlib import Path
 
 from loaders.bq import Schema, replace_table
 from loaders.checks import check_periods, check_unique
-from loaders.sources.http import BROWSER_HEADERS, download
+from loaders.sources.http import download
 
 URL = "https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx"
 SHEET = "Monthly-States"
@@ -101,7 +101,9 @@ def check_coverage(rows: list[list]) -> None:
 def _read(workdir: Path) -> list[list]:
     from openpyxl import load_workbook
 
-    file = download(URL, Path(workdir) / "sales_revenue.xlsx", headers=BROWSER_HEADERS)
+    # No browser User-Agent here: eia.gov answers 403 Forbidden to a script that says it is a browser, and serves
+    # the file to one that says what it is (the default python-requests User-Agent).
+    file = download(URL, Path(workdir) / "sales_revenue.xlsx")
     sheet = load_workbook(file, read_only=True)[SHEET]
     return read_sheet(list(sheet.iter_rows(values_only=True)))
 
